@@ -388,5 +388,7 @@ public class MagicPaintingRenderer extends EntityRenderer<MagicPainting, MagicPa
 				state.lightCoords[w + h * widthAsBlock] = LightCoordsUtil.getLightCoords(level, new BlockPos(lightX, lightY, lightZ));
 			}
 		}
+
+		state.partialTick = partialTick;
 	}
 }

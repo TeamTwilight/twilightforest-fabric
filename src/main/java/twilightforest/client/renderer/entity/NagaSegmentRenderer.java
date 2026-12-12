@@ -52,6 +52,7 @@ public class NagaSegmentRenderer extends TFPartRenderer<NagaSegment, NagaSegment
 	public void extractRenderState(NagaSegment entity, NagaSegmentRenderState state, float partialTick) {
 		super.extractRenderState(entity, state, partialTick);
 		state.parentLight = this.entityRenderDispatcher.getPackedLightCoords(entity.getParent(), partialTick);
+		state.partialTick = partialTick;
 	}
 
 	@Override

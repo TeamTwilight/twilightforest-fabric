@@ -17,4 +17,5 @@ public class PartEntityState extends EntityRenderState {
 	public boolean isInvisibleToPlayer;
 	public boolean appearsGlowing;
 	public @Nullable Component customName;
+	public float partialTick;
 }

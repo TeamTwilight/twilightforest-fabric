@@ -47,6 +47,7 @@ public class HydraNeckRenderer extends TFPartRenderer<HydraNeck, HydraNeckRender
 		super.extractRenderState(entity, state, partialTick);
 		HydraHeadContainer container = HydraHeadRenderer.getHeadObject(entity.head);
 		state.active = container == null || entity.isActive();
+		state.partialTick = partialTick;
 	}
 
 	@Override

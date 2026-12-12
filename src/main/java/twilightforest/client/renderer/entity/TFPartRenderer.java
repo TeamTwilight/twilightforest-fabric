@@ -109,6 +109,7 @@ public abstract class TFPartRenderer<T extends TFPart<?>, S extends PartEntitySt
 		Minecraft minecraft = Minecraft.getInstance();
 		state.isInvisibleToPlayer = state.isInvisible && entity.isInvisibleTo(minecraft.player);
 		state.appearsGlowing = minecraft.shouldEntityAppearGlowing(entity);
+		state.partialTick = partialTick;
 	}
 
 	private boolean isEntityUpsideDown(T entity) {

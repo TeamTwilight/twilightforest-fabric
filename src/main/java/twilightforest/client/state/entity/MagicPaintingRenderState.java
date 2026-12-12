@@ -14,4 +14,5 @@ public class MagicPaintingRenderState extends EntityRenderState {
 	public @Nullable MagicPaintingVariant variant;
 	public Identifier texture;
 	public int[] lightCoords = new int[0];
+	public float partialTick;
 }
