@@ -50,8 +50,6 @@ public class ClientRegistrationEvents {
 		bus.addListener(this::registerClientExtensions);
 		bus.addListener(this::registerMapDecorators);
 		bus.addListener(this::registerCustomRenderData);
-
-		bus.addListener(OverlayHandler::registerOverlays);
 	}
 
 	private void registerClientExtensions(RegisterClientExtensionsEvent event) {

@@ -2,6 +2,10 @@ package twilightforest.client.event;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudStatusBarHeightRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
@@ -16,11 +20,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.GameType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import org.jspecify.annotations.Nullable;
-import tamaized.beanification.connector.fml.RequiresDist;
+import tamaized.beanification.connector.fabric.RequiresEnv;
 import twilightforest.TFCommon;
 import tamaized.beanification.Autowired;
 import twilightforest.client.overlay.ItemDisplayOverlay;
@@ -40,17 +41,20 @@ import java.text.DecimalFormat;
 import java.util.*;
 
 public class OverlayHandler {
+	private static final Identifier HOSTILE_MOUNT_HUNGER_BAR = TFCommon.prefix("hostile_mount_hunger_bar");
 	private static final Identifier QUESTING_RAM_CHECK_SPRITE = TFCommon.prefix("questing_ram_check");
 	private static final Identifier QUESTING_RAM_X_SPRITE = TFCommon.prefix("questing_ram_x");
 	private static final Identifier FORTIFICATION_SHIELD_SPRITE = TFCommon.prefix("fortification_shield");
+
+	public static final Identifier FORTIFICATION_SHIELD_COUNT = TFCommon.prefix("fortification_shield_count");
 	public static final Map<Long, OreMeterInfoCache> ORE_METER_STAT_CACHE = new HashMap<>();
 
 	@Autowired
-	@RequiresDist(Dist.CLIENT)
+	@RequiresEnv(EnvType.CLIENT)
 	private static QuestingRamCurrentContext questingRamCurrentContext;
 
-	protected static void registerOverlays(RegisterGuiLayersEvent event) {
-		event.registerAbove(VanillaGuiLayers.CROSSHAIR, TFCommon.prefix("quest_ram_indicator"), (graphics, _) -> {
+	public static void registerOverlays() {
+		HudElementRegistry.attachElementAfter(VanillaHudElements.CROSSHAIR, TFCommon.prefix("quest_ram_indicator"), (graphics, _) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
@@ -58,44 +62,50 @@ public class OverlayHandler {
 				renderIndicator(minecraft, graphics, gui, player, graphics.guiWidth(), graphics.guiHeight());
 			}
 		});
-		event.registerAbove(VanillaGuiLayers.VEHICLE_HEALTH, TFCommon.prefix("hostile_mount_hunger_bar"), (graphics, _) -> {
+		HudStatusBarHeightRegistry.addRight(HOSTILE_MOUNT_HUNGER_BAR, player -> shouldRenderHostileMountHunger(player, Minecraft.getInstance()) ? 10 : 0);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.MOUNT_HEALTH, HOSTILE_MOUNT_HUNGER_BAR, (graphics, _) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
-			if (!minecraft.gui.hud.isHidden() && minecraft.gameMode.canHurtPlayer() && player != null && HostileMountEvents.isRidingUnfriendly(player)) {
+			if (shouldRenderHostileMountHunger(player, minecraft)) {
 				int xPos = graphics.guiWidth() / 2 + 91;
-				int yPos = graphics.guiHeight() - gui.hud.rightHeight;
+				int yPos = graphics.guiHeight() - HudStatusBarHeightRegistry.getHeight(HOSTILE_MOUNT_HUNGER_BAR);
 				gui.hud.extractFood(graphics, player, yPos, xPos);
-				gui.hud.rightHeight += 10;
 			}
 		});
-		event.registerAboveAll(TFCommon.prefix("ore_meter_stats"), (graphics, _) -> {
+		HudElementRegistry.addLast(TFCommon.prefix("ore_meter_stats"), (graphics, _) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			if (player != null && !minecraft.gui.hud.isHidden() && !minecraft.debugEntries.isOverlayVisible()) {
 				renderOreMeterStats(graphics, player);
 			}
 		});
-
-		event.registerAbove(VanillaGuiLayers.ARMOR_LEVEL, TFCommon.prefix("fortification_shield_count"), (graphics, _) -> {
+		HudStatusBarHeightRegistry.addLeft(FORTIFICATION_SHIELD_COUNT, player -> shouldRenderShields(player, Minecraft.getInstance()) ? 10 : 0);
+		HudElementRegistry.attachElementAfter(VanillaHudElements.ARMOR_BAR, FORTIFICATION_SHIELD_COUNT, (graphics, _) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
-			if (player != null && !minecraft.gui.hud.isHidden() && (minecraft.gameMode.canHurtPlayer() || TFConfig.showFortificationShieldIndicatorInCreative) && player.hasData(TFDataAttachments.FORTIFICATION_SHIELDS) && player.getData(TFDataAttachments.FORTIFICATION_SHIELDS).shieldsLeft() > 0 && TFConfig.showFortificationShieldIndicator) {
-				renderShieldCount(graphics, gui, graphics.guiWidth(), graphics.guiHeight(), player.getData(TFDataAttachments.FORTIFICATION_SHIELDS).shieldsLeft());
+			if (shouldRenderShields(player, minecraft)) {
+				renderShieldCount(graphics, gui, graphics.guiWidth(), graphics.guiHeight(), player.getAttachedOrCreate(TFDataAttachments.FORTIFICATION_SHIELDS).shieldsLeft());
 			}
 		});
-
-		event.registerAboveAll(TFCommon.prefix("portal_overlay"), (graphics, _) -> {
+		HudElementRegistry.addLast(TFCommon.prefix("portal_overlay"), (graphics, _) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			PortalOverlay.render(graphics, minecraft, minecraft.player);
 		});
-
-		event.registerAboveAll(TFCommon.prefix("item_display_overlay"), (graphics, _) -> {
+		HudElementRegistry.addLast(TFCommon.prefix("item_display_overlay"), (graphics, _) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			Gui gui = minecraft.gui;
 			ItemDisplayOverlay.render(graphics, minecraft, minecraft.getWindow(), gui, getCameraPlayer());
 		});
+	}
+
+	private static boolean shouldRenderHostileMountHunger(@Nullable Player player, Minecraft minecraft) {
+		return !minecraft.gui.hud.isHidden() && minecraft.gameMode.canHurtPlayer() && player != null && HostileMountEvents.isRidingUnfriendly(player);
+	}
+
+	private static boolean shouldRenderShields(@Nullable Player player, Minecraft minecraft) {
+		return player != null && !minecraft.gui.hud.isHidden() && (minecraft.gameMode.canHurtPlayer() || TFConfig.showFortificationShieldIndicatorInCreative) && player.hasAttached(TFDataAttachments.FORTIFICATION_SHIELDS) && player.getAttachedOrCreate(TFDataAttachments.FORTIFICATION_SHIELDS).shieldsLeft() > 0 && TFConfig.showFortificationShieldIndicator;
 	}
 
 	private static void renderIndicator(Minecraft minecraft, GuiGraphicsExtractor graphics, Gui gui, Player player, int screenWidth, int screenHeight) {
@@ -120,14 +130,13 @@ public class OverlayHandler {
 
 	private static void renderShieldCount(GuiGraphicsExtractor graphics, Gui gui, int screenWidth, int screenHeight, int shieldCount) {
 		for (int i = 0; i < Math.min(shieldCount, 10); i++) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FORTIFICATION_SHIELD_SPRITE, screenWidth / 2 - 91 + (i * 8), screenHeight - gui.hud.leftHeight, 9, 9);
+			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, FORTIFICATION_SHIELD_SPRITE, screenWidth / 2 - 91 + (i * 8), screenHeight - HudStatusBarHeightRegistry.getHeight(FORTIFICATION_SHIELD_COUNT), 9, 9);
 		}
-		gui.hud.leftHeight += 10;
 	}
 
 	private static void renderOreMeterStats(GuiGraphicsExtractor graphics, Player player) {
-		if (player.isHolding(TFItems.ORE_METER.get())) {
-			InteractionHand handToUse = player.getItemInHand(InteractionHand.MAIN_HAND).is(TFItems.ORE_METER.get()) ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+		if (player.isHolding(TFItems.ORE_METER.value())) {
+			InteractionHand handToUse = player.getItemInHand(InteractionHand.MAIN_HAND).is(TFItems.ORE_METER.value()) ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
 			ItemStack selectedMeter = player.getItemInHand(handToUse);
 			if (OreMeterItem.isLoading(selectedMeter)) {
 				int dots = (OreMeterItem.getLoadProgress(selectedMeter) / 5) % 3;
@@ -138,14 +147,14 @@ public class OverlayHandler {
 				graphics.fill(0, 0, 56, 16, 0x9B000000);
 				graphics.text(Minecraft.getInstance().font, component, 4, 4, 0xFFFFFFFF, false);
 			} else {
-				OreScannerData oreScannerData = selectedMeter.get(TFDataComponents.ORE_DATA);
+				OreScannerData oreScannerData = selectedMeter.get(TFDataComponents.ORE_DATA.value());
 
 				if (oreScannerData == null)
 					return;
 
 				long identifier = oreScannerData.universalId();
 				if (identifier != 0L && !ORE_METER_STAT_CACHE.containsKey(identifier)) {
-					initTooltips(identifier, selectedMeter.getOrDefault(TFDataComponents.ORE_RANGE, 1), oreScannerData);
+					initTooltips(identifier, selectedMeter.getOrDefault(TFDataComponents.ORE_RANGE.value(), 1), oreScannerData);
 				}
 
 				if (ORE_METER_STAT_CACHE.containsKey(identifier)) {
