@@ -1,6 +1,7 @@
 package twilightforest.fabric.interfaces.extensions;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
@@ -81,6 +82,18 @@ public interface TwilightForestBlockExtension {
 	}
 
 	default boolean twilightforest$addLandingEffects(BlockState state1, ServerLevel level, BlockPos pos, BlockState state2, LivingEntity entity, int numberOfParticles) {
+		return false;
+	}
+
+	default boolean twilightforest$isFireSource(BlockState state, LevelReader level, BlockPos pos, Direction direction) {
+		return state.is(level.dimensionType().infiniburn());
+	}
+
+	default boolean twilightforest$onCaughtFire(BlockState state, Level level, BlockPos pos, @Nullable LivingEntity igniter, ItemStack ignitionItem) {
+		return true;
+	}
+
+	default boolean twilightforest$addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity) {
 		return false;
 	}
 

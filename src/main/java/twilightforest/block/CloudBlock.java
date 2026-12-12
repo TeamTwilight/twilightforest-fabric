@@ -143,7 +143,7 @@ public class CloudBlock extends Block {
 	}
 
 	@Override
-	public boolean addLandingEffects(BlockState state1, ServerLevel level, BlockPos pos, BlockState state2, LivingEntity living, int numberOfParticles) { // ServerSide
+	public boolean twilightforest$addLandingEffects(BlockState state1, ServerLevel level, BlockPos pos, BlockState state2, LivingEntity living, int numberOfParticles) { // ServerSide
 		ParticlePacket particlePacket = new ParticlePacket();
 		int maxI = Mth.clamp((int) living.fallDistance * 2, 8, 40);
 
@@ -185,7 +185,7 @@ public class CloudBlock extends Block {
 	}
 
 	@Override
-	public boolean addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity) { // Client & Server Side
+	public boolean twilightforest$addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity) { // Client & Server Side
 		if (level.isClientSide() && state.getRenderShape() != RenderShape.INVISIBLE) {
 			addEntityMovementParticles(level, pos, entity, false);
 		}

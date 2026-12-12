@@ -187,3 +187,5 @@ accessible method net/minecraft/world/level/BaseSpawner setNextSpawnData (Lnet/m
 accessible field net/minecraft/world/level/block/entity/SignBlockEntity frontText Lnet/minecraft/world/level/block/entity/SignText;
 
 accessible method net/minecraft/world/entity/LivingEntity breakItem (Lnet/minecraft/world/item/ItemStack;)V
+
+accessible method net/minecraft/client/resources/model/ModelBakery$InternerImpl <init> ()V

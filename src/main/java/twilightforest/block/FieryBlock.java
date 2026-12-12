@@ -46,7 +46,7 @@ public class FieryBlock extends Block {
 	}
 
 	@Override
-	public boolean isFireSource(BlockState state, LevelReader level, BlockPos pos, Direction direction) {
+	public boolean twilightforest$isFireSource(BlockState state, LevelReader level, BlockPos pos, Direction direction) {
 		return true;
 	}
 }

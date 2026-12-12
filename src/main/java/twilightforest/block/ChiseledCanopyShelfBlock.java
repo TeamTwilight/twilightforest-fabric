@@ -58,7 +58,7 @@ public class ChiseledCanopyShelfBlock extends ChiseledBookShelfBlock {
 	}
 
 	@Override
-	public boolean onCaughtFire(BlockState state, Level level, BlockPos pos, @Nullable Direction direction, @Nullable LivingEntity igniter, ItemStack ignitionItem) {
+	public boolean twilightforest$onCaughtFire(BlockState state, Level level, BlockPos pos, @Nullable LivingEntity igniter, ItemStack ignitionItem) {
 		if (level.getBlockState(pos).getValue(SPAWNER) && level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof ChiseledCanopyShelfBlockEntity shelf) {
 			for (int i = 0; i < ChiseledCanopyShelfBlock.SLOT_OCCUPIED_PROPERTIES.size(); i++) {
 				BooleanProperty property = ChiseledCanopyShelfBlock.SLOT_OCCUPIED_PROPERTIES.get(i);
@@ -68,7 +68,7 @@ public class ChiseledCanopyShelfBlock extends ChiseledBookShelfBlock {
 			}
 			return level.destroyBlock(pos, false);
 		}
-		return super.onCaughtFire(state, level, pos, direction, igniter, ignitionItem);
+		return super.twilightforest$onCaughtFire(state, level, pos, igniter, ignitionItem);
 	}
 
 	@Override

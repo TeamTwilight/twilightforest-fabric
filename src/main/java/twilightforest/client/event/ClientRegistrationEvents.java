@@ -83,7 +83,7 @@ public class ClientRegistrationEvents {
 						if (face == Direction.EAST)
 							x = (double) posX + aabb.maxX + (double) 0.1F;
 
-						Particle particle = Minecraft.getInstance().particleEngine.createParticle(TFParticleType.CLOUD_PUFF.get(), x, y, z, (double) face.getStepX() * 0.01D, (double) face.getStepY() * 0.01D, (double) face.getStepZ() * 0.01D);
+						Particle particle = Minecraft.getInstance().particleEngine.createParticle(TFParticleType.CLOUD_PUFF.value(), x, y, z, (double) face.getStepX() * 0.01D, (double) face.getStepY() * 0.01D, (double) face.getStepZ() * 0.01D);
 						if (particle == null)
 							return true;
 						manager.add(particle);
@@ -125,7 +125,7 @@ public class ClientRegistrationEvents {
 								speedY = (speedY - 0.5D) * 0.05D;
 								speedZ = (speedZ - 0.5D) * 0.05D;
 
-								Particle particle = Minecraft.getInstance().particleEngine.createParticle(TFParticleType.CLOUD_PUFF.get(), (double) pos.getX() + x, (double) pos.getY() + y, (double) pos.getZ() + z, speedX, speedY, speedZ);
+								Particle particle = Minecraft.getInstance().particleEngine.createParticle(TFParticleType.CLOUD_PUFF.value(), (double) pos.getX() + x, (double) pos.getY() + y, (double) pos.getZ() + z, speedX, speedY, speedZ);
 								if (particle == null)
 									return;
 								manager.add(particle);
@@ -135,51 +135,51 @@ public class ClientRegistrationEvents {
 				});
 				return true;
 			}
-		}, TFBlocks.WISPY_CLOUD.get(), TFBlocks.RAINY_CLOUD.get(), TFBlocks.SNOWY_CLOUD.get(), TFBlocks.FLUFFY_CLOUD.get());
+		}, TFBlocks.WISPY_CLOUD.value(), TFBlocks.RAINY_CLOUD.value(), TFBlocks.SNOWY_CLOUD.value(), TFBlocks.FLUFFY_CLOUD.value());
 	}
 
 	private void registerMapDecorators(RegisterMapDecorationRenderersEvent event) {
 		event.register(MapDecorationTypes.PLAYER.value(), new MagicMapPlayerIconRenderer());
-		event.register(TFMapDecorations.QUEST_GROVE.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.NAGA_COURTYARD.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.LICH_TOWER.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.LABYRINTH.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.HYDRA_LAIR.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.KNIGHT_STRONGHOLD.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.DARK_TOWER.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.YETI_LAIR.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.AURORA_PALACE.get(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.FINAL_CASTLE.get(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.QUEST_GROVE.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.NAGA_COURTYARD.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.LICH_TOWER.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.LABYRINTH.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.HYDRA_LAIR.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.KNIGHT_STRONGHOLD.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.DARK_TOWER.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.YETI_LAIR.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.AURORA_PALACE.value(), new ConqueredMapIconRenderer());
+		event.register(TFMapDecorations.FINAL_CASTLE.value(), new ConqueredMapIconRenderer());
 	}
 
 	private void registerCustomRenderData(RegisterRenderStateModifiersEvent event) {
 		event.registerMapModifier(new MagicMapPlayerIconRenderer());
 		ConqueredMapIconRenderer conquered = new ConqueredMapIconRenderer();
-		event.registerMapDecorationModifier(TFMapDecorations.QUEST_GROVE.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.NAGA_COURTYARD.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.LICH_TOWER.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.LABYRINTH.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.HYDRA_LAIR.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.KNIGHT_STRONGHOLD.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.DARK_TOWER.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.YETI_LAIR.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.AURORA_PALACE.key(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.FINAL_CASTLE.key(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.QUEST_GROVE.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.NAGA_COURTYARD.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.LICH_TOWER.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.LABYRINTH.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.HYDRA_LAIR.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.KNIGHT_STRONGHOLD.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.DARK_TOWER.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.YETI_LAIR.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.AURORA_PALACE.unwrapKey().orElseThrow(), conquered);
+		event.registerMapDecorationModifier(TFMapDecorations.FINAL_CASTLE.unwrapKey().orElseThrow(), conquered);
 
 		event.registerEntityModifier(new TypeToken<LivingEntityRenderer<LivingEntity, LivingEntityRenderState, ?>>() {}, (LivingEntity living, LivingEntityRenderState state) -> {
 			if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof BlockItem head && head.getBlock() instanceof AbstractTrophyBlock)
 				state.overrideModelPartVisibility(PartNames.HEAD, false);
 
-			state.setRenderData(ShieldLayer.SHIELD_COUNT_KEY, ShieldLayer.getShieldCount(living));
+			state.setData(ShieldLayer.SHIELD_COUNT_KEY, ShieldLayer.getShieldCount(living));
 
-			if (living.getItemBySlot(EquipmentSlot.LEGS).has(TFDataComponents.TRAVELLERS_HAS_WINGS)) {
+			if (living.getItemBySlot(EquipmentSlot.LEGS).has(TFDataComponents.TRAVELLERS_HAS_WINGS.value())) {
 				TravellersWingsModel.WingsPose wingsPose = TravellersWingsModel.advanceAnimation(
-					living.getData(TFDataAttachments.TRAVELLERS_WINGS_ANIM),
-					living.getData(TFDataAttachments.TRAVELLERS_WINGS),
+					living.getAttachedOrCreate(TFDataAttachments.TRAVELLERS_WINGS_ANIM),
+					living.getAttachedOrCreate(TFDataAttachments.TRAVELLERS_WINGS),
 					state.ageInTicks,
 					state.walkAnimationSpeed
 				);
-				state.setRenderData(TravellersWingsModel.WINGS_POSE_KEY, wingsPose);
+				state.setData(TravellersWingsModel.WINGS_POSE_KEY, wingsPose);
 			}
 
 			AttributeInstance speed = living.getAttribute(Attributes.MOVEMENT_SPEED);
@@ -190,8 +190,8 @@ public class ClientRegistrationEvents {
 			if (frost == null)
 				return;
 
-			state.setRenderData(IceLayer.FROST_COUNT_KEY, frost.amount());
-			state.setRenderData(IceLayer.FROST_ID_KEY, living.getId());
+			state.setData(IceLayer.FROST_COUNT_KEY, frost.amount());
+			state.setData(IceLayer.FROST_ID_KEY, living.getId());
 		});
 	}
 }
