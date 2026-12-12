@@ -1,23 +1,24 @@
 package twilightforest.util;
 
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceType;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import twilightforest.TFCommon;
 import twilightforest.init.*;
 
 public class TFRemapper {
 
 	public static void addRegistryAliases() {
-		DeferredRegister<Block> blockReg = TFBlocks.BLOCKS;
-		DeferredRegister<EntityType<?>> entityReg = TFEntities.ENTITY_TYPES;
-		DeferredRegister<Item> itemReg = TFItems.ITEMS;
-		DeferredRegister<StructurePieceType> pieceTypeReg = TFStructurePieceTypes.STRUCTURE_PIECE_TYPES;
+		Registry<Block> blockReg = BuiltInRegistries.BLOCK;
+		Registry<EntityType<?>> entityReg = BuiltInRegistries.ENTITY_TYPE;
+		Registry<Item> itemReg = BuiltInRegistries.ITEM;
+		Registry<StructurePieceType> pieceTypeReg = BuiltInRegistries.STRUCTURE_PIECE;
 
-		TFBlockEntities.BLOCK_ENTITIES.addAlias(TFCommon.prefix("tf_chest"), Identifier.withDefaultNamespace("chest"));
+		BuiltInRegistries.BLOCK_ENTITY_TYPE.addAlias(TFCommon.prefix("tf_chest"), Identifier.withDefaultNamespace("chest"));
 
 		remapEntryFromRegistries("yeti_trophy", "alpha_yeti_trophy", blockReg, itemReg);
 		remapEntryFromRegistries("yeti_wall_trophy", "alpha_yeti_wall_trophy", blockReg, itemReg);
@@ -192,15 +193,15 @@ public class TFRemapper {
 		remapEntry(pieceTypeReg, "TFNCDu", "TFNCTe"); // Terrace Duct
 		remapEntry(pieceTypeReg, "TFNCSt", "TFNCTe"); // Terrace Statue
 
-		TFStructureProcessors.STRUCTURE_PROCESSORS.addAlias(TFCommon.prefix("meta_block_processor"), Identifier.withDefaultNamespace("jigsaw_replacement"));
+		BuiltInRegistries.STRUCTURE_PROCESSOR.addAlias(TFCommon.prefix("meta_block_processor"), Identifier.withDefaultNamespace("jigsaw_replacement"));
 	}
 
-	private static void remapEntry(DeferredRegister<?> registry, String oldId, String newId) {
+	private static void remapEntry(Registry<?> registry, String oldId, String newId) {
 		registry.addAlias(TFCommon.prefix(oldId), TFCommon.prefix(newId));
 	}
 
-	private static void remapEntryFromRegistries(String oldId, String newId, DeferredRegister<?>... registries) {
-		for (DeferredRegister<?> registry : registries) {
+	private static void remapEntryFromRegistries(String oldId, String newId, Registry<?>... registries) {
+		for (Registry<?> registry : registries) {
 			registry.addAlias(TFCommon.prefix(oldId), TFCommon.prefix(newId));
 		}
 	}
