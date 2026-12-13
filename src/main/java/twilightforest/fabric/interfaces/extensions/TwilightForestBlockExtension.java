@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.boss.enderdragon.EnderDragon;
 import net.minecraft.world.entity.boss.wither.WitherBoss;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +21,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.PushReaction;
-import net.minecraft.world.level.pathfinder.PathType;
 import org.jspecify.annotations.Nullable;
 
 public interface TwilightForestBlockExtension {
@@ -55,10 +53,6 @@ public interface TwilightForestBlockExtension {
 			return state.isAir() || WitherBoss.canDestroy(state);
 
 		return true;
-	}
-
-	default @Nullable PathType twilightforest$getBlockPathType(BlockState state, BlockGetter level, BlockPos pos, @Nullable Mob mob) {
-		return state.getBlock() == Blocks.LAVA ? PathType.LAVA : (self() == Blocks.FIRE || self() == Blocks.LAVA) ? PathType.FIRE : null;
 	}
 
 	default boolean twilightforest$isStickyBlock(BlockState state) {

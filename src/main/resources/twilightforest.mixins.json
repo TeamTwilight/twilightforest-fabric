@@ -47,7 +47,6 @@
     "extensions.ServerGamePacketListenerImplMixin",
     "extensions.ServerPlayerGameModeMixin",
     "extensions.ServerPlayerMixin",
-    "extensions.WalkNodeEvaluatorMixin",
     "extensions.WitherBossMixin",
     "extensions.WitherSkullMixin"
   ],
