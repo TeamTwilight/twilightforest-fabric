@@ -2,33 +2,33 @@ package twilightforest.client.renderer.map;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.neoforged.neoforge.client.gui.map.IMapDecorationRenderer;
-import net.neoforged.neoforge.client.renderstate.MapDecorationRenderStateModifier;
-import twilightforest.TFCommon;
+import twilightforest.fabric.TFMapDecorationRendererManager;
+import twilightforest.fabric.interfaces.MapDecorationRenderStateModifier;
+import twilightforest.fabric.interfaces.MapDecorationRenderer;
 import twilightforest.item.MagicMapItem;
 import twilightforest.item.mapdata.TFMagicMapData;
 
-public class ConqueredMapIconRenderer implements IMapDecorationRenderer, MapDecorationRenderStateModifier {
+public class ConqueredMapIconRenderer implements MapDecorationRenderer, MapDecorationRenderStateModifier {
 
-	public static final ContextKey<Boolean> CONQUERED_KEY = new ContextKey<>(TFCommon.prefix("conquered"));
+	public static final RenderStateDataKey<Boolean> CONQUERED_KEY = RenderStateDataKey.create(() -> "conquered");
 
 	@Override
 	public void accept(MapItemSavedData mapData, MapRenderState mapRenderState, MapRenderState.MapDecorationRenderState decoration) {
 		if (mapData instanceof TFMagicMapData map)
-			decoration.setRenderData(CONQUERED_KEY, map.conqueredStructures.contains(MagicMapItem.makeName(decoration.type, decoration.x, decoration.y)));
+			decoration.setData(CONQUERED_KEY, map.conqueredStructures.contains(MagicMapItem.makeName(decoration.getData(TFMapDecorationRendererManager.DECORATION_TYPE_KEY), decoration.x, decoration.y)));
 	}
 
 	@Override
-	public boolean render(MapRenderState.MapDecorationRenderState decoration, PoseStack stack, SubmitNodeCollector submitNodeCollector, MapRenderState mapRenderState, TextureAtlas decorationSprites, boolean inItemFrame, int light, int index) {
-		if (!Boolean.TRUE.equals(decoration.getRenderData(CONQUERED_KEY)))
+	public boolean render(MapRenderState.MapDecorationRenderState decoration, PoseStack stack, SubmitNodeCollector submitNodeCollector, MapRenderState mapRenderState, TextureAtlas decorationSprites, int light) {
+		if (!Boolean.TRUE.equals(decoration.getData(CONQUERED_KEY)))
 			return false;
 
 		stack.pushPose();

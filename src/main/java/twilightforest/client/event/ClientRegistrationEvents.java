@@ -1,33 +1,20 @@
 package twilightforest.client.event;
 
-import com.google.common.reflect.TypeToken;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.model.geom.PartNames;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.renderer.entity.*;
-import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
-import net.neoforged.neoforge.client.gui.map.RegisterMapDecorationRenderersEvent;
-import net.neoforged.neoforge.client.renderstate.RegisterRenderStateModifiersEvent;
 import tamaized.beanification.Component;
-import twilightforest.block.AbstractTrophyBlock;
 import twilightforest.client.*;
 import twilightforest.client.model.armor.*;
 import twilightforest.client.model.entity.*;
@@ -35,21 +22,14 @@ import twilightforest.client.particle.*;
 import twilightforest.client.properties.*;
 import twilightforest.client.renderer.block.*;
 import twilightforest.client.renderer.entity.*;
-import twilightforest.client.renderer.entity.layers.IceLayer;
-import twilightforest.client.renderer.entity.layers.ShieldLayer;
-import twilightforest.client.renderer.map.ConqueredMapIconRenderer;
-import twilightforest.client.renderer.map.MagicMapPlayerIconRenderer;
 import twilightforest.client.renderer.special.*;
 import twilightforest.init.*;
-import twilightforest.potions.FrostedEffect;
 
 @Component
 public class ClientRegistrationEvents {
 
 	private void setup() {
 		bus.addListener(this::registerClientExtensions);
-		bus.addListener(this::registerMapDecorators);
-		bus.addListener(this::registerCustomRenderData);
 	}
 
 	private void registerClientExtensions(RegisterClientExtensionsEvent event) {
@@ -136,62 +116,5 @@ public class ClientRegistrationEvents {
 				return true;
 			}
 		}, TFBlocks.WISPY_CLOUD.value(), TFBlocks.RAINY_CLOUD.value(), TFBlocks.SNOWY_CLOUD.value(), TFBlocks.FLUFFY_CLOUD.value());
-	}
-
-	private void registerMapDecorators(RegisterMapDecorationRenderersEvent event) {
-		event.register(MapDecorationTypes.PLAYER.value(), new MagicMapPlayerIconRenderer());
-		event.register(TFMapDecorations.QUEST_GROVE.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.NAGA_COURTYARD.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.LICH_TOWER.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.LABYRINTH.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.HYDRA_LAIR.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.KNIGHT_STRONGHOLD.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.DARK_TOWER.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.YETI_LAIR.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.AURORA_PALACE.value(), new ConqueredMapIconRenderer());
-		event.register(TFMapDecorations.FINAL_CASTLE.value(), new ConqueredMapIconRenderer());
-	}
-
-	private void registerCustomRenderData(RegisterRenderStateModifiersEvent event) {
-		event.registerMapModifier(new MagicMapPlayerIconRenderer());
-		ConqueredMapIconRenderer conquered = new ConqueredMapIconRenderer();
-		event.registerMapDecorationModifier(TFMapDecorations.QUEST_GROVE.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.NAGA_COURTYARD.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.LICH_TOWER.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.LABYRINTH.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.HYDRA_LAIR.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.KNIGHT_STRONGHOLD.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.DARK_TOWER.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.YETI_LAIR.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.AURORA_PALACE.unwrapKey().orElseThrow(), conquered);
-		event.registerMapDecorationModifier(TFMapDecorations.FINAL_CASTLE.unwrapKey().orElseThrow(), conquered);
-
-		event.registerEntityModifier(new TypeToken<LivingEntityRenderer<LivingEntity, LivingEntityRenderState, ?>>() {}, (LivingEntity living, LivingEntityRenderState state) -> {
-			if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof BlockItem head && head.getBlock() instanceof AbstractTrophyBlock)
-				state.overrideModelPartVisibility(PartNames.HEAD, false);
-
-			state.setData(ShieldLayer.SHIELD_COUNT_KEY, ShieldLayer.getShieldCount(living));
-
-			if (living.getItemBySlot(EquipmentSlot.LEGS).has(TFDataComponents.TRAVELLERS_HAS_WINGS.value())) {
-				TravellersWingsModel.WingsPose wingsPose = TravellersWingsModel.advanceAnimation(
-					living.getAttachedOrCreate(TFDataAttachments.TRAVELLERS_WINGS_ANIM),
-					living.getAttachedOrCreate(TFDataAttachments.TRAVELLERS_WINGS),
-					state.ageInTicks,
-					state.walkAnimationSpeed
-				);
-				state.setData(TravellersWingsModel.WINGS_POSE_KEY, wingsPose);
-			}
-
-			AttributeInstance speed = living.getAttribute(Attributes.MOVEMENT_SPEED);
-			if (speed == null)
-				return;
-
-			AttributeModifier frost = speed.getModifier(FrostedEffect.MOVEMENT_SPEED_MODIFIER);
-			if (frost == null)
-				return;
-
-			state.setData(IceLayer.FROST_COUNT_KEY, frost.amount());
-			state.setData(IceLayer.FROST_ID_KEY, living.getId());
-		});
 	}
 }

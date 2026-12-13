@@ -2,33 +2,32 @@ package twilightforest.client.renderer.map;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.MapRenderState;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.util.context.ContextKey;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.neoforged.neoforge.client.gui.map.IMapDecorationRenderer;
-import twilightforest.TFCommon;
+import twilightforest.fabric.interfaces.MapDecorationRenderer;
 import twilightforest.item.mapdata.TFMagicMapData;
 
 import java.util.function.BiConsumer;
 
-public class MagicMapPlayerIconRenderer implements IMapDecorationRenderer, BiConsumer<MapItemSavedData, MapRenderState> {
+public class MagicMapPlayerIconRenderer implements MapDecorationRenderer, BiConsumer<MapItemSavedData, MapRenderState> {
 
-	public static final ContextKey<Boolean> IS_MAGIC_MAP_KEY = new ContextKey<>(TFCommon.prefix("is_magic_map"));
+	public static final RenderStateDataKey<Boolean> IS_MAGIC_MAP_KEY = RenderStateDataKey.create(() -> "is_magic_map");
 
 	@Override
 	public void accept(MapItemSavedData mapData, MapRenderState mapRenderState) {
-		mapRenderState.setRenderData(IS_MAGIC_MAP_KEY, mapData instanceof TFMagicMapData);
+		mapRenderState.setData(IS_MAGIC_MAP_KEY, mapData instanceof TFMagicMapData);
 	}
 
 	//[VanillaCopy] of MapRenderer.RenderInstance.draw, but with a set depth offset instead of relying on index.
 	//this allows the icon to render on top of everything else instead of sometimes on top, sometimes behind
 	@Override
-	public boolean render(MapRenderState.MapDecorationRenderState decoration, PoseStack stack, SubmitNodeCollector submitNodeCollector, MapRenderState mapRenderState, TextureAtlas decorationSprites, boolean inItemFrame, int packedLight, int index) {
-		if (!Boolean.TRUE.equals(mapRenderState.getRenderData(IS_MAGIC_MAP_KEY)))
+	public boolean render(MapRenderState.MapDecorationRenderState decoration, PoseStack stack, SubmitNodeCollector submitNodeCollector, MapRenderState mapRenderState, TextureAtlas decorationSprites, int packedLight) {
+		if (!Boolean.TRUE.equals(mapRenderState.getData(IS_MAGIC_MAP_KEY)))
 			return false;
 
 		TextureAtlasSprite textureatlassprite = decoration.atlasSprite;
