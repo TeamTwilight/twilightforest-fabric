@@ -39,7 +39,7 @@ public class TFSkyRenderer implements AutoCloseable {
 	}
 
 	// [VanillaCopy] of the overworld branch from SkyRenderer#render(...) with our own stars and custom height check for the void sky
-	public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix, GpuBufferSlice skyFog) {
+	public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, GpuBufferSlice skyFog) {
 		LevelRenderer levelRenderer = Minecraft.getInstance().levelRenderer;
 		GameRenderer gameRenderer = Minecraft.getInstance().gameRenderer;
 

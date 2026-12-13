@@ -8,35 +8,29 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
-import net.minecraft.client.renderer.state.level.WeatherRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.CustomSkyboxRenderer;
-import net.neoforged.neoforge.client.CustomWeatherEffectRenderer;
-import org.joml.Matrix4fc;
 import org.jspecify.annotations.Nullable;
 import twilightforest.TFCommon;
 import twilightforest.client.renderer.TFSkyRenderer;
 import twilightforest.client.renderer.TFWeatherRenderer;
 
-public class TwilightForestRenderInfo implements CustomSkyboxRenderer, CustomWeatherEffectRenderer {
+public class TwilightForestRenderInfo {
 
 	public static final Identifier SKY_RENDERER = TFCommon.prefix("renderer");
 	public static final Identifier WEATHER_RENDERER = TFCommon.prefix("weather");
 
-	private final TFWeatherRenderer weatherRenderer = new TFWeatherRenderer();
-	private @Nullable TFSkyRenderer skyRenderer;
+	private static final TFWeatherRenderer weatherRenderer = new TFWeatherRenderer();
+	private static @Nullable TFSkyRenderer skyRenderer;
 
-	@Override
-	public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix, GpuBufferSlice skyFog) {
-		if (this.skyRenderer == null) {
-			this.skyRenderer = new TFSkyRenderer();
+	public static boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, GpuBufferSlice skyFog) {
+		if (skyRenderer == null) {
+			skyRenderer = new TFSkyRenderer();
 		}
-		return skyRenderer.renderSky(levelRenderState, skyRenderState, modelViewMatrix, skyFog);
+		return skyRenderer.renderSky(levelRenderState, skyRenderState, skyFog);
 	}
 
-	@Override
-	public void prepare(LevelRenderState levelRenderState, WeatherRenderState weatherRenderState, Vec3 camPos) {
+	public static void prepare(LevelRenderState levelRenderState, Vec3 camPos) {
 		ClientLevel level = Minecraft.getInstance().level;
 		if (level == null)
 			return;
@@ -44,18 +38,15 @@ public class TwilightForestRenderInfo implements CustomSkyboxRenderer, CustomWea
 		weatherRenderer.prepare(level, (int) (levelRenderState.gameTime & 131071L), Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false), camPos);
 	}
 
-	@Override
-	public boolean renderSnowAndRain(LevelRenderState levelRenderState, WeatherRenderState weatherRenderState, Vec3 camPos, RenderPass renderPass) {
+	public static boolean renderSnowAndRain(RenderPass renderPass) {
 		return weatherRenderer.render(null, renderPass);
 	}
 
-	@Override
-	public boolean renderSnowAndRainOit(LevelRenderState levelRenderState, WeatherRenderState weatherRenderState, Vec3 camPos, OitStage stage, RenderPass renderPass) {
+	public static boolean renderSnowAndRainOit(OitStage stage, RenderPass renderPass) {
 		return weatherRenderer.render(stage, renderPass);
 	}
 
-	@Override
-	public boolean tickRain(ClientLevel level, long ticks, Camera camera) {
+	public static boolean tickRain(ClientLevel level, long ticks, Camera camera) {
 		return TFWeatherRenderer.tickRain(level, ticks, camera.blockPosition());
 	}
 }

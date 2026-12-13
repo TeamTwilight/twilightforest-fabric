@@ -50,6 +50,8 @@
     "extensions.WitherSkullMixin"
   ],
   "client": [
+    "ClientLevelMixin",
+    "LevelRendererMixin",
     "events.ClientLevelMixin",
     "events.EntityRendererMixin",
     "events.FirstPersonHandsAndItemsRendererMixin",
