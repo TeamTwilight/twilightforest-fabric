@@ -23,9 +23,9 @@ public class TravellersBeltTooltipComponent implements ClientTooltipComponent {
 	public TravellersBeltTooltipComponent(TravellersArmorBeltItem.Tooltip tooltip) {
 		ItemContainerContents contents = tooltip.contents();
 		for (int i = 0; i < 9; i++) {
-			ItemStack stack = contents.getSlots() <= i
+			ItemStack stack = contents.items.size() <= i
 				? ItemStack.EMPTY
-				: contents.getTemplateInSlot(i).map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
+				: contents.twilightforest$getTemplateInSlot(i).map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
 			this.contents.add(stack);
 		}
 	}

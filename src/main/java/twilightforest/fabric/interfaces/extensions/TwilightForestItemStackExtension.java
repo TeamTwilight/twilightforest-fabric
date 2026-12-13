@@ -9,6 +9,10 @@ public interface TwilightForestItemStackExtension {
 		return self().getItem().twilightforest$canWalkOnPowderedSnow(self(), wearer);
 	}
 
+	default boolean twilightforest$canFitInsideContainerItems() {
+		return self().getItem().twilightforest$canFitInsideContainerItems(self());
+	}
+
 	private ItemStack self() {
 		return (ItemStack) this;
 	}

@@ -2,7 +2,6 @@ package twilightforest.world.components.feature.trees;
 
 import com.google.common.collect.Lists;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
@@ -41,9 +40,8 @@ public interface CanopyTreeFeature extends TFTreeFeature {
 			return false;
 		}
 
-		if (world.getBlockState(pos.below()).canSustainPlant(world, pos.below(), Direction.UP, TFBlocks.CANOPY_SAPLING.value().defaultBlockState()).isFalse()) {
+		if (!TFBlocks.CANOPY_SAPLING.value().defaultBlockState().canSurvive(world, pos.below()))
 			return false;
-		}
 
 		leaves.clear();
 

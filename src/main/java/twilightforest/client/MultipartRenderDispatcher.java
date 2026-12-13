@@ -4,7 +4,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.debug.DebugScreenEntries;
@@ -23,7 +25,6 @@ import net.minecraft.world.TickRateManager;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.event.RegisterDebugRenderersEvent;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import tamaized.beanification.connector.fabric.RequiresEnv;
@@ -41,14 +42,8 @@ public class MultipartRenderDispatcher implements DebugRenderer.SimpleDebugRende
 
 	@PostConstruct
 	private void setup() {
-		modBus.addListener(this::registerDebugRenderers);
-
-		gameBus.addListener(this::extractPartRenderStates);
-		gameBus.addListener(this::submitPartRenderStates);
-	}
-
-	private void registerDebugRenderers(RegisterDebugRenderersEvent event) {
-		event.register(this);
+		LevelExtractionEvents.END_EXTRACTION.register(this::extractPartRenderStates);
+		LevelRenderEvents.COLLECT_SUBMITS.register(this::submitPartRenderStates);
 	}
 
 	private void extractPartRenderStates(LevelExtractionContext context) {

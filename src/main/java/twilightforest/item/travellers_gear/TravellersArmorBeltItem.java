@@ -47,7 +47,7 @@ public class TravellersArmorBeltItem extends TravellersArmorItem {
 	}
 
 	@Override
-	public boolean canFitInsideContainerItems(ItemStack stack) {
+	public boolean twilightforest$canFitInsideContainerItems(ItemStack stack) {
 		return !stack.has(DataComponents.CONTAINER);
 	}
 
@@ -63,10 +63,10 @@ public class TravellersArmorBeltItem extends TravellersArmorItem {
 		boolean hasChanged = false;
 		for (int slotIndex = 0; slotIndex < 9; slotIndex++) {
 			ItemStack inventoryStack = inventory.getItem(slotIndex);
-			ItemStack beltStack = containerContents.getSlots() <= slotIndex ?
+			ItemStack beltStack = containerContents.items.size() <= slotIndex ?
 				ItemStack.EMPTY
-				: containerContents.getTemplateInSlot(slotIndex).map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
-			if (inventoryStack.canFitInsideContainerItems() && !inventoryStack.is(TFItemTags.TRAVELLERS_BELT_BLACKLISTED) && (isSwapHotbarActive || inventoryStack.isEmpty())) {
+				: containerContents.twilightforest$getTemplateInSlot(slotIndex).map(ItemStackTemplate::create).orElse(ItemStack.EMPTY);
+			if (inventoryStack.twilightforest$canFitInsideContainerItems() && !inventoryStack.is(TFItemTags.TRAVELLERS_BELT_BLACKLISTED) && (isSwapHotbarActive || inventoryStack.isEmpty())) {
 				hotbarStacks.set(slotIndex, inventoryStack);
 				inventory.setItem(slotIndex, beltStack);
 				if (!beltStack.equals(inventoryStack))

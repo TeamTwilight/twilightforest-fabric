@@ -11,17 +11,18 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.common.util.RecipeMatcher;
 import twilightforest.TFRegistries;
+import twilightforest.fabric.RecipeMatcher;
 import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Function;
 
 public class TravellersGearModifierShapelessRecipe extends TravellersGearModifierRecipe {
 	public static final MapCodec<TravellersGearModifierShapelessRecipe> MAP_CODEC = RecordCodecBuilder.mapCodec(instance ->
 		instance.group(
-			NonNullList.codecOf(Ingredient.CODEC)
+			Ingredient.CODEC.listOf().xmap(entries -> new NonNullList<Ingredient>(List.copyOf(entries), null), Function.identity())
 				.fieldOf("ingredients")
 				.forGetter(recipe -> recipe.ingredients),
 			RegistryFixedCodec.create(TFRegistries.Keys.TRAVELLERS_MODIFIERS)

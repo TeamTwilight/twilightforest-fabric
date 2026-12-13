@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
@@ -60,9 +59,8 @@ public record MiningTreeFeature(
 		}
 
 		// check soil
-		if (world.getBlockState(pos.below()).canSustainPlant(world, pos.below(), Direction.UP, TFBlocks.MINING_SAPLING.value().defaultBlockState()).isFalse()) {
+		if (!TFBlocks.MINING_SAPLING.value().defaultBlockState().canSurvive(world, pos.below()))
 			return false;
-		}
 
 		// 9 block high trunk
 		for (int dy = 0; dy <= 9; dy++) {

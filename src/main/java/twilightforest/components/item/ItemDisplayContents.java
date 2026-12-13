@@ -46,7 +46,7 @@ public class ItemDisplayContents implements TooltipComponent {
 	}
 
 	private ItemDisplayContents(List<ItemStack> items, int chosenMapSlot) {
-		this.items = NonNullList.copyOf(items);
+		this.items = new NonNullList<ItemStack>(List.copyOf(items), null);
 		this.chosenMapSlot = chosenMapSlot;
 	}
 
@@ -171,7 +171,7 @@ public class ItemDisplayContents implements TooltipComponent {
 
 		public boolean trySwap(SlotAccess source, Player player, BiConsumer<ItemStack, Player> remainder) {
 			ItemStack slottedStack = source.get();
-			if (slottedStack.isEmpty() || !slottedStack.canFitInsideContainerItems()) {
+			if (slottedStack.isEmpty() || !slottedStack.twilightforest$canFitInsideContainerItems()) {
 				return false;
 			}
 

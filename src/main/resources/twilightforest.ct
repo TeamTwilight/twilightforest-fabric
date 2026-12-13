@@ -16,6 +16,10 @@ inject-interface net/minecraft/world/level/Level twilightforest/fabric/interface
 
 inject-interface net/minecraft/client/Minecraft twilightforest/fabric/interfaces/extensions/TwilightForestMinecraftExtension
 
+inject-interface net/minecraft/world/level/block/BucketPickup twilightforest/fabric/interfaces/extensions/TwilightForestBucketPickupExtension
+
+inject-interface net/minecraft/world/item/component/ItemContainerContents twilightforest/fabric/interfaces/extensions/TwilightForestItemContainerContentsExtension
+
 # Enum Extensions
 
 # Access Wideners
@@ -195,3 +199,7 @@ accessible field net/minecraft/world/inventory/GrindstoneMenu repairSlots Lnet/m
 extendable class net/minecraft/world/level/levelgen/structure/StructureStart
 
 accessible field net/minecraft/world/level/block/entity/BrewingStandBlockEntity fuel I
+
+accessible method net/minecraft/core/NonNullList <init> (Ljava/util/List;Ljava/lang/Object;)V
+
+accessible field net/minecraft/world/item/component/ItemContainerContents items Ljava/util/List;

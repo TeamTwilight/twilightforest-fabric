@@ -71,9 +71,8 @@ public record MegaCanopyTreeFeature(
 		}
 
 		// Check if we're on dirt or grass
-		if (world.getBlockState(pos.below()).canSustainPlant(world, pos.below(), Direction.UP, TFBlocks.CANOPY_SAPLING.value().defaultBlockState()).isFalse()) {
+		if (!TFBlocks.CANOPY_SAPLING.value().defaultBlockState().canSurvive(world, pos.below()))
 			return false;
-		}
 
 		leaves.clear();
 

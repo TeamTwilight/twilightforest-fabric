@@ -22,7 +22,7 @@ import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.ItemLike;
-import org.codehaus.plexus.util.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.jspecify.annotations.Nullable;
 import twilightforest.TFCommon;
 import twilightforest.block.KeepsakeCasketBlock;
@@ -104,7 +104,7 @@ public class TFItemStackUtils {
 
 	public static boolean hasInfoTag(ItemStack stack, String key) {
 		CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
-		return customData != null && customData.contains(key);
+		return customData != null && customData.copyTag().contains(key);
 	}
 
 	public static void addInfoTag(ItemStack stack, String key) {
@@ -164,7 +164,7 @@ public class TFItemStackUtils {
 
 	public static void hurtButDontBreak(ItemStack stack, int amount, ServerLevel level, @Nullable LivingEntity entity) {
 		if (stack.isDamageableItem()) {
-			amount = stack.getItem().damageItem(stack, amount, entity, _ -> {});
+			amount = processDurabilityChange(stack, amount, level, entity);
 			if (entity == null || !entity.hasInfiniteMaterials()) {
 				if (amount > 0) {
 					amount = EnchantmentHelper.processDurabilityChange(level, stack, amount);
@@ -180,6 +180,16 @@ public class TFItemStackUtils {
 				int i = stack.getDamageValue() + amount;
 				stack.setDamageValue(i);
 			}
+		}
+	}
+
+	private static int processDurabilityChange(ItemStack stack, int amount, ServerLevel level, @Nullable LivingEntity player) {
+		if (!stack.isDamageableItem()) {
+			return 0;
+		} else if (player != null && player.hasInfiniteMaterials()) {
+			return 0;
+		} else {
+			return amount > 0 ? EnchantmentHelper.processDurabilityChange(level, stack, amount) : amount;
 		}
 	}
 

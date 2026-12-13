@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
 import net.minecraft.tags.BlockTags;
@@ -73,9 +72,8 @@ public record TimeTreeFeature(
  		}
 
 		// Check if we're on dirt or grass
-		if (world.getBlockState(pos.below()).canSustainPlant(world, pos.below(), Direction.UP, TFBlocks.TIME_SAPLING.value().defaultBlockState()).isFalse()) {
+		if (!TFBlocks.TIME_SAPLING.value().defaultBlockState().canSurvive(world, pos.below()))
 			return false;
-		}
 
 		// Start with roots first, so they don't fail placement because they intersect the trunk shell first
 		// 3-5 roots at the bottom

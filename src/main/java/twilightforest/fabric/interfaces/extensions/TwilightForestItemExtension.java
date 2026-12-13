@@ -2,6 +2,7 @@ package twilightforest.fabric.interfaces.extensions;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
@@ -24,5 +25,13 @@ public interface TwilightForestItemExtension {
 			return true;
 		else
 			return !oldStack.isEmpty() && !newStack.isEmpty() && ItemStack.isSameItem(newStack, oldStack);
+	}
+
+	default boolean twilightforest$canFitInsideContainerItems(ItemStack stack) {
+		return self().canFitInsideContainerItems();
+	}
+
+	private Item self() {
+		return (Item) this;
 	}
 }
