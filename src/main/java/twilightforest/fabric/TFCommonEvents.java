@@ -36,4 +36,7 @@ public final class TFCommonEvents {
 
 	public static final Event<AdvancementEarn> ADVANCEMENT_EARN = EventFactory.create(AdvancementEarn.class, EventFactory.Behavior.INVOKE_ALL);
 	public interface AdvancementEarn { void advancementEarn(Player player, AdvancementHolder earned); }
+
+	public static final Event<GrindstoneTake> GRINDSTONE_TAKE = EventFactory.create(GrindstoneTake.class, EventFactory.Behavior.INVOKE_ALL);
+	public interface GrindstoneTake { void grindstoneTake(Player player, ItemStack top, ItemStack bottom); }
 }

@@ -189,3 +189,5 @@ accessible field net/minecraft/world/level/block/entity/SignBlockEntity frontTex
 accessible method net/minecraft/world/entity/LivingEntity breakItem (Lnet/minecraft/world/item/ItemStack;)V
 
 accessible method net/minecraft/client/resources/model/ModelBakery$InternerImpl <init> ()V
+
+accessible field net/minecraft/world/inventory/GrindstoneMenu repairSlots Lnet/minecraft/world/Container;

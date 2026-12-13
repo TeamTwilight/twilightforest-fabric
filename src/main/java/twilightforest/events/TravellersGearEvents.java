@@ -38,12 +38,11 @@ import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.GrindstoneEvent;
 import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.living.ArmorHurtEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerSpawnPhantomsEvent;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import twilightforest.components.entity.SlimySolesAttachment;
 import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.util.ServerAccess;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.inventory.InventoryUtil;
@@ -77,9 +76,8 @@ public class TravellersGearEvents {
 		TFCommonEvents.LIVING_JUMP.register(this::cancelSlimySolesJump);
 		bus.addListener(this::activateAndDeactivateTravellersModifiers);
 		bus.addListener(this::cancelCombiningTravellersGear);
-		bus.addListener(this::cancelPhantomSpawns);
 		TFCommonEvents.PLAYER_ITEM_CRAFTED.register(this::fireCraftingModifierTrigger);
-		bus.addListener(this::extractItemsFromSwapHotbarModifier);
+		TFCommonEvents.GRINDSTONE_TAKE.register(this::extractItemsFromSwapHotbarModifier);
 		bus.addListener(this::removeModifiersFromTravellersGear);
 		bus.addListener(this::stopDamagingTravellersGear);
 		bus.addListener(this::setLastDamageArmorTime);
@@ -248,7 +246,7 @@ public class TravellersGearEvents {
 	}
 
 	private void activateAndDeactivateTravellersModifiers(ItemAttributeModifierEvent event) {
-		if (ServerLifecycleHooks.getCurrentServer() == null)
+		if (ServerAccess.get() == null)
 			return;
 
 		ItemStack armor = event.getItemStack();
@@ -313,9 +311,9 @@ public class TravellersGearEvents {
 	}
 
 	private void removeModifiersFromTravellersGear(GrindstoneEvent.OnPlaceItem event) {
-		if (ServerLifecycleHooks.getCurrentServer() == null)
+		if (ServerAccess.get() == null)
 			return;
-		RegistryAccess access = ServerLifecycleHooks.getCurrentServer().registryAccess();
+		RegistryAccess access = ServerAccess.get().registryAccess();
 		List<ItemStack> travellersItemStacks = Stream.of(event.getTopItem(), event.getBottomItem())
 				.filter(stack -> stack.has(TFDataComponents.IS_TRAVELLERS_GEAR.value()))
 				.toList();
@@ -338,27 +336,33 @@ public class TravellersGearEvents {
 		event.setOutput(unmodifiedStack.copy());
 	}
 
-	private void extractItemsFromSwapHotbarModifier(GrindstoneEvent.OnTakeItem event) {
-		returnModifierItems(event,
+	private void extractItemsFromSwapHotbarModifier(Player player, ItemStack top, ItemStack bottom) {
+		returnModifierItems(
+			player,
+			top,
+			bottom,
 			TravellersModifiersManager.SWAP_HOTBAR_MODIFIER,
 			DataComponents.CONTAINER,
 			ItemContainerContents::nonEmptyItemCopyStream
 		);
 
-		returnModifierItems(event,
+		returnModifierItems(
+			player,
+			top,
+			bottom,
 			TravellersModifiersManager.ITEM_DISPLAY_MODIFIER,
 			TFDataComponents.ITEM_DISPLAY.value(),
 			contents -> contents.items().stream()
 		);
 	}
 
-	private <T> void returnModifierItems(GrindstoneEvent.OnTakeItem event, ResourceKey<TravellersModifier> modifierKey, DataComponentType<T> componentType, Function<T, Stream<ItemStack>> itemStreamExtractor) {
-		getUniqueTravellersGear(event.getTopItem(), event.getBottomItem(), stack ->
-			TravellersModifiersManager.hasTravellersModifier(event.getPlayer().registryAccess(), stack, modifierKey)
+	private <T> void returnModifierItems(Player player, ItemStack top, ItemStack bottom, ResourceKey<TravellersModifier> modifierKey, DataComponentType<T> componentType, Function<T, Stream<ItemStack>> itemStreamExtractor) {
+		getUniqueTravellersGear(top, bottom, stack ->
+			TravellersModifiersManager.hasTravellersModifier(player.registryAccess(), stack, modifierKey)
 		).map(stack -> stack.get(componentType))
 			.ifPresent(component ->
 				itemStreamExtractor.apply(component)
-					.forEach(itemStack -> InventoryUtil.giveItemToPlayerAndPlaySound(event.getPlayer(), itemStack, Prediction.PREDICTED))
+					.forEach(itemStack -> InventoryUtil.giveItemToPlayerAndPlaySound(player, itemStack, Prediction.PREDICTED))
 			);
 	}
 
@@ -368,12 +372,6 @@ public class TravellersGearEvents {
 			.filter(predicate)
 			.toList();
 		return travellersItemStacks.size() == 1 ? Optional.of(travellersItemStacks.getFirst()) : Optional.empty();
-	}
-
-	private void cancelPhantomSpawns(PlayerSpawnPhantomsEvent event) {
-		if (TravellersModifiersManager.isModifierActive(event.getEntity(), TravellersModifiersManager.ALL_NIGHT_GOGGLES_MODIFIER)) {
-			event.setResult(PlayerSpawnPhantomsEvent.Result.DENY);
-		}
 	}
 
 	private void fireCraftingModifierTrigger(Player player, ItemStack crafted, Container craftMatrix) {
