@@ -3,6 +3,7 @@ package twilightforest.fabric.interfaces;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PacketSender;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.world.entity.player.Player;
 
@@ -13,6 +14,8 @@ public interface PayloadContext {
 	void enqueueWork(Runnable runnable);
 
 	Flow flow();
+
+	PacketSender sender();
 
 	enum Flow {
 		CLIENTBOUND,
@@ -48,6 +51,11 @@ public interface PayloadContext {
 			public Flow flow() {
 				return Flow.CLIENTBOUND;
 			}
+
+			@Override
+			public PacketSender sender() {
+				return context.responseSender();
+			}
 		};
 	}
 
@@ -70,6 +78,11 @@ public interface PayloadContext {
 			@Override
 			public Flow flow() {
 				return Flow.SERVERBOUND;
+			}
+
+			@Override
+			public PacketSender sender() {
+				return context.responseSender();
 			}
 		};
 	}

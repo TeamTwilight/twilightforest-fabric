@@ -191,3 +191,7 @@ accessible method net/minecraft/world/entity/LivingEntity breakItem (Lnet/minecr
 accessible method net/minecraft/client/resources/model/ModelBakery$InternerImpl <init> ()V
 
 accessible field net/minecraft/world/inventory/GrindstoneMenu repairSlots Lnet/minecraft/world/Container;
+
+extendable class net/minecraft/world/level/levelgen/structure/StructureStart
+
+accessible field net/minecraft/world/level/block/entity/BrewingStandBlockEntity fuel I

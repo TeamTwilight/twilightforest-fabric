@@ -195,7 +195,7 @@ public class Yeti extends Monster implements IHostileMount, NeutralMob {
 	}
 
 	@Override
-	public boolean canRiderInteract() {
+	public boolean twilightforest$canRiderInteract() {
 		return true;
 	}
 

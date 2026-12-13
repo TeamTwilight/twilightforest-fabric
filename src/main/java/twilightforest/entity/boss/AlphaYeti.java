@@ -208,7 +208,7 @@ public class AlphaYeti extends BaseTFBoss implements RangedAttackMob, IHostileMo
 	}
 
 	@Override
-	public boolean canRiderInteract() {
+	public boolean twilightforest$canRiderInteract() {
 		return true;
 	}
 

@@ -41,6 +41,7 @@
     "extensions.MapItemMixin",
     "extensions.PistonStructureResolverMixin",
     "extensions.PowderSnowBlockMixin",
+    "extensions.ProjectileUtilMixin",
     "extensions.ProjectileWeaponItemMixin",
     "extensions.RemoveBlockGoalMixin",
     "extensions.ServerEntityMixin",

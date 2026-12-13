@@ -52,6 +52,7 @@ import twilightforest.entity.passive.*;
 import twilightforest.entity.passive.quest.QuestReloadListener;
 import twilightforest.enums.FireJetVariant;
 import twilightforest.events.LootEvents;
+import twilightforest.fabric.util.AdvancedAddEntityPayload;
 import twilightforest.fabric.util.PartEntity;
 import twilightforest.fabric.interfaces.PayloadContext;
 import twilightforest.init.*;
@@ -156,6 +157,7 @@ public final class TFCommon implements ModInitializer {
 		StalactiteReloadListener.INSTANCE.registerListener();
 		structureTemplateDefinitions.registerListener();
 
+		PayloadTypeRegistry.clientboundPlay().register(AdvancedAddEntityPayload.TYPE, AdvancedAddEntityPayload.STREAM_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(AreaProtectionPacket.TYPE, AreaProtectionPacket.STREAM_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(CreateMovingCicadaSoundPacket.TYPE, CreateMovingCicadaSoundPacket.STREAM_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(EnforceProgressionStatusPacket.TYPE, EnforceProgressionStatusPacket.STREAM_CODEC);

@@ -146,7 +146,7 @@ public class PinchBeetle extends Monster implements IHostileMount {
 	}
 
 	@Override
-	public boolean canRiderInteract() {
+	public boolean twilightforest$canRiderInteract() {
 		return true;
 	}
 

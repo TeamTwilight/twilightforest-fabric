@@ -91,6 +91,7 @@ import twilightforest.client.renderer.tooltip.TravellersBeltTooltipComponent;
 import twilightforest.fabric.TFMapDecorationRendererManager;
 import twilightforest.fabric.TFRenderStateExtensions;
 import twilightforest.fabric.interfaces.PayloadContext;
+import twilightforest.fabric.util.AdvancedAddEntityPayload;
 import twilightforest.init.*;
 import twilightforest.item.PotionFlaskItem;
 import twilightforest.item.travellers_gear.TravellersArmorBeltItem;
@@ -111,6 +112,7 @@ public final class TFClient implements ClientModInitializer {
 		ColorHandler.registerItemColors();
 		OverlayHandler.registerOverlays();
 
+		ClientPlayNetworking.registerGlobalReceiver(AdvancedAddEntityPayload.TYPE, (payload, context) -> AdvancedAddEntityPayload.handle(payload, PayloadContext.ofClient(context)));
 		ClientPlayNetworking.registerGlobalReceiver(AreaProtectionPacket.TYPE, (payload, context) -> AreaProtectionPacket.handle(payload, PayloadContext.ofClient(context)));
 		ClientPlayNetworking.registerGlobalReceiver(CreateMovingCicadaSoundPacket.TYPE, (payload, context) -> CreateMovingCicadaSoundPacket.handle(payload, PayloadContext.ofClient(context)));
 		ClientPlayNetworking.registerGlobalReceiver(EnforceProgressionStatusPacket.TYPE, (payload, context) -> EnforceProgressionStatusPacket.handle(payload, PayloadContext.ofClient(context)));

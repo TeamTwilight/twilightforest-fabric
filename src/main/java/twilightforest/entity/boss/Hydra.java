@@ -676,8 +676,8 @@ public class Hydra extends BaseTFBoss {
 	}
 
 	@Override
-	public void sendPairingData(ServerPlayer serverPlayer, Consumer<CustomPacketPayload> bundleBuilder) {
-		super.sendPairingData(serverPlayer, bundleBuilder);
+	public void twilightforest$sendPairingData(ServerPlayer serverPlayer, Consumer<CustomPacketPayload> bundleBuilder) {
+		super.twilightforest$sendPairingData(serverPlayer, bundleBuilder);
 		bundleBuilder.accept(new UpdateTFMultipartPacket(this, TFPart::writePairingData));
 	}
 

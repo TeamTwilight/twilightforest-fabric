@@ -75,7 +75,7 @@ public class CarminiteGhastling extends CarminiteGhastguard {
 	// Loosely based on EnderMan.isLookingAtMe
 	@Override
 	public boolean shouldAttack(LivingEntity living) {
-		if (!LivingEntity.PLAYER_NOT_WEARING_DISGUISE_ITEM_FOR_TARGET.test(living, this)) {
+		if (!LivingEntity.PLAYER_NOT_WEARING_DISGUISE_ITEM.test(living)) {
 			return false;
 		} else if (living.distanceTo(this) <= 3.5F) {
 			return living.hasLineOfSight(this);

@@ -28,8 +28,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import org.jspecify.annotations.Nullable;
+import twilightforest.fabric.interfaces.EntityWithComplexSpawn;
 import twilightforest.fabric.util.PartEntity;
 import twilightforest.init.TFDamageTypes;
 import twilightforest.init.TFDataAttachments;
@@ -37,7 +37,7 @@ import twilightforest.init.TFItems;
 import twilightforest.init.TFSounds;
 import twilightforest.tags.TFBlockTags;
 
-public class ChainBlock extends ThrowableProjectile implements IEntityWithComplexSpawn {
+public class ChainBlock extends ThrowableProjectile implements EntityWithComplexSpawn {
 
 	private static final int MAX_STUCK_TICKS = 100;
 	private static final int MAX_CHAIN = 16;
