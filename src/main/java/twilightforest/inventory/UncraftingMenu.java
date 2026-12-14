@@ -251,7 +251,7 @@ public class UncraftingMenu extends AbstractCraftingMenu {
 					});
 				}
 				//remove any incompatible enchants
-				enchants.removeIf(holder -> !result.supportsEnchantment(holder));
+				enchants.removeIf(holder -> !result.twilightforest$supportsEnchantment(holder));
 
 				//remove enchantments and replace with filtered list
 				result.remove(DataComponents.ENCHANTMENTS);

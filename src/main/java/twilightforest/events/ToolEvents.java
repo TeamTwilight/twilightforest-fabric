@@ -121,7 +121,7 @@ public class ToolEvents {
 				ItemStack weapon = living.getMainHandItem();
 
 				if (!weapon.isEmpty()) {
-					if (target.getArmorValue() > 0 && (weapon.is(TFItems.KNIGHTMETAL_PICKAXE.get()) || weapon.is(TFItems.KNIGHTMETAL_SWORD.get()))) {
+					if (target.getArmorValue() > 0 && (weapon.is(TFItems.KNIGHTMETAL_PICKAXE.value()) || weapon.is(TFItems.KNIGHTMETAL_SWORD.value()))) {
 						if (target.getArmorCoverPercentage() > 0) {
 							int moreBonus = (int) (KNIGHTMETAL_BONUS_DAMAGE * target.getArmorCoverPercentage());
 							container.setNewDamage(container.getNewDamage() + moreBonus);

@@ -203,3 +203,5 @@ accessible field net/minecraft/world/level/block/entity/BrewingStandBlockEntity 
 accessible method net/minecraft/core/NonNullList <init> (Ljava/util/List;Ljava/lang/Object;)V
 
 accessible field net/minecraft/world/item/component/ItemContainerContents items Ljava/util/List;
+
+accessible class net/minecraft/client/renderer/item/CuboidItemModelWrapper

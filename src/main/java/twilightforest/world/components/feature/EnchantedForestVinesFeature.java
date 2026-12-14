@@ -75,7 +75,8 @@ public record EnchantedForestVinesFeature() implements Feature {
 	}
 
 	private void setVine(WorldGenLevel world, RandomSource random, BlockPos pos) {
-		if (random.nextInt(rarity) > 0 || !world.getBlockState(pos).isEmpty() || !isSuitableBiome(world, pos))
+		BlockState stateAtPos = world.getBlockState(pos);
+		if (random.nextInt(rarity) > 0 || !(stateAtPos.is(Blocks.AIR) || stateAtPos.is(Blocks.CAVE_AIR) || stateAtPos.is(Blocks.VOID_AIR)) || !isSuitableBiome(world, pos))
 			return;
 
 		BlockState state = Blocks.VINE.defaultBlockState();

@@ -19,6 +19,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.Entity;
@@ -65,7 +66,7 @@ public class TravellersClientEvents {
 		bus.addListener(this::excludeStraightAheadFromFov);
 		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::speedUpControlledWhileSneaking);
 		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::handleSidestep);
-		bus.addListener(this::handleStealth);
+		TFClientEvents.RENDER_FRAME_PRE.register(this::handleStealth);
 		bus.addListener(this::updateZoomState);
 		TFClientEvents.RENDER_FRAME_PRE.register(this::updateGradualGlideState);
 		TFClientEvents.INPUT_KEY.register(this::cycleItemDisplayMap);
@@ -145,7 +146,7 @@ public class TravellersClientEvents {
 		if (lastImpulseZero && sameImpulseDirection && hasDoubleTapped && input.getMoveVector().x != 0) {
 			boolean isLeftSidestep = input.getMoveVector().x > 0;
 			if (TravellersGearLogic.tryPerformSidestep(localPlayer, isLeftSidestep)) {
-				localPlayer.connection.send(new PerformSidestepPacket(isLeftSidestep));
+				localPlayer.connection.send(new ServerboundCustomPayloadPacket(new PerformSidestepPacket(isLeftSidestep)));
 			}
 		}
 
@@ -156,7 +157,7 @@ public class TravellersClientEvents {
 		}
 	}
 
-	private void handleStealth(RenderFrameEvent.Pre event) {
+	private void handleStealth() {
 		if (Minecraft.getInstance().level == null)
 			return;
 		for (Entity entity : Minecraft.getInstance().level.entitiesForRendering()) {
@@ -173,10 +174,10 @@ public class TravellersClientEvents {
 		boolean pressedKey = action == InputConstants.PRESS;
 		if (pressedKey)
 			localPlayer.setAttached(TFDataAttachments.LAST_JUMP_KEY_PRESS_TIME, localPlayer.tickCount);
-		boolean avoidCreativeFly = localPlayer.mayFly() && localPlayer.tickCount - lastJumpKeyPressTime <= 6;
+		boolean avoidCreativeFly = localPlayer.getAbilities().mayfly && localPlayer.tickCount - lastJumpKeyPressTime <= 6;
 		if (pressedKey && !avoidCreativeFly && TravellersModifiersManager.isModifierActive(localPlayer, TravellersModifiersManager.DOUBLE_JUMP_MODIFIER)) {
 			if (TravellersGearLogic.performDoubleJump(localPlayer)) {
-				localPlayer.connection.send(new PerformDoubleJumpPacket());
+				localPlayer.connection.send(new ServerboundCustomPayloadPacket(new PerformDoubleJumpPacket()));
 			}
 		}
 	}
@@ -184,18 +185,18 @@ public class TravellersClientEvents {
 	private void updateZoomState(ComputeFovModifierEvent event) {
 		if (!(event.getPlayer() instanceof LocalPlayer player))
 			return;
-		boolean wasUsingZoom = player.getData(TFDataAttachments.IS_USING_GOGGLES_ZOOM_MODIFIER);
+		boolean wasUsingZoom = player.getAttachedOrCreate(TFDataAttachments.IS_USING_GOGGLES_ZOOM_MODIFIER);
 		ItemStack headStack = player.getItemBySlot(EquipmentSlot.HEAD);
-		Float zoomModifier = headStack.get(TFDataComponents.ZOOM_ABILITY_MODIFIER);
+		Float zoomModifier = headStack.get(TFDataComponents.ZOOM_ABILITY_MODIFIER.value());
 		boolean isUsingZoom = isZoomKeyHeld(player) && TravellersModifiersManager.isModifierActive(player, headStack, TravellersModifiersManager.ZOOM_ABILITY) && zoomModifier != null;
 		if (isUsingZoom)
 			event.setNewFovModifier(event.getNewFovModifier() * zoomModifier);
 		if (isUsingZoom == wasUsingZoom)
 			return;
 
-		player.setData(TFDataAttachments.IS_USING_GOGGLES_ZOOM_MODIFIER, isUsingZoom);
-		player.playSound(isUsingZoom ? TFSounds.GOGGLES_ZOOM_IN.get() : TFSounds.GOGGLES_ZOOM_OUT.get());
-		player.connection.send(new GogglesZoomPacket(isUsingZoom, player.getUUID()));
+		player.setAttached(TFDataAttachments.IS_USING_GOGGLES_ZOOM_MODIFIER, isUsingZoom);
+		player.playSound(isUsingZoom ? TFSounds.GOGGLES_ZOOM_IN.value() : TFSounds.GOGGLES_ZOOM_OUT.value());
+		player.connection.send(new ServerboundCustomPayloadPacket(new GogglesZoomPacket(isUsingZoom, player.getUUID())));
 	}
 
 	private void updateGradualGlideState() {
@@ -209,13 +210,13 @@ public class TravellersClientEvents {
 			return;
 
 		player.setAttached(TFDataAttachments.IS_GRADUALLY_GLIDING, isGraduallyGliding);
-		player.connection.send(new GradualGlidePacket(isGraduallyGliding, player.getUUID()));
+		player.connection.send(new ServerboundCustomPayloadPacket(new GradualGlidePacket(isGraduallyGliding, player.getUUID())));
 	}
 
 	private void cycleItemDisplayMap(KeyEvent keyEvent, int action) {
 		if (!(Minecraft.getInstance().player instanceof LocalPlayer localPlayer) || !TFKeyBinds.ITEM_DISPLAY_MAP_CYCLE_KEY.consumeClick())
 			return;
-		localPlayer.connection.send(CycleMapSlotPacket.INSTANCE);
+		localPlayer.connection.send(new ServerboundCustomPayloadPacket(CycleMapSlotPacket.INSTANCE));
 	}
 
 	private void swapHotbar(KeyEvent keyEvent, int action) {
@@ -228,7 +229,7 @@ public class TravellersClientEvents {
 		ItemContainerContents containerContents = legArmor.get(DataComponents.CONTAINER);
 		if (!TravellersArmorBeltItem.hasSwapHotbar(player, legArmor) || containerContents == null)
 			return;
-		localPlayer.connection.send(SwapHotbarPacket.INSTANCE);
+		localPlayer.connection.send(new ServerboundCustomPayloadPacket(SwapHotbarPacket.INSTANCE));
 	}
 
 	private void toggleRedThreadVision(KeyEvent keyEvent, int action) {
@@ -253,7 +254,7 @@ public class TravellersClientEvents {
 			return;
 
 		ItemStack headStack = player.getItemBySlot(EquipmentSlot.HEAD);
-		Float zoomModifier = headStack.get(TFDataComponents.ZOOM_ABILITY_MODIFIER);
+		Float zoomModifier = headStack.get(TFDataComponents.ZOOM_ABILITY_MODIFIER.value());
 		if (zoomModifier == null || !isZoomKeyHeld(player))
 			return;
 

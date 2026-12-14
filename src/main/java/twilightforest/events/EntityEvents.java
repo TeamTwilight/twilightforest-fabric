@@ -182,11 +182,11 @@ public class EntityEvents {
 
 	private void wipeOreMeterOnLeftClick(PlayerInteractEvent.LeftClickEmpty event) {
 		ItemStack item = event.getItemStack();
-		if (item.is(TFItems.ORE_METER.get()) && (item.has(TFDataComponents.ORE_DATA.value()) || item.has(TFDataComponents.ORE_FILTER.value()))) {
+		if (item.is(TFItems.ORE_METER.value()) && (item.has(TFDataComponents.ORE_DATA.value()) || item.has(TFDataComponents.ORE_FILTER.value()))) {
 			ClientPacketDistributor.sendToServer(new WipeOreMeterPacket(event.getHand()));
 			item.remove(TFDataComponents.ORE_DATA.value());
 			item.remove(TFDataComponents.ORE_FILTER.value());
-			event.getLevel().playSound(event.getEntity(), event.getEntity().blockPosition(), TFSounds.ORE_METER_CLEAR.get(), SoundSource.PLAYERS, 1.25F, event.getLevel().getRandom().nextFloat() * 0.2F + 0.6F);
+			event.getLevel().playSound(event.getEntity(), event.getEntity().blockPosition(), TFSounds.ORE_METER_CLEAR.value(), SoundSource.PLAYERS, 1.25F, event.getLevel().getRandom().nextFloat() * 0.2F + 0.6F);
 		}
 	}
 
