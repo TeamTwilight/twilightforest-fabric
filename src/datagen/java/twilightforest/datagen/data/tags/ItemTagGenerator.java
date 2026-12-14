@@ -315,6 +315,18 @@ public class ItemTagGenerator extends TagsProvider<Item> {
 		this.tag(TFItemTags.KEEPSAKE_CASKET_REPAIR_ITEMS).twilightforest$add(TFItems.CHARM_OF_KEEPING_3);
 		this.tag(TFItemTags.IMMUNE_TO_THORNS).twilightforest$add(TFBlocks.THORN_LEAVES.asItem(), TFBlocks.THORN_ROSE.asItem());
 		this.tag(TFItemTags.TRAVELLERS_AGILE_RANGER_WHITELISTED).twilightforest$add(TFItems.MOONWORM_QUEEN);
+
+		this.tag(TFItemTags.REPAIRS_IRONWOOD_ARMOR).twilightforest$add(TFItems.IRONWOOD_INGOT);
+		this.tag(TFItemTags.REPAIRS_STEELEAF_ARMOR).twilightforest$add(TFItems.STEELEAF_INGOT);
+		this.tag(TFItemTags.REPAIRS_NAGA_ARMOR).twilightforest$add(TFItems.NAGA_SCALE);
+		this.tag(TFItemTags.REPAIRS_FIERY_ARMOR).twilightforest$add(TFItems.FIERY_INGOT);
+		this.tag(TFItemTags.REPAIRS_KNIGHTMETAL_ARMOR).twilightforest$add(TFItems.KNIGHTMETAL_INGOT);
+		this.tag(TFItemTags.REPAIRS_PHANTOM_ARMOR).twilightforest$add(TFItems.KNIGHTMETAL_INGOT);
+		this.tag(TFItemTags.REPAIRS_ARCTIC_ARMOR).twilightforest$add(TFItems.ARCTIC_FUR);
+		this.tag(TFItemTags.REPAIRS_YETI_ARMOR).twilightforest$add(TFItems.ALPHA_YETI_FUR);
+		this.tag(TFItemTags.REPAIRS_TRAVELLERS_GEAR).twilightforest$add(TFItems.TANNED_LEATHER);
+		this.tag(TFItemTags.REPAIRS_GLASS_TOOLS);
+
 		this.tag(TFItemTags.REPAIRS_IRONWOOD_TOOLS).addTag(TFItemTags.IRONWOOD_INGOTS);
 		this.tag(TFItemTags.REPAIRS_STEELEAF_TOOLS).addTag(TFItemTags.STEELEAF_INGOTS);
 		this.tag(TFItemTags.REPAIRS_KNIGHTMETAL_TOOLS).addTag(TFItemTags.KNIGHTMETAL_INGOTS);
