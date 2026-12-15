@@ -3,7 +3,6 @@ package twilightforest.client.renderer.special;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -15,25 +14,19 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemContainerContents;
 import org.joml.Vector3fc;
 import org.jspecify.annotations.Nullable;
-import tamaized.beanification.Autowired;
-import tamaized.beanification.connector.fabric.RequiresEnv;
 import twilightforest.client.renderer.block.JarRenderer;
 import twilightforest.components.item.JarLid;
-import twilightforest.enums.extensions.TFItemDisplayContextEnumExtension;
 import twilightforest.init.TFDataComponents;
 
 import java.util.Optional;
 import java.util.function.Consumer;
 
 public record MasonJarSpecialRenderer(Optional<Item> defaultLid, ItemModelResolver resolver) implements SpecialModelRenderer<DataComponentMap> {
-
-	@Autowired
-	@RequiresEnv(EnvType.CLIENT)
-	private static TFItemDisplayContextEnumExtension itemDisplayContextEnumExtension;
 
 	@Override
 	public void submit(@Nullable DataComponentMap map, PoseStack stack, SubmitNodeCollector collector, int light, int overlay, boolean hasFoil, int outlineColor) {
@@ -51,7 +44,7 @@ public record MasonJarSpecialRenderer(Optional<Item> defaultLid, ItemModelResolv
 				stack.translate(0.5D, 0.4375D, 0.5D);
 				stack.scale(0.5F, 0.5F, 0.5F);
 				ItemStackRenderState state = new ItemStackRenderState();
-				this.resolver().updateForTopItem(state, contents.copyOne(), itemDisplayContextEnumExtension.JARRED, null, null, 0);
+				this.resolver().updateForTopItem(state, contents.copyOne(), ItemDisplayContext.TWILIGHTFOREST_JARRED, null, null, 0);
 				state.submit(stack, collector, light, overlay, outlineColor);
 				stack.popPose();
 			}

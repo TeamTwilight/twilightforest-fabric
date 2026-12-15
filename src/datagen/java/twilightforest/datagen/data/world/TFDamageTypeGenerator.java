@@ -3,14 +3,9 @@ package twilightforest.datagen.data.world;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.damagesource.DamageEffects;
 import net.minecraft.world.damagesource.DamageType;
-import tamaized.beanification.Autowired;
-import twilightforest.enums.extensions.TFDamageEffectsEnumExtension;
 import twilightforest.init.TFDamageTypes;
 
 public class TFDamageTypeGenerator {
-
-    @Autowired
-    private static TFDamageEffectsEnumExtension tfDamageEffectsEnumExtension;
 
     public static void bootstrap(BootstrapContext<DamageType> context) {
         context.register(TFDamageTypes.GHAST_TEAR, new DamageType("twilightforest.ghastTear", 0.0F));
@@ -36,7 +31,7 @@ public class TFDamageTypeGenerator {
         context.register(TFDamageTypes.YEETED, new DamageType("twilightforest.yeeted", 0.1F));
         context.register(TFDamageTypes.ANT, new DamageType("twilightforest.ant", 0.1F));
         context.register(TFDamageTypes.HAUNT, new DamageType("twilightforest.haunt", 0.1F));
-        context.register(TFDamageTypes.CLAMPED, new DamageType("twilightforest.clamped", 0.1F, tfDamageEffectsEnumExtension.PINCH));
+        context.register(TFDamageTypes.CLAMPED, new DamageType("twilightforest.clamped", 0.1F, DamageEffects.TWILIGHTFOREST_PINCH));
         context.register(TFDamageTypes.SCORCHED, new DamageType("twilightforest.scorched", 0.1F, DamageEffects.BURNING));
         context.register(TFDamageTypes.FROZEN, new DamageType("twilightforest.frozen", 0.1F, DamageEffects.FREEZING));
         context.register(TFDamageTypes.SPIKED, new DamageType("twilightforest.spiked", 0.1F));

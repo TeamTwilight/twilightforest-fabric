@@ -1,0 +1,14 @@
+package twilightforest.fabric.mixin.enums;
+
+import net.minecraft.world.item.ItemDisplayContext;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+@Mixin(ItemDisplayContext.class)
+enum ItemDisplayContextMixin {
+	TWILIGHTFOREST_JARRED(10, "twilightforest:jarred");
+
+	@Shadow
+	ItemDisplayContextMixin(int id, String name) {
+	}
+}

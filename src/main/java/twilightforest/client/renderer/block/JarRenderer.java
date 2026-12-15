@@ -2,7 +2,6 @@ package twilightforest.client.renderer.block;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey;
 import net.fabricmc.fabric.api.client.renderer.v1.render.ChunkSectionLayerHelper;
 import net.minecraft.client.Minecraft;
@@ -20,20 +19,18 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.DecoratedPotBlockEntity.WobbleStyle;
 import net.minecraft.world.level.block.state.properties.RotationSegment;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
-import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
-import tamaized.beanification.connector.fabric.RequiresEnv;
 import twilightforest.TFCommon;
 import twilightforest.block.entity.JarBlockEntity;
 import twilightforest.block.entity.MasonJarBlockEntity;
 import twilightforest.client.state.block.JarRenderState;
-import twilightforest.enums.extensions.TFItemDisplayContextEnumExtension;
 import twilightforest.fabric.util.Lazy;
 import twilightforest.init.TFBlocks;
 
@@ -194,10 +191,6 @@ public class JarRenderer<T extends JarBlockEntity> implements BlockEntityRendere
 	@Configurable
 	public static class MasonJarRenderer extends JarRenderer<MasonJarBlockEntity> {
 
-		@Autowired
-		@RequiresEnv(EnvType.CLIENT)
-		private TFItemDisplayContextEnumExtension itemDisplayContextEnumExtension;
-
 		private final ItemModelResolver resolver;
 
 		public MasonJarRenderer(BlockEntityRendererProvider.Context context) {
@@ -209,7 +202,7 @@ public class JarRenderer<T extends JarBlockEntity> implements BlockEntityRendere
 		public void extractRenderState(MasonJarBlockEntity blockEntity, JarRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
 			super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
 			state.itemRotation = RotationSegment.convertToDegrees(blockEntity.getItemRotation());
-			this.resolver.updateForTopItem(state.item, blockEntity.getItemHandler().getStack().copy(), this.itemDisplayContextEnumExtension.JARRED, blockEntity.getLevel(), null, 0);
+			this.resolver.updateForTopItem(state.item, blockEntity.getItemHandler().getStack().copy(), ItemDisplayContext.TWILIGHTFOREST_JARRED, blockEntity.getLevel(), null, 0);
 		}
 
 		@Override

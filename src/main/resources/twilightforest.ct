@@ -20,7 +20,21 @@ inject-interface net/minecraft/world/level/block/BucketPickup twilightforest/fab
 
 inject-interface net/minecraft/world/item/component/ItemContainerContents twilightforest/fabric/interfaces/extensions/TwilightForestItemContainerContentsExtension
 
+inject-interface net/minecraft/client/resources/model/cuboid/ItemTransforms twilightforest/fabric/interfaces/extensions/TwilightForestItemTransformsExtension
+
 # Enum Extensions
+
+extend-enum net/minecraft/world/level/biome/BiomeSpecialEffects$GrassColorModifier TWILIGHTFOREST_ENCHANTED_FOREST
+extend-enum net/minecraft/world/level/biome/BiomeSpecialEffects$GrassColorModifier TWILIGHTFOREST_SWAMP
+extend-enum net/minecraft/world/level/biome/BiomeSpecialEffects$GrassColorModifier TWILIGHTFOREST_DARK_FOREST
+extend-enum net/minecraft/world/level/biome/BiomeSpecialEffects$GrassColorModifier TWILIGHTFOREST_DARK_FOREST_CENTER
+extend-enum net/minecraft/world/level/biome/BiomeSpecialEffects$GrassColorModifier TWILIGHTFOREST_SPOOKY_FOREST
+
+extend-enum net/minecraft/world/damagesource/DamageEffects TWILIGHTFOREST_PINCH
+
+extend-enum net/minecraft/world/item/Rarity TWILIGHTFOREST_TWILIGHT
+
+extend-enum net/minecraft/world/item/ItemDisplayContext TWILIGHTFOREST_JARRED
 
 # Access Wideners
 
