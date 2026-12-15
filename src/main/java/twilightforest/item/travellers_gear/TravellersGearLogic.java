@@ -35,6 +35,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import twilightforest.TFCommon;
 import twilightforest.components.entity.SlimySolesAttachment;
 import twilightforest.components.entity.TravellersWingsAttachment;
+import twilightforest.fabric.mixin.accessors.EntityAccessor;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.network.ParticlePacket;
@@ -203,7 +204,7 @@ public class TravellersGearLogic {
 
 	public static void travellersBootsUnrestrained(LivingEntity livingEntity) {
 		if (TravellersModifiersManager.isModifierActive(livingEntity, TravellersModifiersManager.UNRESTRAINED_MODIFIER))
-			livingEntity.stuckSpeedMultiplier = Vec3.ZERO;
+			((EntityAccessor) livingEntity).tf$setStuckSpeedMultiplier(Vec3.ZERO);
 	}
 
 	public static void travellersGogglesZoom(LivingEntity livingEntity) {

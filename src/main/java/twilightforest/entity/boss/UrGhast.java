@@ -39,6 +39,7 @@ import twilightforest.entity.ai.goal.UrGhastFlightGoal;
 import twilightforest.entity.ai.goal.UrGhastLookGoal;
 import twilightforest.entity.monster.CarminiteGhastguard;
 import twilightforest.entity.monster.CarminiteGhastling;
+import twilightforest.fabric.mixin.accessors.ServerLevelAccessor;
 import twilightforest.init.*;
 import twilightforest.util.entities.EntityUtil;
 import twilightforest.client.renderer.TFWeatherRenderer;
@@ -199,7 +200,7 @@ public class UrGhast extends BaseTFBoss {
 		if (this.level() instanceof ServerLevel serverLevel) {
 			LightningBolt lightningbolt = EntityTypes.LIGHTNING_BOLT.create(serverLevel, EntitySpawnReason.MOB_SUMMONED);
 			if (lightningbolt != null) {
-				BlockPos blockpos = serverLevel.findLightningTargetAround(BlockPos.containing(this.position().add(new Vec3(18.0D, 0.0D, 0.0D).yRot((float) Math.toRadians(this.getRandom().nextInt(360))))));
+				BlockPos blockpos = ((ServerLevelAccessor) serverLevel).tf$findLightningTargetAround(BlockPos.containing(this.position().add(new Vec3(18.0D, 0.0D, 0.0D).yRot((float) Math.toRadians(this.getRandom().nextInt(360))))));
 				lightningbolt.snapTo(Vec3.atBottomCenterOf(blockpos));
 				lightningbolt.setVisualOnly(true);
 				serverLevel.addFreshEntity(lightningbolt);

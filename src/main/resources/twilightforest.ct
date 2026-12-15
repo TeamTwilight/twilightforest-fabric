@@ -88,7 +88,6 @@ accessible field net/minecraft/client/multiplayer/ClientLevel rainSoundTime I
 accessible method net/minecraft/client/multiplayer/ClientLevel getSkyFlashTime ()I
 
 accessible field net/minecraft/world/entity/Entity dimensions Lnet/minecraft/world/entity/EntityDimensions;
-accessible field net/minecraft/world/entity/Entity stuckSpeedMultiplier Lnet/minecraft/world/phys/Vec3;
 
 accessible method net/minecraft/client/renderer/SkyRenderer renderSkyDisc (Lcom/mojang/renderpearl/api/commands/RenderPass;Lorg/joml/Vector3fc;)V
 accessible method net/minecraft/client/renderer/SkyRenderer renderDarkDisc (Lcom/mojang/renderpearl/api/commands/RenderPass;)V
@@ -113,9 +112,6 @@ accessible method net/minecraft/world/level/saveddata/maps/MapItemSavedData addD
 accessible method net/minecraft/world/level/saveddata/maps/MapItemSavedData getFrameKey (I)Ljava/lang/String;
 accessible method net/minecraft/world/level/saveddata/maps/MapItemSavedData <init> (IIBZZZLnet/minecraft/resources/ResourceKey;)V
 
-accessible field net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacer heightRandA I
-accessible field net/minecraft/world/level/levelgen/feature/trunkplacers/TrunkPlacer heightRandB I
-
 accessible method net/minecraft/world/level/levelgen/feature/TreeFeature updateLeaves (Lnet/minecraft/world/level/LevelAccessor;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;
 
 accessible field net/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder pieces Ljava/util/List;
@@ -123,8 +119,6 @@ accessible field net/minecraft/world/level/levelgen/structure/pieces/StructurePi
 accessible method net/minecraft/world/level/storage/loot/LootTable shuffleAndSplitItems (Lit/unimi/dsi/fastutil/objects/ObjectArrayList;ILnet/minecraft/util/RandomSource;)V
 
 accessible field net/minecraft/world/entity/ai/goal/MeleeAttackGoal speedModifier D
-
-accessible method net/minecraft/server/level/ServerLevel findLightningTargetAround (Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/BlockPos;
 
 accessible method net/minecraft/world/level/block/FireBlock setFlammable (Lnet/minecraft/world/level/block/Block;II)V
 
@@ -149,8 +143,6 @@ accessible field net/minecraft/client/gui/screens/TitleScreen splash Lnet/minecr
 accessible field net/minecraft/client/gui/components/SplashRenderer splash Lnet/minecraft/network/chat/Component;
 mutable field net/minecraft/client/gui/components/SplashRenderer splash Lnet/minecraft/network/chat/Component;
 
-accessible method net/minecraft/world/level/levelgen/structure/Structure findGenerationPoint (Lnet/minecraft/world/level/levelgen/structure/Structure$GenerationContext;)Ljava/util/Optional;
-
 accessible field net/minecraft/world/level/levelgen/structure/StructureStart cachedBoundingBox Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
 
 accessible method net/minecraft/world/level/levelgen/Beardifier getBuryContribution (FFF)F
@@ -159,8 +151,6 @@ accessible method net/minecraft/world/level/levelgen/Beardifier includeBoundingB
 accessible field net/minecraft/util/Interval NEGATIVE_ONE_TO_ONE Lnet/minecraft/util/Interval;
 
 accessible field net/minecraft/world/level/biome/Biome TEMPERATURE_NOISE Lnet/minecraft/world/level/levelgen/synth/Noise;
-
-accessible field net/minecraft/world/entity/ai/control/MoveControl operation Lnet/minecraft/world/entity/ai/control/MoveControl$Operation;
 
 accessible class net/minecraft/world/entity/ai/control/MoveControl$Operation
 
@@ -172,10 +162,6 @@ accessible method net/minecraft/commands/arguments/ResourceKeyArgument resolveKe
 accessible method net/minecraft/world/damagesource/DamageSource <init> (Lnet/minecraft/core/Holder;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;)V
 
 accessible method net/minecraft/world/level/material/MapColor <init> (II)V
-
-accessible method net/minecraft/server/level/ChunkMap generator ()Lnet/minecraft/world/level/chunk/ChunkGenerator;
-
-accessible method net/minecraft/world/entity/projectile/arrow/AbstractArrow doPostHurtEffects (Lnet/minecraft/world/entity/LivingEntity;)V
 
 accessible field net/minecraft/world/level/levelgen/feature/treedecorators/TreeDecorator$Context decorationSetter Ljava/util/function/BiConsumer;
 
@@ -193,8 +179,6 @@ extendable class net/minecraft/world/level/block/grower/TreeGrower
 accessible field net/minecraft/world/level/block/entity/ChiseledBookShelfBlockEntity items Lnet/minecraft/core/NonNullList;
 
 accessible method net/minecraft/world/level/levelgen/Beardifier getBeardContribution (IIII)F
-
-accessible field net/minecraft/client/player/ClientInput moveVector Lnet/minecraft/world/phys/Vec2;
 
 accessible field net/minecraft/world/level/biome/BiomeManager biomeZoomSeed J
 

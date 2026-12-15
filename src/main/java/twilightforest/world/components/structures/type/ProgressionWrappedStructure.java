@@ -12,6 +12,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.structure.*;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import org.jspecify.annotations.Nullable;
+import twilightforest.fabric.mixin.accessors.StructureAccessor;
 import twilightforest.init.TFStructureTypes;
 import twilightforest.world.components.structures.util.ProgressionStructure;
 
@@ -35,7 +36,7 @@ public class ProgressionWrappedStructure extends ProgressionStructure {
 
 	@Override
 	public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
-		return this.wrappedStructure.findGenerationPoint(context);
+		return ((StructureAccessor) this.wrappedStructure).tf$findGenerationPoint(context);
 	}
 
 	//not used since we override findGenerationPoint

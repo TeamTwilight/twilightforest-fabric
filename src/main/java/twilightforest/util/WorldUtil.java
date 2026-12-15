@@ -29,6 +29,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureCheckResult;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.phys.AABB;
+import twilightforest.fabric.mixin.accessors.ChunkMapAccessor;
 import twilightforest.fabric.util.ServerAccess;
 import twilightforest.init.TFDimension;
 import twilightforest.util.landmarks.LegacyLandmarkPlacements;
@@ -128,7 +129,7 @@ public final class WorldUtil {
 
 	public static int getGeneratorSeaLevel(LevelAccessor level) {
 		return level.getChunkSource() instanceof ServerChunkCache chunkSource
-			? chunkSource.chunkMap.generator().getSeaLevel()
+			? ((ChunkMapAccessor) chunkSource.chunkMap).tf$generator().getSeaLevel()
 			: TFDimension.SEALEVEL; // Should only ever hit if this method is called on client FIXME Fix causes
 	}
 

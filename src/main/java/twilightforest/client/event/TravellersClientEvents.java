@@ -42,6 +42,7 @@ import twilightforest.TFCommon;
 import twilightforest.client.renderer.armor.TravellersArmorRenderer;
 import twilightforest.config.TFConfig;
 import twilightforest.fabric.TFClientEvents;
+import twilightforest.fabric.mixin.accessors.ClientInputAccessor;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.item.travellers_gear.TravellersArmorBeltItem;
@@ -88,7 +89,7 @@ public class TravellersClientEvents {
 			float movementModifier = localPlayer.getUseItem().getOrDefault(DataComponents.USE_EFFECTS, UseEffects.DEFAULT).speedMultiplier();
 			if (movementModifier < 1E-5)
 				return;
-			movementInput.moveVector = movementInput.getMoveVector().scale(1 / movementModifier);
+			((ClientInputAccessor) movementInput).tf$setMoveVector(movementInput.getMoveVector().scale(1 / movementModifier));
 		}
 	}
 
@@ -105,7 +106,7 @@ public class TravellersClientEvents {
 		if (!TravellersModifiersManager.isModifierActive(localPlayer, bootsStack, TravellersModifiersManager.STRAIGHT_AHEAD_MODIFIER) || multiplier == null || input.getMoveVector().y <= 0)
 			multiplier = 1D;
 		attributeInstance.addOrUpdateTransientModifier(new AttributeModifier(TFAttributeModifiers.STRAIGHT_AHEAD_ATTRIBUTE_MODIFIER_LOCATION, multiplier - 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
-		input.moveVector = new Vec2((float) (input.getMoveVector().x / multiplier), input.getMoveVector().y);
+		((ClientInputAccessor) movementInput).tf$setMoveVector(new Vec2((float) (input.getMoveVector().x / multiplier), input.getMoveVector().y));
 	}
 
 	private void excludeStraightAheadFromFov(ComputeFovModifierEvent event) {
@@ -129,7 +130,7 @@ public class TravellersClientEvents {
 	private void speedUpControlledWhileSneaking(Player player, ClientInput movementInput) {
 		if (!(player instanceof LocalPlayer localPlayer) || !localPlayer.getAttachedOrCreate(TFDataAttachments.IS_GRADUALLY_GLIDING) || !localPlayer.isShiftKeyDown())
 			return;
-		localPlayer.input.moveVector = localPlayer.input.getMoveVector().scale(5.0F); //Effectively x/y /= 0.2F
+		((ClientInputAccessor) movementInput).tf$setMoveVector(localPlayer.input.getMoveVector().scale(5.0F)); //Effectively x/y /= 0.2F
 	}
 
 	private void handleSidestep(Player player, ClientInput movementInput) {
