@@ -1,11 +1,17 @@
 package twilightforest.fabric.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.entity.EntityTypeTest;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jspecify.annotations.Nullable;
@@ -14,6 +20,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import twilightforest.block.CloudBlock;
+import twilightforest.config.TFConfig;
 import twilightforest.fabric.interfaces.extensions.TwilightForestLevelExtension;
 import twilightforest.fabric.util.PartEntity;
 
@@ -86,5 +94,33 @@ abstract class LevelMixin implements TwilightForestLevelExtension {
 				break;
 			}
 		}
+	}
+
+	@ModifyReturnValue(
+		method = "precipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;",
+		at = @At("RETURN"),
+		allow = 4
+	)
+	private Biome.Precipitation tf$precipitationAt(
+		Biome.Precipitation original,
+		@Local(argsOnly = true, name = "pos") BlockPos pos
+	) {
+		Level self = (Level) (Object) this;
+		if (original != Biome.Precipitation.RAIN && TFConfig.commonCloudBlockPrecipitationDistance > 0) {
+			if (!self.hasChunkAt(pos))
+				return original;
+			LevelChunk chunk = self.getChunkAt(pos);
+			for (int y = pos.getY(); y < pos.getY() + TFConfig.commonCloudBlockPrecipitationDistance; y++) {
+				BlockPos newPos = pos.atY(y);
+				BlockState state = chunk.getBlockState(newPos);
+				if (state.getBlock() instanceof CloudBlock cloudBlock) {
+					return cloudBlock.getCurrentPrecipitation(newPos, self, self.getRainLevel(1.0F)).getLeft();
+				}
+				if (Heightmap.Types.MOTION_BLOCKING.isOpaque().test(state)) {
+					return original;
+				}
+			}
+		}
+		return original;
 	}
 }

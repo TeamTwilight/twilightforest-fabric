@@ -34,6 +34,7 @@ import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.TFCommonEvents;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.TFDataComponents;
+import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.util.ArmorUtil;
 
 @Mixin(LivingEntity.class)
@@ -206,5 +207,17 @@ abstract class LivingEntityMixin extends Entity {
 		if (amount > 0)
 			owner.setAttached(TFDataAttachments.LAST_DAMAGE_ARMOR_TIME, owner.level().getGameTime());
 		original.call(instance, amount, owner, slot);
+	}
+
+	@ModifyExpressionValue(
+		method = "travelInAir(Lnet/minecraft/world/phys/Vec3;)V",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/level/block/Block;getFriction()F"
+		),
+		allow = 1
+	)
+	private float tf$travelInAir(float original) {
+		return TravellersModifiersManager.isModifierActive((LivingEntity) (Object) this, TravellersModifiersManager.UNRESTRAINED_MODIFIER) ? 0.6F : original;
 	}
 }
