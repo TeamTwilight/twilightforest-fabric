@@ -7,6 +7,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 import java.util.Optional;
@@ -44,6 +45,10 @@ public interface TwilightForestItemExtension {
 			return true;
 		Optional<HolderSet<Item>> primaryItems = enchantment.value().definition().primaryItems();
 		return this.twilightforest$supportsEnchantment(stack, enchantment) && (primaryItems.isEmpty() || stack.is(primaryItems.get()));
+	}
+
+	default ItemAttributeModifiers twilightforest$getDefaultAttributeModifiers(ItemStack stack) {
+		return ItemAttributeModifiers.EMPTY;
 	}
 
 	private Item self() {

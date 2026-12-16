@@ -8,6 +8,7 @@
     "AbstractHurtingProjectileMixin",
     "AbstractSkeletonMixin",
     "AnvilMenuMixin",
+    "AttributeModifiersPredicateMixin",
     "BeaconBlockEntityMixin",
     "BeardifierMixin",
     "BlockBehaviour$BlockStateBaseMixin",

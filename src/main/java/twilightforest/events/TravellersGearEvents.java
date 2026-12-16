@@ -36,12 +36,12 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 import net.neoforged.neoforge.event.GrindstoneEvent;
-import net.neoforged.neoforge.event.ItemAttributeModifierEvent;
 import net.neoforged.neoforge.event.entity.living.ArmorHurtEvent;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import twilightforest.components.entity.SlimySolesAttachment;
 import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.util.ItemAttributeModifierContext;
 import twilightforest.fabric.util.ServerAccess;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
@@ -74,7 +74,7 @@ public class TravellersGearEvents {
 		TFCommonEvents.PLAYER_TICK_PRE.register(this::disableHighStepWhileSneaking);
 		TFCommonEvents.ENTITY_TICK_POST.register(this::updateOtherModifiers);
 		TFCommonEvents.LIVING_JUMP.register(this::cancelSlimySolesJump);
-		bus.addListener(this::activateAndDeactivateTravellersModifiers);
+		TFCommonEvents.ITEM_ATTRIBUTE_MODIFIERS.register(this::activateAndDeactivateTravellersModifiers);
 		bus.addListener(this::cancelCombiningTravellersGear);
 		TFCommonEvents.PLAYER_ITEM_CRAFTED.register(this::fireCraftingModifierTrigger);
 		TFCommonEvents.GRINDSTONE_TAKE.register(this::extractItemsFromSwapHotbarModifier);
@@ -245,11 +245,11 @@ public class TravellersGearEvents {
 		TravellersGearLogic.travellersGogglesZoom(livingEntity);
 	}
 
-	private void activateAndDeactivateTravellersModifiers(ItemAttributeModifierEvent event) {
+	private void activateAndDeactivateTravellersModifiers(ItemAttributeModifierContext context) {
 		if (ServerAccess.get() == null)
 			return;
 
-		ItemStack armor = event.getItemStack();
+		ItemStack armor = context.getItemStack();
 		if (!armor.has(TFDataComponents.IS_TRAVELLERS_GEAR.value()) || !armor.isDamageableItem())
 			return;
 
@@ -260,13 +260,13 @@ public class TravellersGearEvents {
 					entries.addAll(armor.get(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value()).modifiers());
 				}
 				armor.set(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value(), new ItemAttributeModifiers(entries.stream().toList()));
-				event.clearModifiers();
+				context.clearModifiers();
 			}
 		} else {
 			if (armor.has(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value())) {
-				armor.get(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value()).modifiers().forEach(entry -> event.replaceModifier(entry.attribute(), entry.modifier(), entry.slot()));
+				armor.get(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value()).modifiers().forEach(entry -> context.replaceModifier(entry.attribute(), entry.modifier(), entry.slot()));
 				armor.remove(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value());
-				armor.set(DataComponents.ATTRIBUTE_MODIFIERS, event.build());
+				armor.set(DataComponents.ATTRIBUTE_MODIFIERS, context.build());
 			}
 		}
 	}

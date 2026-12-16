@@ -10,6 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.HitResult;
+import twilightforest.fabric.util.ItemAttributeModifierContext;
 
 public final class TFCommonEvents {
 
@@ -39,4 +40,7 @@ public final class TFCommonEvents {
 
 	public static final Event<GrindstoneTake> GRINDSTONE_TAKE = EventFactory.create(GrindstoneTake.class, EventFactory.Behavior.INVOKE_ALL);
 	public interface GrindstoneTake { void grindstoneTake(Player player, ItemStack top, ItemStack bottom); }
+
+	public static final Event<ItemAttributeModifiers> ITEM_ATTRIBUTE_MODIFIERS = EventFactory.create(ItemAttributeModifiers.class, EventFactory.Behavior.INVOKE_ALL);
+	public interface ItemAttributeModifiers { void itemAttributeModifiers(ItemAttributeModifierContext context); }
 }
