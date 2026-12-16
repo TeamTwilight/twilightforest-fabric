@@ -22,15 +22,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.random.Weighted;
-import net.minecraft.world.Difficulty;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
@@ -61,8 +57,6 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.*;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.ExplosionEvent;
-import net.neoforged.neoforge.event.level.LevelEvent;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.PostConstruct;
 import twilightforest.TFCommon;
@@ -79,7 +73,6 @@ import twilightforest.tags.TFEntityTypeTags;
 import twilightforest.enchantment.ApplyFrostedEffect;
 import twilightforest.entity.passive.quest.ram.QuestingRamCurrentContext;
 import twilightforest.entity.projectile.ITFProjectile;
-import twilightforest.entity.projectile.LichBomb;
 import twilightforest.init.*;
 import twilightforest.item.FieryArmorItem;
 import twilightforest.item.YetiArmorItem;
@@ -94,7 +87,6 @@ import twilightforest.world.components.structures.util.ControlledSpawns;
 import twilightforest.world.components.structures.util.ValidatedSpawnLocations;
 
 import java.net.URI;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.function.Consumer;
@@ -113,20 +105,16 @@ public class EntityEvents {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::zombifiedPlayerAttacks);
 		TFCommonEvents.ADVANCEMENT_EARN.register(this::alertPlayerCastleIsWIP);
 		BlockEvents.USE_ITEM_ON.register(this::attachLeadToWroughtFence);
-		bus.addListener(this::attachLeadToWroughtFence);
 		bus.addListener(this::wipeOreMeterOnLeftClick);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(this::entityHurts);
 		PlayerBlockBreakEvents.BEFORE.register(this::onCasketBreak);
 		bus.addListener(this::reduceFrostedEffectIfOnFire);
 		TFCommonEvents.PROJECTILE_IMPACT.register(this::onParryProjectile);
 		BlockEvents.USE_ITEM_ON.register(this::createSkullCandle);
-		bus.addListener(this::addCloudJumpParticles);
-		bus.addListener(this::structureSpecialSpawns);
+		TFCommonEvents.LIVING_JUMP.register(this::addCloudJumpParticles);
 		AttackEntityCallback.EVENT.register(this::removeCastleTextIfAttacked);
-		bus.addListener(this::adjustEntityHealthInMultiplayerFights);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(this::addQualifiedGroupPlayerIfNeeded);
 		ServerLivingEntityEvents.AFTER_DEATH.register(this::grantGroupAdvancementIfNeeded);
-		bus.addListener(this::lichBombsDontBlowUpItems);
 		ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(this::handleQuestSyncing);
 		TFCommonEvents.ADVANCEMENT_EARN.register(this::resetFlaskLogic);
 		ServerEntityEvents.ENTITY_LOAD.register(this::handleLeashPathingOverrides);
@@ -368,11 +356,10 @@ public class EntityEvents {
 		return amount;
 	}
 
-	private void addCloudJumpParticles(LivingEvent.LivingJumpEvent event) {
-		LivingEntity living = event.getEntity();
-		if (living.level().isClientSide() && !living.isSpectator() && living.level().getBlockState(living.getOnPos()).getBlock() instanceof CloudBlock) {
+	private void addCloudJumpParticles(LivingEntity entity) {
+		if (entity.level().isClientSide() && !entity.isSpectator() && entity.level().getBlockState(entity.getOnPos()).getBlock() instanceof CloudBlock) {
 			for (int i = 0; i < 12; i++)
-				CloudBlock.addEntityMovementParticles(living.level(), living.getOnPos(), living, true);
+				CloudBlock.addEntityMovementParticles(entity.level(), entity.getOnPos(), entity, true);
 		}
 	}
 
@@ -422,25 +409,6 @@ public class EntityEvents {
 		}
 	}
 
-	private void structureSpecialSpawns(LevelEvent.PotentialSpawns event) {
-		if (!(event.getLevel() instanceof ServerLevel serverLevel))
-			return;
-
-		List<Weighted<MobSpawnSettings.SpawnerData>> potentialStructureSpawns = new ArrayList<>();
-
-		gatherPotentialSpawns(
-			serverLevel.structureManager(),
-			event.getMobCategory(),
-			event.getPos(),
-			potentialStructureSpawns::add
-		);
-
-		if (!potentialStructureSpawns.isEmpty()) {
-			List.copyOf(event.getSpawnerDataList()).forEach(event::removeSpawnerData);
-			potentialStructureSpawns.forEach(event::addSpawnerData);
-		}
-	}
-
 	private InteractionResult removeCastleTextIfAttacked(Player player, Level level, InteractionHand hand, Entity entity, @Nullable EntityHitResult hitResult) {
 		// For clearing our Display text entities at the Final Castle Gazebo, there's no other way to remove them otherwise
 		// The tag distinguishes our Interaction entities from other Mods' utilization
@@ -450,26 +418,6 @@ public class EntityEvents {
 			interaction.discard();
 		}
 		return InteractionResult.PASS;
-	}
-
-	private void adjustEntityHealthInMultiplayerFights(FinalizeSpawnEvent event) {
-		if (event.getEntity().is(TFEntityTypeTags.MULTIPLAYER_INCLUSIVE_ENTITIES)) {
-			if (TFConfig.multiplayerFightAdjuster.adjustsHealth()) {
-				List<ServerPlayer> nearbyPlayers = event.getLevel().getEntitiesOfClass(ServerPlayer.class, event.getEntity().getBoundingBox().inflate(32, 10, 32), player -> EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(EntitySelector.ENTITY_STILL_ALIVE).test(player));
-				if (nearbyPlayers.size() > 1 && event.getEntity().getAttribute(Attributes.MAX_HEALTH) != null) {
-					event.getEntity().getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(TFCommon.prefix("group_health_boost"), getHealthBasedOnDifficulty(event.getDifficulty().getDifficulty()) * (nearbyPlayers.size() - 1), AttributeModifier.Operation.ADD_VALUE));
-				}
-			}
-		}
-	}
-
-	private static double getHealthBasedOnDifficulty(Difficulty difficulty) {
-		return switch (difficulty) {
-			case EASY -> 20.0D;
-			case NORMAL -> 40.0D;
-			case HARD -> 60.0D;
-			default -> 0.0D;
-		};
 	}
 
 	private void addQualifiedGroupPlayerIfNeeded(LivingEntity entity, DamageSource source, float baseDamageTaken, float damageTaken, boolean blocked) {
@@ -484,12 +432,6 @@ public class EntityEvents {
 	private void grantGroupAdvancementIfNeeded(LivingEntity entity, DamageSource damageSource) {
 		if (entity.hasAttached(TFDataAttachments.MULTIPLAYER_FIGHT)) {
 			entity.getAttachedOrCreate(TFDataAttachments.MULTIPLAYER_FIGHT).grantGroupAdvancement(entity);
-		}
-	}
-
-	private void lichBombsDontBlowUpItems(ExplosionEvent.Detonate event) {
-		if (event.getExplosion().getDirectSourceEntity() instanceof LichBomb) {
-			event.getAffectedEntities().removeIf(entity -> entity instanceof ItemEntity || entity instanceof LichBomb);
 		}
 	}
 
