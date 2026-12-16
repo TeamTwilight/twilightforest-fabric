@@ -3,13 +3,19 @@ package twilightforest.fabric.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -26,6 +32,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import tamaized.beanification.Autowired;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.TFCommonEvents;
+import twilightforest.init.TFDataAttachments;
+import twilightforest.init.TFDataComponents;
 import twilightforest.util.ArmorUtil;
 
 @Mixin(LivingEntity.class)
@@ -169,5 +177,34 @@ abstract class LivingEntityMixin extends Entity {
 	)
 	private boolean tf$checkPositionAndTeleport(boolean original) {
 		return HostileMountEvents.preventTeleportingOffHostileMounts((LivingEntity) (Object) this) && original;
+	}
+
+	@WrapOperation(
+		method = "doHurtEquipment(Lnet/minecraft/world/damagesource/DamageSource;F[Lnet/minecraft/world/entity/EquipmentSlot;)V",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V"
+		),
+		allow = 1
+	)
+	private void tf$doHurtEquipment(
+		ItemStack instance,
+		int amount,
+		LivingEntity owner,
+		EquipmentSlot slot,
+		Operation<Void> original
+	) {
+		if (instance.has(TFDataComponents.IS_TRAVELLERS_GEAR.value())) {
+			int currentDamage = instance.getDamageValue();
+			float incomingDamage = amount;
+			int maxDamage = instance.getMaxDamage();
+			if (currentDamage < maxDamage - 1 && currentDamage + incomingDamage >= maxDamage - 1 && owner instanceof ServerPlayer player)
+				player.connection.send(new ClientboundSoundPacket(SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1.0F, player.getVoicePitch(), player.getRandom().nextLong()));
+			if (currentDamage + incomingDamage >= maxDamage)
+				amount = maxDamage - currentDamage - 1;
+		}
+		if (amount > 0)
+			owner.setAttached(TFDataAttachments.LAST_DAMAGE_ARMOR_TIME, owner.level().getGameTime());
+		original.call(instance, amount, owner, slot);
 	}
 }

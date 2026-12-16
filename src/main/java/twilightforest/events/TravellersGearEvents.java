@@ -4,16 +4,11 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
-import net.minecraft.core.Holder;
-import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.Container;
@@ -34,9 +29,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.AnvilUpdateEvent;
-import net.neoforged.neoforge.event.GrindstoneEvent;
-import net.neoforged.neoforge.event.entity.living.ArmorHurtEvent;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import twilightforest.components.entity.SlimySolesAttachment;
@@ -48,7 +40,6 @@ import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.inventory.InventoryUtil;
 import twilightforest.item.travellers_gear.TravellersArmorItem;
 import twilightforest.item.travellers_gear.TravellersGearLogic;
-import twilightforest.item.travellers_gear.modifiers.InsertableTravellersModifier;
 import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
 import twilightforest.network.GradualGlidePacket;
 import twilightforest.network.ParticlePacket;
@@ -75,12 +66,8 @@ public class TravellersGearEvents {
 		TFCommonEvents.ENTITY_TICK_POST.register(this::updateOtherModifiers);
 		TFCommonEvents.LIVING_JUMP.register(this::cancelSlimySolesJump);
 		TFCommonEvents.ITEM_ATTRIBUTE_MODIFIERS.register(this::activateAndDeactivateTravellersModifiers);
-		bus.addListener(this::cancelCombiningTravellersGear);
 		TFCommonEvents.PLAYER_ITEM_CRAFTED.register(this::fireCraftingModifierTrigger);
 		TFCommonEvents.GRINDSTONE_TAKE.register(this::extractItemsFromSwapHotbarModifier);
-		bus.addListener(this::removeModifiersFromTravellersGear);
-		bus.addListener(this::stopDamagingTravellersGear);
-		bus.addListener(this::setLastDamageArmorTime);
 		ServerPlayerEvents.COPY_FROM.register(this::keepAttachmentsOnDeath);
 	}
 
@@ -269,71 +256,6 @@ public class TravellersGearEvents {
 				armor.set(DataComponents.ATTRIBUTE_MODIFIERS, context.build());
 			}
 		}
-	}
-
-	private void stopDamagingTravellersGear(ArmorHurtEvent event) {
-		if (event.isCanceled())
-			return;
-
-		event.getArmorMap().forEach((slot, _) -> {
-			ItemStack damagedStack = event.getArmorItemStack(slot);
-			if (!damagedStack.has(TFDataComponents.IS_TRAVELLERS_GEAR.value()))
-				return;
-
-			int currentDamage = damagedStack.getDamageValue();
-			float incomingDamage = event.getNewDamage(slot);
-			int maxDamage = damagedStack.getMaxDamage();
-
-			if (currentDamage < maxDamage - 1 && currentDamage + incomingDamage >= maxDamage - 1 && event.getEntity() instanceof ServerPlayer player) {
-				player.connection.send(
-					new ClientboundSoundPacket(SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1.0F, player.getVoicePitch(), player.getRandom().nextLong())
-				);
-			}
-
-			if (currentDamage + incomingDamage >= maxDamage) {
-				event.setNewDamage(slot, maxDamage - currentDamage - 1);
-			}
-		});
-	}
-
-	private void setLastDamageArmorTime(ArmorHurtEvent event) {
-		if (Arrays.stream(EquipmentSlot.values()).noneMatch(slot -> event.getNewDamage(slot) > 0))
-			return;
-		LivingEntity entity = event.getEntity();
-		entity.setAttached(TFDataAttachments.LAST_DAMAGE_ARMOR_TIME, entity.level().getGameTime());
-	}
-
-
-	private void cancelCombiningTravellersGear(AnvilUpdateEvent event) {
-		if (event.getLeft().has(TFDataComponents.IS_TRAVELLERS_GEAR) && event.getRight().has(TFDataComponents.IS_TRAVELLERS_GEAR)) {
-			event.setCanceled(true);
-		}
-	}
-
-	private void removeModifiersFromTravellersGear(GrindstoneEvent.OnPlaceItem event) {
-		if (ServerAccess.get() == null)
-			return;
-		RegistryAccess access = ServerAccess.get().registryAccess();
-		List<ItemStack> travellersItemStacks = Stream.of(event.getTopItem(), event.getBottomItem())
-				.filter(stack -> stack.has(TFDataComponents.IS_TRAVELLERS_GEAR.value()))
-				.toList();
-
-		if (travellersItemStacks.isEmpty())
-			return; // Delegate to vanilla logic
-		if (travellersItemStacks.size() > 1) {
-			event.setCanceled(true);
-			return;
-		}
-		ItemStack inputStack = travellersItemStacks.getFirst();
-		List<Holder.Reference<TravellersModifier>> modifiers = TravellersModifiersManager.findAllInsertableModifiers(access, inputStack);
-		if (modifiers.isEmpty()) {
-			event.setCanceled(true);
-			return;
-		}
-
-		ItemStack unmodifiedStack = inputStack.copy();
-		modifiers.forEach(modifier -> ((InsertableTravellersModifier) modifier.value()).removeModifier(unmodifiedStack));
-		event.setOutput(unmodifiedStack.copy());
 	}
 
 	private void extractItemsFromSwapHotbarModifier(Player player, ItemStack top, ItemStack bottom) {

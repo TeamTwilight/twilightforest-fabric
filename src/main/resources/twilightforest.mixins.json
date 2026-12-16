@@ -30,6 +30,7 @@
     "FireworkRocketEntityMixin",
     "FishingHookMixin",
     "GrindStoneMenu$4Mixin",
+    "GrindstoneMenuMixin",
     "HangingEntityAccessor",
     "IllusionerMixin",
     "ItemFrameMixin",
