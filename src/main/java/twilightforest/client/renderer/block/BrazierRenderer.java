@@ -84,7 +84,7 @@ public class BrazierRenderer implements BlockEntityRenderer<BrazierBlockEntity, 
 	}
 
 	@Override
-	public AABB getRenderBoundingBox(BrazierBlockEntity blockEntity) {
+	public AABB twilightforest$getRenderBoundingBox(BrazierBlockEntity blockEntity) {
 		BlockPos pos = blockEntity.getBlockPos();
 		return new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1.0, pos.getY() + 2.0, pos.getZ() + 1.0);
 	}

@@ -90,8 +90,10 @@
     "events.LocalPlayerMixin",
     "events.MapRendererMixin",
     "events.MinecraftMixin",
+    "extensions.BlockEntityRenderDispatcherMixin",
     "extensions.FirstPersonHandsAndItemsMixin",
     "extensions.ItemFrameRendererMixin",
+    "extensions.LevelExtractorMixin",
     "extensions.MinecraftMixin",
     "extensions.MultiPlayerGameModeMixin"
   ],
