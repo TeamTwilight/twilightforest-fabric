@@ -13,6 +13,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.core.BlockPos;
@@ -34,8 +35,6 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.client.event.PrepareRenderBuffersEvent;
-import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Component;
@@ -62,9 +61,6 @@ public class CloudEvents {
 	@PostConstruct
 	private void setup() {
 		ClientTickEvents.END_CLIENT_TICK.register(this::tickWeatherEffects);
-		bus.addListener(this::renderPrecipitationClassic);
-		bus.addListener(this::renderPrecipitationOit);
-		bus.addListener(this::tickWeatherEffects);
 	}
 
 	record PrecipitationRenderHelper(BlockPos cloudPos, Biome.Precipitation precipitation, float precipitationLevel, int rainOnY) {
@@ -182,19 +178,19 @@ public class CloudEvents {
 		}
 	}
 
-	private void prepareTextures(PrepareRenderBuffersEvent event) {
+	public void prepareTextures() {
 		rainTexture = Minecraft.getInstance().getTextureManager().getTexture(TFWeatherRenderer.RAIN_TEXTURES);
 		snowTexture = Minecraft.getInstance().getTextureManager().getTexture(TFWeatherRenderer.SNOW_TEXTURES);
 	}
 
-	private void renderPrecipitationClassic(RenderLevelStageEvent.AfterWeather event) {
+	public void renderPrecipitationClassic(RenderPass renderPass, LevelRenderState levelRenderState) {
 		RenderPipeline pipeline = RenderPipelines.WEATHER;
-		renderPrecipitation(event.getRenderPass(), pipeline, event.getLevelRenderState());
+		renderPrecipitation(renderPass, pipeline, levelRenderState);
 	}
 
-	private void renderPrecipitationOit(RenderLevelStageEvent.OitTranslucent event) {
-		RenderPipeline pipeline = RenderPipelines.OIT_WEATHER.getPipeline(event.getOitStage());
-		renderPrecipitation(event.getRenderPass(), pipeline, event.getLevelRenderState());
+	public void renderPrecipitationOit(RenderPass renderPass, LevelRenderState levelRenderState, OitStage stage) {
+		RenderPipeline pipeline = RenderPipelines.OIT_WEATHER.getPipeline(stage);
+		renderPrecipitation(renderPass, pipeline, levelRenderState);
 	}
 
 	private void renderPrecipitation(RenderPass renderPass, RenderPipeline renderPipeline, LevelRenderState levelRenderState) {

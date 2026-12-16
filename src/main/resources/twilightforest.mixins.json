@@ -69,7 +69,9 @@
     "WitherSkullMixin"
   ],
   "client": [
+    "AbstractClientPlayerMixin",
     "BlockEntityRenderDispatcherMixin",
+    "BossHealthOverlayMixin",
     "ChestRendererMixin",
     "ClientInputAccessor",
     "ClientLevelMixin",
@@ -77,6 +79,7 @@
     "EntityRendererMixin",
     "FirstPersonHandsAndItemsMixin",
     "FirstPersonHandsAndItemsRendererMixin",
+    "FogRendererMixin",
     "ItemFrameRendererMixin",
     "ItemTransforms$DeserializerMixin",
     "ItemTransformsMixin",

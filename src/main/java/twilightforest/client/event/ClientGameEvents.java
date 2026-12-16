@@ -2,6 +2,7 @@ package twilightforest.client.event;
 
 import com.ibm.icu.text.RuleBasedNumberFormat;
 import com.mojang.blaze3d.vertex.*;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -24,6 +25,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
+import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.RegistryAccess;
@@ -58,7 +60,6 @@ import twilightforest.config.TFConfig;
 import twilightforest.fabric.TFClientEvents;
 import twilightforest.item.mapdata.MapDataManager;
 import twilightforest.tags.TFItemTags;
-import twilightforest.entity.boss.bar.ClientTFBossBar;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.init.*;
 import twilightforest.item.*;
@@ -99,14 +100,9 @@ public class ClientGameEvents {
 		TFClientEvents.RENDER_FRAME_POST.register(this::endAuroraFrame);
 		TFClientEvents.RENDER_FRAME_PRE.register(this::killVignette);
 		HudElementRegistry.replaceElement(VanillaHudElements.MOUNT_HEALTH, hudElement -> (graphics, deltaTracker) -> this.removeHostileMountHealth(hudElement, graphics, deltaTracker));
-		bus.addListener(this::renderAurora);
-		bus.addListener(this::renderCustomBossbars);
 		LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(this::renderGiantBlockOutlines);
 		bus.addListener(this::shakeCamera);
 		ItemTooltipCallback.EVENT.register(this::translateBookAuthor);
-		bus.addListener(this::updateBowFOV);
-
-		bus.addListener(FogHandler::colorFog);
 
 		ClientTickEvents.END_CLIENT_TICK.register(LockedBiomeToastHandler::tickLockedToastLogic);
 
@@ -143,7 +139,7 @@ public class ClientGameEvents {
 		hudElement.extractRenderState(graphics, deltaTracker);
 	}
 
-	private void renderAurora(RenderLevelStageEvent.AfterWeather event) {
+	public void renderAurora(RenderPass renderPass, LevelRenderState levelRenderState) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null)
 			return;
@@ -153,7 +149,7 @@ public class ClientGameEvents {
 				BufferBuilder buffer = new BufferBuilder(builder, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR);
 
 				final float scale = 2048F * (mc.options.getEffectiveRenderDistance() * 16F / 32F);
-				Vec3 pos = event.getLevelRenderState().cameraRenderState.pos;
+				Vec3 pos = levelRenderState.cameraRenderState.pos;
 				float y = (float) (256F - pos.y());
 				buffer.addVertex(-scale, y, scale).setColor(1F, 1F, 1F, 1F);
 				buffer.addVertex(-scale, y, -scale).setColor(1F, 1F, 1F, 1F);
@@ -162,7 +158,7 @@ public class ClientGameEvents {
 
 				float alpha = Mth.lerp(mc.getDeltaTracker().getGameTimeDeltaTicks(), lastAurora, aurora) / 60F * 0.5F;
 				auroraRenderer.draw(
-					event.getRenderPass(),
+					renderPass,
 					buffer.buildOrThrow(),
 					alpha,
 					Mth.abs((int) mc.level.getBiomeManager().biomeZoomSeed),
@@ -264,21 +260,6 @@ public class ClientGameEvents {
 		}
 	}
 
-	/**
-	 * Zooms in the FOV while using a bow, just like vanilla does in the AbstractClientPlayer's getFieldOfViewModifier() method (1.18.2)
-	 */
-	private void updateBowFOV(ComputeFovModifierEvent event) {
-		Player player = event.getPlayer();
-		if (player.isUsingItem()) {
-			Item useItem = player.getUseItem().getItem();
-			if (useItem instanceof TripleBowItem || useItem instanceof EnderBowItem || useItem instanceof IceBowItem || useItem instanceof SeekerBowItem) {
-				float f = player.getTicksUsingItem() / 20.0F;
-				f = f > 1.0F ? 1.0F : f * f;
-				event.setNewFovModifier((float) Mth.lerp(Minecraft.getInstance().options.fovEffectScale().get(), 1.0F, (event.getFovModifier() * (1.0F - f * 0.15F))));
-			}
-		}
-	}
-
 	private void translateBookAuthor(ItemStack stack, Item.TooltipContext tooltipContext, TooltipFlag tooltipFlag, List<Component> lines) {
 		if (stack.getItem() instanceof WrittenBookItem && stack.has(DataComponents.WRITTEN_BOOK_CONTENT)) {
 			if (stack.has(TFDataComponents.TRANSLATABLE_BOOK.value())) {
@@ -321,12 +302,5 @@ public class ClientGameEvents {
 			return false;
 		}
 		return true;
-	}
-
-	private void renderCustomBossbars(CustomizeGuiOverlayEvent.BossEventProgress event) {
-		if (event.getBossEvent() instanceof ClientTFBossBar bossEvent) {
-			event.setCanceled(true);
-			bossEvent.renderBossBar(event.getGuiGraphics(), event.getX(), event.getY());
-		}
 	}
 }
