@@ -13,17 +13,25 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MapItem;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jspecify.annotations.Nullable;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import tamaized.beanification.Autowired;
+import twilightforest.util.multiparts.MultipartEntityUtil;
 
 import java.util.function.Consumer;
 
 @Mixin(ServerEntity.class)
 abstract class ServerEntityMixin {
+
+	@Unique
+	@Autowired
+	private static MultipartEntityUtil tf$multipartEntityUtil;
 
 	@Shadow
 	@Final
@@ -64,5 +72,19 @@ abstract class ServerEntityMixin {
 		CallbackInfo ci
 	) {
 		this.entity.twilightforest$sendPairingData(player, payload -> broadcast.accept(new ClientboundCustomPayloadPacket(payload)));
+	}
+
+	@ModifyExpressionValue(
+		method = "sendDirtyEntityData()V",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/server/level/ServerEntity;entity:Lnet/minecraft/world/entity/Entity;",
+			opcode = Opcodes.GETFIELD,
+			ordinal = 0
+		),
+		allow = 1
+	)
+	private Entity tf$sendDirtyEntityData(Entity original) {
+		return tf$multipartEntityUtil.sendDirtyMultipartEntityData(entity);
 	}
 }
