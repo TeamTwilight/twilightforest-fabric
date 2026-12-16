@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.accessors;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.goal.GoalSelector;

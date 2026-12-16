@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.accessors;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;

@@ -16,7 +16,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.levelgen.structure.*;
-import twilightforest.fabric.mixin.accessors.TemplateStructurePieceAccessor;
+import twilightforest.fabric.mixin.TemplateStructurePieceAccessor;
 
 import java.util.Comparator;
 import java.util.List;

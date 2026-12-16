@@ -40,7 +40,7 @@ import twilightforest.entity.passive.DwarfRabbit;
 import twilightforest.entity.passive.Squirrel;
 import twilightforest.entity.passive.TinyBird;
 import twilightforest.fabric.TFCommonEvents;
-import twilightforest.fabric.mixin.accessors.MobAccessor;
+import twilightforest.fabric.mixin.MobAccessor;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.TFEntities;

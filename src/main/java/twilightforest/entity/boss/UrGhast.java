@@ -39,7 +39,7 @@ import twilightforest.entity.ai.goal.UrGhastFlightGoal;
 import twilightforest.entity.ai.goal.UrGhastLookGoal;
 import twilightforest.entity.monster.CarminiteGhastguard;
 import twilightforest.entity.monster.CarminiteGhastling;
-import twilightforest.fabric.mixin.accessors.ServerLevelAccessor;
+import twilightforest.fabric.mixin.ServerLevelAccessor;
 import twilightforest.init.*;
 import twilightforest.util.entities.EntityUtil;
 import twilightforest.client.renderer.TFWeatherRenderer;

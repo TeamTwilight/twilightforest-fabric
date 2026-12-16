@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.accessors;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.core.Direction;
 import net.minecraft.world.entity.decoration.HangingEntity;

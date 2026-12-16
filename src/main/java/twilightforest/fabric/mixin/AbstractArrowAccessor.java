@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.accessors;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;

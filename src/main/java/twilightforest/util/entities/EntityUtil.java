@@ -44,8 +44,8 @@ import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import twilightforest.TFCommon;
 import twilightforest.entity.EnforcedHomePoint;
-import twilightforest.fabric.mixin.accessors.HangingEntityAccessor;
-import twilightforest.fabric.mixin.accessors.LivingEntityAccessor;
+import twilightforest.fabric.mixin.HangingEntityAccessor;
+import twilightforest.fabric.mixin.LivingEntityAccessor;
 import twilightforest.init.TFSounds;
 
 import java.util.ArrayList;

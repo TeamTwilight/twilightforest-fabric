@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import twilightforest.entity.boss.Minoshroom;
-import twilightforest.fabric.mixin.accessors.MoveControlAccessor;
+import twilightforest.fabric.mixin.MoveControlAccessor;
 import twilightforest.init.TFDamageTypes;
 import twilightforest.init.TFSounds;
 

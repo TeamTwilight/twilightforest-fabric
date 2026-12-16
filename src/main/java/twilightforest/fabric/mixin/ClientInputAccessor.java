@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.accessors;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.client.player.ClientInput;
 import net.minecraft.world.phys.Vec2;

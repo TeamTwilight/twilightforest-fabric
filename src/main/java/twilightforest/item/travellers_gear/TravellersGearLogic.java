@@ -35,7 +35,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import twilightforest.TFCommon;
 import twilightforest.components.entity.SlimySolesAttachment;
 import twilightforest.components.entity.TravellersWingsAttachment;
-import twilightforest.fabric.mixin.accessors.EntityAccessor;
+import twilightforest.fabric.mixin.EntityAccessor;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.network.ParticlePacket;

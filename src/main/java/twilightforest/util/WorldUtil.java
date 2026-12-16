@@ -29,7 +29,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureCheckResult;
 import net.minecraft.world.level.levelgen.structure.placement.StructurePlacement;
 import net.minecraft.world.phys.AABB;
-import twilightforest.fabric.mixin.accessors.ChunkMapAccessor;
+import twilightforest.fabric.mixin.ChunkMapAccessor;
 import twilightforest.fabric.util.ServerAccess;
 import twilightforest.init.TFDimension;
 import twilightforest.util.landmarks.LegacyLandmarkPlacements;

@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.accessors;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.levelgen.structure.TemplateStructurePiece;

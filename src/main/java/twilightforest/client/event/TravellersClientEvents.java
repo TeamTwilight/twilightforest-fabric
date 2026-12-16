@@ -42,7 +42,7 @@ import twilightforest.TFCommon;
 import twilightforest.client.renderer.armor.TravellersArmorRenderer;
 import twilightforest.config.TFConfig;
 import twilightforest.fabric.TFClientEvents;
-import twilightforest.fabric.mixin.accessors.ClientInputAccessor;
+import twilightforest.fabric.mixin.ClientInputAccessor;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.item.travellers_gear.TravellersArmorBeltItem;

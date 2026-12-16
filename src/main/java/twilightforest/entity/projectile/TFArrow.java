@@ -7,7 +7,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
-import twilightforest.fabric.mixin.accessors.AbstractArrowAccessor;
+import twilightforest.fabric.mixin.AbstractArrowAccessor;
 
 public abstract class TFArrow extends AbstractArrow implements ITFProjectile {
 
