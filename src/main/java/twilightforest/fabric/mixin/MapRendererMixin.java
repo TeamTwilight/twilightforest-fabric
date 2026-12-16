@@ -36,7 +36,8 @@ abstract class MapRendererMixin {
 
 	@ModifyExpressionValue(
 		method = "render(Lnet/minecraft/client/renderer/state/MapRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ZI)V",
-		at = @At(value = "FIELD",
+		at = @At(
+			value = "FIELD",
 			target = "Lnet/minecraft/client/renderer/state/MapRenderState;decorations:Ljava/util/List;",
 			opcode = Opcodes.GETFIELD
 		),
