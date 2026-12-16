@@ -28,8 +28,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
-import net.neoforged.bus.api.EventPriority;
-import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
@@ -60,7 +58,6 @@ public class MiscEvents {
 		ServerEntityEvents.EQUIPMENT_CHANGE.register(this::updateCicadaSoundsOnHead);
 		BlockEvents.USE_ITEM_ON.register(this::addTomesToLecterns);
 		BlockEvents.USE_ITEM_ON.register(this::washOffCloth);
-		bus.addListener(EventPriority.HIGHEST, this::ignoreShroudedArmorWhileInvisible);
 		TFCommonEvents.PLAYER_ITEM_CRAFTED.register(this::playQueenRefillSound);
 	}
 
@@ -132,14 +129,6 @@ public class MiscEvents {
 			return InteractionResult.SUCCESS;
 		}
 		return null;
-	}
-
-	private void ignoreShroudedArmorWhileInvisible(LivingEvent.LivingVisibilityEvent event) {
-		LivingEntity entity = event.getEntity();
-		if (!entity.isInvisible())
-			return;
-		float cover = entity.getArmorCoverPercentage();
-		event.modifyVisibility(Math.max(cover - armorUtil.getShroudedArmorPercentage(entity), 0.1F) / Math.max(cover, 0.1F));
 	}
 
 	private void playQueenRefillSound(Player player, ItemStack crafted, Container craftMatrix) {

@@ -17,14 +17,22 @@ import net.minecraft.world.level.block.state.BlockState;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import tamaized.beanification.Autowired;
 import twilightforest.fabric.TFCommonEvents;
+import twilightforest.util.ArmorUtil;
 
 @Mixin(LivingEntity.class)
 abstract class LivingEntityMixin extends Entity {
+
+	@Unique
+	@Autowired
+	private static ArmorUtil tf$armorUtil;
 
 	@Shadow
 	public abstract ItemStack getItemInHand(InteractionHand hand);
@@ -131,5 +139,22 @@ abstract class LivingEntityMixin extends Entity {
 	)
 	private void tf$jumpFromGround(CallbackInfo ci) {
 		TFCommonEvents.LIVING_JUMP.invoker().livingJump((LivingEntity) (Object) this);
+	}
+
+	@ModifyArg(
+		method = "getVisibilityPercent(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/entity/Entity;)D",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/util/Mth;clamp(DDD)D"
+		),
+		index = 0,
+		allow = 1
+	)
+	private double tf$getVisibilityPercent(double visibilityPercent) {
+		LivingEntity entity = (LivingEntity) (Object) this;
+		if (!entity.isInvisible())
+			return visibilityPercent;
+		float cover = entity.getArmorCoverPercentage();
+		return Math.max(0, visibilityPercent * Math.max(cover - tf$armorUtil.getShroudedArmorPercentage(entity), 0.1F) / Math.max(cover, 0.1F));
 	}
 }
