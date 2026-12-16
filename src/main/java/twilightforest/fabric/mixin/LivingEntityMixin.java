@@ -1,6 +1,7 @@
 package twilightforest.fabric.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -11,6 +12,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
@@ -20,6 +22,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.shapes.VoxelShape;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -35,6 +39,7 @@ import twilightforest.fabric.TFCommonEvents;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.custom.TravellersModifiersManager;
+import twilightforest.item.travellers_gear.TravellersGearLogic;
 import twilightforest.util.ArmorUtil;
 
 @Mixin(LivingEntity.class)
@@ -219,5 +224,37 @@ abstract class LivingEntityMixin extends Entity {
 	)
 	private float tf$travelInAir(float original) {
 		return TravellersModifiersManager.isModifierActive((LivingEntity) (Object) this, TravellersModifiersManager.UNRESTRAINED_MODIFIER) ? 0.6F : original;
+	}
+
+	@ModifyReturnValue(
+		method = "canStandOnFluid(Lnet/minecraft/world/level/material/FluidState;)Z",
+		at = @At("RETURN"),
+		allow = 1
+	)
+	private boolean tf$canStandOnFluid(
+		boolean original,
+		@Local(argsOnly = true, name = "fluid") FluidState fluid
+	) {
+		if (!fluid.is(FluidTags.WATER))
+			return original;
+		LivingEntity self = (LivingEntity) (Object) this;
+		if (!TravellersModifiersManager.isModifierActive(self, TravellersModifiersManager.WATER_WALK_MODIFIER))
+			return original;
+		boolean isWaterWalking = TravellersGearLogic.isWaterWalking(self);
+		if (self.getFluidHeight(FluidTags.WATER) > 0 && isWaterWalking && self.level().getGameTime() % 3 == 1)
+			TravellersGearLogic.waterWalkingSplashEffect(self);
+		return isWaterWalking;
+	}
+
+	@ModifyReturnValue(
+		method = "getLiquidCollisionShape()Lnet/minecraft/world/phys/shapes/VoxelShape;",
+		at = @At("RETURN"),
+		allow = 1
+	)
+	private VoxelShape tf$getLiquidCollisionShape(VoxelShape original) {
+		LivingEntity self = (LivingEntity) (Object) this;
+		if (!TravellersModifiersManager.isModifierActive(self, TravellersModifiersManager.WATER_WALK_MODIFIER))
+			return original;
+		return TravellersGearLogic.isWaterWalking(self) ? TravellersGearLogic.WATER_WALKING_COLLISION_SHAPE : original;
 	}
 }

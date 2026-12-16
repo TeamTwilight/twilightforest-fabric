@@ -3,14 +3,18 @@ package twilightforest.fabric.mixin;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReceiver;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -19,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.TFCommonEvents;
+import twilightforest.init.custom.TravellersModifiersManager;
 
 @Mixin(Entity.class)
 abstract class EntityMixin {
@@ -78,5 +83,33 @@ abstract class EntityMixin {
 			self.absSnapTo(self.getX(), self.getY(), self.getZ(), self.yRotO, self.xRotO);
 			ci.cancel();
 		}
+	}
+
+	@ModifyReturnValue(
+		method = {
+			"getBlockJumpFactor()F",
+			"getBlockSpeedFactor()F"
+		},
+		at = @At("RETURN"),
+		allow = 2
+	)
+	private float tf$getBlockJumpFactor$getBlockSpeedFactor(float original) {
+		return TravellersModifiersManager.isModifierActive((Entity) (Object) this, TravellersModifiersManager.UNRESTRAINED_MODIFIER) ? 1.0F : original;
+	}
+
+	@ModifyReceiver(
+		method = "move(Lnet/minecraft/world/entity/MoverType;Lnet/minecraft/world/phys/Vec3;)V",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/world/entity/Entity;stuckSpeedMultiplier:Lnet/minecraft/world/phys/Vec3;",
+			opcode = Opcodes.GETFIELD
+		),
+		allow = 2
+	)
+	private Entity tf$move(Entity instance) {
+		if (!(instance instanceof LivingEntity living) || ((EntityAccessor) living).tf$getStuckSpeedMultiplier().lengthSqr() <= 1.0E-7 || !TravellersModifiersManager.isModifierActive(instance, TravellersModifiersManager.UNRESTRAINED_MODIFIER))
+			return instance;
+		((EntityAccessor) living).tf$setStuckSpeedMultiplier(Vec3.ZERO);
+		return instance;
 	}
 }

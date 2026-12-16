@@ -47,6 +47,7 @@
     "MoveControlAccessor",
     "MushroomBlockMixin",
     "NaturalSpawnerMixin",
+    "PathfinderMobMixin",
     "PhantomSpawnerMixin",
     "PistonStructureResolverMixin",
     "PlayerAdvancementsMixin",
