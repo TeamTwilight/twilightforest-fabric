@@ -53,10 +53,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.common.damagesource.DamageContainer;
 import net.neoforged.neoforge.event.entity.living.*;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.PostConstruct;
 import twilightforest.TFCommon;
@@ -77,7 +75,6 @@ import twilightforest.init.*;
 import twilightforest.item.FieryArmorItem;
 import twilightforest.item.YetiArmorItem;
 import twilightforest.network.SyncQuestsPacket;
-import twilightforest.network.WipeOreMeterPacket;
 import twilightforest.util.entities.EntityUtil;
 import twilightforest.util.entities.OminousFireDamageSource;
 import twilightforest.world.components.structures.SpawnIndexProvider;
@@ -105,7 +102,6 @@ public class EntityEvents {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::zombifiedPlayerAttacks);
 		TFCommonEvents.ADVANCEMENT_EARN.register(this::alertPlayerCastleIsWIP);
 		BlockEvents.USE_ITEM_ON.register(this::attachLeadToWroughtFence);
-		bus.addListener(this::wipeOreMeterOnLeftClick);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(this::entityHurts);
 		PlayerBlockBreakEvents.BEFORE.register(this::onCasketBreak);
 		bus.addListener(this::reduceFrostedEffectIfOnFire);
@@ -166,16 +162,6 @@ public class EntityEvents {
 			}
 		}
 		return null;
-	}
-
-	private void wipeOreMeterOnLeftClick(PlayerInteractEvent.LeftClickEmpty event) {
-		ItemStack item = event.getItemStack();
-		if (item.is(TFItems.ORE_METER.value()) && (item.has(TFDataComponents.ORE_DATA.value()) || item.has(TFDataComponents.ORE_FILTER.value()))) {
-			ClientPacketDistributor.sendToServer(new WipeOreMeterPacket(event.getHand()));
-			item.remove(TFDataComponents.ORE_DATA.value());
-			item.remove(TFDataComponents.ORE_FILTER.value());
-			event.getLevel().playSound(event.getEntity(), event.getEntity().blockPosition(), TFSounds.ORE_METER_CLEAR.value(), SoundSource.PLAYERS, 1.25F, event.getLevel().getRandom().nextFloat() * 0.2F + 0.6F);
-		}
 	}
 
 	private void entityHurts(LivingEntity entity, DamageSource source, float baseDamageTaken, float damageTaken, boolean blocked) {
