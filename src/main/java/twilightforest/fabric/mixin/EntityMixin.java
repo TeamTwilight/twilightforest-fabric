@@ -8,11 +8,16 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.TFCommonEvents;
 
 @Mixin(Entity.class)
@@ -52,5 +57,26 @@ abstract class EntityMixin {
 	) {
 		original.call(instance);
 		TFCommonEvents.ENTITY_TICK_POST.invoker().entityTickPost(instance);
+	}
+
+	@Inject(
+		method = "removeVehicle()V",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/world/entity/Entity;vehicle:Lnet/minecraft/world/entity/Entity;",
+			opcode = Opcodes.PUTFIELD
+		),
+		cancellable = true,
+		allow = 1
+	)
+	private void tf$startRiding(
+		CallbackInfo ci,
+		@Local(name = "oldVehicle") Entity oldVehicle
+	) {
+		Entity self = (Entity) (Object) this;
+		if (!self.level().isClientSide() && oldVehicle.isAlive() && self instanceof Player player && player.isAlive() && HostileMountEvents.isRidingUnfriendly(player) && !HostileMountEvents.allowDismount && !player.getAbilities().invulnerable) {
+			self.absSnapTo(self.getX(), self.getY(), self.getZ(), self.yRotO, self.xRotO);
+			ci.cancel();
+		}
 	}
 }

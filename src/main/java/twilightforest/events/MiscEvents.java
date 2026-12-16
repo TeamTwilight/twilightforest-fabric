@@ -96,8 +96,6 @@ public class MiscEvents {
 		}
 	}
 
-
-
 	private @Nullable InteractionResult addTomesToLecterns(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
 		if (!(itemStack.getItem() instanceof SpawnEggItem) || SpawnEggItem.getType(itemStack) != TFEntities.DEATH_TOME.value())
 			return null;

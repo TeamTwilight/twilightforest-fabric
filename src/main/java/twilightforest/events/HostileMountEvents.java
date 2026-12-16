@@ -8,8 +8,6 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.event.entity.EntityMountEvent;
-import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import twilightforest.entity.IHostileMount;
@@ -25,8 +23,6 @@ public class HostileMountEvents {
 	@PostConstruct
 	private void setup() {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::handleMountDamage);
-		bus.addListener(this::preventTeleportingOffHostileMounts);
-		bus.addListener(this::preventMountDismount);
 		TFCommonEvents.ENTITY_TICK_POST.register(this::preventHostilMountCrouching);
 		ServerPlayerEvents.LEAVE.register(this::playerLogOut);
 	}
@@ -49,25 +45,15 @@ public class HostileMountEvents {
 			hostileDismount(player);
 	}
 
-	private void preventTeleportingOffHostileMounts(EntityTeleportEvent event) {
+	public static boolean preventTeleportingOffHostileMounts(Entity entity) {
 		// if our grabbed target tries to teleport dont let them
-		if (event.getEntity() instanceof LivingEntity living && isRidingUnfriendly(living)) {
-			event.setCanceled(true);
-		}
+		return !(entity instanceof LivingEntity living) || !isRidingUnfriendly(living);
 	}
 
 	public static void hostileDismount(Entity rider) {
 		HostileMountEvents.allowDismount = true;
 		rider.stopRiding();
 		HostileMountEvents.allowDismount = false;
-	}
-
-	private void preventMountDismount(EntityMountEvent event) {
-		if (!event.getLevel().isClientSide() &&
-			!event.isMounting() && event.getEntityBeingMounted().isAlive() &&
-			event.getEntityMounting() instanceof Player player && player.isAlive() &&
-			isRidingUnfriendly(player) && !allowDismount && !player.getAbilities().invulnerable)
-			event.setCanceled(true);
 	}
 
 	private void preventHostilMountCrouching(Entity entity) {

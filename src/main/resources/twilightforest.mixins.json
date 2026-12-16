@@ -62,9 +62,13 @@
     "ShulkerBoxBlockEntityMixin",
     "ShulkerBoxSlotMixin",
     "ShulkerBulletMixin",
+    "ShulkerMixin",
+    "SpreadPlayersCommandMixin",
     "StructureAccessor",
+    "TeleportCommandMixin",
     "TemplateStructurePieceAccessor",
     "ThrowableProjectileMixin",
+    "ThrownEnderpearlMixin",
     "TrunkPlacerAccessor",
     "WitherBossMixin",
     "WitherSkullMixin"

@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import tamaized.beanification.Autowired;
+import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.TFCommonEvents;
 import twilightforest.util.ArmorUtil;
 
@@ -151,10 +152,22 @@ abstract class LivingEntityMixin extends Entity {
 		allow = 1
 	)
 	private double tf$getVisibilityPercent(double visibilityPercent) {
-		LivingEntity entity = (LivingEntity) (Object) this;
-		if (!entity.isInvisible())
+		LivingEntity self = (LivingEntity) (Object) this;
+		if (!self.isInvisible())
 			return visibilityPercent;
-		float cover = entity.getArmorCoverPercentage();
-		return Math.max(0, visibilityPercent * Math.max(cover - tf$armorUtil.getShroudedArmorPercentage(entity), 0.1F) / Math.max(cover, 0.1F));
+		float cover = self.getArmorCoverPercentage();
+		return Math.max(0, visibilityPercent * Math.max(cover - tf$armorUtil.getShroudedArmorPercentage(self), 0.1F) / Math.max(cover, 0.1F));
+	}
+
+	@ModifyExpressionValue(
+		method = "checkPositionAndTeleport(DDDZLjava/util/function/Predicate;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/Level;)Z",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/entity/LivingEntity;canRandomlyTeleportTo(DDD)Z"
+		),
+		allow = 1
+	)
+	private boolean tf$checkPositionAndTeleport(boolean original) {
+		return HostileMountEvents.preventTeleportingOffHostileMounts((LivingEntity) (Object) this) && original;
 	}
 }
