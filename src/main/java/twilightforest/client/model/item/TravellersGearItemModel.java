@@ -6,6 +6,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.dispatch.BlockModelRotation;
+import net.minecraft.client.renderer.block.dispatch.ModelState;
 import net.minecraft.client.renderer.item.*;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.client.resources.model.*;
@@ -14,6 +15,7 @@ import net.minecraft.client.resources.model.cuboid.ItemTransforms;
 import net.minecraft.client.resources.model.geometry.QuadCollection;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.client.resources.model.sprite.MaterialBaker;
+import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -21,7 +23,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.ItemOwner;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.model.ComposedModelState;
 import org.joml.Matrix4fc;
 import org.joml.Vector3f;
 import org.jspecify.annotations.Nullable;
@@ -98,6 +99,21 @@ public class TravellersGearItemModel implements ItemModel {
 
 	private Material.Baked getModifierSprite(ResourceKey<TravellersModifier> modifier, MaterialBaker baker) {
 		return baker.get(new Material(modifier.identifier().withPrefix("item/" + this.modifierDirectory.getPath() + "/")), DEBUG_NAME);
+	}
+
+	public record ComposedModelState(ModelState parent, Transformation transformation) implements ModelState {
+		public ComposedModelState(ModelState parent, Transformation transformation) {
+			this.parent = parent;
+			this.transformation = parent.transformation().compose(transformation);
+		}
+
+		public Matrix4fc faceTransformation(Direction side) {
+			return this.parent.faceTransformation(side);
+		}
+
+		public Matrix4fc inverseFaceTransformation(Direction side) {
+			return this.parent.inverseFaceTransformation(side);
+		}
 	}
 
 	public record Unbaked(ItemModel.Unbaked baseModel, Identifier modifierDirectory) implements ItemModel.Unbaked {
