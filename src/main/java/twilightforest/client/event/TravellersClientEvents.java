@@ -34,7 +34,6 @@ import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.UseEffects;
 import net.minecraft.world.phys.Vec2;
-import net.neoforged.neoforge.client.event.*;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import tamaized.beanification.connector.fabric.RequiresEnv;
@@ -55,7 +54,7 @@ import twilightforest.tags.TFItemTags;
 @RequiresEnv(EnvType.CLIENT)
 public class TravellersClientEvents {
 
-	private static boolean isZoomKeyHeld(Player player) {
+	public static boolean isZoomKeyHeld(Player player) {
 		return TFKeyBinds.ZOOM_KEY.isDown() && !player.isScoping();
 	}
 
@@ -64,14 +63,11 @@ public class TravellersClientEvents {
 		TFClientEvents.INPUT_KEY.register(this::handleDoubleJump);
 		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::handleAgileRanger);
 		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::handleStraightAhead);
-		bus.addListener(this::excludeStraightAheadFromFov);
 		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::speedUpControlledWhileSneaking);
 		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::handleSidestep);
 		TFClientEvents.RENDER_FRAME_PRE.register(this::handleStealth);
-		bus.addListener(this::updateZoomState);
 		TFClientEvents.RENDER_FRAME_PRE.register(this::updateGradualGlideState);
 		TFClientEvents.INPUT_KEY.register(this::cycleItemDisplayMap);
-		bus.addListener(this::slowZoomSensitivity);
 		TFClientEvents.INPUT_KEY.register(this::swapHotbar);
 		TFClientEvents.INPUT_KEY.register(this::toggleRedThreadVision);
 		TFClientEvents.RENDER_ARM.register(this::renderGlovesInFirstPerson);
@@ -107,24 +103,6 @@ public class TravellersClientEvents {
 			multiplier = 1D;
 		attributeInstance.addOrUpdateTransientModifier(new AttributeModifier(TFAttributeModifiers.STRAIGHT_AHEAD_ATTRIBUTE_MODIFIER_LOCATION, multiplier - 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 		((ClientInputAccessor) movementInput).tf$setMoveVector(new Vec2((float) (input.getMoveVector().x / multiplier), input.getMoveVector().y));
-	}
-
-	private void excludeStraightAheadFromFov(ComputeFovModifierEvent event) {
-		Player player = event.getPlayer();
-		AttributeInstance attributeInstance = player.getAttributes().getInstance(Attributes.MOVEMENT_SPEED);
-		if (attributeInstance == null)
-			return;
-		AttributeModifier modifier = attributeInstance.getModifier(TFAttributeModifiers.STRAIGHT_AHEAD_ATTRIBUTE_MODIFIER_LOCATION);
-		if (modifier == null || modifier.amount() == 0)
-			return;
-		float walkingSpeed = player.getAbilities().getWalkingSpeed();
-		if (walkingSpeed == 0)
-			return;
-
-		float speed = (float) attributeInstance.getValue();
-		float speedWithoutModifier = speed / (1.0F + (float) modifier.amount());
-		float ratio = (speedWithoutModifier / walkingSpeed + 1.0F) / (speed / walkingSpeed + 1.0F);
-		event.setNewFovModifier(event.getNewFovModifier() + event.getFovScale() * event.getFovModifier() * (ratio - 1.0F));
 	}
 
 	private void speedUpControlledWhileSneaking(Player player, ClientInput movementInput) {
@@ -183,23 +161,6 @@ public class TravellersClientEvents {
 		}
 	}
 
-	private void updateZoomState(ComputeFovModifierEvent event) {
-		if (!(event.getPlayer() instanceof LocalPlayer player))
-			return;
-		boolean wasUsingZoom = player.getAttachedOrCreate(TFDataAttachments.IS_USING_GOGGLES_ZOOM_MODIFIER);
-		ItemStack headStack = player.getItemBySlot(EquipmentSlot.HEAD);
-		Float zoomModifier = headStack.get(TFDataComponents.ZOOM_ABILITY_MODIFIER.value());
-		boolean isUsingZoom = isZoomKeyHeld(player) && TravellersModifiersManager.isModifierActive(player, headStack, TravellersModifiersManager.ZOOM_ABILITY) && zoomModifier != null;
-		if (isUsingZoom)
-			event.setNewFovModifier(event.getNewFovModifier() * zoomModifier);
-		if (isUsingZoom == wasUsingZoom)
-			return;
-
-		player.setAttached(TFDataAttachments.IS_USING_GOGGLES_ZOOM_MODIFIER, isUsingZoom);
-		player.playSound(isUsingZoom ? TFSounds.GOGGLES_ZOOM_IN.value() : TFSounds.GOGGLES_ZOOM_OUT.value());
-		player.connection.send(new ServerboundCustomPayloadPacket(new GogglesZoomPacket(isUsingZoom, player.getUUID())));
-	}
-
 	private void updateGradualGlideState() {
 		LocalPlayer player = Minecraft.getInstance().player;
 		if (player == null)
@@ -247,26 +208,6 @@ public class TravellersClientEvents {
 
 		boolean current = player.getAttachedOrCreate(attachment);
 		player.setAttached(attachment, !current);
-	}
-
-	private void slowZoomSensitivity(CalculatePlayerTurnEvent event) {
-		Player player = Minecraft.getInstance().player; // Player is never null but we need to check for null to avoid warnings
-		if (event.getCinematicCameraEnabled() || player == null)
-			return;
-
-		ItemStack headStack = player.getItemBySlot(EquipmentSlot.HEAD);
-		Float zoomModifier = headStack.get(TFDataComponents.ZOOM_ABILITY_MODIFIER.value());
-		if (zoomModifier == null || !isZoomKeyHeld(player))
-			return;
-
-		double mouseSensitivity = event.getMouseSensitivity();
-		// vanilla math for turning is (m * 0.6 + 0.2)³ * 8; where m is the mouse sensitivity
-		// vanilla spyglasses avoid using the "* 8" part, so we probably want to as well
-		// the mod value to reverse that was borrowed from IE since they also have zoom functionality
-		// we can then divide by our zoom modifier (and add 0.05 to slow it down slightly) to set the sensitivity to a reasonable value when zooming
-		double mod = 0.5D - 1 / (6 * mouseSensitivity);
-		double fovMod = zoomModifier + 0.05F;
-		event.setMouseSensitivity(mod * mouseSensitivity / fovMod);
 	}
 
 	private boolean ignoreKeyEvent(KeyEvent keyEvent, int action, KeyMapping key) {

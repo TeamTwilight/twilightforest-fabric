@@ -90,6 +90,7 @@
     "LocalPlayerMixin",
     "MapRendererMixin",
     "MinecraftMixin",
+    "MouseHandlerMixin",
     "MultiPlayerGameModeMixin",
     "ResolvedModelMixin"
   ],
