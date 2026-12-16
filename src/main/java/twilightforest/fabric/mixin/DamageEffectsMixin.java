@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.enums;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.damagesource.DamageEffects;

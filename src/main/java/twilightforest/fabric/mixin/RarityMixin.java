@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.enums;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.item.Rarity;

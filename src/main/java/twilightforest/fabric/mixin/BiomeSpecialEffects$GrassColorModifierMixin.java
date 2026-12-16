@@ -1,4 +1,4 @@
-package twilightforest.fabric.mixin.enums;
+package twilightforest.fabric.mixin;
 
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import org.spongepowered.asm.mixin.Mixin;
