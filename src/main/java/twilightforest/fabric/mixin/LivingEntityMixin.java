@@ -7,14 +7,18 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -35,10 +39,14 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import tamaized.beanification.Autowired;
 import twilightforest.events.HostileMountEvents;
+import twilightforest.events.ToolEvents;
 import twilightforest.fabric.TFCommonEvents;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.TFDataComponents;
+import twilightforest.init.TFItems;
+import twilightforest.init.TFMobEffects;
 import twilightforest.init.custom.TravellersModifiersManager;
+import twilightforest.item.MinotaurAxeItem;
 import twilightforest.item.travellers_gear.TravellersGearLogic;
 import twilightforest.util.ArmorUtil;
 
@@ -256,5 +264,59 @@ abstract class LivingEntityMixin extends Entity {
 		if (!TravellersModifiersManager.isModifierActive(self, TravellersModifiersManager.WATER_WALK_MODIFIER))
 			return original;
 		return TravellersGearLogic.isWaterWalking(self) ? TravellersGearLogic.WATER_WALKING_COLLISION_SHAPE : original;
+	}
+
+	@WrapMethod(
+		method = "actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V",
+		allow = 1
+	)
+	private void tf$actuallyHurt(
+		ServerLevel level,
+		DamageSource source,
+		float dmg,
+		Operation<Void> original
+	) {
+		LivingEntity self = (LivingEntity) (Object) this;
+		float newDamage = dmg;
+
+		MobEffectInstance mobEffectInstance = self.getEffect(TFMobEffects.FROSTY);
+		if (mobEffectInstance != null) {
+			if (source.typeHolder().is(DamageTypes.FREEZE)) {
+				newDamage = dmg + (float) (mobEffectInstance.getAmplifier() / 2);
+			} else if (source.typeHolder().is(DamageTypeTags.IS_FIRE)) {
+				self.removeEffect(TFMobEffects.FROSTY);
+				mobEffectInstance.amplifier -= 1;
+				if (mobEffectInstance.amplifier >= 0)
+					self.addEffect(mobEffectInstance);
+			}
+		}
+
+		if (!self.level().isClientSide() && source.getDirectEntity() instanceof LivingEntity living && living.isSprinting()) {
+			ItemStack weapon = living.getMainHandItem();
+			if (!weapon.isEmpty() && weapon.getItem() instanceof MinotaurAxeItem) {
+				newDamage += ToolEvents.MINOTAUR_AXE_BONUS_DAMAGE;
+				((ServerLevel) self.level()).getChunkSource().sendToTrackingPlayersAndSelf(self, new ClientboundAnimatePacket(self, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
+			}
+		}
+
+		if (!self.level().isClientSide() && source.getDirectEntity() instanceof LivingEntity living) {
+			ItemStack weapon = living.getMainHandItem();
+			if (!weapon.isEmpty()) {
+				if (self.getArmorValue() > 0 && (weapon.is(TFItems.KNIGHTMETAL_PICKAXE.value()) || weapon.is(TFItems.KNIGHTMETAL_SWORD.value()))) {
+					if (self.getArmorCoverPercentage() > 0) {
+						int moreBonus = (int) (ToolEvents.KNIGHTMETAL_BONUS_DAMAGE * self.getArmorCoverPercentage());
+						newDamage = newDamage + moreBonus;
+					} else {
+						newDamage = newDamage + ToolEvents.KNIGHTMETAL_BONUS_DAMAGE;
+					}
+					((ServerLevel) self.level()).getChunkSource().sendToTrackingPlayersAndSelf(self, new ClientboundAnimatePacket(self, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
+				} else if (self.getArmorValue() == 0 && weapon.is(TFItems.KNIGHTMETAL_AXE.value())) {
+					newDamage = dmg + ToolEvents.KNIGHTMETAL_BONUS_DAMAGE;
+					((ServerLevel) self.level()).getChunkSource().sendToTrackingPlayersAndSelf(self, new ClientboundAnimatePacket(self, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
+				}
+			}
+		}
+
+		original.call(level, source, newDamage);
 	}
 }

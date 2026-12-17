@@ -10,9 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
@@ -37,8 +35,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.damagesource.DamageContainer;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
@@ -55,15 +51,13 @@ import java.util.List;
 @Component
 public class ToolEvents {
 
-	private static final int KNIGHTMETAL_BONUS_DAMAGE = 2;
-	private static final int MINOTAUR_AXE_BONUS_DAMAGE = 7;
+	public static final int KNIGHTMETAL_BONUS_DAMAGE = 2;
+	public static final int MINOTAUR_AXE_BONUS_DAMAGE = 7;
 
 	@PostConstruct
 	private void setup() {
 		TFCommonEvents.PROJECTILE_IMPACT.register(this::onEnderBowHit);
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::fieryToolSetFire);
-		bus.addListener(this::doKnightmetalToolLogic);
-		bus.addListener(this::addExtraAxeChargingDamage);
 		PlayerBlockBreakEvents.AFTER.register(this::damageNonMazebreakerToolsMore);
 		ServerMobEffectEvents.ALLOW_ADD.register(this::preventFatigueWithPocketWatch);
 		PlayerBlockBreakEvents.BEFORE.register(this::handleGiantPickaxeMining);
@@ -110,49 +104,6 @@ public class ToolEvents {
 			entity.igniteForSeconds(1);
 		}
 		return true;
-	}
-
-	private void doKnightmetalToolLogic(LivingIncomingDamageEvent event) {
-		if (!event.isCanceled()) {
-			LivingEntity target = event.getEntity();
-
-			DamageContainer container = event.getContainer();
-			if (!target.level().isClientSide() && container.getSource().getDirectEntity() instanceof LivingEntity living) {
-				ItemStack weapon = living.getMainHandItem();
-
-				if (!weapon.isEmpty()) {
-					if (target.getArmorValue() > 0 && (weapon.is(TFItems.KNIGHTMETAL_PICKAXE.value()) || weapon.is(TFItems.KNIGHTMETAL_SWORD.value()))) {
-						if (target.getArmorCoverPercentage() > 0) {
-							int moreBonus = (int) (KNIGHTMETAL_BONUS_DAMAGE * target.getArmorCoverPercentage());
-							container.setNewDamage(container.getNewDamage() + moreBonus);
-						} else {
-							container.setNewDamage(container.getNewDamage() + KNIGHTMETAL_BONUS_DAMAGE);
-						}
-						// enchantment attack sparkles
-						((ServerLevel) target.level()).getChunkSource().sendToTrackingPlayersAndSelf(target, new ClientboundAnimatePacket(target, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
-					} else if (target.getArmorValue() == 0 && weapon.is(TFItems.KNIGHTMETAL_AXE.value())) {
-						container.setNewDamage(container.getOriginalDamage() + KNIGHTMETAL_BONUS_DAMAGE);
-						// enchantment attack sparkles
-						((ServerLevel) target.level()).getChunkSource().sendToTrackingPlayersAndSelf(target, new ClientboundAnimatePacket(target, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
-					}
-				}
-			}
-		}
-	}
-
-	private void addExtraAxeChargingDamage(LivingIncomingDamageEvent event) {
-		if (!event.isCanceled()) {
-			LivingEntity target = event.getEntity();
-			DamageContainer container = event.getContainer();
-			if (!target.level().isClientSide() && container.getSource().getDirectEntity() instanceof LivingEntity living && living.isSprinting()) {
-				ItemStack weapon = living.getMainHandItem();
-				if (!weapon.isEmpty() && weapon.getItem() instanceof MinotaurAxeItem) {
-					container.setNewDamage(container.getNewDamage() + MINOTAUR_AXE_BONUS_DAMAGE);
-					// enchantment attack sparkles
-					((ServerLevel) target.level()).getChunkSource().sendToTrackingPlayersAndSelf(target, new ClientboundAnimatePacket(target, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
-				}
-			}
-		}
 	}
 
 	private void damageNonMazebreakerToolsMore(Level level, Player player, BlockPos pos, BlockState state, @Nullable BlockEntity blockEntity) {

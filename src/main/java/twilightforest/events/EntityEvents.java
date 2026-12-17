@@ -19,13 +19,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -53,8 +51,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
-import net.neoforged.neoforge.common.damagesource.DamageContainer;
-import net.neoforged.neoforge.event.entity.living.*;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.PostConstruct;
 import twilightforest.TFCommon;
@@ -85,7 +81,6 @@ import twilightforest.world.components.structures.util.ValidatedSpawnLocations;
 
 import java.net.URI;
 import java.util.List;
-import java.util.Optional;
 import java.util.function.Consumer;
 
 @tamaized.beanification.Component
@@ -104,7 +99,6 @@ public class EntityEvents {
 		BlockEvents.USE_ITEM_ON.register(this::attachLeadToWroughtFence);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(this::entityHurts);
 		PlayerBlockBreakEvents.BEFORE.register(this::onCasketBreak);
-		bus.addListener(this::reduceFrostedEffectIfOnFire);
 		TFCommonEvents.PROJECTILE_IMPACT.register(this::onParryProjectile);
 		BlockEvents.USE_ITEM_ON.register(this::createSkullCandle);
 		TFCommonEvents.LIVING_JUMP.register(this::addCloudJumpParticles);
@@ -202,23 +196,6 @@ public class EntityEvents {
 			}
 		}
 		return true;
-	}
-
-	private void reduceFrostedEffectIfOnFire(LivingIncomingDamageEvent event) {
-		if (!event.isCanceled()) {
-			LivingEntity living = event.getEntity();
-			Optional.ofNullable(living.getEffect(TFMobEffects.FROSTY)).ifPresent(mobEffectInstance -> {
-				DamageContainer container = event.getContainer();
-				if (container.getSource().typeHolder().is(DamageTypes.FREEZE)) {
-					container.setNewDamage(container.getOriginalDamage() + (float) (mobEffectInstance.getAmplifier() / 2));
-				} else if (container.getSource().typeHolder().is(DamageTypeTags.IS_FIRE)) {
-					living.removeEffect(TFMobEffects.FROSTY);
-					mobEffectInstance.amplifier -= 1;
-					if (mobEffectInstance.amplifier >= 0)
-						living.addEffect(mobEffectInstance);
-				}
-			});
-		}
 	}
 
 	// Parrying
