@@ -6,6 +6,8 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.resources.Identifier;
 import twilightforest.TFCommon;
 
+import java.util.Optional;
+
 /**
  * Class for using ModelTemplates to reference existing block models.
  */
@@ -98,4 +100,24 @@ public class TFModelTemplates extends ModelTemplates {
 	public static final ModelTemplate LARGE_BUSH_EMISSIVE = create("twilightforest:util/large_bush_emissive", TextureSlot.ALL);
 
 	public static final ModelTemplate CASKET_SOLID = create("twilightforest:casket_solid", TextureSlot.SIDE, TextureSlot.TOP);
+
+	public static ModelTemplate create(final TextureSlot... slots) {
+		return new ModelTemplate(Optional.empty(), Optional.empty(), slots);
+	}
+
+	public static ModelTemplate create(final String id, final TextureSlot... slots) {
+		return new ModelTemplate(Optional.of(Identifier.parse(id).withPrefix("block/")), Optional.empty(), slots);
+	}
+
+	public static ModelTemplate createItem(final String id, final TextureSlot... slots) {
+		return new ModelTemplate(Optional.of(Identifier.parse(id).withPrefix("item/")), Optional.empty(), slots);
+	}
+
+	public static ModelTemplate createItem(final String id, final String suffix, final TextureSlot... slots) {
+		return new ModelTemplate(Optional.of(Identifier.parse(id).withPrefix("item/")), Optional.of(suffix), slots);
+	}
+
+	public static ModelTemplate create(final String id, final String suffix, final TextureSlot... slots) {
+		return new ModelTemplate(Optional.of(Identifier.parse(id).withPrefix("block/")), Optional.of(suffix), slots);
+	}
 }

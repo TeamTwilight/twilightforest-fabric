@@ -8,6 +8,7 @@ import com.mojang.serialization.JsonOps;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Util;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
@@ -21,12 +22,10 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.gamerules.GameRule;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.neoforged.neoforge.common.data.LanguageProvider;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredItem;
 import org.apache.commons.lang3.text.WordUtils;
 import twilightforest.TFCommon;
 import twilightforest.config.TFConfig;
+import twilightforest.datagen.fabric.LanguageProvider;
 import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
 
 import java.nio.file.Path;
@@ -107,12 +106,12 @@ public abstract class TFLangProvider extends LanguageProvider {
 		this.add("block.twilightforest." + woodPrefix + "_drying_rack", woodName + " Drying Rack");
 	}
 
-	public <T> void addGameRule(DeferredHolder<GameRule<?>, GameRule<T>> gameRule, String gameRuleName) {
-		this.add(gameRule.get().getDescriptionId(), gameRuleName);
+	public <T> void addGameRule(GameRule<?> gameRule, String gameRuleName) {
+		this.add(gameRule.getDescriptionId(), gameRuleName);
 	}
 
-	public <T> void addGameRuleDescription(DeferredHolder<GameRule<?>, GameRule<T>> gameRule, String gameRuleDescription) {
-		this.add(gameRule.get().getDescriptionId() + ".description", gameRuleDescription);
+	public <T> void addGameRuleDescription(GameRule<?> gameRule, String gameRuleDescription) {
+		this.add(gameRule.getDescriptionId() + ".description", gameRuleDescription);
 	}
 
 	public void addBannerPattern(String patternPrefix, String patternName) {
@@ -144,7 +143,7 @@ public abstract class TFLangProvider extends LanguageProvider {
 		this.add("item.twilightforest." + itemKey + "_hoe", item + " Hoe");
 	}
 
-	public void addMusicDisc(DeferredItem<Item> disc, ResourceKey<JukeboxSong> song, String description) {
+	public void addMusicDisc(Item disc, ResourceKey<JukeboxSong> song, String description) {
 		this.addItem(disc, "Music Disc");
 		this.add(Util.makeDescriptionId("jukebox_song", song.identifier()), description);
 
@@ -172,9 +171,9 @@ public abstract class TFLangProvider extends LanguageProvider {
 		this.add("enchantment.twilightforest." + key + ".desc", desc);
 	}
 
-	public void addEntityAndEgg(DeferredHolder<EntityType<?>, ? extends EntityType<?>> entity, String name) {
+	public void addEntityAndEgg(EntityType<?> entity, String name) {
 		this.addEntityType(entity, name);
-		this.add("item.twilightforest." + entity.getId().getPath() + "_spawn_egg", name + " Spawn Egg");
+		this.add("item.twilightforest." + BuiltInRegistries.ENTITY_TYPE.getKey(entity).getPath() + "_spawn_egg", name + " Spawn Egg");
 	}
 
 	public void addDeathMessage(String key, String name) {

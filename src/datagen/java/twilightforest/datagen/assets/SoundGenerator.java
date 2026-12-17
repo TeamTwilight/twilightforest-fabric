@@ -8,8 +8,8 @@ import net.minecraft.world.entity.animal.cow.CowSoundVariants;
 import net.minecraft.world.entity.animal.pig.PigSoundVariant;
 import net.minecraft.world.entity.animal.pig.PigSoundVariants;
 import net.minecraft.world.entity.animal.wolf.WolfSoundVariants;
-import net.neoforged.neoforge.common.data.SoundDefinition;
 import twilightforest.TFCommon;
+import twilightforest.datagen.fabric.SoundDefinition;
 import twilightforest.datagen.helpers.TFSoundProvider;
 import twilightforest.init.TFSounds;
 
@@ -293,18 +293,18 @@ public class SoundGenerator extends TFSoundProvider {
 		this.generateNewSoundWithSubtitle(TFSounds.YETI_THROW, "mob/alpha_yeti/throw", 1, "Yeti throws");
 
 
-		this.generateParrotSound(TFSounds.ALPHA_YETI_PARROT, TFSounds.ALPHA_YETI_GROWL.get(), "Parrot coldly growls");
-		this.generateParrotSound(TFSounds.CARMINITE_GOLEM_PARROT, TFSounds.CARMINITE_GOLEM_HURT.get(), "Parrot thunks");
-		this.generateParrotSound(TFSounds.DEATH_TOME_PARROT, TFSounds.DEATH_TOME_AMBIENT.get(), "Parrot makes book noises");
-		this.generateParrotSound(TFSounds.HOSTILE_WOLF_PARROT, TFSounds.HOSTILE_WOLF_AMBIENT.get(), "Parrot growls");
-		this.generateParrotSound(TFSounds.HYDRA_PARROT, TFSounds.HYDRA_GROWL.get(), "Parrot roars");
-		this.generateParrotSound(TFSounds.ICE_CORE_PARROT, TFSounds.ICE_CORE_AMBIENT.get(), "Parrot crackles");
-		this.generateParrotSound(TFSounds.KOBOLD_PARROT, TFSounds.KOBOLD_AMBIENT.get(), "Parrot grumbles");
-		this.generateParrotSound(TFSounds.MINOTAUR_PARROT, TFSounds.MINOTAUR_AMBIENT.get(), "Parrot moos angrily");
-		this.generateParrotSound(TFSounds.MOSQUITO_PARROT, TFSounds.MOSQUITO.get(), "Parrot buzzes");
-		this.generateParrotSound(TFSounds.NAGA_PARROT, TFSounds.NAGA_HISS.get(), "Parrot rattles");
-		this.generateParrotSound(TFSounds.REDCAP_PARROT, TFSounds.REDCAP_AMBIENT.get(), "Parrot chuckles");
-		this.generateParrotSound(TFSounds.WRAITH_PARROT, TFSounds.WRAITH_AMBIENT.get(), "Parrot gasps");
+		this.generateParrotSound(TFSounds.ALPHA_YETI_PARROT, TFSounds.ALPHA_YETI_GROWL.value(), "Parrot coldly growls");
+		this.generateParrotSound(TFSounds.CARMINITE_GOLEM_PARROT, TFSounds.CARMINITE_GOLEM_HURT.value(), "Parrot thunks");
+		this.generateParrotSound(TFSounds.DEATH_TOME_PARROT, TFSounds.DEATH_TOME_AMBIENT.value(), "Parrot makes book noises");
+		this.generateParrotSound(TFSounds.HOSTILE_WOLF_PARROT, TFSounds.HOSTILE_WOLF_AMBIENT.value(), "Parrot growls");
+		this.generateParrotSound(TFSounds.HYDRA_PARROT, TFSounds.HYDRA_GROWL.value(), "Parrot roars");
+		this.generateParrotSound(TFSounds.ICE_CORE_PARROT, TFSounds.ICE_CORE_AMBIENT.value(), "Parrot crackles");
+		this.generateParrotSound(TFSounds.KOBOLD_PARROT, TFSounds.KOBOLD_AMBIENT.value(), "Parrot grumbles");
+		this.generateParrotSound(TFSounds.MINOTAUR_PARROT, TFSounds.MINOTAUR_AMBIENT.value(), "Parrot moos angrily");
+		this.generateParrotSound(TFSounds.MOSQUITO_PARROT, TFSounds.MOSQUITO.value(), "Parrot buzzes");
+		this.generateParrotSound(TFSounds.NAGA_PARROT, TFSounds.NAGA_HISS.value(), "Parrot rattles");
+		this.generateParrotSound(TFSounds.REDCAP_PARROT, TFSounds.REDCAP_AMBIENT.value(), "Parrot chuckles");
+		this.generateParrotSound(TFSounds.WRAITH_PARROT, TFSounds.WRAITH_AMBIENT.value(), "Parrot gasps");
 
 
 		this.generateNewSoundWithSubtitle(TFSounds.BEANSTALK_GROWTH, "random/beanstalk_grow", 1, "Ground rumbles");
