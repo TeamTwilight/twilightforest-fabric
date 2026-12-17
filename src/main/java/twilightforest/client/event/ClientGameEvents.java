@@ -43,7 +43,6 @@ import net.minecraft.world.level.chunk.status.ChunkStatus;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.client.event.*;
 import tamaized.beanification.PostConstruct;
 import tamaized.beanification.connector.fabric.RequiresEnv;
 import twilightforest.TFCommon;
@@ -80,7 +79,7 @@ public class ClientGameEvents {
 	private final MutableComponent EMPERORS_CLOTH_TOOLTIP = Component.translatable("item.twilightforest.emperors_cloth.desc").withStyle(ChatFormatting.GRAY);
 
 	public static int time = 0;
-	private float shakeIntensity = 0.0F;
+	public static float shakeIntensity = 0.0F;
 
 	private int aurora = 0;
 	private int lastAurora = 0;
@@ -101,7 +100,6 @@ public class ClientGameEvents {
 		TFClientEvents.RENDER_FRAME_PRE.register(this::killVignette);
 		HudElementRegistry.replaceElement(VanillaHudElements.MOUNT_HEALTH, hudElement -> (graphics, deltaTracker) -> this.removeHostileMountHealth(hudElement, graphics, deltaTracker));
 		LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(this::renderGiantBlockOutlines);
-		bus.addListener(this::shakeCamera);
 		ItemTooltipCallback.EVENT.register(this::translateBookAuthor);
 
 		ClientTickEvents.END_CLIENT_TICK.register(LockedBiomeToastHandler::tickLockedToastLogic);
@@ -238,15 +236,6 @@ public class ClientGameEvents {
 					}
 				}
 			}
-		}
-	}
-
-	private void shakeCamera(ViewportEvent.ComputeCameraAngles event) {
-		if (TFConfig.firstPersonEffects && !Minecraft.getInstance().isPaused() && shakeIntensity > 0 && Minecraft.getInstance().player != null) {
-			event.setYaw(Mth.lerp(event.getPartialTick(), event.getYaw(), event.getYaw() + (Minecraft.getInstance().player.getRandom().nextFloat() * 2F - 1F) * shakeIntensity));
-			event.setPitch(Mth.lerp(event.getPartialTick(), event.getPitch(), event.getPitch() + (Minecraft.getInstance().player.getRandom().nextFloat() * 2F - 1F) * shakeIntensity));
-			event.setRoll(Mth.lerp(event.getPartialTick(), event.getRoll(), event.getRoll() + (Minecraft.getInstance().player.getRandom().nextFloat() * 2F - 1F) * shakeIntensity));
-			shakeIntensity = 0F;
 		}
 	}
 

@@ -86,6 +86,7 @@
     "BiomeColorsMixin",
     "BlockEntityRenderDispatcherMixin",
     "BossHealthOverlayMixin",
+    "CameraMixin",
     "ChestRendererMixin",
     "ClientInputAccessor",
     "ClientLevelMixin",
