@@ -214,3 +214,5 @@ accessible method net/minecraft/core/Holder$Reference bindKey (Lnet/minecraft/re
 extendable method net/minecraft/server/packs/resources/SimplePreparableReloadListener reload (Lnet/minecraft/server/packs/resources/PreparableReloadListener$SharedState;Ljava/util/concurrent/Executor;Lnet/minecraft/server/packs/resources/PreparableReloadListener$PreparationBarrier;Ljava/util/concurrent/Executor;)Ljava/util/concurrent/CompletableFuture;
 
 accessible field net/minecraft/world/entity/animal/parrot/Parrot MOB_SOUND_MAP Ljava/util/Map;
+
+accessible field net/minecraft/data/recipes/RecipeProvider items Lnet/minecraft/core/HolderGetter;
