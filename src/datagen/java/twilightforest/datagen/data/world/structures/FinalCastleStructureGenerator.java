@@ -30,21 +30,21 @@ public class FinalCastleStructureGenerator {
         return new FinalCastleStructure( // TODO Re-enable mob spawns when proper castle mobs are created
             ControlledSpawns.ControlledSpawningConfig.create(List.of(WeightedList.<MobSpawnSettings.SpawnerData>builder()
                 // plain parts of the castle, like the tower maze
-                //.add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.get(), 1, 2), 10)
-                //.add(new MobSpawnSettings.SpawnerData(TFEntities.ADHERENT.get(), 1, 1), 10)
-                //.add(new MobSpawnSettings.SpawnerData(TFEntities.HARBINGER_CUBE.get(), 1, 1), 10)
+                //.add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.value(), 1, 2), 10)
+                //.add(new MobSpawnSettings.SpawnerData(TFEntities.ADHERENT.value(), 1, 1), 10)
+                //.add(new MobSpawnSettings.SpawnerData(TFEntities.HARBINGER_CUBE.value(), 1, 1), 10)
                 //.add(new MobSpawnSettings.SpawnerData(EntityType.ENDERMAN, 1, 1), 10)
                 .build()
             , WeightedList.<MobSpawnSettings.SpawnerData>builder()
                 // internal castle
-                //.add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.get(), 1, 2), 10)
-                //.add(new MobSpawnSettings.SpawnerData(TFEntities.ADHERENT.get(), 1, 1), 10)
-                //.add(new MobSpawnSettings.SpawnerData(TFEntities.HARBINGER_CUBE.get(), 1, 1), 10)
-                //.add(new MobSpawnSettings.SpawnerData(TFEntities.ARMORED_GIANT.get(), 1, 1), 10)
+                //.add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.value(), 1, 2), 10)
+                //.add(new MobSpawnSettings.SpawnerData(TFEntities.ADHERENT.value(), 1, 1), 10)
+                //.add(new MobSpawnSettings.SpawnerData(TFEntities.HARBINGER_CUBE.value(), 1, 1), 10)
+                //.add(new MobSpawnSettings.SpawnerData(TFEntities.ARMORED_GIANT.value(), 1, 1), 10)
                 .build()
             , WeightedList.<MobSpawnSettings.SpawnerData>builder()
                 // dungeons
-                //.add(new MobSpawnSettings.SpawnerData(TFEntities.ADHERENT.get(), 1, 1), 10)
+                //.add(new MobSpawnSettings.SpawnerData(TFEntities.ADHERENT.value(), 1, 1), 10)
                 .build()
             , WeightedList.<MobSpawnSettings.SpawnerData>builder()
                 // forge
@@ -53,7 +53,7 @@ public class FinalCastleStructureGenerator {
             ), WeightedList.of(), WeightedList.of()),
             new AdvancementLockedStructure.AdvancementLockConfig(List.of(TFCommon.prefix("progress_troll"))),
             // TODO: change this when we make a book for the castle
-            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.defaultBook(), TFEntities.KOBOLD.get())),
+            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.defaultBook(), TFEntities.KOBOLD.value())),
             Optional.of(new DecorationClearance.DecorationConfig(4, false, true, false)),
             true, Optional.of(TFMapDecorations.FINAL_CASTLE),
             new Structure.StructureSettings(

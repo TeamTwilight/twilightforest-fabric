@@ -48,7 +48,7 @@ public class LichTowerStructureGenerator {
         return new LichTowerStructure(
             monsters,
             new AdvancementLockedStructure.AdvancementLockConfig(List.of(TFCommon.prefix("progress_naga"))),
-            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("lichtower", 4), TFEntities.KOBOLD.get())),
+            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("lichtower", 4), TFEntities.KOBOLD.value())),
             Optional.of(new DecorationClearance.DecorationConfig(0, false, true, false, true)),
             true, Optional.of(TFMapDecorations.LICH_TOWER),
             new Structure.StructureSettings(

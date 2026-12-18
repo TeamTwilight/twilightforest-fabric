@@ -31,18 +31,18 @@ public class LabyrinthStructureGenerator {
     public static LabyrinthStructure buildLabyrinthConfig(BootstrapContext<Structure> context) {
         return new LabyrinthStructure(
             ControlledSpawns.ControlledSpawningConfig.firstIndexMonsters(WeightedList.<MobSpawnSettings.SpawnerData>builder()
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.MINOTAUR.get(), new UniformInt(2, 3)), 20)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.MINOTAUR.value(), new UniformInt(2, 3)), 20)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.CAVE_SPIDER, new UniformInt(1, 2)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.CREEPER, new UniformInt(1, 2)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.MAZE_SLIME.get(), new UniformInt(2, 4)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.MAZE_SLIME.value(), new UniformInt(2, 4)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.ENDERMAN, new UniformInt(1, 2)), 1)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.FIRE_BEETLE.get(), new UniformInt(1, 2)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.SLIME_BEETLE.get(), new UniformInt(1, 2)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.PINCH_BEETLE.get(), new UniformInt(1, 1)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.FIRE_BEETLE.value(), new UniformInt(1, 2)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.SLIME_BEETLE.value(), new UniformInt(1, 2)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.PINCH_BEETLE.value(), new UniformInt(1, 1)), 10)
                 .build()
             ),
             new AdvancementLockedStructure.AdvancementLockConfig(List.of(TFCommon.prefix("progress_lich"))),
-            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("labyrinth", 5), TFEntities.KOBOLD.get())),
+            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("labyrinth", 5), TFEntities.KOBOLD.value())),
             Optional.of(new DecorationClearance.DecorationConfig(3, true, false, false)),
             true, Optional.of(TFMapDecorations.LABYRINTH),
             new Structure.StructureSettings(

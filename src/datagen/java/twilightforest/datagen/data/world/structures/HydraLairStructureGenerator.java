@@ -30,7 +30,7 @@ public class HydraLairStructureGenerator {
     public static HydraLairStructure buildHydraLairConfig(BootstrapContext<Structure> context) {
         return new HydraLairStructure(
             new AdvancementLockedStructure.AdvancementLockConfig(List.of(TFCommon.prefix("progress_labyrinth"))),
-            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("hydralair", 4), TFEntities.KOBOLD.get())),
+            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("hydralair", 4), TFEntities.KOBOLD.value())),
             Optional.of(new DecorationClearance.DecorationConfig(2, false, false, false)),
             true, Optional.of(TFMapDecorations.HYDRA_LAIR),
             new Structure.StructureSettings(

@@ -22,8 +22,6 @@ import twilightforest.datagen.data.custom.structuredefinitions.CampStructureDefi
 import twilightforest.datagen.data.custom.structuredefinitions.FinalCastleStructureDefinitionGenerator;
 import twilightforest.datagen.data.custom.structuredefinitions.LichTowerStructureDefinitionGenerator;
 import twilightforest.datagen.data.custom.structuredefinitions.NagaCourtyardStructureDefinitionGenerator;
-import twilightforest.datagen.data.DataMapGenerator;
-import twilightforest.datagen.data.RecipePriorityGenerator;
 import twilightforest.datagen.data.reloadable.*;
 import twilightforest.datagen.data.reloadable.loot.*;
 import twilightforest.datagen.data.tags.*;

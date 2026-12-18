@@ -25,9 +25,9 @@ public class TFMaterialRules {
 	private static final MaterialRule SAND = makeStateRule(Blocks.SAND);
 	private static final MaterialRule SANDSTONE = makeStateRule(Blocks.SANDSTONE);
 	private static final MaterialRule SNOW = makeStateRule(Blocks.SNOW_BLOCK);
-	private static final MaterialRule WEATHERED_DEADROCK = makeStateRule(TFBlocks.WEATHERED_DEADROCK.get());
-	private static final MaterialRule CRACKED_DEADROCK = makeStateRule(TFBlocks.CRACKED_DEADROCK.get());
-	private static final MaterialRule DEADROCK = makeStateRule(TFBlocks.DEADROCK.get());
+	private static final MaterialRule WEATHERED_DEADROCK = makeStateRule(TFBlocks.WEATHERED_DEADROCK.value());
+	private static final MaterialRule CRACKED_DEADROCK = makeStateRule(TFBlocks.CRACKED_DEADROCK.value());
+	private static final MaterialRule DEADROCK = makeStateRule(TFBlocks.DEADROCK.value());
 
 	private static MaterialRule makeStateRule(Block block) {
 		return MaterialRules.state(block.defaultBlockState());

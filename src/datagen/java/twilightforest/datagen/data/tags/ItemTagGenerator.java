@@ -1,5 +1,6 @@
 package twilightforest.datagen.data.tags;
 
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagAppender;
@@ -10,7 +11,6 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.Tags;
 import twilightforest.datagen.data.tags.compat.ModdedItemTagGenerator;
 import twilightforest.datagen.helpers.BlockToItemConverter;
 import twilightforest.init.TFBlocks;
@@ -38,322 +38,322 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 		}.run();
 
 		this.tag(ItemTags.BOATS).add(
-			TFItems.TWILIGHT_OAK_BOAT.key(), TFItems.CANOPY_BOAT.key(),
-			TFItems.MANGROVE_BOAT.key(), TFItems.DARK_BOAT.key(),
-			TFItems.TIME_BOAT.key(), TFItems.TRANSFORMATION_BOAT.key(),
-			TFItems.MINING_BOAT.key(), TFItems.SORTING_BOAT.key()
+			TFItems.TWILIGHT_OAK_BOAT.unwrapKey().orElseThrow(), TFItems.CANOPY_BOAT.unwrapKey().orElseThrow(),
+			TFItems.MANGROVE_BOAT.unwrapKey().orElseThrow(), TFItems.DARK_BOAT.unwrapKey().orElseThrow(),
+			TFItems.TIME_BOAT.unwrapKey().orElseThrow(), TFItems.TRANSFORMATION_BOAT.unwrapKey().orElseThrow(),
+			TFItems.MINING_BOAT.unwrapKey().orElseThrow(), TFItems.SORTING_BOAT.unwrapKey().orElseThrow()
 		);
 
 		this.tag(ItemTags.CHEST_BOATS).add(
-			TFItems.TWILIGHT_OAK_CHEST_BOAT.key(), TFItems.CANOPY_CHEST_BOAT.key(),
-			TFItems.MANGROVE_CHEST_BOAT.key(), TFItems.DARK_CHEST_BOAT.key(),
-			TFItems.TIME_CHEST_BOAT.key(), TFItems.TRANSFORMATION_CHEST_BOAT.key(),
-			TFItems.MINING_CHEST_BOAT.key(), TFItems.SORTING_CHEST_BOAT.key()
+			TFItems.TWILIGHT_OAK_CHEST_BOAT.unwrapKey().orElseThrow(), TFItems.CANOPY_CHEST_BOAT.unwrapKey().orElseThrow(),
+			TFItems.MANGROVE_CHEST_BOAT.unwrapKey().orElseThrow(), TFItems.DARK_CHEST_BOAT.unwrapKey().orElseThrow(),
+			TFItems.TIME_CHEST_BOAT.unwrapKey().orElseThrow(), TFItems.TRANSFORMATION_CHEST_BOAT.unwrapKey().orElseThrow(),
+			TFItems.MINING_CHEST_BOAT.unwrapKey().orElseThrow(), TFItems.SORTING_CHEST_BOAT.unwrapKey().orElseThrow()
 		);
 		this.tag(ItemTags.BEACON_PAYMENT_ITEMS).addTags(TFItemTags.IRONWOOD_INGOTS, TFItemTags.STEELEAF_INGOTS, TFItemTags.KNIGHTMETAL_INGOTS, TFItemTags.FIERY_INGOTS);
-		this.tag(ItemTags.PIGLIN_LOVED).add(TFItems.GOLDEN_MINOTAUR_AXE.key(), TFItems.CHARM_OF_KEEPING_3.key(), TFItems.CHARM_OF_LIFE_2.key(), TFItems.LAMP_OF_CINDERS.key());
-		this.tag(ItemTags.FOX_FOOD).add(TFItems.TORCHBERRIES.key());
+		this.tag(ItemTags.PIGLIN_LOVED).add(TFItems.GOLDEN_MINOTAUR_AXE.unwrapKey().orElseThrow(), TFItems.CHARM_OF_KEEPING_3.unwrapKey().orElseThrow(), TFItems.CHARM_OF_LIFE_2.unwrapKey().orElseThrow(), TFItems.LAMP_OF_CINDERS.unwrapKey().orElseThrow());
+		this.tag(ItemTags.FOX_FOOD).add(TFItems.TORCHBERRIES.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.FREEZE_IMMUNE_WEARABLES).add(
-			TFItems.FIERY_HELMET.key(),
-			TFItems.FIERY_CHESTPLATE.key(),
-			TFItems.FIERY_LEGGINGS.key(),
-			TFItems.FIERY_BOOTS.key(),
-			TFItems.ARCTIC_HELMET.key(),
-			TFItems.ARCTIC_CHESTPLATE.key(),
-			TFItems.ARCTIC_LEGGINGS.key(),
-			TFItems.ARCTIC_BOOTS.key(),
-			TFItems.YETI_HELMET.key(),
-			TFItems.YETI_CHESTPLATE.key(),
-			TFItems.YETI_LEGGINGS.key(),
-			TFItems.YETI_BOOTS.key(),
-			TFItems.TRAVELLERS_VEST.key(),
-			TFItems.TRAVELLERS_BOOTS.key());
+			TFItems.FIERY_HELMET.unwrapKey().orElseThrow(),
+			TFItems.FIERY_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.FIERY_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.FIERY_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.ARCTIC_HELMET.unwrapKey().orElseThrow(),
+			TFItems.ARCTIC_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.ARCTIC_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.ARCTIC_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.YETI_HELMET.unwrapKey().orElseThrow(),
+			TFItems.YETI_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.YETI_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.YETI_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.TRAVELLERS_VEST.unwrapKey().orElseThrow(),
+			TFItems.TRAVELLERS_BOOTS.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.CLUSTER_MAX_HARVESTABLES).add(
-			TFItems.IRONWOOD_PICKAXE.key(),
-			TFItems.STEELEAF_PICKAXE.key(),
-			TFItems.KNIGHTMETAL_PICKAXE.key(),
-			TFItems.MAZEBREAKER_PICKAXE.key(),
-			TFItems.FIERY_PICKAXE.key(),
-			TFItems.GIANT_PICKAXE.key());
+			TFItems.IRONWOOD_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.STEELEAF_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.MAZEBREAKER_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.FIERY_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.GIANT_PICKAXE.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.SWORDS).add(
-			TFItems.IRONWOOD_SWORD.key(),
-			TFItems.STEELEAF_SWORD.key(),
-			TFItems.KNIGHTMETAL_SWORD.key(),
-			TFItems.FIERY_SWORD.key(),
-			TFItems.GIANT_SWORD.key(),
-			TFItems.ICE_SWORD.key(),
-			TFItems.GLASS_SWORD.key());
+			TFItems.IRONWOOD_SWORD.unwrapKey().orElseThrow(),
+			TFItems.STEELEAF_SWORD.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_SWORD.unwrapKey().orElseThrow(),
+			TFItems.FIERY_SWORD.unwrapKey().orElseThrow(),
+			TFItems.GIANT_SWORD.unwrapKey().orElseThrow(),
+			TFItems.ICE_SWORD.unwrapKey().orElseThrow(),
+			TFItems.GLASS_SWORD.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.AXES).add(
-			TFItems.IRONWOOD_AXE.key(),
-			TFItems.STEELEAF_AXE.key(),
-			TFItems.KNIGHTMETAL_AXE.key(),
-			TFItems.GOLDEN_MINOTAUR_AXE.key(),
-			TFItems.DIAMOND_MINOTAUR_AXE.key());
+			TFItems.IRONWOOD_AXE.unwrapKey().orElseThrow(),
+			TFItems.STEELEAF_AXE.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_AXE.unwrapKey().orElseThrow(),
+			TFItems.GOLDEN_MINOTAUR_AXE.unwrapKey().orElseThrow(),
+			TFItems.DIAMOND_MINOTAUR_AXE.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.PICKAXES).add(
-			TFItems.IRONWOOD_PICKAXE.key(),
-			TFItems.STEELEAF_PICKAXE.key(),
-			TFItems.KNIGHTMETAL_PICKAXE.key(),
-			TFItems.MAZEBREAKER_PICKAXE.key(),
-			TFItems.FIERY_PICKAXE.key(),
-			TFItems.GIANT_PICKAXE.key());
+			TFItems.IRONWOOD_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.STEELEAF_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.MAZEBREAKER_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.FIERY_PICKAXE.unwrapKey().orElseThrow(),
+			TFItems.GIANT_PICKAXE.unwrapKey().orElseThrow());
 
-		this.tag(ItemTags.SHOVELS).add(TFItems.IRONWOOD_SHOVEL.key(), TFItems.STEELEAF_SHOVEL.key());
-		this.tag(ItemTags.HOES).add(TFItems.IRONWOOD_HOE.key(), TFItems.STEELEAF_HOE.key());
-		this.tag(ItemTags.BREAKS_DECORATED_POTS).add(TFItems.BLOCK_AND_CHAIN.key());
+		this.tag(ItemTags.SHOVELS).add(TFItems.IRONWOOD_SHOVEL.unwrapKey().orElseThrow(), TFItems.STEELEAF_SHOVEL.unwrapKey().orElseThrow());
+		this.tag(ItemTags.HOES).add(TFItems.IRONWOOD_HOE.unwrapKey().orElseThrow(), TFItems.STEELEAF_HOE.unwrapKey().orElseThrow());
+		this.tag(ItemTags.BREAKS_DECORATED_POTS).add(TFItems.BLOCK_AND_CHAIN.unwrapKey().orElseThrow());
 		this.tag(ItemTags.FOOT_ARMOR).add(
-			TFItems.IRONWOOD_BOOTS.key(),
-			TFItems.STEELEAF_BOOTS.key(),
-			TFItems.KNIGHTMETAL_BOOTS.key(),
-			TFItems.ARCTIC_BOOTS.key(),
-			TFItems.YETI_BOOTS.key(),
-			TFItems.FIERY_BOOTS.key(),
-			TFItems.TRAVELLERS_BOOTS.key());
+			TFItems.IRONWOOD_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.STEELEAF_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.ARCTIC_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.YETI_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.FIERY_BOOTS.unwrapKey().orElseThrow(),
+			TFItems.TRAVELLERS_BOOTS.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.LEG_ARMOR).add(
-			TFItems.IRONWOOD_LEGGINGS.key(),
-			TFItems.STEELEAF_LEGGINGS.key(),
-			TFItems.KNIGHTMETAL_LEGGINGS.key(),
-			TFItems.ARCTIC_LEGGINGS.key(),
-			TFItems.YETI_LEGGINGS.key(),
-			TFItems.FIERY_LEGGINGS.key(),
-			TFItems.NAGA_LEGGINGS.key(),
-			TFItems.TRAVELLERS_WINGS.key(),
-			TFItems.TRAVELLERS_BELT.key());
+			TFItems.IRONWOOD_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.STEELEAF_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.ARCTIC_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.YETI_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.FIERY_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.NAGA_LEGGINGS.unwrapKey().orElseThrow(),
+			TFItems.TRAVELLERS_WINGS.unwrapKey().orElseThrow(),
+			TFItems.TRAVELLERS_BELT.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.CHEST_ARMOR).add(
-			TFItems.IRONWOOD_CHESTPLATE.key(),
-			TFItems.STEELEAF_CHESTPLATE.key(),
-			TFItems.KNIGHTMETAL_CHESTPLATE.key(),
-			TFItems.ARCTIC_CHESTPLATE.key(),
-			TFItems.YETI_CHESTPLATE.key(),
-			TFItems.FIERY_CHESTPLATE.key(),
-			TFItems.PHANTOM_CHESTPLATE.key(),
-			TFItems.NAGA_CHESTPLATE.key(),
-			TFItems.TRAVELLERS_VEST.key(),
-			TFItems.TRAVELLERS_GLOVES.key());
+			TFItems.IRONWOOD_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.STEELEAF_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.ARCTIC_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.YETI_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.FIERY_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.PHANTOM_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.NAGA_CHESTPLATE.unwrapKey().orElseThrow(),
+			TFItems.TRAVELLERS_VEST.unwrapKey().orElseThrow(),
+			TFItems.TRAVELLERS_GLOVES.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.HEAD_ARMOR).add(
-			TFItems.IRONWOOD_HELMET.key(),
-			TFItems.STEELEAF_HELMET.key(),
-			TFItems.KNIGHTMETAL_HELMET.key(),
-			TFItems.ARCTIC_HELMET.key(),
-			TFItems.YETI_HELMET.key(),
-			TFItems.FIERY_HELMET.key(),
-			TFItems.PHANTOM_HELMET.key(),
-			TFItems.TRAVELLERS_GOGGLES.key());
+			TFItems.IRONWOOD_HELMET.unwrapKey().orElseThrow(),
+			TFItems.STEELEAF_HELMET.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_HELMET.unwrapKey().orElseThrow(),
+			TFItems.ARCTIC_HELMET.unwrapKey().orElseThrow(),
+			TFItems.YETI_HELMET.unwrapKey().orElseThrow(),
+			TFItems.FIERY_HELMET.unwrapKey().orElseThrow(),
+			TFItems.PHANTOM_HELMET.unwrapKey().orElseThrow(),
+			TFItems.TRAVELLERS_GOGGLES.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.SKULLS).add(
-			TFItems.ZOMBIE_SKULL_CANDLE.key(),
-			TFItems.SKELETON_SKULL_CANDLE.key(),
-			TFItems.WITHER_SKELETON_SKULL_CANDLE.key(),
-			TFItems.CREEPER_SKULL_CANDLE.key(),
-			TFItems.PLAYER_SKULL_CANDLE.key(),
-			TFItems.PIGLIN_SKULL_CANDLE.key());
+			TFItems.ZOMBIE_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.WITHER_SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.CREEPER_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.PLAYER_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.PIGLIN_SKULL_CANDLE.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.TRIMMABLE_ARMOR)
-			.remove(TFItems.YETI_HELMET.key())
-			.remove(TFItems.TRAVELLERS_GOGGLES.key())
-			.remove(TFItems.TRAVELLERS_VEST.key())
-			.remove(TFItems.TRAVELLERS_GLOVES.key())
-			.remove(TFItems.TRAVELLERS_BELT.key())
-			.remove(TFItems.TRAVELLERS_WINGS.key())
-			.remove(TFItems.TRAVELLERS_BOOTS.key());
+			.remove(TFItems.YETI_HELMET.unwrapKey().orElseThrow())
+			.remove(TFItems.TRAVELLERS_GOGGLES.unwrapKey().orElseThrow())
+			.remove(TFItems.TRAVELLERS_VEST.unwrapKey().orElseThrow())
+			.remove(TFItems.TRAVELLERS_GLOVES.unwrapKey().orElseThrow())
+			.remove(TFItems.TRAVELLERS_BELT.unwrapKey().orElseThrow())
+			.remove(TFItems.TRAVELLERS_WINGS.unwrapKey().orElseThrow())
+			.remove(TFItems.TRAVELLERS_BOOTS.unwrapKey().orElseThrow());
 
-		this.tag(ItemTags.TRIM_MATERIALS).add(TFItems.IRONWOOD_INGOT.key(), TFItems.STEELEAF_INGOT.key(), TFItems.KNIGHTMETAL_INGOT.key(), TFItems.NAGA_SCALE.key(), TFItems.CARMINITE.key(), TFItems.FIERY_INGOT.key());
+		this.tag(ItemTags.TRIM_MATERIALS).add(TFItems.IRONWOOD_INGOT.unwrapKey().orElseThrow(), TFItems.STEELEAF_INGOT.unwrapKey().orElseThrow(), TFItems.KNIGHTMETAL_INGOT.unwrapKey().orElseThrow(), TFItems.NAGA_SCALE.unwrapKey().orElseThrow(), TFItems.CARMINITE.unwrapKey().orElseThrow(), TFItems.FIERY_INGOT.unwrapKey().orElseThrow());
 
 		this.tag(ItemTags.NOTE_BLOCK_TOP_INSTRUMENTS).add(
-			TFItems.ZOMBIE_SKULL_CANDLE.key(),
-			TFItems.SKELETON_SKULL_CANDLE.key(),
-			TFItems.WITHER_SKELETON_SKULL_CANDLE.key(),
-			TFItems.CREEPER_SKULL_CANDLE.key(),
-			TFItems.PLAYER_SKULL_CANDLE.key(),
-			TFItems.PIGLIN_SKULL_CANDLE.key());
+			TFItems.ZOMBIE_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.WITHER_SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.CREEPER_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.PLAYER_SKULL_CANDLE.unwrapKey().orElseThrow(),
+			TFItems.PIGLIN_SKULL_CANDLE.unwrapKey().orElseThrow());
 
-		this.tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).remove(TFItems.FIERY_SWORD.key(), TFItems.ICE_SWORD.key());
-		this.tag(ItemTags.MINING_ENCHANTABLE).add(TFItems.BLOCK_AND_CHAIN.key());
-		this.tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(TFItems.BLOCK_AND_CHAIN.key());
+		this.tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).remove(TFItems.FIERY_SWORD.unwrapKey().orElseThrow(), TFItems.ICE_SWORD.unwrapKey().orElseThrow());
+		this.tag(ItemTags.MINING_ENCHANTABLE).add(TFItems.BLOCK_AND_CHAIN.unwrapKey().orElseThrow());
+		this.tag(ItemTags.MINING_LOOT_ENCHANTABLE).add(TFItems.BLOCK_AND_CHAIN.unwrapKey().orElseThrow());
 		this.tag(ItemTags.DURABILITY_ENCHANTABLE).add(
-			TFItems.TRIPLE_BOW.key(),
-			TFItems.SEEKER_BOW.key(),
-			TFItems.ICE_BOW.key(),
-			TFItems.ENDER_BOW.key(),
-			TFItems.BLOCK_AND_CHAIN.key(),
-			TFItems.KNIGHTMETAL_SHIELD.key(),
-			TFItems.ORE_MAGNET.key(),
-			TFItems.PEACOCK_FEATHER_FAN.key(),
-			TFItems.CRUMBLE_HORN.key());
+			TFItems.TRIPLE_BOW.unwrapKey().orElseThrow(),
+			TFItems.SEEKER_BOW.unwrapKey().orElseThrow(),
+			TFItems.ICE_BOW.unwrapKey().orElseThrow(),
+			TFItems.ENDER_BOW.unwrapKey().orElseThrow(),
+			TFItems.BLOCK_AND_CHAIN.unwrapKey().orElseThrow(),
+			TFItems.KNIGHTMETAL_SHIELD.unwrapKey().orElseThrow(),
+			TFItems.ORE_MAGNET.unwrapKey().orElseThrow(),
+			TFItems.PEACOCK_FEATHER_FAN.unwrapKey().orElseThrow(),
+			TFItems.CRUMBLE_HORN.unwrapKey().orElseThrow());
 
-		this.tag(ItemTags.BOW_ENCHANTABLE).add(TFItems.TRIPLE_BOW.key(), TFItems.SEEKER_BOW.key(), TFItems.ICE_BOW.key(), TFItems.ENDER_BOW.key());
-		this.tag(ItemTags.EQUIPPABLE_ENCHANTABLE).remove(TFItems.PHANTOM_HELMET.key(), TFItems.PHANTOM_CHESTPLATE.key());
-		this.tag(ItemTags.VANISHING_ENCHANTABLE).remove(TFItems.PHANTOM_HELMET.key(), TFItems.PHANTOM_CHESTPLATE.key());
-		this.tag(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(TFItems.ARCTIC_HELMET.key(), TFItems.ARCTIC_CHESTPLATE.key(), TFItems.ARCTIC_LEGGINGS.key(), TFItems.ARCTIC_BOOTS.key());
+		this.tag(ItemTags.BOW_ENCHANTABLE).add(TFItems.TRIPLE_BOW.unwrapKey().orElseThrow(), TFItems.SEEKER_BOW.unwrapKey().orElseThrow(), TFItems.ICE_BOW.unwrapKey().orElseThrow(), TFItems.ENDER_BOW.unwrapKey().orElseThrow());
+		this.tag(ItemTags.EQUIPPABLE_ENCHANTABLE).remove(TFItems.PHANTOM_HELMET.unwrapKey().orElseThrow(), TFItems.PHANTOM_CHESTPLATE.unwrapKey().orElseThrow());
+		this.tag(ItemTags.VANISHING_ENCHANTABLE).remove(TFItems.PHANTOM_HELMET.unwrapKey().orElseThrow(), TFItems.PHANTOM_CHESTPLATE.unwrapKey().orElseThrow());
+		this.tag(ItemTags.CAULDRON_CAN_REMOVE_DYE).add(TFItems.ARCTIC_HELMET.unwrapKey().orElseThrow(), TFItems.ARCTIC_CHESTPLATE.unwrapKey().orElseThrow(), TFItems.ARCTIC_LEGGINGS.unwrapKey().orElseThrow(), TFItems.ARCTIC_BOOTS.unwrapKey().orElseThrow());
 		this.tag(ItemTags.MEAT).add(
-			TFItems.RAW_VENISON.key(),
-			TFItems.COOKED_VENISON.key(),
-			TFItems.RAW_MEEF.key(),
-			TFItems.COOKED_MEEF.key(),
-			TFItems.MEEF_STROGANOFF.key(),
-			TFItems.EXPERIMENT_115.key(),
-			TFItems.HYDRA_CHOP.key(),
-			TFItems.MONSTER_JERKY.key(),
-			TFItems.BEEF_JERKY.key(),
-			TFItems.PORK_JERKY.key(),
-			TFItems.CHICKEN_JERKY.key(),
-			TFItems.RABBIT_JERKY.key(),
-			TFItems.MUTTON_JERKY.key(),
-			TFItems.VENISON_JERKY.key(),
-			TFItems.MEEF_JERKY.key(),
-			TFItems.COD_JERKY.key(),
-			TFItems.SALMON_JERKY.key(),
-			TFItems.TROPICAL_FISH_JERKY.key(),
-			TFItems.FUGU_JERKY.key()
+			TFItems.RAW_VENISON.unwrapKey().orElseThrow(),
+			TFItems.COOKED_VENISON.unwrapKey().orElseThrow(),
+			TFItems.RAW_MEEF.unwrapKey().orElseThrow(),
+			TFItems.COOKED_MEEF.unwrapKey().orElseThrow(),
+			TFItems.MEEF_STROGANOFF.unwrapKey().orElseThrow(),
+			TFItems.EXPERIMENT_115.unwrapKey().orElseThrow(),
+			TFItems.HYDRA_CHOP.unwrapKey().orElseThrow(),
+			TFItems.MONSTER_JERKY.unwrapKey().orElseThrow(),
+			TFItems.BEEF_JERKY.unwrapKey().orElseThrow(),
+			TFItems.PORK_JERKY.unwrapKey().orElseThrow(),
+			TFItems.CHICKEN_JERKY.unwrapKey().orElseThrow(),
+			TFItems.RABBIT_JERKY.unwrapKey().orElseThrow(),
+			TFItems.MUTTON_JERKY.unwrapKey().orElseThrow(),
+			TFItems.VENISON_JERKY.unwrapKey().orElseThrow(),
+			TFItems.MEEF_JERKY.unwrapKey().orElseThrow(),
+			TFItems.COD_JERKY.unwrapKey().orElseThrow(),
+			TFItems.SALMON_JERKY.unwrapKey().orElseThrow(),
+			TFItems.TROPICAL_FISH_JERKY.unwrapKey().orElseThrow(),
+			TFItems.FUGU_JERKY.unwrapKey().orElseThrow()
 		);
 		this.tag(ItemTags.LOOM_PATTERNS).add(
-			TFItems.NAGA_BANNER_PATTERN.key(),
-			TFItems.LICH_BANNER_PATTERN.key(),
-			TFItems.MINOSHROOM_BANNER_PATTERN.key(),
-			TFItems.HYDRA_BANNER_PATTERN.key(),
-			TFItems.KNIGHT_PHANTOM_BANNER_PATTERN.key(),
-			TFItems.UR_GHAST_BANNER_PATTERN.key(),
-			TFItems.ALPHA_YETI_BANNER_PATTERN.key(),
-			TFItems.SNOW_QUEEN_BANNER_PATTERN.key(),
-			TFItems.QUEST_RAM_BANNER_PATTERN.key());
+			TFItems.NAGA_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFItems.LICH_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFItems.MINOSHROOM_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFItems.HYDRA_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFItems.KNIGHT_PHANTOM_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFItems.UR_GHAST_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFItems.ALPHA_YETI_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFItems.SNOW_QUEEN_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFItems.QUEST_RAM_BANNER_PATTERN.unwrapKey().orElseThrow());
 
-		this.tag(Tags.Items.FEATHERS).add(TFItems.RAVEN_FEATHER.key());
-		this.tag(Tags.Items.FOODS).addTag(TFItemTags.FOODS_JERKY).add(TFItems.GELATINOUS_SLIME_DROP.key(), TFItems.GELATINOUS_MAZE_SLIME_DROP.key(), TFItems.BERRY_MEDLEY.key(), TFItems.MAZE_WAFER.key());
-		this.tag(Tags.Items.FOODS_BERRY).add(
-			TFItems.TORCHBERRIES.key(),
-			TFItems.RASPBERRY.key(),
-			TFItems.BLACKBERRY.key(),
-			TFItems.BLUEBERRY.key(),
-			TFItems.MALOBERRY.key(),
-			TFItems.DUSKBERRY.key(),
-			TFItems.SKYBERRY.key(),
-			TFItems.BLIGHTBERRY.key(),
-			TFItems.STINGBERRY.key());
-		this.tag(Tags.Items.FOODS_RAW_MEAT).add(TFItems.RAW_VENISON.key(), TFItems.RAW_MEEF.key());
-		this.tag(Tags.Items.FOODS_COOKED_MEAT).add(TFItems.COOKED_VENISON.key(), TFItems.COOKED_MEEF.key(), TFItems.HYDRA_CHOP.key());
-		this.tag(Tags.Items.FOODS_SOUP).add(TFItems.MEEF_STROGANOFF.key(), TFItems.MOSS_SOUP.key());
-		this.tag(Tags.Items.FOODS_EDIBLE_WHEN_PLACED).add(TFItems.EXPERIMENT_115.key());
-		this.tag(Tags.Items.GEMS).addTag(TFItemTags.CARMINITE_GEMS);
-		this.tag(Tags.Items.INGOTS)
+		this.tag(ConventionalItemTags.FEATHERS).add(TFItems.RAVEN_FEATHER.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.FOODS).addTag(TFItemTags.FOODS_JERKY).add(TFItems.GELATINOUS_SLIME_DROP.unwrapKey().orElseThrow(), TFItems.GELATINOUS_MAZE_SLIME_DROP.unwrapKey().orElseThrow(), TFItems.BERRY_MEDLEY.unwrapKey().orElseThrow(), TFItems.MAZE_WAFER.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.BERRY_FOODS).add(
+			TFItems.TORCHBERRIES.unwrapKey().orElseThrow(),
+			TFItems.RASPBERRY.unwrapKey().orElseThrow(),
+			TFItems.BLACKBERRY.unwrapKey().orElseThrow(),
+			TFItems.BLUEBERRY.unwrapKey().orElseThrow(),
+			TFItems.MALOBERRY.unwrapKey().orElseThrow(),
+			TFItems.DUSKBERRY.unwrapKey().orElseThrow(),
+			TFItems.SKYBERRY.unwrapKey().orElseThrow(),
+			TFItems.BLIGHTBERRY.unwrapKey().orElseThrow(),
+			TFItems.STINGBERRY.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.RAW_MEAT_FOODS).add(TFItems.RAW_VENISON.unwrapKey().orElseThrow(), TFItems.RAW_MEEF.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.COOKED_MEAT_FOODS).add(TFItems.COOKED_VENISON.unwrapKey().orElseThrow(), TFItems.COOKED_MEEF.unwrapKey().orElseThrow(), TFItems.HYDRA_CHOP.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.SOUP_FOODS).add(TFItems.MEEF_STROGANOFF.unwrapKey().orElseThrow(), TFItems.MOSS_SOUP.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.EDIBLE_WHEN_PLACED_FOODS).add(TFItems.EXPERIMENT_115.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.GEMS).addTag(TFItemTags.CARMINITE_GEMS);
+		this.tag(ConventionalItemTags.INGOTS)
 			.addTag(TFItemTags.IRONWOOD_INGOTS)
 			.addTag(TFItemTags.FIERY_INGOTS)
 			.addTag(TFItemTags.KNIGHTMETAL_INGOTS)
 			.addTag(TFItemTags.STEELEAF_INGOTS);
 
-		this.tag(Tags.Items.MUSHROOMS).add(TFBlocks.MUSHGLOOM.asItem().builtInRegistryHolder().key());
-		this.tag(Tags.Items.MUSIC_DISCS).add(
-			TFItems.MUSIC_DISC_RADIANCE.key(),
-			TFItems.MUSIC_DISC_STEPS.key(),
-			TFItems.MUSIC_DISC_SUPERSTITIOUS.key(),
-			TFItems.MUSIC_DISC_HOME.key(),
-			TFItems.MUSIC_DISC_WAYFARER.key(),
-			TFItems.MUSIC_DISC_FINDINGS.key(),
-			TFItems.MUSIC_DISC_MAKER.key(),
-			TFItems.MUSIC_DISC_THREAD.key(),
-			TFItems.MUSIC_DISC_MOTION.key()
+		this.tag(ConventionalItemTags.MUSHROOMS).add(TFBlocks.MUSHGLOOM.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.MUSIC_DISCS).add(
+			TFItems.MUSIC_DISC_RADIANCE.unwrapKey().orElseThrow(),
+			TFItems.MUSIC_DISC_STEPS.unwrapKey().orElseThrow(),
+			TFItems.MUSIC_DISC_SUPERSTITIOUS.unwrapKey().orElseThrow(),
+			TFItems.MUSIC_DISC_HOME.unwrapKey().orElseThrow(),
+			TFItems.MUSIC_DISC_WAYFARER.unwrapKey().orElseThrow(),
+			TFItems.MUSIC_DISC_FINDINGS.unwrapKey().orElseThrow(),
+			TFItems.MUSIC_DISC_MAKER.unwrapKey().orElseThrow(),
+			TFItems.MUSIC_DISC_THREAD.unwrapKey().orElseThrow(),
+			TFItems.MUSIC_DISC_MOTION.unwrapKey().orElseThrow()
 		);
-		this.tag(Tags.Items.RAW_MATERIALS).addTag(TFItemTags.RAW_MATERIALS_IRONWOOD).addTag(TFItemTags.RAW_MATERIALS_KNIGHTMETAL);
-		this.tag(Tags.Items.RANGED_WEAPON_TOOLS).add(TFItems.BLOCK_AND_CHAIN.key());
-		this.tag(Tags.Items.SLIME_BALLS).add(TFItems.MAZE_SLIME_BALL.key());
-		this.tag(Tags.Items.TOOLS_SHIELD).add(TFItems.KNIGHTMETAL_SHIELD.key());
-		this.tag(Tags.Items.TOOLS_BOW).add(TFItems.TRIPLE_BOW.key(), TFItems.SEEKER_BOW.key(), TFItems.ICE_BOW.key(), TFItems.ENDER_BOW.key());
+		this.tag(ConventionalItemTags.RAW_MATERIALS).addTag(TFItemTags.RAW_MATERIALS_IRONWOOD).addTag(TFItemTags.RAW_MATERIALS_KNIGHTMETAL);
+		this.tag(ConventionalItemTags.RANGED_WEAPON_TOOLS).add(TFItems.BLOCK_AND_CHAIN.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.SLIME_BALLS).add(TFItems.MAZE_SLIME_BALL.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.SHIELD_TOOLS).add(TFItems.KNIGHTMETAL_SHIELD.unwrapKey().orElseThrow());
+		this.tag(ConventionalItemTags.BOW_TOOLS).add(TFItems.TRIPLE_BOW.unwrapKey().orElseThrow(), TFItems.SEEKER_BOW.unwrapKey().orElseThrow(), TFItems.ICE_BOW.unwrapKey().orElseThrow(), TFItems.ENDER_BOW.unwrapKey().orElseThrow());
 
 		this.tag(TFItemTags.PAPER).add(ItemIds.PAPER);
-		this.tag(TFItemTags.FIERY_VIAL).add(TFItems.FIERY_BLOOD.key(), TFItems.FIERY_TEARS.key());
-		this.tag(TFItemTags.ARCTIC_FUR).add(TFItems.ARCTIC_FUR.key());
-		this.tag(TFItemTags.CARMINITE_GEMS).add(TFItems.CARMINITE.key());
-		this.tag(TFItemTags.FIERY_INGOTS).add(TFItems.FIERY_INGOT.key());
-		this.tag(TFItemTags.IRONWOOD_INGOTS).add(TFItems.IRONWOOD_INGOT.key());
-		this.tag(TFItemTags.KNIGHTMETAL_INGOTS).add(TFItems.KNIGHTMETAL_INGOT.key());
-		this.tag(TFItemTags.STEELEAF_INGOTS).add(TFItems.STEELEAF_INGOT.key());
-		this.tag(TFItemTags.WROUGHT_IRON_INGOTS).add(TFItems.WROUGHT_IRON_BAR.key());
-		this.tag(TFItemTags.RAW_MATERIALS_IRONWOOD).add(TFItems.RAW_IRONWOOD.key());
-		this.tag(TFItemTags.RAW_MATERIALS_KNIGHTMETAL).add(TFItems.ARMOR_SHARD_CLUSTER.key());
-		this.tag(TFItemTags.PORTAL_ACTIVATOR).addTag(Tags.Items.GEMS_DIAMOND);
+		this.tag(TFItemTags.FIERY_VIAL).add(TFItems.FIERY_BLOOD.unwrapKey().orElseThrow(), TFItems.FIERY_TEARS.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.ARCTIC_FUR).add(TFItems.ARCTIC_FUR.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.CARMINITE_GEMS).add(TFItems.CARMINITE.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.FIERY_INGOTS).add(TFItems.FIERY_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.IRONWOOD_INGOTS).add(TFItems.IRONWOOD_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.KNIGHTMETAL_INGOTS).add(TFItems.KNIGHTMETAL_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.STEELEAF_INGOTS).add(TFItems.STEELEAF_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.WROUGHT_IRON_INGOTS).add(TFItems.WROUGHT_IRON_BAR.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.RAW_MATERIALS_IRONWOOD).add(TFItems.RAW_IRONWOOD.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.RAW_MATERIALS_KNIGHTMETAL).add(TFItems.ARMOR_SHARD_CLUSTER.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.PORTAL_ACTIVATOR).addTag(ConventionalItemTags.DIAMOND_GEMS);
 		this.tag(TFItemTags.WIP).add(
-			TFBlocks.AURORALIZED_GLASS.asItem().builtInRegistryHolder().key(),
-			TFItems.QUEST_RAM_BANNER_PATTERN.key(),
-			TFBlocks.FINAL_BOSS_BOSS_SPAWNER.asItem().builtInRegistryHolder().key(),
-			TFItems.CUBE_TALISMAN.key(),
-			TFItems.CUBE_OF_ANNIHILATION.key(),
-			TFBlocks.CINDER_FURNACE.asItem().builtInRegistryHolder().key(),
-			TFBlocks.CINDER_LOG.asItem().builtInRegistryHolder().key(),
-			TFBlocks.CINDER_WOOD.asItem().builtInRegistryHolder().key(),
-			TFBlocks.SLIDER.asItem().builtInRegistryHolder().key(),
-			TFBlocks.BRAZIER.asItem().builtInRegistryHolder().key()
+			TFBlocks.AURORALIZED_GLASS.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFItems.QUEST_RAM_BANNER_PATTERN.unwrapKey().orElseThrow(),
+			TFBlocks.FINAL_BOSS_BOSS_SPAWNER.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFItems.CUBE_TALISMAN.unwrapKey().orElseThrow(),
+			TFItems.CUBE_OF_ANNIHILATION.unwrapKey().orElseThrow(),
+			TFBlocks.CINDER_FURNACE.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.CINDER_LOG.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.CINDER_WOOD.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.SLIDER.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.BRAZIER.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow()
 		);
 
 		this.tag(TFItemTags.KOBOLD_PACIFICATION_BREADS).add(ItemIds.BREAD);
-		this.tag(TFItemTags.BOAR_TEMPT_ITEMS).addTag(Tags.Items.CROPS_CARROT).addTag(Tags.Items.CROPS_POTATO).addTag(Tags.Items.CROPS_BEETROOT);
-		this.tag(TFItemTags.DEER_TEMPT_ITEMS).addTag(Tags.Items.CROPS_WHEAT).add(ItemIds.APPLE).add(TFItems.SHIKA_SENBEI.key());
-		this.tag(TFItemTags.DWARF_RABBIT_TEMPT_ITEMS).addTag(Tags.Items.CROPS_CARROT).add(ItemIds.GOLDEN_CARROT).add(BlockItemIds.DANDELION.item());
+		this.tag(TFItemTags.BOAR_TEMPT_ITEMS).addTag(ConventionalItemTags.CARROT_CROPS).addTag(ConventionalItemTags.POTATO_CROPS).addTag(ConventionalItemTags.BEETROOT_CROPS);
+		this.tag(TFItemTags.DEER_TEMPT_ITEMS).addTag(ConventionalItemTags.WHEAT_CROPS).add(ItemIds.APPLE).add(TFItems.SHIKA_SENBEI.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.DWARF_RABBIT_TEMPT_ITEMS).addTag(ConventionalItemTags.CARROT_CROPS).add(ItemIds.GOLDEN_CARROT).add(BlockItemIds.DANDELION.item());
 		this.tag(TFItemTags.PENGUIN_TEMPT_ITEMS).addTag(ItemTags.FISHES);
-		this.tag(TFItemTags.RAVEN_TEMPT_ITEMS).addTag(Tags.Items.SEEDS);
-		this.tag(TFItemTags.SQUIRREL_TEMPT_ITEMS).addTag(Tags.Items.SEEDS);
-		this.tag(TFItemTags.TINY_BIRD_TEMPT_ITEMS).addTag(Tags.Items.SEEDS);
+		this.tag(TFItemTags.RAVEN_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
+		this.tag(TFItemTags.SQUIRREL_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
+		this.tag(TFItemTags.TINY_BIRD_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
 		this.tag(TFItemTags.BANNED_UNCRAFTING_INGREDIENTS).add(
-			TFBlocks.INFESTED_TOWERWOOD.asItem().builtInRegistryHolder().key(),
-			TFBlocks.HOLLOW_OAK_SAPLING.asItem().builtInRegistryHolder().key(),
-			TFBlocks.TIME_SAPLING.asItem().builtInRegistryHolder().key(),
-			TFBlocks.TRANSFORMATION_SAPLING.asItem().builtInRegistryHolder().key(),
-			TFBlocks.MINING_SAPLING.asItem().builtInRegistryHolder().key(),
-			TFBlocks.SORTING_SAPLING.asItem().builtInRegistryHolder().key(),
-			TFItems.TRANSFORMATION_POWDER.key());
+			TFBlocks.INFESTED_TOWERWOOD.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.HOLLOW_OAK_SAPLING.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.TIME_SAPLING.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.TRANSFORMATION_SAPLING.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.MINING_SAPLING.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFBlocks.SORTING_SAPLING.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFItems.TRANSFORMATION_POWDER.unwrapKey().orElseThrow());
 
-		this.tag(TFItemTags.BANNED_UNCRAFTABLES).add(TFBlocks.GIANT_LOG.asItem().builtInRegistryHolder().key());
-		this.tag(TFItemTags.UNCRAFTING_IGNORES_COST).addTag(Tags.Items.RODS_WOODEN);
-		this.tag(TFItemTags.KEPT_ON_DEATH).add(TFItems.TOWER_KEY.key(), TFItems.PHANTOM_HELMET.key(), TFItems.PHANTOM_CHESTPLATE.key());
-		this.tag(TFItemTags.SCEPTERS).add(TFItems.TWILIGHT_SCEPTER.key(), TFItems.LIFEDRAIN_SCEPTER.key(), TFItems.ZOMBIE_SCEPTER.key(), TFItems.FORTIFICATION_SCEPTER.key());
-		this.tag(TFItemTags.SCEPTER_MAX_REPAIR_ITEMS).add(TFItems.EXANIMATE_ESSENCE.key());
-		this.tag(TFItemTags.MOONWORM_QUEEN_REPAIR_ITEMS).add(TFItems.TORCHBERRIES.key());
-		this.tag(TFItemTags.KEEPSAKE_CASKET_REPAIR_ITEMS).add(TFItems.CHARM_OF_KEEPING_3.key());
-		this.tag(TFItemTags.IMMUNE_TO_THORNS).add(TFBlocks.THORN_LEAVES.asItem().builtInRegistryHolder().key(), TFBlocks.THORN_ROSE.asItem().builtInRegistryHolder().key());
-		this.tag(TFItemTags.TRAVELLERS_AGILE_RANGER_WHITELISTED).add(TFItems.MOONWORM_QUEEN.key());
+		this.tag(TFItemTags.BANNED_UNCRAFTABLES).add(TFBlocks.GIANT_LOG.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow());
+		this.tag(TFItemTags.UNCRAFTING_IGNORES_COST).addTag(ConventionalItemTags.WOODEN_RODS);
+		this.tag(TFItemTags.KEPT_ON_DEATH).add(TFItems.TOWER_KEY.unwrapKey().orElseThrow(), TFItems.PHANTOM_HELMET.unwrapKey().orElseThrow(), TFItems.PHANTOM_CHESTPLATE.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.SCEPTERS).add(TFItems.TWILIGHT_SCEPTER.unwrapKey().orElseThrow(), TFItems.LIFEDRAIN_SCEPTER.unwrapKey().orElseThrow(), TFItems.ZOMBIE_SCEPTER.unwrapKey().orElseThrow(), TFItems.FORTIFICATION_SCEPTER.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.SCEPTER_MAX_REPAIR_ITEMS).add(TFItems.EXANIMATE_ESSENCE.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.MOONWORM_QUEEN_REPAIR_ITEMS).add(TFItems.TORCHBERRIES.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.KEEPSAKE_CASKET_REPAIR_ITEMS).add(TFItems.CHARM_OF_KEEPING_3.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.IMMUNE_TO_THORNS).add(TFBlocks.THORN_LEAVES.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(), TFBlocks.THORN_ROSE.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow());
+		this.tag(TFItemTags.TRAVELLERS_AGILE_RANGER_WHITELISTED).add(TFItems.MOONWORM_QUEEN.unwrapKey().orElseThrow());
 		this.tag(TFItemTags.REPAIRS_IRONWOOD_TOOLS).addTag(TFItemTags.IRONWOOD_INGOTS);
 		this.tag(TFItemTags.REPAIRS_STEELEAF_TOOLS).addTag(TFItemTags.STEELEAF_INGOTS);
 		this.tag(TFItemTags.REPAIRS_KNIGHTMETAL_TOOLS).addTag(TFItemTags.KNIGHTMETAL_INGOTS);
 		this.tag(TFItemTags.REPAIRS_FIERY_TOOLS).addTag(TFItemTags.FIERY_INGOTS);
-		this.tag(TFItemTags.REPAIRS_GIANT_TOOLS).add(TFBlocks.GIANT_COBBLESTONE.asItem().builtInRegistryHolder().key());
+		this.tag(TFItemTags.REPAIRS_GIANT_TOOLS).add(TFBlocks.GIANT_COBBLESTONE.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow());
 		this.tag(TFItemTags.REPAIRS_ICE_TOOLS).add(BlockItemIds.ICE.item(), BlockItemIds.PACKED_ICE.item(), BlockItemIds.BLUE_ICE.item());
-		this.tag(TFItemTags.BLOCK_AND_CHAIN_ENCHANTABLE).add(TFItems.BLOCK_AND_CHAIN.key());
+		this.tag(TFItemTags.BLOCK_AND_CHAIN_ENCHANTABLE).add(TFItems.BLOCK_AND_CHAIN.unwrapKey().orElseThrow());
 
 		this.tag(TFItemTags.FOODS_JERKY).add(
-			TFItems.MONSTER_JERKY.key(),
-			TFItems.BEEF_JERKY.key(),
-			TFItems.PORK_JERKY.key(),
-			TFItems.CHICKEN_JERKY.key(),
-			TFItems.RABBIT_JERKY.key(),
-			TFItems.MUTTON_JERKY.key(),
-			TFItems.VENISON_JERKY.key(),
-			TFItems.MEEF_JERKY.key(),
-			TFItems.COD_JERKY.key(),
-			TFItems.SALMON_JERKY.key(),
-			TFItems.TROPICAL_FISH_JERKY.key(),
-			TFItems.FUGU_JERKY.key());
+			TFItems.MONSTER_JERKY.unwrapKey().orElseThrow(),
+			TFItems.BEEF_JERKY.unwrapKey().orElseThrow(),
+			TFItems.PORK_JERKY.unwrapKey().orElseThrow(),
+			TFItems.CHICKEN_JERKY.unwrapKey().orElseThrow(),
+			TFItems.RABBIT_JERKY.unwrapKey().orElseThrow(),
+			TFItems.MUTTON_JERKY.unwrapKey().orElseThrow(),
+			TFItems.VENISON_JERKY.unwrapKey().orElseThrow(),
+			TFItems.MEEF_JERKY.unwrapKey().orElseThrow(),
+			TFItems.COD_JERKY.unwrapKey().orElseThrow(),
+			TFItems.SALMON_JERKY.unwrapKey().orElseThrow(),
+			TFItems.TROPICAL_FISH_JERKY.unwrapKey().orElseThrow(),
+			TFItems.FUGU_JERKY.unwrapKey().orElseThrow());
 
-		this.tag(TFItemTags.MAZE_SLIME_BALLS).add(TFItems.MAZE_SLIME_BALL.key());
+		this.tag(TFItemTags.MAZE_SLIME_BALLS).add(TFItems.MAZE_SLIME_BALL.unwrapKey().orElseThrow());
 		this.tag(TFItemTags.RENDER_LOWER_ON_DRYING_RACK)
-			.add(TFItems.GELATINOUS_SLIME_DROP.key(), TFItems.GELATINOUS_MAZE_SLIME_DROP.key())
-			.add(TFItems.ZOMBIE_SKULL_CANDLE.key(), TFItems.SKELETON_SKULL_CANDLE.key(), TFItems.WITHER_SKELETON_SKULL_CANDLE.key(), TFItems.CREEPER_SKULL_CANDLE.key(), TFItems.PLAYER_SKULL_CANDLE.key(), TFItems.PIGLIN_SKULL_CANDLE.key())
+			.add(TFItems.GELATINOUS_SLIME_DROP.unwrapKey().orElseThrow(), TFItems.GELATINOUS_MAZE_SLIME_DROP.unwrapKey().orElseThrow())
+			.add(TFItems.ZOMBIE_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.WITHER_SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.CREEPER_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.PLAYER_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.PIGLIN_SKULL_CANDLE.unwrapKey().orElseThrow())
 			.add(BlockItemIds.POINTED_DRIPSTONE.item(), ItemIds.RECOVERY_COMPASS, ItemIds.CLOCK, ItemIds.SPYGLASS, ItemIds.TRIDENT)
 			.addTag(ItemTags.BANNERS)
-			.addTag(Tags.Items.TOOLS)
-			.remove(Tags.Items.TOOLS_SHIELD);
+			.addTag(ConventionalItemTags.TOOLS)
+			.remove(ConventionalItemTags.SHIELD_TOOLS);
 
 		this.tag(TFItemTags.TROPHIES).add(
-			TFItems.NAGA_TROPHY.key(), TFItems.LICH_TROPHY.key(),
-			TFItems.MINOSHROOM_TROPHY.key(), TFItems.HYDRA_TROPHY.key(),
-			TFItems.KNIGHT_PHANTOM_TROPHY.key(), TFItems.UR_GHAST_TROPHY.key(),
-			TFItems.ALPHA_YETI_TROPHY.key(), TFItems.SNOW_QUEEN_TROPHY.key());
+			TFItems.NAGA_TROPHY.unwrapKey().orElseThrow(), TFItems.LICH_TROPHY.unwrapKey().orElseThrow(),
+			TFItems.MINOSHROOM_TROPHY.unwrapKey().orElseThrow(), TFItems.HYDRA_TROPHY.unwrapKey().orElseThrow(),
+			TFItems.KNIGHT_PHANTOM_TROPHY.unwrapKey().orElseThrow(), TFItems.UR_GHAST_TROPHY.unwrapKey().orElseThrow(),
+			TFItems.ALPHA_YETI_TROPHY.unwrapKey().orElseThrow(), TFItems.SNOW_QUEEN_TROPHY.unwrapKey().orElseThrow());
 
-		this.tag(TFItemTags.EMPERORS_CLOTH_APPLICABLE).addTag(Tags.Items.ARMORS).add(ItemIds.ELYTRA);
+		this.tag(TFItemTags.EMPERORS_CLOTH_APPLICABLE).addTag(ConventionalItemTags.ARMORS).add(ItemIds.ELYTRA);
 	}
 
 	@Override

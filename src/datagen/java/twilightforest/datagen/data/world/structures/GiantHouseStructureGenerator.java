@@ -29,7 +29,7 @@ public class GiantHouseStructureGenerator {
     public static GiantHouseStructure buildGiantHouseConfig(BootstrapContext<Structure> context) {
         return new GiantHouseStructure(
             new AdvancementLockedStructure.AdvancementLockConfig(List.of(TFCommon.prefix("progress_merge"))),
-            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("trollcave", 3), TFEntities.KOBOLD.get())),
+            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("trollcave", 3), TFEntities.KOBOLD.value())),
             Optional.of(new DecorationClearance.DecorationConfig(1, true, true, false)),
             false, Optional.empty(),
             new Structure.StructureSettings(
@@ -39,8 +39,8 @@ public class GiantHouseStructureGenerator {
                 TerrainAdjustment.NONE
             ),
             ControlledSpawns.ControlledSpawningConfig.create(List.of(WeightedList.<MobSpawnSettings.SpawnerData>builder() // cloud monsters
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.GIANT_MINER.get(), new UniformInt(1, 1)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.ARMORED_GIANT.get(), new UniformInt(1, 1)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.GIANT_MINER.value(), new UniformInt(1, 1)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.ARMORED_GIANT.value(), new UniformInt(1, 1)), 10)
                 .build()
             ), WeightedList.of(), WeightedList.of())
         );

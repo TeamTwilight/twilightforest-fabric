@@ -107,57 +107,57 @@ public class TFFeatureGenerator {
 
         registerTemplateFeatures(context);
 
-        context.register(TFFeatures.BIG_MUSHGLOOM, new BigMushgloomFeature(BlockStateProvider.holderOf(TFBlocks.HUGE_MUSHGLOOM.get().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.TRUE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), BlockStateProvider.holderOf(TFBlocks.HUGE_MUSHGLOOM_STEM.get().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.FALSE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), 1, BlockPredicate.matchesTag(TFBlockTags.HUGE_MUSHGLOOM_PLACEABLE)));
+        context.register(TFFeatures.BIG_MUSHGLOOM, new BigMushgloomFeature(BlockStateProvider.holderOf(TFBlocks.HUGE_MUSHGLOOM.value().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.TRUE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), BlockStateProvider.holderOf(TFBlocks.HUGE_MUSHGLOOM_STEM.value().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.FALSE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), 1, BlockPredicate.matchesTag(TFBlockTags.HUGE_MUSHGLOOM_PLACEABLE)));
         context.register(TFFeatures.DENSE_FERNS, new SimpleBlockFeature(BlockStateProvider.holderOf(Blocks.FERN)));
         context.register(TFFeatures.DENSE_LARGE_FERNS, new SimpleBlockFeature(BlockStateProvider.holderOf(Blocks.LARGE_FERN)));
         context.register(TFFeatures.FALLEN_LEAVES, new FallenLeavesFeature());
-        context.register(TFFeatures.MAYAPPLE, new SimpleBlockFeature(BlockStateProvider.holderOf(TFBlocks.MAYAPPLE.get())));
-        context.register(TFFeatures.FIDDLEHEAD, new SimpleBlockFeature(BlockStateProvider.holderOf(TFBlocks.FIDDLEHEAD.get())));
-        context.register(TFFeatures.FIRE_JET, new FireJetFeature(TFBlocks.FIRE_JET.get().defaultBlockState()));
+        context.register(TFFeatures.MAYAPPLE, new SimpleBlockFeature(BlockStateProvider.holderOf(TFBlocks.MAYAPPLE.value())));
+        context.register(TFFeatures.FIDDLEHEAD, new SimpleBlockFeature(BlockStateProvider.holderOf(TFBlocks.FIDDLEHEAD.value())));
+        context.register(TFFeatures.FIRE_JET, new FireJetFeature(TFBlocks.FIRE_JET.value().defaultBlockState()));
         context.register(TFFeatures.FOUNDATION, FoundationFeature.withDefaultBlocks(false));
         context.register(TFFeatures.GROVE_RUINS, new GroveRuinsFeature());
         context.register(TFFeatures.HOLLOW_LOG, new FallenHollowLogFeature());
-        context.register(TFFeatures.HOLLOW_STUMP, new HollowStumpFeature(BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.get()), BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.get()), BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_WOOD.get()), BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.get()), 20, 1, 1, true, false, ImmutableList.of()));
+        context.register(TFFeatures.HOLLOW_STUMP, new HollowStumpFeature(BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.value()), BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.value()), BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_WOOD.value()), BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.value()), 20, 1, 1, true, false, ImmutableList.of()));
         context.register(TFFeatures.HUGE_LILY_PAD, new HugeLilypadFeature());
         context.register(TFFeatures.HUGE_WATER_LILY, new HugeWaterLilyFeature());
-        context.register(TFFeatures.CICADA_LAMPPOST, new LampostFeature(TFBlocks.CICADA_JAR.get().defaultBlockState()));
-        context.register(TFFeatures.FIREFLY_LAMPPOST, new LampostFeature(TFBlocks.FIREFLY_JAR.get().defaultBlockState()));
+        context.register(TFFeatures.CICADA_LAMPPOST, new LampostFeature(TFBlocks.CICADA_JAR.value().defaultBlockState()));
+        context.register(TFFeatures.FIREFLY_LAMPPOST, new LampostFeature(TFBlocks.FIREFLY_JAR.value().defaultBlockState()));
         context.register(TFFeatures.MONOLITH, new MonolithFeature());
-        context.register(TFFeatures.MUSHGLOOM_CLUSTER, new SimpleBlockFeature(BlockStateProvider.holderOf(TFBlocks.MUSHGLOOM.get())));
+        context.register(TFFeatures.MUSHGLOOM_CLUSTER, new SimpleBlockFeature(BlockStateProvider.holderOf(TFBlocks.MUSHGLOOM.value())));
         context.register(TFFeatures.MYCELIUM_BLOB, new CheckAbovePatchFeature(BlockStateProvider.of(Blocks.MYCELIUM), BlockPredicate.matchesBlocks(Blocks.GRASS_BLOCK), UniformInt.of(4, 6), 3));
         context.register(TFFeatures.OUTSIDE_STALAGMITE, new BlockSpikeFeature());
-		context.register(TFFeatures.PLANT_ROOTS, new UndergroundPlantFeature(TFBlocks.ROOT_STRAND.get().defaultBlockState(), Integer.MAX_VALUE, false));
-        context.register(TFFeatures.IRON_OREBERRIES, new UndergroundPlantFeature(TFBlocks.IRON_OREBERRY_BUSH.get().defaultBlockState().setValue(BlockStateProperties.AGE_3, 3), 1, false));
-        context.register(TFFeatures.GOLD_OREBERRIES, new UndergroundPlantFeature(TFBlocks.GOLD_OREBERRY_BUSH.get().defaultBlockState().setValue(BlockStateProperties.AGE_3, 3), 1, false));
-        context.register(TFFeatures.COPPER_OREBERRIES, new UndergroundPlantFeature(TFBlocks.COPPER_OREBERRY_BUSH.get().defaultBlockState().setValue(BlockStateProperties.AGE_3, 3), 1, false));
-        context.register(TFFeatures.ESSENCE_OREBERRIES, new UndergroundPlantFeature(TFBlocks.ESSENCE_OREBERRY_BUSH.get().defaultBlockState().setValue(BlockStateProperties.AGE_3, 3), 1, false));
+		context.register(TFFeatures.PLANT_ROOTS, new UndergroundPlantFeature(TFBlocks.ROOT_STRAND.value().defaultBlockState(), Integer.MAX_VALUE, false));
+        context.register(TFFeatures.IRON_OREBERRIES, new UndergroundPlantFeature(TFBlocks.IRON_OREBERRY_BUSH.value().defaultBlockState().setValue(BlockStateProperties.AGE_3, 3), 1, false));
+        context.register(TFFeatures.GOLD_OREBERRIES, new UndergroundPlantFeature(TFBlocks.GOLD_OREBERRY_BUSH.value().defaultBlockState().setValue(BlockStateProperties.AGE_3, 3), 1, false));
+        context.register(TFFeatures.COPPER_OREBERRIES, new UndergroundPlantFeature(TFBlocks.COPPER_OREBERRY_BUSH.value().defaultBlockState().setValue(BlockStateProperties.AGE_3, 3), 1, false));
+        context.register(TFFeatures.ESSENCE_OREBERRIES, new UndergroundPlantFeature(TFBlocks.ESSENCE_OREBERRY_BUSH.value().defaultBlockState().setValue(BlockStateProperties.AGE_3, 3), 1, false));
         context.register(TFFeatures.PUMPKIN_LAMPPOST, new LampostFeature(Blocks.JACK_O_LANTERN.defaultBlockState()));
-        context.register(TFFeatures.RASPBERRY_BUSHES, new BerryBushFeature(TFBlocks.RASPBERRY_BUSH.get().defaultBlockState(), TFBlockTags.TF_BERRY_BUSHES_SURVIVE, true));
-        context.register(TFFeatures.BLUEBERRY_BUSHES, new BerryBushFeature(TFBlocks.BLUEBERRY_BUSH.get().defaultBlockState(), TFBlockTags.TF_BERRY_BUSHES_SURVIVE, true));
-        context.register(TFFeatures.BLACKBERRY_BUSHES, new BerryBushFeature(TFBlocks.BLACKBERRY_BUSH.get().defaultBlockState(), TFBlockTags.TF_BERRY_BUSHES_SURVIVE, true));
-        context.register(TFFeatures.MALOBERRY_BUSHES, new BerryBushFeature(TFBlocks.MALOBERRY_BUSH.get().defaultBlockState(), TFBlockTags.TF_BERRY_BUSHES_SURVIVE, true));
-        context.register(TFFeatures.SMOKER, new FireJetFeature(TFBlocks.SMOKER.get().defaultBlockState()));
+        context.register(TFFeatures.RASPBERRY_BUSHES, new BerryBushFeature(TFBlocks.RASPBERRY_BUSH.value().defaultBlockState(), TFBlockTags.TF_BERRY_BUSHES_SURVIVE, true));
+        context.register(TFFeatures.BLUEBERRY_BUSHES, new BerryBushFeature(TFBlocks.BLUEBERRY_BUSH.value().defaultBlockState(), TFBlockTags.TF_BERRY_BUSHES_SURVIVE, true));
+        context.register(TFFeatures.BLACKBERRY_BUSHES, new BerryBushFeature(TFBlocks.BLACKBERRY_BUSH.value().defaultBlockState(), TFBlockTags.TF_BERRY_BUSHES_SURVIVE, true));
+        context.register(TFFeatures.MALOBERRY_BUSHES, new BerryBushFeature(TFBlocks.MALOBERRY_BUSH.value().defaultBlockState(), TFBlockTags.TF_BERRY_BUSHES_SURVIVE, true));
+        context.register(TFFeatures.SMOKER, new FireJetFeature(TFBlocks.SMOKER.value().defaultBlockState()));
         context.register(TFFeatures.STONE_CIRCLE, new StoneCircleFeature());
         context.register(TFFeatures.THORNS, new ThornFeature(7, 3, 3, 50));
-        context.register(TFFeatures.TORCH_BERRIES, new UndergroundPlantFeature(TFBlocks.TORCHBERRY_PLANT.get().defaultBlockState().setValue(TorchberryPlantBlock.HAS_BERRIES, true), Integer.MAX_VALUE, false));
-        context.register(TFFeatures.TROLL_ROOTS, new UndergroundPlantFeature(TFBlocks.TROLLVIDR.get().defaultBlockState(), Integer.MAX_VALUE, true));
-        context.register(TFFeatures.TROLL_BIG_MUSHGLOOMS, new TrollBigMushgloomFeature(BlockStateProvider.holderOf(TFBlocks.HUGE_MUSHGLOOM.get().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.TRUE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), BlockStateProvider.holderOf(TFBlocks.HUGE_MUSHGLOOM_STEM.get().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.FALSE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), 1, BlockPredicate.matchesTag(TFBlockTags.HUGE_MUSHGLOOM_PLACEABLE)));
+        context.register(TFFeatures.TORCH_BERRIES, new UndergroundPlantFeature(TFBlocks.TORCHBERRY_PLANT.value().defaultBlockState().setValue(TorchberryPlantBlock.HAS_BERRIES, true), Integer.MAX_VALUE, false));
+        context.register(TFFeatures.TROLL_ROOTS, new UndergroundPlantFeature(TFBlocks.TROLLVIDR.value().defaultBlockState(), Integer.MAX_VALUE, true));
+        context.register(TFFeatures.TROLL_BIG_MUSHGLOOMS, new TrollBigMushgloomFeature(BlockStateProvider.holderOf(TFBlocks.HUGE_MUSHGLOOM.value().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.TRUE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), BlockStateProvider.holderOf(TFBlocks.HUGE_MUSHGLOOM_STEM.value().defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.FALSE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), 1, BlockPredicate.matchesTag(TFBlockTags.HUGE_MUSHGLOOM_PLACEABLE)));
         context.register(TFFeatures.TROLL_HUGE_RED_MUSHROOMS, new TrollHugeRedMushroomFeature(BlockStateProvider.holderOf(Blocks.RED_MUSHROOM_BLOCK.defaultBlockState().setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), BlockStateProvider.holderOf(Blocks.MUSHROOM_STEM.defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.FALSE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), 2, BlockPredicate.matchesTag(BlockTags.HUGE_RED_MUSHROOM_CAN_PLACE_ON)));
         context.register(TFFeatures.TROLL_HUGE_BROWN_MUSHROOMS, new TrollHugeBrownMushroomFeature(BlockStateProvider.holderOf(Blocks.BROWN_MUSHROOM_BLOCK.defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.TRUE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), BlockStateProvider.holderOf(Blocks.MUSHROOM_STEM.defaultBlockState().setValue(HugeMushroomBlock.UP, Boolean.FALSE).setValue(HugeMushroomBlock.DOWN, Boolean.FALSE)), 3, BlockPredicate.matchesTag(BlockTags.HUGE_BROWN_MUSHROOM_CAN_PLACE_ON)));
-        context.register(TFFeatures.TROLL_MUSHGLOOMS, new UndergroundPlantFeature(TFBlocks.MUSHGLOOM.get().defaultBlockState(), Integer.MAX_VALUE, true));
+        context.register(TFFeatures.TROLL_MUSHGLOOMS, new UndergroundPlantFeature(TFBlocks.MUSHGLOOM.value().defaultBlockState(), Integer.MAX_VALUE, true));
         context.register(TFFeatures.VANILLA_ROOTS, new UndergroundPlantFeature(Blocks.HANGING_ROOTS.defaultBlockState(), Integer.MAX_VALUE, false));
         context.register(TFFeatures.WEBS, new WebFeature());
-		context.register(TFFeatures.WOOD_ROOTS_SPREAD, new WoodRootFeature(TreeDecorators.ROOT_BLEND_PROVIDER, BlockStateProvider.of(TFBlocks.LIVEROOT_BLOCK.get())));
+		context.register(TFFeatures.WOOD_ROOTS_SPREAD, new WoodRootFeature(TreeDecorators.ROOT_BLEND_PROVIDER, BlockStateProvider.of(TFBlocks.LIVEROOT_BLOCK.value())));
         context.register(TFFeatures.SNOW_UNDER_TREES, new SnowUnderTreeFeature());
         context.register(TFFeatures.ENCHANTED_FOREST_VINES, new EnchantedForestVinesFeature());
         context.register(TFFeatures.OAK_BUSH, createOakBush(belowTrunkProvider));
 
-        context.register(TFFeatures.TF_OAK_FALLEN_LOG, new SmallFallenLogFeature(TFBlocks.TWILIGHT_OAK_LOG.get().defaultBlockState(), TFBlocks.HOLLOW_TWILIGHT_OAK_LOG_HORIZONTAL.get().defaultBlockState()));
-        context.register(TFFeatures.CANOPY_FALLEN_LOG, new SmallFallenLogFeature(TFBlocks.CANOPY_LOG.get().defaultBlockState(), TFBlocks.HOLLOW_CANOPY_LOG_HORIZONTAL.get().defaultBlockState()));
-        context.register(TFFeatures.MANGROVE_FALLEN_LOG, new SmallFallenLogFeature(TFBlocks.MANGROVE_LOG.get().defaultBlockState(), TFBlocks.HOLLOW_MANGROVE_LOG_HORIZONTAL.get().defaultBlockState()));
-        context.register(TFFeatures.OAK_FALLEN_LOG, new SmallFallenLogFeature(Blocks.OAK_LOG.defaultBlockState(), TFBlocks.HOLLOW_OAK_LOG_HORIZONTAL.get().defaultBlockState()));
-        context.register(TFFeatures.SPRUCE_FALLEN_LOG, new SmallFallenLogFeature(Blocks.SPRUCE_LOG.defaultBlockState(), TFBlocks.HOLLOW_SPRUCE_LOG_HORIZONTAL.get().defaultBlockState()));
-        context.register(TFFeatures.BIRCH_FALLEN_LOG, new SmallFallenLogFeature(Blocks.BIRCH_LOG.defaultBlockState(), TFBlocks.HOLLOW_BIRCH_LOG_HORIZONTAL.get().defaultBlockState()));
+        context.register(TFFeatures.TF_OAK_FALLEN_LOG, new SmallFallenLogFeature(TFBlocks.TWILIGHT_OAK_LOG.value().defaultBlockState(), TFBlocks.HOLLOW_TWILIGHT_OAK_LOG_HORIZONTAL.value().defaultBlockState()));
+        context.register(TFFeatures.CANOPY_FALLEN_LOG, new SmallFallenLogFeature(TFBlocks.CANOPY_LOG.value().defaultBlockState(), TFBlocks.HOLLOW_CANOPY_LOG_HORIZONTAL.value().defaultBlockState()));
+        context.register(TFFeatures.MANGROVE_FALLEN_LOG, new SmallFallenLogFeature(TFBlocks.MANGROVE_LOG.value().defaultBlockState(), TFBlocks.HOLLOW_MANGROVE_LOG_HORIZONTAL.value().defaultBlockState()));
+        context.register(TFFeatures.OAK_FALLEN_LOG, new SmallFallenLogFeature(Blocks.OAK_LOG.defaultBlockState(), TFBlocks.HOLLOW_OAK_LOG_HORIZONTAL.value().defaultBlockState()));
+        context.register(TFFeatures.SPRUCE_FALLEN_LOG, new SmallFallenLogFeature(Blocks.SPRUCE_LOG.defaultBlockState(), TFBlocks.HOLLOW_SPRUCE_LOG_HORIZONTAL.value().defaultBlockState()));
+        context.register(TFFeatures.BIRCH_FALLEN_LOG, new SmallFallenLogFeature(Blocks.BIRCH_LOG.defaultBlockState(), TFBlocks.HOLLOW_BIRCH_LOG_HORIZONTAL.value().defaultBlockState()));
 
         context.register(TFFeatures.SMALL_GRANITE, new OreFeature(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), Blocks.GRANITE.defaultBlockState(), 16));
         context.register(TFFeatures.SMALL_DIORITE, new OreFeature(new TagMatchTest(BlockTags.STONE_ORE_REPLACEABLES), Blocks.DIORITE.defaultBlockState(), 16));
@@ -174,22 +174,22 @@ public class TFFeatureGenerator {
         context.register(TFFeatures.DARK_PUMPKINS, new SimpleBlockFeature(BlockStateProvider.holderOf(Blocks.PUMPKIN)));
         context.register(TFFeatures.DARK_GRASS, new SimpleBlockFeature(BlockStateProvider.holderOf(Blocks.SHORT_GRASS))); // [VanillaCopy] Registration of PATCH_GRASS_JUNGLE in VegetationFeatures
         context.register(TFFeatures.DARK_FERNS, new SimpleBlockFeature(BlockStateProvider.holderOf(Blocks.FERN)));
-        context.register(TFFeatures.DARK_MUSHGLOOMS, new SimpleBlockFeature(BlockStateProvider.holderOf(TFBlocks.MUSHGLOOM.get())));
+        context.register(TFFeatures.DARK_MUSHGLOOMS, new SimpleBlockFeature(BlockStateProvider.holderOf(TFBlocks.MUSHGLOOM.value())));
         context.register(TFFeatures.DARK_BROWN_MUSHROOMS, new SimpleBlockFeature(BlockStateProvider.holderOf(Blocks.BROWN_MUSHROOM)));
         context.register(TFFeatures.DARK_RED_MUSHROOMS, new SimpleBlockFeature(BlockStateProvider.holderOf(Blocks.RED_MUSHROOM)));
         context.register(TFFeatures.DARK_DEAD_BUSHES, new SimpleBlockFeature(BlockStateProvider.holderOf(Blocks.DEAD_BUSH)));
 
-        context.register(TFFeatures.UBEROUS_SOIL_PATCH_BIG,  new CheckAbovePatchFeature(BlockStateProvider.of(TFBlocks.UBEROUS_SOIL.get()), BlockPredicate.matchesBlocks(Blocks.PODZOL, Blocks.COARSE_DIRT, Blocks.DIRT), UniformInt.of(4, 8), 1));
-        context.register(TFFeatures.UBEROUS_SOIL_PATCH_SMALL, new CheckAbovePatchFeature(BlockStateProvider.of(TFBlocks.UBEROUS_SOIL.get()), BlockPredicate.matchesBlocks(Blocks.PODZOL, Blocks.COARSE_DIRT, Blocks.DIRT), UniformInt.of(2, 3), 0));
-        context.register(TFFeatures.TROLL_CAVE_MYCELIUM, new CheckAbovePatchFeature(BlockStateProvider.of(Blocks.MYCELIUM), BlockPredicate.matchesBlocks(Blocks.STONE, TFBlocks.DEADROCK.get()), UniformInt.of(3, 5), 0));
-        context.register(TFFeatures.TROLL_CAVE_DIRT, new CheckAbovePatchFeature(BlockStateProvider.of(Blocks.DIRT), BlockPredicate.matchesBlocks(Blocks.STONE, TFBlocks.DEADROCK.get()), UniformInt.of(2, 5), 0));
+        context.register(TFFeatures.UBEROUS_SOIL_PATCH_BIG,  new CheckAbovePatchFeature(BlockStateProvider.of(TFBlocks.UBEROUS_SOIL.value()), BlockPredicate.matchesBlocks(Blocks.PODZOL, Blocks.COARSE_DIRT, Blocks.DIRT), UniformInt.of(4, 8), 1));
+        context.register(TFFeatures.UBEROUS_SOIL_PATCH_SMALL, new CheckAbovePatchFeature(BlockStateProvider.of(TFBlocks.UBEROUS_SOIL.value()), BlockPredicate.matchesBlocks(Blocks.PODZOL, Blocks.COARSE_DIRT, Blocks.DIRT), UniformInt.of(2, 3), 0));
+        context.register(TFFeatures.TROLL_CAVE_MYCELIUM, new CheckAbovePatchFeature(BlockStateProvider.of(Blocks.MYCELIUM), BlockPredicate.matchesBlocks(Blocks.STONE, TFBlocks.DEADROCK.value()), UniformInt.of(3, 5), 0));
+        context.register(TFFeatures.TROLL_CAVE_DIRT, new CheckAbovePatchFeature(BlockStateProvider.of(Blocks.DIRT), BlockPredicate.matchesBlocks(Blocks.STONE, TFBlocks.DEADROCK.value()), UniformInt.of(2, 5), 0));
 
         context.register(
 			TFFeatures.TWILIGHT_OAK_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.value()),
 				new StraightTrunkPlacer(4, 2, 0),
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.value()),
 				new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
 				Optional.empty(),
 				new TwoLayersFeatureSize(1, 0, 1),
@@ -201,9 +201,9 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.LARGE_TWILIGHT_OAK_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.value()),
 				new FancyTrunkPlacer(3, 11, 0),
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.value()),
 				new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(4), 4),
 				Optional.empty(),
 				new TwoLayersFeatureSize(4, 1, 0, OptionalInt.of(4)),
@@ -215,9 +215,9 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.SWAMPY_OAK_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.value()),
 				new StraightTrunkPlacer(4, 2, 0),
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.value()),
 				new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
 				Optional.empty(),
 				new TwoLayersFeatureSize(1, 0, 1),
@@ -229,9 +229,9 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.CANOPY_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.CANOPY_LOG.get()),
-				new BranchingTrunkPlacer(20, 5, 5, 12, new BranchesConfig(BlockStateProvider.of(TFBlocks.CANOPY_WOOD.get()), 3, 1, 10, 1, 0.3, 0.2), false, true),
-				BlockStateProvider.holderOf(TFBlocks.CANOPY_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.CANOPY_LOG.value()),
+				new BranchingTrunkPlacer(20, 5, 5, 12, new BranchesConfig(BlockStateProvider.of(TFBlocks.CANOPY_WOOD.value()), 3, 1, 10, 1, 0.3, 0.2), false, true),
+				BlockStateProvider.holderOf(TFBlocks.CANOPY_LEAVES.value()),
 				new LeafSpheroidFoliagePlacer((float) Math.sqrt(Math.pow(4, 2) + Math.pow(1, 2)), 1.5f, ConstantInt.of(0), 0, 0, -0.2f, LEAF_SHAG_FACTOR),
 				Optional.empty(),
 				new TwoLayersFeatureSize(20, 0, CANOPY_DISTANCING),
@@ -243,10 +243,10 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.MEGA_CANOPY_TREE,
 			new MegaCanopyTreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.CANOPY_LOG.get()),
-				BlockStateProvider.holderOf(TFBlocks.CANOPY_LEAVES.get()),
-				BlockStateProvider.holderOf(TFBlocks.CANOPY_WOOD.get()),
-				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.get()),
+				BlockStateProvider.holderOf(TFBlocks.CANOPY_LOG.value()),
+				BlockStateProvider.holderOf(TFBlocks.CANOPY_LEAVES.value()),
+				BlockStateProvider.holderOf(TFBlocks.CANOPY_WOOD.value()),
+				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.value()),
 				30,
 				2,
 				3,
@@ -258,9 +258,9 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.FIREFLY_CANOPY_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.CANOPY_LOG.get()),
-				new BranchingTrunkPlacer(20, 5, 5, 12, new BranchesConfig(BlockStateProvider.of(TFBlocks.CANOPY_WOOD.get()), 3, 1, 10, 1, 0.3, 0.2), false, true),
-				BlockStateProvider.holderOf(TFBlocks.CANOPY_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.CANOPY_LOG.value()),
+				new BranchingTrunkPlacer(20, 5, 5, 12, new BranchesConfig(BlockStateProvider.of(TFBlocks.CANOPY_WOOD.value()), 3, 1, 10, 1, 0.3, 0.2), false, true),
+				BlockStateProvider.holderOf(TFBlocks.CANOPY_LEAVES.value()),
 				new LeafSpheroidFoliagePlacer((float) Math.sqrt(Math.pow(4, 2) + Math.pow(1, 2)), 1.5f, ConstantInt.of(0), 0, 0, -0.2f, LEAF_SHAG_FACTOR),
 				Optional.empty(),
 				new TwoLayersFeatureSize(20, 1, CANOPY_DISTANCING),
@@ -270,7 +270,7 @@ public class TFFeatureGenerator {
 					new TrunkSideDecorator( // A few more Fireflies!
 						4,
 						0.5f,
-						BlockStateProvider.of(TFBlocks.FIREFLY.get().defaultBlockState().setValue(FireflyBlock.FACING, Direction.NORTH))
+						BlockStateProvider.of(TFBlocks.FIREFLY.value().defaultBlockState().setValue(FireflyBlock.FACING, Direction.NORTH))
 					),
 					new DangleFromTreeDecorator(
 						1,
@@ -279,11 +279,11 @@ public class TFFeatureGenerator {
 						5,
 						15,
 						new WeightedStateProvider(WeightedList.<BlockState>builder()
-							.add(TFBlocks.ROPE.get().defaultBlockState(), 3)
+							.add(TFBlocks.ROPE.value().defaultBlockState(), 3)
 							.add(Blocks.IRON_CHAIN.defaultBlockState(), 1).build()),
 						new WeightedStateProvider(WeightedList.<BlockState>builder()
-							.add(TFBlocks.FIREFLY_JAR.get().defaultBlockState(), 10)
-							.add(TFBlocks.CICADA_JAR.get().defaultBlockState(), 1).build())
+							.add(TFBlocks.FIREFLY_JAR.value().defaultBlockState(), 10)
+							.add(TFBlocks.CICADA_JAR.value().defaultBlockState(), 1).build())
 					)
 				),
 				true,
@@ -293,8 +293,8 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.DEAD_CANOPY_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.CANOPY_LOG.get()),
-				new BranchingTrunkPlacer(20, 5, 5, 12, new BranchesConfig(BlockStateProvider.of(TFBlocks.CANOPY_WOOD.get()), 3, 1, 10, 1, 0.3, 0.2), false, true),
+				BlockStateProvider.holderOf(TFBlocks.CANOPY_LOG.value()),
+				new BranchingTrunkPlacer(20, 5, 5, 12, new BranchesConfig(BlockStateProvider.of(TFBlocks.CANOPY_WOOD.value()), 3, 1, 10, 1, 0.3, 0.2), false, true),
 				BlockStateProvider.holderOf(Blocks.AIR),
 				LeafSpheroidFoliagePlacer.NO_OP,
 				Optional.empty(),
@@ -307,17 +307,17 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.MANGROVE_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.MANGROVE_LOG.get()),
-				new TrunkRiser(4, new BranchingTrunkPlacer(7, 4, 0, 6, new BranchesConfig(BlockStateProvider.of(TFBlocks.MANGROVE_WOOD.get()), 0, 3, 6, 2, 0.3, 0.25), false, false)),
-				BlockStateProvider.holderOf(TFBlocks.MANGROVE_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.MANGROVE_LOG.value()),
+				new TrunkRiser(4, new BranchingTrunkPlacer(7, 4, 0, 6, new BranchesConfig(BlockStateProvider.of(TFBlocks.MANGROVE_WOOD.value()), 0, 3, 6, 2, 0.3, 0.25), false, false)),
+				BlockStateProvider.holderOf(TFBlocks.MANGROVE_LEAVES.value()),
 				new LeafSpheroidFoliagePlacer(2.5f, 1.5f, ConstantInt.of(0), 2, 0, -0.25f, (int) (LEAF_SHAG_FACTOR * 0.666f)),
 				Optional.empty(),
 				new TwoLayersFeatureSize(4, 1, 1),
 				ImmutableList.of(
 					TreeDecorators.FIREFLY,
-					new TreeRootsDecorator(3, 1, 12, 0, BlockStateProvider.of(TFBlocks.MANGROVE_ROOT.get().defaultBlockState()), (new WeightedStateProvider(WeightedList.<BlockState>builder()
-						.add(TFBlocks.ROOT_BLOCK.get().defaultBlockState(), 4)
-						.add(TFBlocks.LIVEROOT_BLOCK.get().defaultBlockState(), 1).build())), 1),
+					new TreeRootsDecorator(3, 1, 12, 0, BlockStateProvider.of(TFBlocks.MANGROVE_ROOT.value().defaultBlockState()), (new WeightedStateProvider(WeightedList.<BlockState>builder()
+						.add(TFBlocks.ROOT_BLOCK.value().defaultBlockState(), 4)
+						.add(TFBlocks.LIVEROOT_BLOCK.value().defaultBlockState(), 1).build())), 1),
 					new LeaveVineDecorator(0.125F)
 				),
 				false,
@@ -328,9 +328,9 @@ public class TFFeatureGenerator {
 			TFFeatures.DARKWOOD_TREE,
 			new DarkCanopyTreeFeature(
 				new TreeFeature(
-					BlockStateProvider.holderOf(TFBlocks.DARK_LOG.get()),
-					new BranchingTrunkPlacer(9, 1, 1, 6, new BranchesConfig(BlockStateProvider.of(TFBlocks.DARK_WOOD.get()), 4, 0, 8, 2, 0.23, 0.23), false, false),
-					BlockStateProvider.holderOf(TFBlocks.HARDENED_DARK_LEAVES.get()),
+					BlockStateProvider.holderOf(TFBlocks.DARK_LOG.value()),
+					new BranchingTrunkPlacer(9, 1, 1, 6, new BranchesConfig(BlockStateProvider.of(TFBlocks.DARK_WOOD.value()), 4, 0, 8, 2, 0.23, 0.23), false, false),
+					BlockStateProvider.holderOf(TFBlocks.HARDENED_DARK_LEAVES.value()),
 					new LeafSpheroidFoliagePlacer(4.5f, 2.25f, ConstantInt.of(0), 1, 0, 0.45f, (int) (LEAF_SHAG_FACTOR * 1.5f)),
 					Optional.empty(),
 					new TwoLayersFeatureSize(4, 1, 1),
@@ -343,9 +343,9 @@ public class TFFeatureGenerator {
 			TFFeatures.HOMEGROWN_DARKWOOD_TREE,
 			new DarkCanopyTreeFeature(
 				new TreeFeature(
-					BlockStateProvider.holderOf(TFBlocks.DARK_LOG.get()),
-					new BranchingTrunkPlacer(9, 1, 1, 6, new BranchesConfig(BlockStateProvider.of(TFBlocks.DARK_WOOD.get()), 4, 0, 8, 2, 0.23, 0.23), false, false),
-					BlockStateProvider.holderOf(TFBlocks.DARK_LEAVES.get()),
+					BlockStateProvider.holderOf(TFBlocks.DARK_LOG.value()),
+					new BranchingTrunkPlacer(9, 1, 1, 6, new BranchesConfig(BlockStateProvider.of(TFBlocks.DARK_WOOD.value()), 4, 0, 8, 2, 0.23, 0.23), false, false),
+					BlockStateProvider.holderOf(TFBlocks.DARK_LEAVES.value()),
 					new LeafSpheroidFoliagePlacer(4.5f, 2.25f, ConstantInt.of(0), 1, 0, 0.45f, (int) (LEAF_SHAG_FACTOR * 1.5f)),
 					Optional.empty(),
 					new TwoLayersFeatureSize(4, 1, 1),
@@ -359,9 +359,9 @@ public class TFFeatureGenerator {
 			TFFeatures.DARKWOOD_LANTERN_TREE,
 			new DarkCanopyTreeFeature(
 				new TreeFeature(
-					BlockStateProvider.holderOf(TFBlocks.DARK_LOG.get()),
-					new BranchingTrunkPlacer(9, 1, 1, 6, new BranchesConfig(BlockStateProvider.of(TFBlocks.DARK_WOOD.get()), 4, 0, 8, 2, 0.23, 0.23), false, false),
-					BlockStateProvider.holderOf(TFBlocks.DARK_LEAVES.get()),
+					BlockStateProvider.holderOf(TFBlocks.DARK_LOG.value()),
+					new BranchingTrunkPlacer(9, 1, 1, 6, new BranchesConfig(BlockStateProvider.of(TFBlocks.DARK_WOOD.value()), 4, 0, 8, 2, 0.23, 0.23), false, false),
+					BlockStateProvider.holderOf(TFBlocks.DARK_LEAVES.value()),
 					new LeafSpheroidFoliagePlacer(4.5f, 2.25f, ConstantInt.of(0), 1, 0, 0.45f, (int) (LEAF_SHAG_FACTOR * 1.5f)),
 					Optional.empty(),
 					new TwoLayersFeatureSize(4, 1, 1),
@@ -385,10 +385,10 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.TIME_TREE,
 			new TimeTreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TIME_LOG.get()),
-				BlockStateProvider.holderOf(TFBlocks.TIME_LEAVES.get()),
-				BlockStateProvider.holderOf(TFBlocks.TIME_WOOD.get()),
-				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.get()),
+				BlockStateProvider.holderOf(TFBlocks.TIME_LOG.value()),
+				BlockStateProvider.holderOf(TFBlocks.TIME_LEAVES.value()),
+				BlockStateProvider.holderOf(TFBlocks.TIME_WOOD.value()),
+				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.value()),
 				20,
 				1,
 				1,
@@ -400,13 +400,13 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.TRANSFORMATION_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TRANSFORMATION_LOG.get()),
-				new BranchingTrunkPlacer(6, 5, 5, 7, new BranchesConfig(BlockStateProvider.of(TFBlocks.TRANSFORMATION_WOOD.get()), 3, 1, 10, 1, 0.3, 0.2), false, false),
-				BlockStateProvider.holderOf(TFBlocks.TRANSFORMATION_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.TRANSFORMATION_LOG.value()),
+				new BranchingTrunkPlacer(6, 5, 5, 7, new BranchesConfig(BlockStateProvider.of(TFBlocks.TRANSFORMATION_WOOD.value()), 3, 1, 10, 1, 0.3, 0.2), false, false),
+				BlockStateProvider.holderOf(TFBlocks.TRANSFORMATION_LEAVES.value()),
 				new LeafSpheroidFoliagePlacer(4.5f, 1.5f, ConstantInt.of(0), 1, 0, -0.25f, 0),
 				Optional.empty(),
 				new TwoLayersFeatureSize(4, 1, CANOPY_DISTANCING),
-				ImmutableList.of(new TreeCorePlacer(3, BlockStateProvider.of(TFBlocks.TRANSFORMATION_LOG_CORE.get().defaultBlockState()))),
+				ImmutableList.of(new TreeCorePlacer(3, BlockStateProvider.of(TFBlocks.TRANSFORMATION_LOG_CORE.value().defaultBlockState()))),
 				true,
 				belowTrunkProvider
 			)
@@ -414,10 +414,10 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.MINING_TREE,
 			new MiningTreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.MINING_LOG.get()),
-				BlockStateProvider.holderOf(TFBlocks.MINING_LEAVES.get()),
-				BlockStateProvider.holderOf(TFBlocks.MINING_WOOD.get()),
-				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.get()),
+				BlockStateProvider.holderOf(TFBlocks.MINING_LOG.value()),
+				BlockStateProvider.holderOf(TFBlocks.MINING_LEAVES.value()),
+				BlockStateProvider.holderOf(TFBlocks.MINING_WOOD.value()),
+				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.value()),
 				20,
 				1,
 				1,
@@ -429,13 +429,13 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.SORTING_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.SORTING_LOG.get()),
+				BlockStateProvider.holderOf(TFBlocks.SORTING_LOG.value()),
 				new StraightTrunkPlacer(5, 0, 0),
-				BlockStateProvider.holderOf(TFBlocks.SORTING_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.SORTING_LEAVES.value()),
 				new LeafSpheroidFoliagePlacer(1.5F, 2.5F, ConstantInt.of(-2), 0, 0, 0.5F, 0),
 				Optional.empty(),
 				new TwoLayersFeatureSize(1, 1, 1),
-				ImmutableList.of(new TreeCorePlacer(2, BlockStateProvider.of(TFBlocks.SORTING_LOG_CORE.get().defaultBlockState()))),
+				ImmutableList.of(new TreeCorePlacer(2, BlockStateProvider.of(TFBlocks.SORTING_LOG_CORE.value().defaultBlockState()))),
 				true,
 				belowTrunkProvider
 			)
@@ -443,10 +443,10 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.FOREST_MEGA_OAK_TREE,
 			new MegaOakTreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.get()),
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.get()),
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_WOOD.get()),
-				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.value()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.value()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_WOOD.value()),
+				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.value()),
 				24,
 				1,
 				1,
@@ -458,10 +458,10 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.SAVANNAH_MEGA_OAK_TREE,
 			new MegaOakTreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.get()),
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.get()),
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_WOOD.get()),
-				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.value()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LEAVES.value()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_WOOD.value()),
+				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.value()),
 				16,
 				1,
 				1,
@@ -473,9 +473,9 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.RAINBOW_OAK_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.value()),
 				new StraightTrunkPlacer(4, 2, 0),
-				BlockStateProvider.holderOf(TFBlocks.RAINBOW_OAK_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.RAINBOW_OAK_LEAVES.value()),
 				new BlobFoliagePlacer(ConstantInt.of(2), ConstantInt.of(0), 3),
 				Optional.empty(),
 				new TwoLayersFeatureSize(1, 1, 1),
@@ -487,9 +487,9 @@ public class TFFeatureGenerator {
         context.register(
 			TFFeatures.LARGE_RAINBOW_OAK_TREE,
 			new TreeFeature(
-				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.get()),
+				BlockStateProvider.holderOf(TFBlocks.TWILIGHT_OAK_LOG.value()),
 				new FancyTrunkPlacer(3, 11, 0),
-				BlockStateProvider.holderOf(TFBlocks.RAINBOW_OAK_LEAVES.get()),
+				BlockStateProvider.holderOf(TFBlocks.RAINBOW_OAK_LEAVES.value()),
 				new FancyFoliagePlacer(ConstantInt.of(2), ConstantInt.of(4), 4),
 				Optional.empty(),
 				new TwoLayersFeatureSize(4, 1, 0, OptionalInt.of(4)),
@@ -533,7 +533,7 @@ public class TFFeatureGenerator {
 				BlockStateProvider.holderOf(Blocks.SPRUCE_LOG),
 				BlockStateProvider.holderOf(Blocks.SPRUCE_LEAVES),
 				BlockStateProvider.holderOf(Blocks.SPRUCE_LOG),
-				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.get()),
+				BlockStateProvider.holderOf(TFBlocks.ROOT_BLOCK.value()),
 				20,
 				1,
 				1,

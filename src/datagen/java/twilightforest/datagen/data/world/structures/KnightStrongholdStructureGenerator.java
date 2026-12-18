@@ -31,18 +31,18 @@ public class KnightStrongholdStructureGenerator {
     public static KnightStrongholdStructure buildKnightStrongholdConfig(BootstrapContext<Structure> context) {
         return new KnightStrongholdStructure(
             ControlledSpawns.ControlledSpawningConfig.firstIndexMonsters(WeightedList.<MobSpawnSettings.SpawnerData>builder()
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.BLOCKCHAIN_GOBLIN.get(), new UniformInt(1, 2)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.LOWER_GOBLIN_KNIGHT.get(), new UniformInt(1, 2)), 5)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.HELMET_CRAB.get(), new UniformInt(2, 4)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.SLIME_BEETLE.get(), new UniformInt(2, 3)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP_SAPPER.get(), new UniformInt(1, 2)), 2)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.get(), new UniformInt(2, 4)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.BLOCKCHAIN_GOBLIN.value(), new UniformInt(1, 2)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.LOWER_GOBLIN_KNIGHT.value(), new UniformInt(1, 2)), 5)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.HELMET_CRAB.value(), new UniformInt(2, 4)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.SLIME_BEETLE.value(), new UniformInt(2, 3)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP_SAPPER.value(), new UniformInt(1, 2)), 2)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.value(), new UniformInt(2, 4)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.CREEPER, new UniformInt(1, 2)), 5)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.SLIME, new UniformInt(4, 4)), 5)
                 .build()
             ),
             new AdvancementLockedStructure.AdvancementLockConfig(List.of(TFCommon.prefix("progress_trophy_pedestal"))),
-            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("tfstronghold", 4), TFEntities.KOBOLD.get())),
+            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("tfstronghold", 4), TFEntities.KOBOLD.value())),
             Optional.of(new DecorationClearance.DecorationConfig(0, true, false, false, false)),
             true, Optional.of(TFMapDecorations.KNIGHT_STRONGHOLD),
             new Structure.StructureSettings(

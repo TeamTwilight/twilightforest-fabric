@@ -1,10 +1,10 @@
 package twilightforest.datagen.data.tags;
 
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalEntityTypeTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityTypes;
-import net.neoforged.neoforge.common.Tags;
 import twilightforest.datagen.data.tags.compat.ModdedEntityTypeTagGenerator;
 import twilightforest.tags.TFEntityTypeTags;
 import twilightforest.init.TFEntities;
@@ -21,199 +21,199 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
 		super.addTags(provider);
-		this.tag(EntityTypeTags.SKELETONS).addAll(List.of(TFEntities.SKELETON_DRUID.key(), TFEntities.LICH.key(), TFEntities.KNIGHT_PHANTOM.key()));
-		this.tag(EntityTypeTags.ZOMBIES).addAll(List.of(TFEntities.LICH_MINION.key(), TFEntities.LOYAL_ZOMBIE.key(), TFEntities.RISING_ZOMBIE.key()));
-		this.tag(EntityTypeTags.UNDEAD).add(TFEntities.WRAITH.key());
-		this.tag(EntityTypeTags.BURN_IN_DAYLIGHT).add(TFEntities.SKELETON_DRUID.key());
-		this.tag(EntityTypeTags.ARROWS).addAll(List.of(TFEntities.ICE_ARROW.key(), TFEntities.SEEKER_ARROW.key()));
+		this.tag(EntityTypeTags.SKELETONS).addAll(List.of(TFEntities.SKELETON_DRUID.unwrapKey().orElseThrow(), TFEntities.LICH.unwrapKey().orElseThrow(), TFEntities.KNIGHT_PHANTOM.unwrapKey().orElseThrow()));
+		this.tag(EntityTypeTags.ZOMBIES).addAll(List.of(TFEntities.LICH_MINION.unwrapKey().orElseThrow(), TFEntities.LOYAL_ZOMBIE.unwrapKey().orElseThrow(), TFEntities.RISING_ZOMBIE.unwrapKey().orElseThrow()));
+		this.tag(EntityTypeTags.UNDEAD).add(TFEntities.WRAITH.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.BURN_IN_DAYLIGHT).add(TFEntities.SKELETON_DRUID.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.ARROWS).addAll(List.of(TFEntities.ICE_ARROW.unwrapKey().orElseThrow(), TFEntities.SEEKER_ARROW.unwrapKey().orElseThrow()));
 		this.tag(EntityTypeTags.IMPACT_PROJECTILES).addAll(List.of(
-			TFEntities.NATURE_BOLT.key(),
-			TFEntities.LICH_BOLT.key(),
-			TFEntities.WAND_BOLT.key(),
-			TFEntities.LICH_BOMB.key(),
-			TFEntities.MOONWORM_SHOT.key(),
-			TFEntities.SLIME_BLOB.key(),
-			TFEntities.THROWN_WEP.key(),
-			TFEntities.THROWN_ICE.key(),
-			TFEntities.FALLING_ICE.key(),
-			TFEntities.ICE_SNOWBALL.key(),
-			TFEntities.CHAIN_BLOCK.key()));
+			TFEntities.NATURE_BOLT.unwrapKey().orElseThrow(),
+			TFEntities.LICH_BOLT.unwrapKey().orElseThrow(),
+			TFEntities.WAND_BOLT.unwrapKey().orElseThrow(),
+			TFEntities.LICH_BOMB.unwrapKey().orElseThrow(),
+			TFEntities.MOONWORM_SHOT.unwrapKey().orElseThrow(),
+			TFEntities.SLIME_BLOB.unwrapKey().orElseThrow(),
+			TFEntities.THROWN_WEP.unwrapKey().orElseThrow(),
+			TFEntities.THROWN_ICE.unwrapKey().orElseThrow(),
+			TFEntities.FALLING_ICE.unwrapKey().orElseThrow(),
+			TFEntities.ICE_SNOWBALL.unwrapKey().orElseThrow(),
+			TFEntities.CHAIN_BLOCK.unwrapKey().orElseThrow()));
 
 		this.tag(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS).addAll(List.of(
-			TFEntities.PENGUIN.key(),
-			TFEntities.STABLE_ICE_CORE.key(),
-			TFEntities.UNSTABLE_ICE_CORE.key(),
-			TFEntities.SNOW_GUARDIAN.key(),
-			TFEntities.ICE_CRYSTAL.key(),
-			TFEntities.RAVEN.key(),
-			TFEntities.SQUIRREL.key(),
-			TFEntities.DWARF_RABBIT.key(),
-			TFEntities.TINY_BIRD.key(),
-			TFEntities.KOBOLD.key(),
-			TFEntities.DEATH_TOME.key(),
-			TFEntities.MOSQUITO_SWARM.key(),
-			TFEntities.TOWERWOOD_BORER.key()
+			TFEntities.PENGUIN.unwrapKey().orElseThrow(),
+			TFEntities.STABLE_ICE_CORE.unwrapKey().orElseThrow(),
+			TFEntities.UNSTABLE_ICE_CORE.unwrapKey().orElseThrow(),
+			TFEntities.SNOW_GUARDIAN.unwrapKey().orElseThrow(),
+			TFEntities.ICE_CRYSTAL.unwrapKey().orElseThrow(),
+			TFEntities.RAVEN.unwrapKey().orElseThrow(),
+			TFEntities.SQUIRREL.unwrapKey().orElseThrow(),
+			TFEntities.DWARF_RABBIT.unwrapKey().orElseThrow(),
+			TFEntities.TINY_BIRD.unwrapKey().orElseThrow(),
+			TFEntities.KOBOLD.unwrapKey().orElseThrow(),
+			TFEntities.DEATH_TOME.unwrapKey().orElseThrow(),
+			TFEntities.MOSQUITO_SWARM.unwrapKey().orElseThrow(),
+			TFEntities.TOWERWOOD_BORER.unwrapKey().orElseThrow()
 		));
 
 		this.tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES).addAll(List.of(
-			TFEntities.PENGUIN.key(),
-			TFEntities.STABLE_ICE_CORE.key(),
-			TFEntities.UNSTABLE_ICE_CORE.key(),
-			TFEntities.SNOW_GUARDIAN.key(),
-			TFEntities.ICE_CRYSTAL.key(),
-			TFEntities.WRAITH.key(),
-			TFEntities.KNIGHT_PHANTOM.key(),
-			TFEntities.WINTER_WOLF.key(),
-			TFEntities.YETI.key()
+			TFEntities.PENGUIN.unwrapKey().orElseThrow(),
+			TFEntities.STABLE_ICE_CORE.unwrapKey().orElseThrow(),
+			TFEntities.UNSTABLE_ICE_CORE.unwrapKey().orElseThrow(),
+			TFEntities.SNOW_GUARDIAN.unwrapKey().orElseThrow(),
+			TFEntities.ICE_CRYSTAL.unwrapKey().orElseThrow(),
+			TFEntities.WRAITH.unwrapKey().orElseThrow(),
+			TFEntities.KNIGHT_PHANTOM.unwrapKey().orElseThrow(),
+			TFEntities.WINTER_WOLF.unwrapKey().orElseThrow(),
+			TFEntities.YETI.unwrapKey().orElseThrow()
 		)).addTag(TFEntityTypeTags.BOSSES);
 
-		this.tag(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES).add(TFEntities.FIRE_BEETLE.key());
+		this.tag(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES).add(TFEntities.FIRE_BEETLE.unwrapKey().orElseThrow());
 		this.tag(EntityTypeTags.CAN_BREATHE_UNDER_WATER).addTag(TFEntityTypeTags.BOSSES);
-		this.tag(EntityTypeTags.FROG_FOOD).add(TFEntities.MAZE_SLIME.key());
+		this.tag(EntityTypeTags.FROG_FOOD).add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
 		this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).addAll(List.of(
-			TFEntities.NAGA.key(),
-			TFEntities.SQUIRREL.key(),
-			TFEntities.WRAITH.key(),
-			TFEntities.CARMINITE_GOLEM.key(),
-			TFEntities.DEATH_TOME.key(),
-			TFEntities.UR_GHAST.key(),
-			TFEntities.CARMINITE_GHASTLING.key(),
-			TFEntities.KNIGHT_PHANTOM.key(),
-			TFEntities.SNOW_QUEEN.key(),
-			TFEntities.PENGUIN.key(),
-			TFEntities.RAVEN.key(),
-			TFEntities.SNOW_GUARDIAN.key(),
-			TFEntities.STABLE_ICE_CORE.key(),
-			TFEntities.MOSQUITO_SWARM.key(),
-			TFEntities.UNSTABLE_ICE_CORE.key(),
-			TFEntities.ICE_CRYSTAL.key(),
-			TFEntities.CARMINITE_GHASTGUARD.key(),
-			TFEntities.TINY_BIRD.key()));
+			TFEntities.NAGA.unwrapKey().orElseThrow(),
+			TFEntities.SQUIRREL.unwrapKey().orElseThrow(),
+			TFEntities.WRAITH.unwrapKey().orElseThrow(),
+			TFEntities.CARMINITE_GOLEM.unwrapKey().orElseThrow(),
+			TFEntities.DEATH_TOME.unwrapKey().orElseThrow(),
+			TFEntities.UR_GHAST.unwrapKey().orElseThrow(),
+			TFEntities.CARMINITE_GHASTLING.unwrapKey().orElseThrow(),
+			TFEntities.KNIGHT_PHANTOM.unwrapKey().orElseThrow(),
+			TFEntities.SNOW_QUEEN.unwrapKey().orElseThrow(),
+			TFEntities.PENGUIN.unwrapKey().orElseThrow(),
+			TFEntities.RAVEN.unwrapKey().orElseThrow(),
+			TFEntities.SNOW_GUARDIAN.unwrapKey().orElseThrow(),
+			TFEntities.STABLE_ICE_CORE.unwrapKey().orElseThrow(),
+			TFEntities.MOSQUITO_SWARM.unwrapKey().orElseThrow(),
+			TFEntities.UNSTABLE_ICE_CORE.unwrapKey().orElseThrow(),
+			TFEntities.ICE_CRYSTAL.unwrapKey().orElseThrow(),
+			TFEntities.CARMINITE_GHASTGUARD.unwrapKey().orElseThrow(),
+			TFEntities.TINY_BIRD.unwrapKey().orElseThrow()));
 
-		this.tag(EntityTypeTags.NON_CONTROLLING_RIDER).add(TFEntities.MAZE_SLIME.key());
+		this.tag(EntityTypeTags.NON_CONTROLLING_RIDER).add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
 		this.tag(EntityTypeTags.ARTHROPOD).addAll(List.of(
-			TFEntities.CARMINITE_BROODLING.key(),
-			TFEntities.FIRE_BEETLE.key(),
-			TFEntities.HEDGE_SPIDER.key(),
-			TFEntities.HELMET_CRAB.key(),
-			TFEntities.KING_SPIDER.key(),
-			TFEntities.PINCH_BEETLE.key(),
-			TFEntities.SLIME_BEETLE.key(),
-			TFEntities.SWARM_SPIDER.key(),
-			TFEntities.TOWERWOOD_BORER.key(),
-			TFEntities.MOSQUITO_SWARM.key()
+			TFEntities.CARMINITE_BROODLING.unwrapKey().orElseThrow(),
+			TFEntities.FIRE_BEETLE.unwrapKey().orElseThrow(),
+			TFEntities.HEDGE_SPIDER.unwrapKey().orElseThrow(),
+			TFEntities.HELMET_CRAB.unwrapKey().orElseThrow(),
+			TFEntities.KING_SPIDER.unwrapKey().orElseThrow(),
+			TFEntities.PINCH_BEETLE.unwrapKey().orElseThrow(),
+			TFEntities.SLIME_BEETLE.unwrapKey().orElseThrow(),
+			TFEntities.SWARM_SPIDER.unwrapKey().orElseThrow(),
+			TFEntities.TOWERWOOD_BORER.unwrapKey().orElseThrow(),
+			TFEntities.MOSQUITO_SWARM.unwrapKey().orElseThrow()
 		));
 
-		this.tag(EntityTypeTags.REDIRECTABLE_PROJECTILE).addAll(List.of(TFEntities.HYDRA_MORTAR.key(), TFEntities.LICH_BOLT.key()));
-		this.tag(EntityTypeTags.IMMUNE_TO_INFESTED).add(TFEntities.TOWERWOOD_BORER.key());
-		this.tag(EntityTypeTags.IMMUNE_TO_OOZING).add(TFEntities.MAZE_SLIME.key());
+		this.tag(EntityTypeTags.REDIRECTABLE_PROJECTILE).addAll(List.of(TFEntities.HYDRA_MORTAR.unwrapKey().orElseThrow(), TFEntities.LICH_BOLT.unwrapKey().orElseThrow()));
+		this.tag(EntityTypeTags.IMMUNE_TO_INFESTED).add(TFEntities.TOWERWOOD_BORER.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.IMMUNE_TO_OOZING).add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
 		this.tag(EntityTypeTags.BOAT).addAll(List.of(
-			TFEntities.TWILIGHT_OAK_BOAT.key(),
-			TFEntities.CANOPY_BOAT.key(),
-			TFEntities.MANGROVE_BOAT.key(),
-			TFEntities.DARK_BOAT.key(),
-			TFEntities.TIME_BOAT.key(),
-			TFEntities.TRANSFORMATION_BOAT.key(),
-			TFEntities.MINING_BOAT.key(),
-			TFEntities.SORTING_BOAT.key()));
+			TFEntities.TWILIGHT_OAK_BOAT.unwrapKey().orElseThrow(),
+			TFEntities.CANOPY_BOAT.unwrapKey().orElseThrow(),
+			TFEntities.MANGROVE_BOAT.unwrapKey().orElseThrow(),
+			TFEntities.DARK_BOAT.unwrapKey().orElseThrow(),
+			TFEntities.TIME_BOAT.unwrapKey().orElseThrow(),
+			TFEntities.TRANSFORMATION_BOAT.unwrapKey().orElseThrow(),
+			TFEntities.MINING_BOAT.unwrapKey().orElseThrow(),
+			TFEntities.SORTING_BOAT.unwrapKey().orElseThrow()));
 
 		this.tag(EntityTypeTags.FOLLOWABLE_FRIENDLY_MOBS).addAll(List.of(
-			TFEntities.DEER.key(),
-			TFEntities.TINY_BIRD.key(),
-			TFEntities.RAVEN.key(),
-			TFEntities.BOAR.key(),
-			TFEntities.BIGHORN_SHEEP.key(),
-			TFEntities.DWARF_RABBIT.key(),
-			TFEntities.PENGUIN.key(),
-			TFEntities.SQUIRREL.key()
+			TFEntities.DEER.unwrapKey().orElseThrow(),
+			TFEntities.TINY_BIRD.unwrapKey().orElseThrow(),
+			TFEntities.RAVEN.unwrapKey().orElseThrow(),
+			TFEntities.BOAR.unwrapKey().orElseThrow(),
+			TFEntities.BIGHORN_SHEEP.unwrapKey().orElseThrow(),
+			TFEntities.DWARF_RABBIT.unwrapKey().orElseThrow(),
+			TFEntities.PENGUIN.unwrapKey().orElseThrow(),
+			TFEntities.SQUIRREL.unwrapKey().orElseThrow()
 		));
 
 		this.tag(EntityTypeTags.CANNOT_BE_PUSHED_ONTO_BOATS).addAll(List.of(
-			TFEntities.ADHERENT.key(),
-			TFEntities.CARMINITE_GHASTLING.key(),
-			TFEntities.CARMINITE_GHASTGUARD.key(),
-			TFEntities.DEATH_TOME.key(),
-			TFEntities.MOSQUITO_SWARM.key(),
-			TFEntities.QUEST_RAM.key(),
-			TFEntities.RISING_ZOMBIE.key(),
-			TFEntities.SNOW_GUARDIAN.key(),
-			TFEntities.WRAITH.key()
+			TFEntities.ADHERENT.unwrapKey().orElseThrow(),
+			TFEntities.CARMINITE_GHASTLING.unwrapKey().orElseThrow(),
+			TFEntities.CARMINITE_GHASTGUARD.unwrapKey().orElseThrow(),
+			TFEntities.DEATH_TOME.unwrapKey().orElseThrow(),
+			TFEntities.MOSQUITO_SWARM.unwrapKey().orElseThrow(),
+			TFEntities.QUEST_RAM.unwrapKey().orElseThrow(),
+			TFEntities.RISING_ZOMBIE.unwrapKey().orElseThrow(),
+			TFEntities.SNOW_GUARDIAN.unwrapKey().orElseThrow(),
+			TFEntities.WRAITH.unwrapKey().orElseThrow()
 		)).addTag(TFEntityTypeTags.BOSSES);
 
 		this.tag(TFEntityTypeTags.BOSSES).addAll(List.of(
-			TFEntities.NAGA.key(),
-			TFEntities.LICH.key(),
-			TFEntities.MINOSHROOM.key(),
-			TFEntities.HYDRA.key(),
-			TFEntities.KNIGHT_PHANTOM.key(),
-			TFEntities.UR_GHAST.key(),
-			TFEntities.ALPHA_YETI.key(),
-			TFEntities.SNOW_QUEEN.key(),
-			TFEntities.PLATEAU_BOSS.key()
+			TFEntities.NAGA.unwrapKey().orElseThrow(),
+			TFEntities.LICH.unwrapKey().orElseThrow(),
+			TFEntities.MINOSHROOM.unwrapKey().orElseThrow(),
+			TFEntities.HYDRA.unwrapKey().orElseThrow(),
+			TFEntities.KNIGHT_PHANTOM.unwrapKey().orElseThrow(),
+			TFEntities.UR_GHAST.unwrapKey().orElseThrow(),
+			TFEntities.ALPHA_YETI.unwrapKey().orElseThrow(),
+			TFEntities.SNOW_QUEEN.unwrapKey().orElseThrow(),
+			TFEntities.PLATEAU_BOSS.unwrapKey().orElseThrow()
 		));
 
 		this.tag(TFEntityTypeTags.LICH_POPPABLES)
 			.addTag(EntityTypeTags.SKELETONS)
-			.addAll(List.of(EntityTypes.ZOMBIE.builtInRegistryHolder().key(), EntityTypes.ENDERMAN.builtInRegistryHolder().key(), EntityTypes.SPIDER.builtInRegistryHolder().key(), EntityTypes.CREEPER.builtInRegistryHolder().key(), TFEntities.SWARM_SPIDER.key()))
-			.remove(Tags.EntityTypes.BOSSES);
+			.addAll(List.of(EntityTypes.ZOMBIE.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.ENDERMAN.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.SPIDER.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.CREEPER.builtInRegistryHolder().unwrapKey().orElseThrow(), TFEntities.SWARM_SPIDER.unwrapKey().orElseThrow()))
+			.remove(ConventionalEntityTypeTags.BOSSES);
 
 		this.tag(TFEntityTypeTags.LIFEDRAIN_DROPS_NO_FLESH).addTag(EntityTypeTags.SKELETONS).addTag(EntityTypeTags.FROG_FOOD).addAll(List.of(
-			EntityTypes.BLAZE.builtInRegistryHolder().key(),
-			EntityTypes.BREEZE.builtInRegistryHolder().key(),
-			EntityTypes.IRON_GOLEM.builtInRegistryHolder().key(),
-			EntityTypes.PHANTOM.builtInRegistryHolder().key(),
-			EntityTypes.SHULKER.builtInRegistryHolder().key(),
-			EntityTypes.SKELETON_HORSE.builtInRegistryHolder().key(),
-			EntityTypes.SNOW_GOLEM.builtInRegistryHolder().key(),
-			EntityTypes.VEX.builtInRegistryHolder().key(),
-			EntityTypes.WITHER.builtInRegistryHolder().key(),
-			TFEntities.CARMINITE_GOLEM.key(),
-			TFEntities.DEATH_TOME.key(),
-			TFEntities.ICE_CRYSTAL.key(),
-			TFEntities.KNIGHT_PHANTOM.key(),
-			TFEntities.LICH.key(),
-			TFEntities.MOSQUITO_SWARM.key(),
-			TFEntities.SNOW_GUARDIAN.key(),
-			TFEntities.STABLE_ICE_CORE.key(),
-			TFEntities.UNSTABLE_ICE_CORE.key(),
-			TFEntities.WRAITH.key()));
+			EntityTypes.BLAZE.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.BREEZE.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.IRON_GOLEM.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.PHANTOM.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.SHULKER.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.SKELETON_HORSE.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.SNOW_GOLEM.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.VEX.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.WITHER.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFEntities.CARMINITE_GOLEM.unwrapKey().orElseThrow(),
+			TFEntities.DEATH_TOME.unwrapKey().orElseThrow(),
+			TFEntities.ICE_CRYSTAL.unwrapKey().orElseThrow(),
+			TFEntities.KNIGHT_PHANTOM.unwrapKey().orElseThrow(),
+			TFEntities.LICH.unwrapKey().orElseThrow(),
+			TFEntities.MOSQUITO_SWARM.unwrapKey().orElseThrow(),
+			TFEntities.SNOW_GUARDIAN.unwrapKey().orElseThrow(),
+			TFEntities.STABLE_ICE_CORE.unwrapKey().orElseThrow(),
+			TFEntities.UNSTABLE_ICE_CORE.unwrapKey().orElseThrow(),
+			TFEntities.WRAITH.unwrapKey().orElseThrow()));
 
 		// These entities forcefully take players from the entity they're riding
-		this.tag(TFEntityTypeTags.RIDES_OBSTRUCT_SNATCHING).addAll(List.of(TFEntities.PINCH_BEETLE.key(), TFEntities.YETI.key(), TFEntities.ALPHA_YETI.key()));
-		this.tag(TFEntityTypeTags.DONT_KILL_BUGS).add(TFEntities.MOONWORM_SHOT.key());
+		this.tag(TFEntityTypeTags.RIDES_OBSTRUCT_SNATCHING).addAll(List.of(TFEntities.PINCH_BEETLE.unwrapKey().orElseThrow(), TFEntities.YETI.unwrapKey().orElseThrow(), TFEntities.ALPHA_YETI.unwrapKey().orElseThrow()));
+		this.tag(TFEntityTypeTags.DONT_KILL_BUGS).add(TFEntities.MOONWORM_SHOT.unwrapKey().orElseThrow());
 		this.tag(TFEntityTypeTags.SORTABLE_ENTITIES).addAll(List.of(
-			EntityTypes.CHEST_MINECART.builtInRegistryHolder().key(),
-			EntityTypes.HOPPER_MINECART.builtInRegistryHolder().key(),
-			EntityTypes.LLAMA.builtInRegistryHolder().key(),
-			EntityTypes.TRADER_LLAMA.builtInRegistryHolder().key(),
-			EntityTypes.DONKEY.builtInRegistryHolder().key(),
-			EntityTypes.MULE.builtInRegistryHolder().key()));
+			EntityTypes.CHEST_MINECART.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.HOPPER_MINECART.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.LLAMA.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.TRADER_LLAMA.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.DONKEY.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.MULE.builtInRegistryHolder().unwrapKey().orElseThrow()));
 
 		this.tag(TFEntityTypeTags.MULTIPLAYER_INCLUSIVE_ENTITIES).addAll(List.of(
-			TFEntities.NAGA.key(),
-			TFEntities.LICH.key(),
-			TFEntities.MINOSHROOM.key(),
-			TFEntities.HYDRA.key(),
-			TFEntities.UR_GHAST.key(),
-			TFEntities.ALPHA_YETI.key(),
-			TFEntities.SNOW_QUEEN.key(),
-			TFEntities.PLATEAU_BOSS.key()
+			TFEntities.NAGA.unwrapKey().orElseThrow(),
+			TFEntities.LICH.unwrapKey().orElseThrow(),
+			TFEntities.MINOSHROOM.unwrapKey().orElseThrow(),
+			TFEntities.HYDRA.unwrapKey().orElseThrow(),
+			TFEntities.UR_GHAST.unwrapKey().orElseThrow(),
+			TFEntities.ALPHA_YETI.unwrapKey().orElseThrow(),
+			TFEntities.SNOW_QUEEN.unwrapKey().orElseThrow(),
+			TFEntities.PLATEAU_BOSS.unwrapKey().orElseThrow()
 		));
 
-		this.tag(Tags.EntityTypes.BOSSES).addTag(TFEntityTypeTags.BOSSES);
-		this.tag(TFEntityTypeTags.LICH_DEFLECTS_PHASE_2).addAll(List.of(TFEntities.WAND_BOLT.key(), TFEntities.LICH_BOLT.key(), TFEntities.LICH_BOMB.key()));
+		this.tag(ConventionalEntityTypeTags.BOSSES).addTag(TFEntityTypeTags.BOSSES);
+		this.tag(TFEntityTypeTags.LICH_DEFLECTS_PHASE_2).addAll(List.of(TFEntities.WAND_BOLT.unwrapKey().orElseThrow(), TFEntities.LICH_BOLT.unwrapKey().orElseThrow(), TFEntities.LICH_BOMB.unwrapKey().orElseThrow()));
 
 		this.tag(TFEntityTypeTags.HEDGE_DAMAGE_IMMUNE).addAll(List.of(
-			EntityTypes.SPIDER.builtInRegistryHolder().key(),
-			EntityTypes.CAVE_SPIDER.builtInRegistryHolder().key(),
-			TFEntities.HEDGE_SPIDER.key(),
-			TFEntities.SWARM_SPIDER.key(),
-			TFEntities.KING_SPIDER.key(),
-			TFEntities.CARMINITE_BROODLING.key(),
-			EntityTypes.ITEM.builtInRegistryHolder().key()
+			EntityTypes.SPIDER.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			EntityTypes.CAVE_SPIDER.builtInRegistryHolder().unwrapKey().orElseThrow(),
+			TFEntities.HEDGE_SPIDER.unwrapKey().orElseThrow(),
+			TFEntities.SWARM_SPIDER.unwrapKey().orElseThrow(),
+			TFEntities.KING_SPIDER.unwrapKey().orElseThrow(),
+			TFEntities.CARMINITE_BROODLING.unwrapKey().orElseThrow(),
+			EntityTypes.ITEM.builtInRegistryHolder().unwrapKey().orElseThrow()
 		));
 
-		this.tag(TFEntityTypeTags.PROGRESSION_LOCK_VULNERABLE).add(TFEntities.KOBOLD.key());
+		this.tag(TFEntityTypeTags.PROGRESSION_LOCK_VULNERABLE).add(TFEntities.KOBOLD.unwrapKey().orElseThrow());
 	}
 
 

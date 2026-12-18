@@ -35,17 +35,17 @@ public class TrollCaveStructureGenerator {
             ControlledSpawns.ControlledSpawningConfig.create(List.of(WeightedList.<MobSpawnSettings.SpawnerData>builder()
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.CREEPER, new UniformInt(1, 2)), 5)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, new UniformInt(1, 2)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.TROLL.get(), new UniformInt(1, 2)), 20)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.TROLL.value(), new UniformInt(1, 2)), 20)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.WITCH, new UniformInt(1, 1)), 5)
                 .build()
             , WeightedList.<MobSpawnSettings.SpawnerData>builder()
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.GIANT_MINER.get(), new UniformInt(1, 1)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.ARMORED_GIANT.get(), new UniformInt(1, 1)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.GIANT_MINER.value(), new UniformInt(1, 1)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.ARMORED_GIANT.value(), new UniformInt(1, 1)), 10)
                 .build()
             ), WeightedList.of(), WeightedList.of()),
             context.lookup(TFRegistries.Keys.STRUCTURE_SPELEOTHEM_SETTINGS).getOrThrow(StructureSpeleothemConfigs.TROLL_CAVE),
             new AdvancementLockedStructure.AdvancementLockConfig(List.of(TFCommon.prefix("progress_merge"))),
-            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("trollcave", 3), TFEntities.KOBOLD.get())),
+            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("trollcave", 3), TFEntities.KOBOLD.value())),
             Optional.of(new DecorationClearance.DecorationConfig(4, true, true, false)),
             false, Optional.of(TFMapDecorations.TROLL_CAVES),
             new Structure.StructureSettings(

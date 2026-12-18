@@ -33,9 +33,9 @@ public class HollowHillStructureGenerator {
             ControlledSpawns.ControlledSpawningConfig.create(List.of(WeightedList.<MobSpawnSettings.SpawnerData>builder()
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.SPIDER, new UniformInt(4, 4)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.ZOMBIE, new UniformInt(4, 4)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP.get(), new UniformInt(4, 4)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.SWARM_SPIDER.get(), new UniformInt(4, 4)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.get(), new UniformInt(4, 8)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP.value(), new UniformInt(4, 4)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.SWARM_SPIDER.value(), new UniformInt(4, 4)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.value(), new UniformInt(4, 8)), 10)
                 .build()
             ), WeightedList.of(), WeightedList.of()),
             context.lookup(TFRegistries.Keys.STRUCTURE_SPELEOTHEM_SETTINGS).getOrThrow(StructureSpeleothemConfigs.SMALL_HILL),
@@ -54,15 +54,15 @@ public class HollowHillStructureGenerator {
         return new HollowHillStructure(
             2,
             ControlledSpawns.ControlledSpawningConfig.create(List.of(WeightedList.<MobSpawnSettings.SpawnerData>builder()
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP.get(), new UniformInt(1, 2)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP_SAPPER.get(), new UniformInt(1, 2)), 2)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.get(), new UniformInt(2, 4)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP.value(), new UniformInt(1, 2)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP_SAPPER.value(), new UniformInt(1, 2)), 2)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.KOBOLD.value(), new UniformInt(2, 4)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, new UniformInt(2, 3)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.SWARM_SPIDER.get(), new UniformInt(2, 4)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.SWARM_SPIDER.value(), new UniformInt(2, 4)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.SPIDER, new UniformInt(1, 3)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.CREEPER, new UniformInt(1, 2)), 5)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.FIRE_BEETLE.get(), new UniformInt(1, 1)), 5)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.SLIME_BEETLE.get(), new UniformInt(1, 1)), 5)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.FIRE_BEETLE.value(), new UniformInt(1, 1)), 5)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.SLIME_BEETLE.value(), new UniformInt(1, 1)), 5)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.WITCH, new UniformInt(1, 1)), 1)
                 .build()
             ), WeightedList.of(), WeightedList.of()),
@@ -82,16 +82,16 @@ public class HollowHillStructureGenerator {
         return new HollowHillStructure(
             3,
             ControlledSpawns.ControlledSpawningConfig.firstIndexMonsters(WeightedList.<MobSpawnSettings.SpawnerData>builder()
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP.get(), new UniformInt(2, 4)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP_SAPPER.get(), new UniformInt(1, 2)), 2)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP.value(), new UniformInt(2, 4)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.REDCAP_SAPPER.value(), new UniformInt(1, 2)), 2)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.SKELETON, new UniformInt(2, 3)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.CAVE_SPIDER, new UniformInt(1, 2)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.CREEPER, new UniformInt(1, 1)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.ENDERMAN, new UniformInt(1, 1)), 1)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.WRAITH.get(), new UniformInt(1, 2)), 2)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.FIRE_BEETLE.get(), new UniformInt(1, 2)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.SLIME_BEETLE.get(), new UniformInt(1, 2)), 10)
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.PINCH_BEETLE.get(), new UniformInt(1, 2)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.WRAITH.value(), new UniformInt(1, 2)), 2)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.FIRE_BEETLE.value(), new UniformInt(1, 2)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.SLIME_BEETLE.value(), new UniformInt(1, 2)), 10)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.PINCH_BEETLE.value(), new UniformInt(1, 2)), 10)
                 .add(new MobSpawnSettings.SpawnerData(EntityTypes.WITCH, new UniformInt(1, 1)), 1)
                 .build()
             ),

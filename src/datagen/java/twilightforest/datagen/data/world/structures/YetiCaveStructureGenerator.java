@@ -32,11 +32,11 @@ public class YetiCaveStructureGenerator {
     public static YetiCaveStructure buildYetiCaveConfig(BootstrapContext<Structure> context) {
         return new YetiCaveStructure(
             ControlledSpawns.ControlledSpawningConfig.firstIndexMonsters(WeightedList.<MobSpawnSettings.SpawnerData>builder()
-                .add(new MobSpawnSettings.SpawnerData(TFEntities.YETI.get(), new UniformInt(1, 2)), 5)
+                .add(new MobSpawnSettings.SpawnerData(TFEntities.YETI.value(), new UniformInt(1, 2)), 5)
                 .build()
             ),
             new AdvancementLockedStructure.AdvancementLockConfig(List.of(TFCommon.prefix("progress_lich"))),
-            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("yeticave", 3), TFEntities.KOBOLD.get())),
+            Optional.of(new StructureHints.HintConfig(StructureHints.HintConfig.book("yeticave", 3), TFEntities.KOBOLD.value())),
             Optional.of(new DecorationClearance.DecorationConfig(2, true, false, false)),
             false, Optional.of(TFMapDecorations.YETI_LAIR),
             new Structure.StructureSettings(

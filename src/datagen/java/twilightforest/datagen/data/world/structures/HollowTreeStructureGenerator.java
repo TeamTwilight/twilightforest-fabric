@@ -1,7 +1,9 @@
 package twilightforest.datagen.data.world.structures;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.MobSpawnSettings;
@@ -18,6 +20,7 @@ import java.util.stream.Collectors;
 
 public class HollowTreeStructureGenerator {
 
+	@SuppressWarnings("unchecked")
     public static HollowTreeStructure buildStructureConfig(boolean allowInWater, HolderSet<Biome> biomes) {
         return new HollowTreeStructure(
             new Structure.StructureSettings(
@@ -39,7 +42,7 @@ public class HollowTreeStructureGenerator {
             HollowTreePiece.DEFAULT_DUNGEON_AIR,
             HollowTreePiece.DEFAULT_DUNGEON_LOOT_BLOCK,
             HollowTreePiece.DEFAULT_DUNGEON_LOOT_TABLE,
-            HollowTreePiece.DEFAULT_DUNGEON_MONSTER,
+			(Holder<EntityType<?>>) (Object) HollowTreePiece.DEFAULT_DUNGEON_MONSTER,
             allowInWater
         );
     }

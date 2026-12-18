@@ -21,12 +21,10 @@ import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
 import net.minecraft.world.level.levelgen.material.condition.MaterialCondition;
 import net.minecraft.world.timeline.Timeline;
-import net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 import twilightforest.TFRegistries;
 import twilightforest.TFCommon;
-import twilightforest.client.TwilightForestRenderInfo;
 import twilightforest.init.TFDimension;
 import twilightforest.init.TFSounds;
 import twilightforest.init.custom.BiomeLayerStack;
@@ -79,8 +77,6 @@ public class TFDimensionGenerator {
 						.set(EnvironmentAttributes.CLOUD_HEIGHT, 128.0F)
 						.set(EnvironmentAttributes.CLOUD_COLOR, new Vector4f(0.5F, 0.5F, 0.55F, 1.0F))
 						.set(EnvironmentAttributes.CLOUD_FOG_END_DISTANCE, 768.0F)
-                        .set(NeoForgeEnvironmentAttributes.CUSTOM_SKYBOX, TwilightForestRenderInfo.SKY_RENDERER)
-                        .set(NeoForgeEnvironmentAttributes.CUSTOM_WEATHER_EFFECTS, TwilightForestRenderInfo.WEATHER_RENDERER)
                         .build(),
             timelines.getOrThrow(TFTimelineTags.IN_TWILIGHT), //timelines
             Optional.of(clocks.getOrThrow(TFWorldClockGenerator.TWILIGHT_FOREST)) //clock
