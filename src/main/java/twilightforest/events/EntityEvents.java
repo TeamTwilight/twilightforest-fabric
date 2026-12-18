@@ -8,13 +8,9 @@ import net.fabricmc.fabric.api.event.player.BlockEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.loader.api.FabricLoader;
-import net.minecraft.ChatFormatting;
-import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.ClickEvent;
-import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -53,8 +49,6 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.PostConstruct;
-import twilightforest.TFCommon;
-import twilightforest.advancements.DrinkFromFlaskTrigger;
 import tamaized.beanification.Autowired;
 import twilightforest.block.*;
 import twilightforest.block.entity.SkullCandleBlockEntity;
@@ -79,7 +73,6 @@ import twilightforest.world.components.structures.start.TFStructureStart;
 import twilightforest.world.components.structures.util.ControlledSpawns;
 import twilightforest.world.components.structures.util.ValidatedSpawnLocations;
 
-import java.net.URI;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -95,7 +88,6 @@ public class EntityEvents {
 	private void setup() {
 		ServerLivingEntityEvents.AFTER_DEATH.register(this::ominousFireConversion);
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::zombifiedPlayerAttacks);
-		TFCommonEvents.ADVANCEMENT_EARN.register(this::alertPlayerCastleIsWIP);
 		BlockEvents.USE_ITEM_ON.register(this::attachLeadToWroughtFence);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(this::entityHurts);
 		PlayerBlockBreakEvents.BEFORE.register(this::onCasketBreak);
@@ -106,7 +98,6 @@ public class EntityEvents {
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(this::addQualifiedGroupPlayerIfNeeded);
 		ServerLivingEntityEvents.AFTER_DEATH.register(this::grantGroupAdvancementIfNeeded);
 		ServerLifecycleEvents.SYNC_DATA_PACK_CONTENTS.register(this::handleQuestSyncing);
-		TFCommonEvents.ADVANCEMENT_EARN.register(this::resetFlaskLogic);
 		ServerEntityEvents.ENTITY_LOAD.register(this::handleLeashPathingOverrides);
 		ServerEntityEvents.ENTITY_LOAD.register(this::stopEndermenFromGrabbingBlocksInTF);
 	}
@@ -137,12 +128,6 @@ public class EntityEvents {
 			return false;
 		}
 		return true;
-	}
-
-	private void alertPlayerCastleIsWIP(Player player, AdvancementHolder earned) {
-		if (earned.id().equals(TFCommon.prefix("progression_end"))) {
-			player.sendSystemMessage(Component.translatable("gui.twilightforest.progression_end.message", Component.translatable("gui.twilightforest.progression_end.discord").withStyle(style -> style.withColor(ChatFormatting.BLUE).applyFormat(ChatFormatting.UNDERLINE).withClickEvent(new ClickEvent.OpenUrl(URI.create("https://discord.experiment115.com/"))))));
-		}
 	}
 
 	private @Nullable InteractionResult attachLeadToWroughtFence(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
@@ -400,15 +385,6 @@ public class EntityEvents {
 
 	private void handleQuestSyncing(ServerPlayer player, boolean joined) {
 		ServerPlayNetworking.send(player, new SyncQuestsPacket(this.questingRamCurrentContext.getContext()));
-	}
-
-	private void resetFlaskLogic(Player player, AdvancementHolder earned) {
-		for (var criteria : earned.value().criteria().entrySet()) {
-			if (criteria.getValue().trigger() instanceof DrinkFromFlaskTrigger) {
-				player.getAttachedOrCreate(TFDataAttachments.FLASK_DOSES).resetDoses();
-				break;
-			}
-		}
 	}
 
 	private void handleLeashPathingOverrides(Entity entity, ServerLevel level) {

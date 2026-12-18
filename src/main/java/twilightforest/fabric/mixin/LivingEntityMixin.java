@@ -36,8 +36,10 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import twilightforest.components.entity.SlimySolesAttachment;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.events.ToolEvents;
+import twilightforest.events.TravellersGearEvents;
 import twilightforest.fabric.TFCommonEvents;
 import twilightforest.fabric.util.BeanAccess;
 import twilightforest.init.TFDataAttachments;
@@ -140,8 +142,17 @@ abstract class LivingEntityMixin extends Entity {
 		CallbackInfoReturnable<Boolean> cir,
 		@Local(name = "effectiveFallDistance") double effectiveFallDistance
 	) {
-		if (!TFCommonEvents.LIVING_FALL.invoker().livingFall((LivingEntity) (Object) this, effectiveFallDistance, damageModifier))
+		LivingEntity self = (LivingEntity) (Object) this;
+		ItemStack boots = self.getItemBySlot(EquipmentSlot.FEET);
+		Float coefficient = boots.get(TFDataComponents.SLIMY_SOLES_COEFFICIENT.value());
+		SlimySolesAttachment slimySolesAttachment = self.getAttachedOrCreate(TFDataAttachments.SLIMY_SOLES_BOUNCE_INFO);
+		if (!self.isShiftKeyDown() && TravellersModifiersManager.isModifierActive(self, boots, TravellersModifiersManager.SLIMY_SOLES_MODIFIER) && coefficient != null && (TravellersGearEvents.calculateFallDamage(self, effectiveFallDistance, damageModifier) > 0 || slimySolesAttachment.forceBounce)) {
+			slimySolesAttachment.bounceVelocity = -self.getDeltaMovement().y() * Math.sqrt(coefficient);
+			slimySolesAttachment.doubleJumpBoostVelocity = slimySolesAttachment.bounceVelocity;
+			slimySolesAttachment.hasBounced = false;
+			self.setAttached(TFDataAttachments.SLIMY_SOLES_BOUNCE_INFO, slimySolesAttachment);
 			cir.setReturnValue(false);
+		}
 	}
 
 	@Inject(

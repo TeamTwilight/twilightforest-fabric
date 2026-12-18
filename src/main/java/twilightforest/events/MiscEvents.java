@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.*;
@@ -37,12 +36,10 @@ import twilightforest.entity.passive.Bighorn;
 import twilightforest.entity.passive.DwarfRabbit;
 import twilightforest.entity.passive.Squirrel;
 import twilightforest.entity.passive.TinyBird;
-import twilightforest.fabric.TFCommonEvents;
 import twilightforest.fabric.mixin.MobAccessor;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.TFEntities;
-import twilightforest.init.TFItems;
 import twilightforest.network.CreateMovingCicadaSoundPacket;
 import twilightforest.util.ArmorUtil;
 
@@ -58,7 +55,6 @@ public class MiscEvents {
 		ServerEntityEvents.EQUIPMENT_CHANGE.register(this::updateCicadaSoundsOnHead);
 		BlockEvents.USE_ITEM_ON.register(this::addTomesToLecterns);
 		BlockEvents.USE_ITEM_ON.register(this::washOffCloth);
-		TFCommonEvents.PLAYER_ITEM_CRAFTED.register(this::playQueenRefillSound);
 	}
 
 	private void addPrey(Entity entity, ServerLevel level) {
@@ -127,11 +123,5 @@ public class MiscEvents {
 			return InteractionResult.SUCCESS;
 		}
 		return null;
-	}
-
-	private void playQueenRefillSound(Player player, ItemStack crafted, Container craftMatrix) {
-		if (crafted.is(TFItems.MOONWORM_QUEEN)) {
-			player.level().playLocalSound(player.blockPosition(), SoundEvents.CAMEL_EAT, SoundSource.PLAYERS, 0.75F, 1.5F + (player.getRandom().nextFloat() * 0.25F), false);
-		}
 	}
 }

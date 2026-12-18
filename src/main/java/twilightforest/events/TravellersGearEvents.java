@@ -11,7 +11,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
-import net.minecraft.world.Container;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -24,7 +23,6 @@ import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
@@ -59,15 +57,12 @@ public class TravellersGearEvents {
 	private void setup() {
 		TFCommonEvents.PROJECTILE_IMPACT.register(this::magnetizeArrows);
 		TFCommonEvents.PROJECTILE_IMPACT.register(this::performPerfectDodge);
-		TFCommonEvents.LIVING_FALL.register(this::reduceSlimySolesFallDamage);
 		TFCommonEvents.PLAYER_TICK_PRE.register(this::tickMovementModifiers);
 		TFCommonEvents.PLAYER_TICK_POST.register(this::performStealth);
 		TFCommonEvents.PLAYER_TICK_PRE.register(this::disableHighStepWhileSneaking);
 		TFCommonEvents.ENTITY_TICK_POST.register(this::updateOtherModifiers);
 		TFCommonEvents.LIVING_JUMP.register(this::cancelSlimySolesJump);
 		TFCommonEvents.ITEM_ATTRIBUTE_MODIFIERS.register(this::activateAndDeactivateTravellersModifiers);
-		TFCommonEvents.PLAYER_ITEM_CRAFTED.register(this::fireCraftingModifierTrigger);
-		TFCommonEvents.GRINDSTONE_TAKE.register(this::extractItemsFromSwapHotbarModifier);
 		ServerPlayerEvents.COPY_FROM.register(this::keepAttachmentsOnDeath);
 	}
 
@@ -129,22 +124,8 @@ public class TravellersGearEvents {
 		return false;
 	}
 
-	private boolean reduceSlimySolesFallDamage(LivingEntity entity, double distance, float damageMultiplier) {
-		ItemStack boots = entity.getItemBySlot(EquipmentSlot.FEET);
-		Float coefficient = boots.get(TFDataComponents.SLIMY_SOLES_COEFFICIENT.value());
-		SlimySolesAttachment slimySolesAttachment = entity.getAttachedOrCreate(TFDataAttachments.SLIMY_SOLES_BOUNCE_INFO);
-		if (!entity.isShiftKeyDown() && TravellersModifiersManager.isModifierActive(entity, boots, TravellersModifiersManager.SLIMY_SOLES_MODIFIER) && coefficient != null && (calculateFallDamage(entity, distance, damageMultiplier) > 0 || slimySolesAttachment.forceBounce)) {
-			slimySolesAttachment.bounceVelocity = -entity.getDeltaMovement().y() * Math.sqrt(coefficient);
-			slimySolesAttachment.doubleJumpBoostVelocity = slimySolesAttachment.bounceVelocity;
-			slimySolesAttachment.hasBounced = false;
-			entity.setAttached(TFDataAttachments.SLIMY_SOLES_BOUNCE_INFO, slimySolesAttachment);
-			return false;
-		}
-		return true;
-	}
-
 	// [VanillaCopy]
-	private double calculateFallDamage(LivingEntity entity, double distance, float damageMultiplier) {
+	public static double calculateFallDamage(LivingEntity entity, double distance, float damageMultiplier) {
 		double safeFallDistance = entity.getAttributeValue(Attributes.SAFE_FALL_DISTANCE);
 		double unsafeFallDistance = distance - safeFallDistance;
 		return Mth.ceil(unsafeFallDistance * damageMultiplier * entity.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER));
@@ -258,27 +239,7 @@ public class TravellersGearEvents {
 		}
 	}
 
-	private void extractItemsFromSwapHotbarModifier(Player player, ItemStack top, ItemStack bottom) {
-		returnModifierItems(
-			player,
-			top,
-			bottom,
-			TravellersModifiersManager.SWAP_HOTBAR_MODIFIER,
-			DataComponents.CONTAINER,
-			ItemContainerContents::nonEmptyItemCopyStream
-		);
-
-		returnModifierItems(
-			player,
-			top,
-			bottom,
-			TravellersModifiersManager.ITEM_DISPLAY_MODIFIER,
-			TFDataComponents.ITEM_DISPLAY.value(),
-			contents -> contents.items().stream()
-		);
-	}
-
-	private <T> void returnModifierItems(Player player, ItemStack top, ItemStack bottom, ResourceKey<TravellersModifier> modifierKey, DataComponentType<T> componentType, Function<T, Stream<ItemStack>> itemStreamExtractor) {
+	public static <T> void returnModifierItems(Player player, ItemStack top, ItemStack bottom, ResourceKey<TravellersModifier> modifierKey, DataComponentType<T> componentType, Function<T, Stream<ItemStack>> itemStreamExtractor) {
 		getUniqueTravellersGear(top, bottom, stack ->
 			TravellersModifiersManager.hasTravellersModifier(player.registryAccess(), stack, modifierKey)
 		).map(stack -> stack.get(componentType))
@@ -288,29 +249,12 @@ public class TravellersGearEvents {
 			);
 	}
 
-	private Optional<ItemStack> getUniqueTravellersGear(ItemStack top, ItemStack bottom, Predicate<ItemStack> predicate) {
+	public static Optional<ItemStack> getUniqueTravellersGear(ItemStack top, ItemStack bottom, Predicate<ItemStack> predicate) {
 		List<ItemStack> travellersItemStacks = Stream.of(top, bottom)
 			.filter(stack -> stack.has(TFDataComponents.IS_TRAVELLERS_GEAR.value()))
 			.filter(predicate)
 			.toList();
 		return travellersItemStacks.size() == 1 ? Optional.of(travellersItemStacks.getFirst()) : Optional.empty();
-	}
-
-	private void fireCraftingModifierTrigger(Player player, ItemStack crafted, Container craftMatrix) {
-		if (player instanceof ServerPlayer serverPlayer && crafted.has(TFDataComponents.IS_TRAVELLERS_GEAR.value())) {
-			ItemStack compareStack = ItemStack.EMPTY;
-			for (int i = 0; i < craftMatrix.getContainerSize(); i++) {
-				if (craftMatrix.getItem(i).is(crafted.getItem()))
-					compareStack = craftMatrix.getItem(i);
-			}
-
-			if (!compareStack.isEmpty()) {
-				var oldMods = TravellersModifiersManager.findAllInsertableModifiers(serverPlayer, compareStack);
-				TravellersModifiersManager.findAllInsertableModifiers(serverPlayer, crafted).stream()
-					.filter(modifier -> !oldMods.contains(modifier)).toList()
-						.forEach(modifier -> TFAdvancements.ADD_MODIFIER.value().trigger(serverPlayer, modifier.key().identifier()));
-			}
-		}
 	}
 
 	public void keepAttachmentsOnDeath(ServerPlayer oldPlayer, ServerPlayer newPlayer, boolean alive) {
