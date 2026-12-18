@@ -11,6 +11,7 @@
     "AttributeModifiersPredicateMixin",
     "BeaconBlockEntityMixin",
     "BeardifierMixin",
+    "BiomeSpecialEffects$GrassColorModifierMixin",
     "BlockBehaviour$BlockStateBaseMixin",
     "BreakDoorGoalMixin",
     "BucketItemMixin",
@@ -109,10 +110,13 @@
     "MultiPlayerGameModeMixin",
     "ResolvedModelMixin"
   ],
-  "minVersion": "0.8",
-  "compatibilityLevel": "JAVA_25",
   "required": true,
   "verbose": true,
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.5"
+  },
   "injectors": {
     "defaultRequire": 1
   },

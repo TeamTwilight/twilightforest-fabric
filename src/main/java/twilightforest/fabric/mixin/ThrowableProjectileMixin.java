@@ -13,13 +13,15 @@ import twilightforest.fabric.TFCommonEvents;
 @Mixin(ThrowableProjectile.class)
 abstract class ThrowableProjectileMixin {
 
-	@Definition(id = "result", local = @Local(name = "result"))
 	@Definition(id = "getType", method = "Lnet/minecraft/world/phys/HitResult;getType()Lnet/minecraft/world/phys/HitResult$Type;")
 	@Definition(id = "MISS", field = "Lnet/minecraft/world/phys/HitResult$Type;MISS:Lnet/minecraft/world/phys/HitResult$Type;")
-	@Expression("result.getType() != MISS")
+	@Expression("?.getType() != MISS")
 	@ModifyExpressionValue(
 		method = "tick()V",
-		at = @At("MIXINEXTRAS:EXPRESSION"),
+		at = @At(
+			value = "MIXINEXTRAS:EXPRESSION",
+			ordinal = 0
+		),
 		allow = 1
 	)
 	private boolean tf$tick(

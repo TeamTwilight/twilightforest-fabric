@@ -31,10 +31,9 @@ abstract class EntityMixin {
 	@Shadow
 	private Level level;
 
-	@Definition(id = "blockState", local =  @Local(name = "blockState"))
 	@Definition(id = "getRenderShape", method = "Lnet/minecraft/world/level/block/state/BlockState;getRenderShape()Lnet/minecraft/world/level/block/RenderShape;")
 	@Definition(id = "INVISIBLE", field = "Lnet/minecraft/world/level/block/RenderShape;INVISIBLE:Lnet/minecraft/world/level/block/RenderShape;")
-	@Expression("blockState.getRenderShape() != INVISIBLE")
+	@Expression("?.getRenderShape() != INVISIBLE")
 	@ModifyExpressionValue(
 		method = "spawnSprintParticle()V",
 		at = @At("MIXINEXTRAS:EXPRESSION"),
@@ -91,7 +90,7 @@ abstract class EntityMixin {
 			"getBlockSpeedFactor()F"
 		},
 		at = @At("RETURN"),
-		allow = 2
+		allow = 3
 	)
 	private float tf$getBlockJumpFactor$getBlockSpeedFactor(float original) {
 		return TravellersModifiersManager.isModifierActive((Entity) (Object) this, TravellersModifiersManager.UNRESTRAINED_MODIFIER) ? 1.0F : original;

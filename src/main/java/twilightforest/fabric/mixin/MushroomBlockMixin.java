@@ -14,7 +14,10 @@ abstract class MushroomBlockMixin {
 
 	@ModifyReturnValue(
 		method = "canSurvive(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z",
-		at = @At("RETURN"),
+		at = @At(
+			value = "RETURN",
+			ordinal = 1
+		),
 		allow = 1
 	)
 	private boolean tf$canSurvive(

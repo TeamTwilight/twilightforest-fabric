@@ -202,11 +202,6 @@ dependencies {
 	implementation "curse.maven:jade-324717:9042194"
 }
 
-sourceSets.main.resources {
-	srcDir 'src/generated/resources'
-	exclude '.cache'
-}
-
 processResources {
 	def lazyTree = providers.provider {
 		fileTree(dir: getOutputs().getFiles().getAsPath(), includes: ["**/*.json", "**/*.mcmeta"])
@@ -281,8 +276,8 @@ publishing {
 	}
 }
 
-tasks.register("generateModJson", FabricModJsonV1Task) {
-	outputFile = file("fabric.mod.json")
+tasks.register('generateModJson', FabricModJsonV1Task) {
+	outputFile = file("src/main/resources/fabric.mod.json")
 	json {
 		modId = "twilightforest"
 		version = "${project.version}"
@@ -307,6 +302,7 @@ tasks.register("generateModJson", FabricModJsonV1Task) {
 		licenses = ["GNU LESSER GENERAL PUBLIC LICENSE Version 2.1"]
 		icon("twilightforest_icon.png")
 		environment = "*"
+		entrypoint("preLaunch", "twilightforest.TFPreLaunch")
 		entrypoint("main", "twilightforest.TFCommon")
 		entrypoint("client", "twilightforest.TFClient")
 		entrypoint("fabric-datagen", "twilightforest.datagen.TFData")

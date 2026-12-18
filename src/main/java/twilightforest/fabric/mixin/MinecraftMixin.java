@@ -37,7 +37,7 @@ abstract class MinecraftMixin implements TwilightForestMinecraftExtension {
 		method = "<init>(Lnet/minecraft/client/main/GameConfig;)V",
 		at = @At(
 			value = "NEW",
-			target = "Lnet/minecraft/client/renderer/block/BlockModelResolver;<init>(Lnet/minecraft/client/resources/model/ModelManager;)V"
+			target = "Lnet/minecraft/client/renderer/block/BlockModelResolver;"
 		),
 		allow = 1
 	)

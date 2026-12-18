@@ -17,21 +17,15 @@ import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import tamaized.beanification.Autowired;
-import twilightforest.util.multiparts.MultipartEntityUtil;
+import twilightforest.fabric.util.MixinBeanAccess;
 
 import java.util.function.Consumer;
 
 @Mixin(ServerEntity.class)
 abstract class ServerEntityMixin {
-
-	@Unique
-	@Autowired
-	private static MultipartEntityUtil tf$multipartEntityUtil;
 
 	@Shadow
 	@Final
@@ -85,6 +79,6 @@ abstract class ServerEntityMixin {
 		allow = 1
 	)
 	private Entity tf$sendDirtyEntityData(Entity original) {
-		return tf$multipartEntityUtil.sendDirtyMultipartEntityData(entity);
+		return MixinBeanAccess.multipartEntityUtil.sendDirtyMultipartEntityData(entity);
 	}
 }

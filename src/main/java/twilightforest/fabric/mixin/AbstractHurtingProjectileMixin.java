@@ -15,10 +15,9 @@ import twilightforest.fabric.TFCommonEvents;
 @Mixin(AbstractHurtingProjectile.class)
 abstract class AbstractHurtingProjectileMixin {
 
-	@Definition(id = "hitResult", local = @Local(name = "hitResult"))
 	@Definition(id = "getType", method = "Lnet/minecraft/world/phys/HitResult;getType()Lnet/minecraft/world/phys/HitResult$Type;")
 	@Definition(id = "MISS", field = "Lnet/minecraft/world/phys/HitResult$Type;MISS:Lnet/minecraft/world/phys/HitResult$Type;")
-	@Expression("hitResult.getType() != MISS")
+	@Expression("?.getType() != MISS")
 	@ModifyExpressionValue(
 		method = "tick()V",
 		at = @At(
@@ -37,10 +36,9 @@ abstract class AbstractHurtingProjectileMixin {
 		return impacted.get();
 	}
 
-	@Definition(id = "hitResult", local = @Local(name = "hitResult"))
 	@Definition(id = "getType", method = "Lnet/minecraft/world/phys/HitResult;getType()Lnet/minecraft/world/phys/HitResult$Type;")
 	@Definition(id = "MISS", field = "Lnet/minecraft/world/phys/HitResult$Type;MISS:Lnet/minecraft/world/phys/HitResult$Type;")
-	@Expression("hitResult.getType() != MISS")
+	@Expression("?.getType() != MISS")
 	@ModifyExpressionValue(
 		method = "tick()V",
 		at = @At(

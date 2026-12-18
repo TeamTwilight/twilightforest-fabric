@@ -4,14 +4,14 @@
   "version": "0.20.1",
   "environment": "*",
   "entrypoints": {
-    "fabric-datagen": [
-      "twilightforest.datagen.TFData"
-    ],
     "client": [
       "twilightforest.TFClient"
     ],
     "main": [
       "twilightforest.TFCommon"
+    ],
+    "preLaunch": [
+      "twilightforest.TFPreLaunch"
     ]
   },
   "mixins": [
@@ -22,7 +22,7 @@
     "fabricloader": "\u003e\u003d0.20.1",
     "minecraft": "~26.3",
     "java": "\u003e\u003d25",
-    "fabric-api": "\u003e\u003d0.169.0+26.3"
+    "fabric-api": "\u003e\u003d0.169.4+26.3"
   },
   "suggests": {
     "forgeconfigapiport": "*",

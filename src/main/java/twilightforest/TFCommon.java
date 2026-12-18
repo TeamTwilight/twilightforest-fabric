@@ -36,7 +36,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
-import tamaized.beanification.connector.fabric.FabricBeanContextConnector;
 import twilightforest.block.ChiseledCanopyShelfBlock;
 import twilightforest.block.FireJetBlock;
 import twilightforest.block.entity.JarBlockEntity;
@@ -93,7 +92,6 @@ public final class TFCommon implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		FabricBeanContextConnector.init(ID);
 		Reflection.initialize(ConfigSetup.class);
 
 		TFItems.register();

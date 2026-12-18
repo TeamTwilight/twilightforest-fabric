@@ -31,16 +31,15 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import tamaized.beanification.Autowired;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.events.ToolEvents;
 import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.util.MixinBeanAccess;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.TFItems;
@@ -48,14 +47,9 @@ import twilightforest.init.TFMobEffects;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.item.MinotaurAxeItem;
 import twilightforest.item.travellers_gear.TravellersGearLogic;
-import twilightforest.util.ArmorUtil;
 
 @Mixin(LivingEntity.class)
 abstract class LivingEntityMixin extends Entity {
-
-	@Unique
-	@Autowired
-	private static ArmorUtil tf$armorUtil;
 
 	@Shadow
 	public abstract ItemStack getItemInHand(InteractionHand hand);
@@ -178,7 +172,7 @@ abstract class LivingEntityMixin extends Entity {
 		if (!self.isInvisible())
 			return visibilityPercent;
 		float cover = self.getArmorCoverPercentage();
-		return Math.max(0, visibilityPercent * Math.max(cover - tf$armorUtil.getShroudedArmorPercentage(self), 0.1F) / Math.max(cover, 0.1F));
+		return Math.max(0, visibilityPercent * Math.max(cover - MixinBeanAccess.armorUtil.getShroudedArmorPercentage(self), 0.1F) / Math.max(cover, 0.1F));
 	}
 
 	@ModifyExpressionValue(
