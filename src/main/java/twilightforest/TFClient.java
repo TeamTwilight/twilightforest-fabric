@@ -20,7 +20,6 @@ import net.minecraft.client.model.animal.pig.PigModel;
 import net.minecraft.client.model.animal.sheep.SheepFurModel;
 import net.minecraft.client.model.animal.wolf.AdultWolfModel;
 import net.minecraft.client.model.geom.LayerDefinitions;
-import net.minecraft.client.model.geom.PartNames;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.monster.silverfish.SilverfishModel;
@@ -49,9 +48,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
-import twilightforest.block.AbstractTrophyBlock;
 import twilightforest.client.BakedMultiPartRenderers;
 import twilightforest.client.MagicPaintingAtlasInfo;
 import twilightforest.client.TextureGeneratorReloadListener;
@@ -105,7 +102,7 @@ public final class TFClient implements ClientModInitializer {
 	private static boolean bakedMultiPartRenderers = false;
 
 	@Override
-	@SuppressWarnings("unchecked, rawtypes")
+	@SuppressWarnings({"rawtypes", "unchecked"})
 	public void onInitializeClient() {
 		TFKeyBinds.register();
 		ColorHandler.registerBlockColors();
@@ -558,9 +555,6 @@ public final class TFClient implements ClientModInitializer {
 		TFRenderStateExtensions.addDecoration(TFMapDecorations.FINAL_CASTLE.unwrapKey().orElseThrow(), conquered);
 
 		TFRenderStateExtensions.addEntity(new TypeToken<LivingEntityRenderer<LivingEntity, LivingEntityRenderState, ?>>() {}, (LivingEntity living, LivingEntityRenderState state) -> {
-			if (living.getItemBySlot(EquipmentSlot.HEAD).getItem() instanceof BlockItem head && head.getBlock() instanceof AbstractTrophyBlock)
-				state.overrideModelPartVisibility(PartNames.HEAD, false);
-
 			state.setData(ShieldLayer.SHIELD_COUNT_KEY, ShieldLayer.getShieldCount(living));
 
 			if (living.getItemBySlot(EquipmentSlot.LEGS).has(TFDataComponents.TRAVELLERS_HAS_WINGS.value())) {

@@ -1,6 +1,7 @@
 package twilightforest.fabric;
 
 import com.google.common.collect.ImmutableList;
+import com.google.common.reflect.TypeToken;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap;
 import it.unimi.dsi.fastutil.objects.Reference2ObjectOpenHashMap;
@@ -34,8 +35,8 @@ public final class TFRenderStateExtensions {
 		MAP_DECORATION.computeIfAbsent(mapDecorationTypeKey, _ -> new ObjectArrayList<>()).add(modifier);
 	}
 
-	public static void addEntity(Class<?> baseRenderer, BiConsumer<?, ?> modifier) {
-		ENTITY.computeIfAbsent(baseRenderer, _ -> new ObjectArrayList<>()).add(modifier);
+	public static <E extends Entity, S extends EntityRenderState> void addEntity(TypeToken<? extends EntityRenderer<? extends E, ? extends S>> baseRenderer, BiConsumer<E, S> modifier) {
+		ENTITY.computeIfAbsent(baseRenderer.getRawType(), _ -> new ObjectArrayList<>()).add(modifier);
 	}
 
 	public static void onUpdateMapRenderState(MapItemSavedData mapItemSavedData, MapRenderState renderState) {
