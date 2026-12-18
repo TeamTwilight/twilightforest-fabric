@@ -42,8 +42,8 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.MINING_BUTTON.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_BUTTON.unwrapKey().orElseThrow());
 
-		this.tag(BlockTags.WOOL_CARPETS, ItemTags.WOOL_CARPETS).add(TFBlocks.CORONATION_CARPET.unwrapKey().orElseThrow());
-		this.tag(BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS).add(
+		this.tag(BlockTags.WOOL_CARPETS, ItemTags.WOOL_CARPETS).twilightforest$add(TFBlocks.CORONATION_CARPET.unwrapKey().orElseThrow());
+		this.tag(BlockTags.WOODEN_DOORS, ItemTags.WOODEN_DOORS).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_DOOR.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_DOOR.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_DOOR.unwrapKey().orElseThrow(),
@@ -53,7 +53,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.MINING_DOOR.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_DOOR.unwrapKey().orElseThrow());
 
-		this.tag(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS).add(
+		this.tag(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_STAIRS.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_STAIRS.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_STAIRS.unwrapKey().orElseThrow(),
@@ -103,7 +103,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.MINING_PLATE.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_PLATE.unwrapKey().orElseThrow());
 
-		this.tag(BlockItemTags.SAPLINGS.block(), BlockItemTags.SAPLINGS.item()).add(
+		this.tag(BlockItemTags.SAPLINGS.block(), BlockItemTags.SAPLINGS.item()).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_SAPLING.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_SAPLING.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_SAPLING.unwrapKey().orElseThrow(),
@@ -116,7 +116,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.RAINBOW_OAK_SAPLING.unwrapKey().orElseThrow());
 
 
-		this.tag(BlockItemTags.LOGS_THAT_BURN.block(), BlockItemTags.LOGS_THAT_BURN.item()).addTags(
+		this.tag(BlockItemTags.LOGS_THAT_BURN.block(), BlockItemTags.LOGS_THAT_BURN.item()).twilightforest$addTags(
 			TFBlockTags.TWILIGHT_OAK_LOGS,
 			TFBlockTags.CANOPY_LOGS,
 			TFBlockTags.MANGROVE_LOGS,
@@ -127,8 +127,8 @@ public abstract class BlockItemTagGenerator {
 			TFBlockTags.SORTING_LOGS);
 
 		this.tag(BlockItemTags.SLABS.block(), BlockItemTags.SLABS.item()).add(TFBlocks.AURORA_SLAB.unwrapKey().orElseThrow());
-		this.tag(BlockTags.WALLS, ItemTags.WALLS).add(TFBlocks.WROUGHT_IRON_FENCE.unwrapKey().orElseThrow());
-		this.tag(BlockItemTags.STAIRS.block(), BlockItemTags.STAIRS.item()).add(
+		this.tag(BlockTags.WALLS, ItemTags.WALLS).twilightforest$add(TFBlocks.WROUGHT_IRON_FENCE.unwrapKey().orElseThrow());
+		this.tag(BlockItemTags.STAIRS.block(), BlockItemTags.STAIRS.item()).twilightforest$add(
 			TFBlocks.CASTLE_BRICK_STAIRS.unwrapKey().orElseThrow(),
 			TFBlocks.WORN_CASTLE_BRICK_STAIRS.unwrapKey().orElseThrow(),
 			TFBlocks.CRACKED_CASTLE_BRICK_STAIRS.unwrapKey().orElseThrow(),
@@ -155,7 +155,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.THORN_LEAVES.unwrapKey().orElseThrow(),
 			TFBlocks.BEANSTALK_LEAVES.unwrapKey().orElseThrow());
 
-		this.tag(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS).add(
+		this.tag(BlockTags.WOODEN_TRAPDOORS, ItemTags.WOODEN_TRAPDOORS).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_TRAPDOOR.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_TRAPDOOR.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_TRAPDOOR.unwrapKey().orElseThrow(),
@@ -168,7 +168,7 @@ public abstract class BlockItemTagGenerator {
 		this.tag(BlockItemTags.SMALL_FLOWERS.block(), BlockItemTags.SMALL_FLOWERS.item()).add(TFBlocks.THORN_ROSE.unwrapKey().orElseThrow());
 		this.tag(BlockTags.DAMPENS_VIBRATIONS, ItemTags.DAMPENS_VIBRATIONS).addTag(TFBlockTags.CLOUDS).add(TFBlocks.ARCTIC_FUR_BLOCK.unwrapKey().orElseThrow());
 		this.tag(BlockTags.DIRT, ItemTags.DIRT).add(TFBlocks.UBEROUS_SOIL.unwrapKey().orElseThrow());
-		this.tag(BlockTags.STANDING_SIGNS, ItemTags.SIGNS).add(
+		this.tag(BlockTags.STANDING_SIGNS, ItemTags.SIGNS).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_SIGN.unwrapKey().orElseThrow(),
@@ -178,7 +178,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.MINING_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_SIGN.unwrapKey().orElseThrow());
 
-		this.tag(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS).add(
+		this.tag(BlockTags.CEILING_HANGING_SIGNS, ItemTags.HANGING_SIGNS).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_HANGING_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_HANGING_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_HANGING_SIGN.unwrapKey().orElseThrow(),
@@ -202,7 +202,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.MINING_GATE.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_GATE.unwrapKey().orElseThrow());
 
-		this.tag(ConventionalBlockItemTags.WOODEN_CHESTS.block(), ConventionalBlockItemTags.WOODEN_CHESTS.item()).add(
+		this.tag(ConventionalBlockItemTags.WOODEN_CHESTS.block(), ConventionalBlockItemTags.WOODEN_CHESTS.item()).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_CHEST.unwrapKey().orElseThrow(),
 				TFBlocks.CANOPY_CHEST.unwrapKey().orElseThrow(),
 				TFBlocks.MANGROVE_CHEST.unwrapKey().orElseThrow(),
@@ -211,7 +211,7 @@ public abstract class BlockItemTagGenerator {
 				TFBlocks.TRANSFORMATION_CHEST.unwrapKey().orElseThrow(),
 				TFBlocks.MINING_CHEST.unwrapKey().orElseThrow(),
 				TFBlocks.SORTING_CHEST.unwrapKey().orElseThrow())
-			.add(TFBlocks.TWILIGHT_OAK_TRAPPED_CHEST.unwrapKey().orElseThrow(),
+			.twilightforest$add(TFBlocks.TWILIGHT_OAK_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 				TFBlocks.CANOPY_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 				TFBlocks.MANGROVE_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 				TFBlocks.DARK_TRAPPED_CHEST.unwrapKey().orElseThrow(),
@@ -220,7 +220,7 @@ public abstract class BlockItemTagGenerator {
 				TFBlocks.MINING_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 				TFBlocks.SORTING_TRAPPED_CHEST.unwrapKey().orElseThrow());
 
-		this.tag(ConventionalBlockItemTags.TRAPPED_CHESTS.block(), ConventionalBlockItemTags.TRAPPED_CHESTS.item()).add(
+		this.tag(ConventionalBlockItemTags.TRAPPED_CHESTS.block(), ConventionalBlockItemTags.TRAPPED_CHESTS.item()).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_TRAPPED_CHEST.unwrapKey().orElseThrow(),
@@ -230,7 +230,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.MINING_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_TRAPPED_CHEST.unwrapKey().orElseThrow());
 
-		this.tag(ConventionalBlockItemTags.STORAGE_BLOCKS.block(), ConventionalBlockItemTags.STORAGE_BLOCKS.item()).addTags(
+		this.tag(ConventionalBlockItemTags.STORAGE_BLOCKS.block(), ConventionalBlockItemTags.STORAGE_BLOCKS.item()).twilightforest$addTags(
 			TFBlockTags.STORAGE_BLOCKS_ARCTIC_FUR,
 			TFBlockTags.STORAGE_BLOCKS_CARMINITE,
 			TFBlockTags.STORAGE_BLOCKS_FIERY,
@@ -240,7 +240,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlockTags.STORAGE_BLOCKS_MAZE_SLIME);
 
 		this.tag(ConventionalBlockItemTags.STORAGE_BLOCKS_SLIME.block(), ConventionalBlockItemTags.STORAGE_BLOCKS_SLIME.item()).add(TFBlocks.MAZE_SLIME_BLOCK.unwrapKey().orElseThrow());
-		this.tag(ConventionalBlockItemTags.NATURAL_LOGS.block(), ConventionalBlockItemTags.NATURAL_LOGS.item()).add(
+		this.tag(ConventionalBlockItemTags.NATURAL_LOGS.block(), ConventionalBlockItemTags.NATURAL_LOGS.item()).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_LOG.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_LOG.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_LOG.unwrapKey().orElseThrow(),
@@ -250,7 +250,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.MINING_LOG.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_LOG.unwrapKey().orElseThrow());
 
-		this.tag(ConventionalBlockItemTags.NATURAL_WOODS.block(), ConventionalBlockItemTags.NATURAL_WOODS.item()).add(
+		this.tag(ConventionalBlockItemTags.NATURAL_WOODS.block(), ConventionalBlockItemTags.NATURAL_WOODS.item()).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_WOOD.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_WOOD.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_WOOD.unwrapKey().orElseThrow(),
@@ -260,7 +260,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.MINING_WOOD.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_WOOD.unwrapKey().orElseThrow());
 
-		this.tag(ConventionalBlockItemTags.STRIPPED_LOGS.block(), ConventionalBlockItemTags.STRIPPED_LOGS.item()).add(
+		this.tag(ConventionalBlockItemTags.STRIPPED_LOGS.block(), ConventionalBlockItemTags.STRIPPED_LOGS.item()).twilightforest$add(
 			TFBlocks.STRIPPED_TWILIGHT_OAK_LOG.unwrapKey().orElseThrow(),
 			TFBlocks.STRIPPED_CANOPY_LOG.unwrapKey().orElseThrow(),
 			TFBlocks.STRIPPED_MANGROVE_LOG.unwrapKey().orElseThrow(),
@@ -270,7 +270,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.STRIPPED_MINING_LOG.unwrapKey().orElseThrow(),
 			TFBlocks.STRIPPED_SORTING_LOG.unwrapKey().orElseThrow());
 
-		this.tag(ConventionalBlockItemTags.STRIPPED_WOODS.block(), ConventionalBlockItemTags.STRIPPED_WOODS.item()).add(
+		this.tag(ConventionalBlockItemTags.STRIPPED_WOODS.block(), ConventionalBlockItemTags.STRIPPED_WOODS.item()).twilightforest$add(
 			TFBlocks.STRIPPED_TWILIGHT_OAK_WOOD.unwrapKey().orElseThrow(),
 			TFBlocks.STRIPPED_CANOPY_WOOD.unwrapKey().orElseThrow(),
 			TFBlocks.STRIPPED_MANGROVE_WOOD.unwrapKey().orElseThrow(),
@@ -289,16 +289,16 @@ public abstract class BlockItemTagGenerator {
 		//  TF TAGS
 		//-----------
 
-		this.tag(TFBlockTags.TWILIGHT_OAK_LOGS, TFItemTags.TWILIGHT_OAK_LOGS).add(TFBlocks.TWILIGHT_OAK_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TWILIGHT_OAK_LOG.unwrapKey().orElseThrow(), TFBlocks.TWILIGHT_OAK_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TWILIGHT_OAK_WOOD.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.CANOPY_LOGS, TFItemTags.CANOPY_LOGS).add(TFBlocks.CANOPY_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_CANOPY_LOG.unwrapKey().orElseThrow(), TFBlocks.CANOPY_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_CANOPY_WOOD.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.MANGROVE_LOGS, TFItemTags.MANGROVE_LOGS).add(TFBlocks.MANGROVE_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_MANGROVE_LOG.unwrapKey().orElseThrow(), TFBlocks.MANGROVE_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_MANGROVE_WOOD.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.DARKWOOD_LOGS, TFItemTags.DARKWOOD_LOGS).add(TFBlocks.DARK_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_DARK_LOG.unwrapKey().orElseThrow(), TFBlocks.DARK_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_DARK_WOOD.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.TIME_LOGS, TFItemTags.TIME_LOGS).add(TFBlocks.TIME_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TIME_LOG.unwrapKey().orElseThrow(), TFBlocks.TIME_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TIME_WOOD.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.TRANSFORMATION_LOGS, TFItemTags.TRANSFORMATION_LOGS).add(TFBlocks.TRANSFORMATION_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TRANSFORMATION_LOG.unwrapKey().orElseThrow(), TFBlocks.TRANSFORMATION_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TRANSFORMATION_WOOD.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.MINING_LOGS, TFItemTags.MINING_LOGS).add(TFBlocks.MINING_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_MINING_LOG.unwrapKey().orElseThrow(), TFBlocks.MINING_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_MINING_WOOD.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.SORTING_LOGS, TFItemTags.SORTING_LOGS).add(TFBlocks.SORTING_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_SORTING_LOG.unwrapKey().orElseThrow(), TFBlocks.SORTING_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_SORTING_WOOD.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.TWILIGHT_OAK_LOGS, TFItemTags.TWILIGHT_OAK_LOGS).twilightforest$add(TFBlocks.TWILIGHT_OAK_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TWILIGHT_OAK_LOG.unwrapKey().orElseThrow(), TFBlocks.TWILIGHT_OAK_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TWILIGHT_OAK_WOOD.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.CANOPY_LOGS, TFItemTags.CANOPY_LOGS).twilightforest$add(TFBlocks.CANOPY_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_CANOPY_LOG.unwrapKey().orElseThrow(), TFBlocks.CANOPY_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_CANOPY_WOOD.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.MANGROVE_LOGS, TFItemTags.MANGROVE_LOGS).twilightforest$add(TFBlocks.MANGROVE_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_MANGROVE_LOG.unwrapKey().orElseThrow(), TFBlocks.MANGROVE_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_MANGROVE_WOOD.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.DARKWOOD_LOGS, TFItemTags.DARKWOOD_LOGS).twilightforest$add(TFBlocks.DARK_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_DARK_LOG.unwrapKey().orElseThrow(), TFBlocks.DARK_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_DARK_WOOD.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.TIME_LOGS, TFItemTags.TIME_LOGS).twilightforest$add(TFBlocks.TIME_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TIME_LOG.unwrapKey().orElseThrow(), TFBlocks.TIME_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TIME_WOOD.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.TRANSFORMATION_LOGS, TFItemTags.TRANSFORMATION_LOGS).twilightforest$add(TFBlocks.TRANSFORMATION_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TRANSFORMATION_LOG.unwrapKey().orElseThrow(), TFBlocks.TRANSFORMATION_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_TRANSFORMATION_WOOD.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.MINING_LOGS, TFItemTags.MINING_LOGS).twilightforest$add(TFBlocks.MINING_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_MINING_LOG.unwrapKey().orElseThrow(), TFBlocks.MINING_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_MINING_WOOD.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.SORTING_LOGS, TFItemTags.SORTING_LOGS).twilightforest$add(TFBlocks.SORTING_LOG.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_SORTING_LOG.unwrapKey().orElseThrow(), TFBlocks.SORTING_WOOD.unwrapKey().orElseThrow(), TFBlocks.STRIPPED_SORTING_WOOD.unwrapKey().orElseThrow());
 
-		this.tag(TFBlockTags.BANISTERS, TFItemTags.BANISTERS).add(
+		this.tag(TFBlockTags.BANISTERS, TFItemTags.BANISTERS).twilightforest$add(
 			TFBlocks.OAK_BANISTER.unwrapKey().orElseThrow(),
 			TFBlocks.SPRUCE_BANISTER.unwrapKey().orElseThrow(),
 			TFBlocks.BIRCH_BANISTER.unwrapKey().orElseThrow(),
@@ -329,7 +329,7 @@ public abstract class BlockItemTagGenerator {
 		this.tag(TFBlockTags.STORAGE_BLOCKS_KNIGHTMETAL, TFItemTags.STORAGE_BLOCKS_KNIGHTMETAL).add(TFBlocks.KNIGHTMETAL_BLOCK.unwrapKey().orElseThrow());
 		this.tag(TFBlockTags.STORAGE_BLOCKS_STEELEAF, TFItemTags.STORAGE_BLOCKS_STEELEAF).add(TFBlocks.STEELEAF_BLOCK.unwrapKey().orElseThrow());
 
-		this.tag(TFBlockTags.DRYING_RACKS, TFItemTags.DRYING_RACKS).add(
+		this.tag(TFBlockTags.DRYING_RACKS, TFItemTags.DRYING_RACKS).twilightforest$add(
 			TFBlocks.OAK_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.SPRUCE_DRYING_RACK.unwrapKey().orElseThrow(),
 			TFBlocks.BIRCH_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.JUNGLE_DRYING_RACK.unwrapKey().orElseThrow(),
 			TFBlocks.ACACIA_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.DARK_OAK_DRYING_RACK.unwrapKey().orElseThrow(),

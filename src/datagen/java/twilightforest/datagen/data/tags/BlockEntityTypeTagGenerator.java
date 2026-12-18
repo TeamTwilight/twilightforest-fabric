@@ -19,7 +19,7 @@ public class BlockEntityTypeTagGenerator extends TagsProvider<BlockEntityType<?>
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		this.tag(TFBlockEntityTypeTags.RELOCATION_NOT_SUPPORTED).addAll(List.of(
+		this.tag(TFBlockEntityTypeTags.RELOCATION_NOT_SUPPORTED).twilightforest$addAll(List.of(
 			TFBlockEntities.ANTIBUILDER.unwrapKey().orElseThrow(),
 			TFBlockEntities.BEANSTALK_GROWER.unwrapKey().orElseThrow(),
 			TFBlockEntities.NAGA_SPAWNER.unwrapKey().orElseThrow(),
@@ -32,7 +32,7 @@ public class BlockEntityTypeTagGenerator extends TagsProvider<BlockEntityType<?>
 			TFBlockEntities.SNOW_QUEEN_SPAWNER.unwrapKey().orElseThrow(),
 			TFBlockEntities.FINAL_BOSS_SPAWNER.unwrapKey().orElseThrow()));
 
-		this.tag(TFBlockEntityTypeTags.IMMOVABLE).addAll(List.of(
+		this.tag(TFBlockEntityTypeTags.IMMOVABLE).twilightforest$addAll(List.of(
 			TFBlockEntities.ANTIBUILDER.unwrapKey().orElseThrow(),
 			TFBlockEntities.BEANSTALK_GROWER.unwrapKey().orElseThrow(),
 			TFBlockEntities.NAGA_SPAWNER.unwrapKey().orElseThrow(),

@@ -2,8 +2,8 @@ package twilightforest.datagen.data.tags;
 
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockItemTags;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
-import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.references.BlockIds;
@@ -13,6 +13,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
+import twilightforest.TFCommon;
 import twilightforest.datagen.data.tags.compat.ModdedBlockTagGenerator;
 import twilightforest.init.TFBlocks;
 import twilightforest.tags.TFBlockTags;
@@ -40,7 +41,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 		this.tag(TFBlockTags.LICH_DOES_NOT_TELEPORT_TO).addTag(BlockTags.DANGEROUS_FOR_TELEPORTATION);
 		this.tag(TFBlockTags.SNOW_QUEEN_MINION_DOES_NOT_TELEPORT_TO).addTag(BlockTags.DANGEROUS_FOR_TELEPORTATION);
 
-		this.tag(BlockTags.FLOWER_POTS).add(
+		this.tag(BlockTags.FLOWER_POTS).twilightforest$add(
 			TFBlocks.POTTED_TWILIGHT_OAK_SAPLING.unwrapKey().orElseThrow(),
 			TFBlocks.POTTED_CANOPY_SAPLING.unwrapKey().orElseThrow(),
 			TFBlocks.POTTED_MANGROVE_SAPLING.unwrapKey().orElseThrow(),
@@ -58,7 +59,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.POTTED_GREEN_THORN.unwrapKey().orElseThrow(),
 			TFBlocks.POTTED_DEAD_THORN.unwrapKey().orElseThrow());
 
-		this.tag(BlockTags.WALL_SIGNS).add(
+		this.tag(BlockTags.WALL_SIGNS).twilightforest$add(
 			TFBlocks.TWILIGHT_WALL_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_WALL_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_WALL_SIGN.unwrapKey().orElseThrow(),
@@ -68,7 +69,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.MINING_WALL_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.SORTING_WALL_SIGN.unwrapKey().orElseThrow());
 
-		this.tag(BlockTags.WALL_HANGING_SIGNS).add(
+		this.tag(BlockTags.WALL_HANGING_SIGNS).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_WALL_HANGING_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_WALL_HANGING_SIGN.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_WALL_HANGING_SIGN.unwrapKey().orElseThrow(),
@@ -80,9 +81,9 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 
 		this.tag(BlockTags.DRAGON_IMMUNE).addTag(TFBlockTags.COMMON_PROTECTIONS).add(TFBlocks.GIANT_OBSIDIAN.unwrapKey().orElseThrow(), TFBlocks.FAKE_DIAMOND.unwrapKey().orElseThrow(), TFBlocks.FAKE_GOLD.unwrapKey().orElseThrow());
 		this.tag(BlockTags.WITHER_IMMUNE).addTag(TFBlockTags.COMMON_PROTECTIONS).add(TFBlocks.FAKE_DIAMOND.unwrapKey().orElseThrow(), TFBlocks.FAKE_GOLD.unwrapKey().orElseThrow());
-		this.tag(BlockTags.PORTALS).add(TFBlocks.TWILIGHT_PORTAL.unwrapKey().orElseThrow());
-		this.tag(BlockTags.FIRE).add(TFBlocks.OMINOUS_FIRE.unwrapKey().orElseThrow());
-		this.tag(BlockTags.BEACON_BASE_BLOCKS).addTags(TFBlockTags.STORAGE_BLOCKS_FIERY, TFBlockTags.STORAGE_BLOCKS_IRONWOOD, TFBlockTags.STORAGE_BLOCKS_KNIGHTMETAL, TFBlockTags.STORAGE_BLOCKS_STEELEAF);
+		this.tag(BlockTags.PORTALS).twilightforest$add(TFBlocks.TWILIGHT_PORTAL.unwrapKey().orElseThrow());
+		this.tag(BlockTags.FIRE).twilightforest$add(TFBlocks.OMINOUS_FIRE.unwrapKey().orElseThrow());
+		this.tag(BlockTags.BEACON_BASE_BLOCKS).twilightforest$addTags(TFBlockTags.STORAGE_BLOCKS_FIERY, TFBlockTags.STORAGE_BLOCKS_IRONWOOD, TFBlockTags.STORAGE_BLOCKS_KNIGHTMETAL, TFBlockTags.STORAGE_BLOCKS_STEELEAF);
 		this.tag(BlockTags.CLIMBABLE).add(TFBlocks.IRON_LADDER.unwrapKey().orElseThrow(), TFBlocks.ROPE.unwrapKey().orElseThrow(), TFBlocks.ROOT_STRAND.unwrapKey().orElseThrow()).addTag(TFBlockTags.HOLLOW_LOGS_CLIMBABLE);
 		this.tag(BlockTags.STRIDER_WARM_BLOCKS).add(TFBlocks.FIERY_BLOCK.unwrapKey().orElseThrow());
 		this.tag(BlockTags.GUARDED_BY_PIGLINS).addTag(TFBlockTags.TF_CHESTS);
@@ -117,15 +118,21 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.MALOBERRY_BUSH.unwrapKey().orElseThrow()
 		);
 		this.tag(BlockTags.REPLACEABLE_BY_MUSHROOMS).add(TFBlocks.MAYAPPLE.unwrapKey().orElseThrow(), TFBlocks.FIDDLEHEAD.unwrapKey().orElseThrow(), TFBlocks.FALLEN_LEAVES.unwrapKey().orElseThrow());
-		this.tag(BlockTags.PREVENTS_NEARBY_LEAF_DECAY).add(TFBlocks.HUGE_STALK.unwrapKey().orElseThrow(), TFBlocks.BROWN_THORNS.unwrapKey().orElseThrow(), TFBlocks.GREEN_THORNS.unwrapKey().orElseThrow());
+		this.tag(BlockTags.PREVENTS_NEARBY_LEAF_DECAY).twilightforest$add(TFBlocks.HUGE_STALK.unwrapKey().orElseThrow(), TFBlocks.BROWN_THORNS.unwrapKey().orElseThrow(), TFBlocks.GREEN_THORNS.unwrapKey().orElseThrow());
 		this.tag(BlockTags.SUPPORTS_CROPS).add(TFBlocks.UBEROUS_SOIL.unwrapKey().orElseThrow());
 		this.tag(BlockTags.SUPPORTS_BIG_DRIPLEAF).add(TFBlocks.UBEROUS_SOIL.unwrapKey().orElseThrow());
 		this.tag(BlockTags.OVERRIDES_MUSHROOM_LIGHT_REQUIREMENT).add(TFBlocks.UBEROUS_SOIL.unwrapKey().orElseThrow());
-		this.tag(BlockTags.INVALID_SPAWN_INSIDE).add(TFBlocks.TWILIGHT_PORTAL.unwrapKey().orElseThrow());
-		this.tag(BlockTags.REPLACEABLE).addAll(TFBlocks.BLOCKS.getEntries().stream().map(Holder::value).filter(b -> b.defaultBlockState().canBeReplaced()).map(b -> b.builtInRegistryHolder().unwrapKey().orElseThrow()).toList());
+		this.tag(BlockTags.INVALID_SPAWN_INSIDE).twilightforest$add(TFBlocks.TWILIGHT_PORTAL.unwrapKey().orElseThrow());
+		this.tag(BlockTags.REPLACEABLE).addAll(
+			BuiltInRegistries.BLOCK.stream()
+				.filter(b -> BuiltInRegistries.BLOCK.getKey(b).getNamespace().equals(TFCommon.ID))
+				.filter(b -> b.defaultBlockState().canBeReplaced())
+				.map(b -> BuiltInRegistries.BLOCK.getResourceKey(b).orElseThrow())
+				.toList()
+		);
 		this.tag(BlockTags.ENCHANTMENT_POWER_PROVIDER).add(TFBlocks.CANOPY_BOOKSHELF.unwrapKey().orElseThrow());
 
-		this.tag(ConventionalBlockTags.RELOCATION_NOT_SUPPORTED).add(TFBlocks.TWILIGHT_PORTAL.unwrapKey().orElseThrow(), TFBlocks.STRONGHOLD_SHIELD.unwrapKey().orElseThrow(),
+		this.tag(ConventionalBlockTags.RELOCATION_NOT_SUPPORTED).twilightforest$add(TFBlocks.TWILIGHT_PORTAL.unwrapKey().orElseThrow(), TFBlocks.STRONGHOLD_SHIELD.unwrapKey().orElseThrow(),
 			TFBlocks.TIME_LOG_CORE.unwrapKey().orElseThrow(), TFBlocks.TRANSFORMATION_LOG_CORE.unwrapKey().orElseThrow(),
 			TFBlocks.MINING_LOG_CORE.unwrapKey().orElseThrow(), TFBlocks.SORTING_LOG_CORE.unwrapKey().orElseThrow(),
 			TFBlocks.ANTIBUILDER.unwrapKey().orElseThrow(), TFBlocks.BUILT_BLOCK.unwrapKey().orElseThrow(),
@@ -143,7 +150,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.MINOSHROOM_BOSS_SPAWNER.unwrapKey().orElseThrow(), TFBlocks.HYDRA_BOSS_SPAWNER.unwrapKey().orElseThrow(),
 			TFBlocks.KNIGHT_PHANTOM_BOSS_SPAWNER.unwrapKey().orElseThrow(), TFBlocks.UR_GHAST_BOSS_SPAWNER.unwrapKey().orElseThrow(),
 			TFBlocks.ALPHA_YETI_BOSS_SPAWNER.unwrapKey().orElseThrow(), TFBlocks.SNOW_QUEEN_BOSS_SPAWNER.unwrapKey().orElseThrow());
-		this.tag(ConventionalBlockTags.SKULLS).add(
+		this.tag(ConventionalBlockTags.SKULLS).twilightforest$add(
 			TFBlocks.SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(),
 			TFBlocks.SKELETON_WALL_SKULL_CANDLE.unwrapKey().orElseThrow(),
 			TFBlocks.WITHER_SKELE_SKULL_CANDLE.unwrapKey().orElseThrow(),
@@ -157,7 +164,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.PIGLIN_SKULL_CANDLE.unwrapKey().orElseThrow(),
 			TFBlocks.PIGLIN_WALL_SKULL_CANDLE.unwrapKey().orElseThrow());
 
-		this.tag(TFBlockTags.HOLLOW_LOGS_HORIZONTAL).add(
+		this.tag(TFBlockTags.HOLLOW_LOGS_HORIZONTAL).twilightforest$add(
 			TFBlocks.HOLLOW_OAK_LOG_HORIZONTAL.unwrapKey().orElseThrow(),
 			TFBlocks.HOLLOW_SPRUCE_LOG_HORIZONTAL.unwrapKey().orElseThrow(),
 			TFBlocks.HOLLOW_BIRCH_LOG_HORIZONTAL.unwrapKey().orElseThrow(),
@@ -179,7 +186,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.HOLLOW_SORTING_LOG_HORIZONTAL.unwrapKey().orElseThrow()
 		);
 
-		this.tag(TFBlockTags.HOLLOW_LOGS_VERTICAL).add(
+		this.tag(TFBlockTags.HOLLOW_LOGS_VERTICAL).twilightforest$add(
 			TFBlocks.HOLLOW_OAK_LOG_VERTICAL.unwrapKey().orElseThrow(),
 			TFBlocks.HOLLOW_SPRUCE_LOG_VERTICAL.unwrapKey().orElseThrow(),
 			TFBlocks.HOLLOW_BIRCH_LOG_VERTICAL.unwrapKey().orElseThrow(),
@@ -201,7 +208,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.HOLLOW_SORTING_LOG_VERTICAL.unwrapKey().orElseThrow()
 		);
 
-		this.tag(TFBlockTags.HOLLOW_LOGS_CLIMBABLE).add(
+		this.tag(TFBlockTags.HOLLOW_LOGS_CLIMBABLE).twilightforest$add(
 			TFBlocks.HOLLOW_OAK_LOG_CLIMBABLE.unwrapKey().orElseThrow(),
 			TFBlocks.HOLLOW_SPRUCE_LOG_CLIMBABLE.unwrapKey().orElseThrow(),
 			TFBlocks.HOLLOW_BIRCH_LOG_CLIMBABLE.unwrapKey().orElseThrow(),
@@ -223,7 +230,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.HOLLOW_SORTING_LOG_CLIMBABLE.unwrapKey().orElseThrow()
 		);
 
-		this.tag(TFBlockTags.HOLLOW_LOGS).addTags(TFBlockTags.HOLLOW_LOGS_HORIZONTAL, TFBlockTags.HOLLOW_LOGS_VERTICAL, TFBlockTags.HOLLOW_LOGS_CLIMBABLE);
+		this.tag(TFBlockTags.HOLLOW_LOGS).twilightforest$addTags(TFBlockTags.HOLLOW_LOGS_HORIZONTAL, TFBlockTags.HOLLOW_LOGS_VERTICAL, TFBlockTags.HOLLOW_LOGS_CLIMBABLE);
 
 
 
@@ -233,7 +240,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.CUT_MAZESTONE.unwrapKey().orElseThrow(), TFBlocks.DECORATIVE_MAZESTONE.unwrapKey().orElseThrow(),
 			TFBlocks.MAZESTONE_MOSAIC.unwrapKey().orElseThrow(), TFBlocks.MAZESTONE_BORDER.unwrapKey().orElseThrow());
 
-		this.tag(TFBlockTags.CASTLE_BLOCKS).add(
+		this.tag(TFBlockTags.CASTLE_BLOCKS).twilightforest$add(
 			TFBlocks.CASTLE_BRICK.unwrapKey().orElseThrow(), TFBlocks.WORN_CASTLE_BRICK.unwrapKey().orElseThrow(),
 			TFBlocks.CRACKED_CASTLE_BRICK.unwrapKey().orElseThrow(), TFBlocks.MOSSY_CASTLE_BRICK.unwrapKey().orElseThrow(),
 			TFBlocks.CASTLE_ROOF_TILE.unwrapKey().orElseThrow(), TFBlocks.THICK_CASTLE_BRICK.unwrapKey().orElseThrow(),
@@ -252,7 +259,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 		this.tag(TFBlockTags.PORTAL_POOL).add(BlockIds.WATER);
 
 		//GUIDELINE: The portal frame requires dirt. The blocks we use are all essentially that with their nature unchanged (e.g unlike Mud) and remain similar-looking.
-		this.tag(TFBlockTags.PORTAL_EDGE).add(BlockItemIds.FARMLAND.block()).addTags(BlockTags.DIRT, BlockTags.GRASS_BLOCKS);
+		this.tag(TFBlockTags.PORTAL_EDGE).add(BlockItemIds.FARMLAND.block()).twilightforest$addTags(BlockTags.DIRT, BlockTags.GRASS_BLOCKS);
 
 		//GUIDELINE: Organic vegetation. No vegetation from alien, hostile worlds like the Nether or End.
 		//Vegetation from dimensions more similar to the Overworld (e.g. The Aether, Tropics, etc.) would logically work.
@@ -288,7 +295,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 				TFBlocks.IRON_OREBERRY_BUSH.unwrapKey().orElseThrow(),
 				TFBlocks.GOLD_OREBERRY_BUSH.unwrapKey().orElseThrow(),
 				TFBlocks.ESSENCE_OREBERRY_BUSH.unwrapKey().orElseThrow()
-			).addTags(BlockTags.FLOWERS, BlockTags.LEAVES, BlockItemTags.SAPLINGS.block(), BlockTags.CROPS);
+			).twilightforest$addTags(BlockTags.FLOWERS, BlockTags.LEAVES, BlockItemTags.SAPLINGS.block(), BlockTags.CROPS);
 
 		this.tag(TFBlockTags.GENERATED_PORTAL_DECO)
 			.add(BlockItemIds.BROWN_MUSHROOM.block(), BlockItemIds.RED_MUSHROOM.block(),
@@ -303,7 +310,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 				TFBlocks.FIDDLEHEAD.unwrapKey().orElseThrow());
 
 		this.tag(TFBlockTags.DARK_TOWER_ALLOWED_POTS)
-			.add(TFBlocks.POTTED_TWILIGHT_OAK_SAPLING.unwrapKey().orElseThrow(), TFBlocks.POTTED_CANOPY_SAPLING.unwrapKey().orElseThrow(), TFBlocks.POTTED_MANGROVE_SAPLING.unwrapKey().orElseThrow(),
+			.twilightforest$add(TFBlocks.POTTED_TWILIGHT_OAK_SAPLING.unwrapKey().orElseThrow(), TFBlocks.POTTED_CANOPY_SAPLING.unwrapKey().orElseThrow(), TFBlocks.POTTED_MANGROVE_SAPLING.unwrapKey().orElseThrow(),
 				TFBlocks.POTTED_DARKWOOD_SAPLING.unwrapKey().orElseThrow(), TFBlocks.POTTED_RAINBOW_OAK_SAPLING.unwrapKey().orElseThrow(), TFBlocks.POTTED_MAYAPPLE.unwrapKey().orElseThrow(),
 				TFBlocks.POTTED_FIDDLEHEAD.unwrapKey().orElseThrow(), TFBlocks.POTTED_MUSHGLOOM.unwrapKey().orElseThrow())
 			.add(BlockItemIds.FLOWER_POT.block(), BlockIds.POTTED_POPPY, BlockIds.POTTED_BLUE_ORCHID, BlockIds.POTTED_ALLIUM, BlockIds.POTTED_AZURE_BLUET,
@@ -317,15 +324,15 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 				BlockIds.POTTED_CHERRY_SAPLING, BlockIds.POTTED_TORCHFLOWER);
 
 		this.tag(TFBlockTags.TROPHY_PEDESTAL_ACTIVATION_BLOCKS)
-			.add(TFBlocks.NAGA_TROPHY.unwrapKey().orElseThrow(), TFBlocks.NAGA_WALL_TROPHY.unwrapKey().orElseThrow())
-			.add(TFBlocks.LICH_TROPHY.unwrapKey().orElseThrow(), TFBlocks.LICH_WALL_TROPHY.unwrapKey().orElseThrow())
-			.add(TFBlocks.MINOSHROOM_TROPHY.unwrapKey().orElseThrow(), TFBlocks.MINOSHROOM_WALL_TROPHY.unwrapKey().orElseThrow())
-			.add(TFBlocks.HYDRA_TROPHY.unwrapKey().orElseThrow(), TFBlocks.HYDRA_WALL_TROPHY.unwrapKey().orElseThrow())
-			.add(TFBlocks.KNIGHT_PHANTOM_TROPHY.unwrapKey().orElseThrow(), TFBlocks.KNIGHT_PHANTOM_WALL_TROPHY.unwrapKey().orElseThrow())
-			.add(TFBlocks.UR_GHAST_TROPHY.unwrapKey().orElseThrow(), TFBlocks.UR_GHAST_WALL_TROPHY.unwrapKey().orElseThrow())
-			.add(TFBlocks.ALPHA_YETI_TROPHY.unwrapKey().orElseThrow(), TFBlocks.ALPHA_YETI_WALL_TROPHY.unwrapKey().orElseThrow())
-			.add(TFBlocks.SNOW_QUEEN_TROPHY.unwrapKey().orElseThrow(), TFBlocks.SNOW_QUEEN_WALL_TROPHY.unwrapKey().orElseThrow())
-			.add(TFBlocks.QUEST_RAM_TROPHY.unwrapKey().orElseThrow(), TFBlocks.QUEST_RAM_WALL_TROPHY.unwrapKey().orElseThrow());
+			.twilightforest$add(TFBlocks.NAGA_TROPHY.unwrapKey().orElseThrow(), TFBlocks.NAGA_WALL_TROPHY.unwrapKey().orElseThrow())
+			.twilightforest$add(TFBlocks.LICH_TROPHY.unwrapKey().orElseThrow(), TFBlocks.LICH_WALL_TROPHY.unwrapKey().orElseThrow())
+			.twilightforest$add(TFBlocks.MINOSHROOM_TROPHY.unwrapKey().orElseThrow(), TFBlocks.MINOSHROOM_WALL_TROPHY.unwrapKey().orElseThrow())
+			.twilightforest$add(TFBlocks.HYDRA_TROPHY.unwrapKey().orElseThrow(), TFBlocks.HYDRA_WALL_TROPHY.unwrapKey().orElseThrow())
+			.twilightforest$add(TFBlocks.KNIGHT_PHANTOM_TROPHY.unwrapKey().orElseThrow(), TFBlocks.KNIGHT_PHANTOM_WALL_TROPHY.unwrapKey().orElseThrow())
+			.twilightforest$add(TFBlocks.UR_GHAST_TROPHY.unwrapKey().orElseThrow(), TFBlocks.UR_GHAST_WALL_TROPHY.unwrapKey().orElseThrow())
+			.twilightforest$add(TFBlocks.ALPHA_YETI_TROPHY.unwrapKey().orElseThrow(), TFBlocks.ALPHA_YETI_WALL_TROPHY.unwrapKey().orElseThrow())
+			.twilightforest$add(TFBlocks.SNOW_QUEEN_TROPHY.unwrapKey().orElseThrow(), TFBlocks.SNOW_QUEEN_WALL_TROPHY.unwrapKey().orElseThrow())
+			.twilightforest$add(TFBlocks.QUEST_RAM_TROPHY.unwrapKey().orElseThrow(), TFBlocks.QUEST_RAM_WALL_TROPHY.unwrapKey().orElseThrow());
 
 		this.tag(TFBlockTags.FIRE_JET_FUEL).add(BlockIds.LAVA);
 		this.tag(TFBlockTags.ICE_BOMB_REPLACEABLES)
@@ -337,13 +344,13 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			.add(BlockItemIds.MOSS_BLOCK.block(), TFBlocks.MANGROVE_ROOT.unwrapKey().orElseThrow(), TFBlocks.ROOT_BLOCK.unwrapKey().orElseThrow(), TFBlocks.LIVEROOT_BLOCK.unwrapKey().orElseThrow());
 
 		this.tag(TFBlockTags.OREBERRY_BUSHES_SURVIVE)
-				.addTags(ConventionalBlockItemTags.STONES.block())
-				.addTags(BlockTags.STONE_BRICKS)
-				.addTags(ConventionalBlockItemTags.ORES_IN_GROUND_STONE.block())
-				.addTags(ConventionalBlockItemTags.ORES_IN_GROUND_DEEPSLATE.block())
-				.addTags(ConventionalBlockItemTags.ORES_IN_GROUND_NETHERRACK.block())
-				.addTags(ConventionalBlockItemTags.COBBLESTONES.block())
-				.addTags(ConventionalBlockItemTags.NETHERRACKS.block())
+				.twilightforest$addTags(ConventionalBlockItemTags.STONES.block())
+				.twilightforest$addTags(BlockTags.STONE_BRICKS)
+				.twilightforest$addTags(ConventionalBlockItemTags.ORES_IN_GROUND_STONE.block())
+				.twilightforest$addTags(ConventionalBlockItemTags.ORES_IN_GROUND_DEEPSLATE.block())
+				.twilightforest$addTags(ConventionalBlockItemTags.ORES_IN_GROUND_NETHERRACK.block())
+				.twilightforest$addTags(ConventionalBlockItemTags.COBBLESTONES.block())
+				.twilightforest$addTags(ConventionalBlockItemTags.NETHERRACKS.block())
 				.add(TFBlocks.GIANT_COBBLESTONE.unwrapKey().orElseThrow())
 				.add(BlockItemIds.POLISHED_ANDESITE.block())
 				.add(BlockItemIds.POLISHED_DIORITE.block())
@@ -355,12 +362,12 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 				.add(BlockItemIds.INFESTED_STONE_BRICKS.block());
 
 		this.tag(TFBlockTags.TF_BERRY_BUSHES_REPLACE)
-				.addTags(BlockTags.REPLACEABLE)
-				.addTags(BlockTags.FLOWERS)
+				.twilightforest$addTags(BlockTags.REPLACEABLE)
+				.twilightforest$addTags(BlockTags.FLOWERS)
 				.add(TFBlocks.MAYAPPLE.unwrapKey().orElseThrow());
 
 		this.tag(TFBlockTags.TF_BERRY_BUSHES_SURVIVE)
-				.addTags(BlockTags.SUBSTRATE_OVERWORLD)
+				.twilightforest$addTags(BlockTags.SUBSTRATE_OVERWORLD)
 				.add(BlockItemIds.SNOW_BLOCK.block());
 
 		this.tag(TFBlockTags.DARK_TOWER_BERRY_BUSHES_SURVIVE)
@@ -371,7 +378,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 				.add(BlockItemIds.SOUL_SOIL.block());
 
 		this.tag(TFBlockTags.DARK_TOWER_BERRY_BUSHES_DIE)
-				.addTags(BlockTags.NYLIUM);
+				.twilightforest$addTags(BlockTags.NYLIUM);
 
 		this.tag(TFBlockTags.COMMON_PROTECTIONS).add( // For any blocks that absolutely should not be meddled with
 			TFBlocks.NAGA_BOSS_SPAWNER.unwrapKey().orElseThrow(),
@@ -421,7 +428,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			.add(TFBlocks.PINK_FORCE_FIELD.unwrapKey().orElseThrow(), TFBlocks.ORANGE_FORCE_FIELD.unwrapKey().orElseThrow(), TFBlocks.GREEN_FORCE_FIELD.unwrapKey().orElseThrow(), TFBlocks.BLUE_FORCE_FIELD.unwrapKey().orElseThrow(), TFBlocks.VIOLET_FORCE_FIELD.unwrapKey().orElseThrow())
 			.add(TFBlocks.BROWN_THORNS.unwrapKey().orElseThrow(), TFBlocks.GREEN_THORNS.unwrapKey().orElseThrow());
 
-		this.tag(TFBlockTags.ANTIBUILDER_IGNORES).add(
+		this.tag(TFBlockTags.ANTIBUILDER_IGNORES).twilightforest$add(
 			BlockItemIds.REDSTONE_LAMP.block(),
 			BlockItemIds.TNT.block(),
 			BlockIds.WATER,
@@ -436,7 +443,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.FAKE_GOLD.unwrapKey().orElseThrow()
 		).addTag(TFBlockTags.COMMON_PROTECTIONS)/*.addOptional(Identifier.parse("gravestone:gravestone"))*/; //TODO: Restore
 
-		this.tag(TFBlockTags.STRUCTURE_BANNED_INTERACTIONS).add(BlockItemIds.LEVER.block()).add(TFBlocks.ANTIBUILDER.unwrapKey().orElseThrow()).addTags(BlockTags.BUTTONS, ConventionalBlockItemTags.CHESTS.block());
+		this.tag(TFBlockTags.STRUCTURE_BANNED_INTERACTIONS).add(BlockItemIds.LEVER.block()).add(TFBlocks.ANTIBUILDER.unwrapKey().orElseThrow()).twilightforest$addTags(BlockTags.BUTTONS, ConventionalBlockItemTags.CHESTS.block());
 
 		// TODO add more grave mods to this list
 		this.tag(TFBlockTags.PROGRESSION_ALLOW_BREAKING)
@@ -449,7 +456,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			.add(BlockItemIds.BROWN_MUSHROOM_BLOCK.block())
 			.add(TFBlocks.HUGE_MUSHGLOOM.unwrapKey().orElseThrow());
 
-		this.tag(TFBlockTags.ORE_MAGNET_SAFE_REPLACE_BLOCK).addTags(
+		this.tag(TFBlockTags.ORE_MAGNET_SAFE_REPLACE_BLOCK).twilightforest$addTags(
 			BlockTags.SUBSTRATE_OVERWORLD,
 			ConventionalBlockItemTags.GRAVELS.block(),
 			ConventionalBlockItemTags.SANDS.block(),
@@ -466,7 +473,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 		this.tag(TFBlockTags.MINING_CORE_EXCLUDED).addTag(BlockItemTags.COAL_ORES.block());
 		this.tag(TFBlockTags.ROOT_GROUND).add(TFBlocks.ROOT_BLOCK.unwrapKey().orElseThrow());
 		this.tag(TFBlockTags.ROOT_ORES).add(TFBlocks.LIVEROOT_BLOCK.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.TF_CHESTS).add(
+		this.tag(TFBlockTags.TF_CHESTS).twilightforest$add(
 			TFBlocks.TWILIGHT_OAK_CHEST.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_CHEST.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_CHEST.unwrapKey().orElseThrow(),
@@ -477,9 +484,9 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.SORTING_CHEST.unwrapKey().orElseThrow());
 
 		// For anything that permits replacement during Worldgen
-		this.tag(TFBlockTags.WORLDGEN_REPLACEABLES).addTags(BlockTags.LUSH_GROUND_REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES);
-		this.tag(TFBlockTags.ROOT_TRACE_SKIP).addTag(BlockTags.LOGS).add(TFBlocks.ROOT_BLOCK.unwrapKey().orElseThrow(), TFBlocks.LIVEROOT_BLOCK.unwrapKey().orElseThrow(), TFBlocks.MANGROVE_ROOT.unwrapKey().orElseThrow(), TFBlocks.TIME_WOOD.unwrapKey().orElseThrow()).addTags(BlockTags.FEATURES_CANNOT_REPLACE);
-		this.tag(TFBlockTags.DRUID_PROJECTILE_REPLACEABLE).addTags(BlockTags.LEAVES, BlockTags.LOGS, BlockTags.PLANKS, BlockTags.REPLACEABLE_BY_TREES, BlockTags.LUSH_GROUND_REPLACEABLE, BlockTags.SCULK_REPLACEABLE, ConventionalBlockItemTags.ORES.block());
+		this.tag(TFBlockTags.WORLDGEN_REPLACEABLES).twilightforest$addTags(BlockTags.LUSH_GROUND_REPLACEABLE, BlockTags.REPLACEABLE_BY_TREES);
+		this.tag(TFBlockTags.ROOT_TRACE_SKIP).addTag(BlockTags.LOGS).twilightforest$add(TFBlocks.ROOT_BLOCK.unwrapKey().orElseThrow(), TFBlocks.LIVEROOT_BLOCK.unwrapKey().orElseThrow(), TFBlocks.MANGROVE_ROOT.unwrapKey().orElseThrow(), TFBlocks.TIME_WOOD.unwrapKey().orElseThrow()).twilightforest$addTags(BlockTags.FEATURES_CANNOT_REPLACE);
+		this.tag(TFBlockTags.DRUID_PROJECTILE_REPLACEABLE).twilightforest$addTags(BlockTags.LEAVES, BlockTags.LOGS, BlockTags.PLANKS, BlockTags.REPLACEABLE_BY_TREES, BlockTags.LUSH_GROUND_REPLACEABLE, BlockTags.SCULK_REPLACEABLE, ConventionalBlockItemTags.ORES.block());
 		this.tag(TFBlockTags.HUGE_MUSHGLOOM_PLACEABLE).addTag(BlockTags.SUBSTRATE_OVERWORLD).add(BlockItemIds.MYCELIUM.block()).add(BlockItemIds.PODZOL.block()).add(BlockItemIds.CRIMSON_NYLIUM.block()).add(BlockItemIds.WARPED_NYLIUM.block());
 		this.tag(TFBlockTags.TIME_CORE_EXCLUDED).add(BlockIds.NETHER_PORTAL);
 		this.tag(TFBlockTags.ORE_METER_TARGETABLE)
@@ -503,7 +510,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 		this.tag(TFBlockTags.SUPPORTS_STALAGMITES).addTag(TFBlockTags.DEADROCK).add(BlockItemIds.PACKED_ICE.block());
 		// OVERWORLD_CARVER_REPLACEABLES no longer exists, so we're just filling this list with what the vanilla tag had prior to removal
 		tag(TFBlockTags.CARVER_REPLACEABLES)
-			.addTags(BlockTags.BASE_STONE_OVERWORLD, BlockTags.SUBSTRATE_OVERWORLD, BlockTags.SAND, BlockTags.TERRACOTTA, BlockTags.IRON_ORES, BlockTags.COPPER_ORES, BlockTags.SNOW)
+			.twilightforest$addTags(BlockTags.BASE_STONE_OVERWORLD, BlockTags.SUBSTRATE_OVERWORLD, BlockTags.SAND, BlockTags.TERRACOTTA, BlockTags.IRON_ORES, BlockTags.COPPER_ORES, BlockTags.SNOW)
 			.add(
 				BlockIds.WATER,
 				BlockItemIds.GRAVEL.block(),
@@ -520,18 +527,18 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 				BlockItemIds.SNOW_BLOCK.block(),
 				TFBlocks.TROLLSTEINN.unwrapKey().orElseThrow()
 			);
-		this.tag(TFBlockTags.MINEABLE_WITH_BLOCK_AND_CHAIN).addTags(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.MINEABLE_WITH_AXE, BlockTags.MINEABLE_WITH_SHOVEL, BlockTags.MINEABLE_WITH_HOE);
-		this.tag(TFBlockTags.BLOCK_AND_CHAIN_NEVER_BREAKS).addTags(TFBlockTags.MAZESTONE, TFBlockTags.CASTLE_BLOCKS, TFBlockTags.DEADROCK, BlockTags.WITHER_IMMUNE)
+		this.tag(TFBlockTags.MINEABLE_WITH_BLOCK_AND_CHAIN).twilightforest$addTags(BlockTags.MINEABLE_WITH_PICKAXE, BlockTags.MINEABLE_WITH_AXE, BlockTags.MINEABLE_WITH_SHOVEL, BlockTags.MINEABLE_WITH_HOE);
+		this.tag(TFBlockTags.BLOCK_AND_CHAIN_NEVER_BREAKS).twilightforest$addTags(TFBlockTags.MAZESTONE, TFBlockTags.CASTLE_BLOCKS, TFBlockTags.DEADROCK, BlockTags.WITHER_IMMUNE)
 			.add(TFBlocks.TIME_LOG_CORE.unwrapKey().orElseThrow(), TFBlocks.TRANSFORMATION_LOG_CORE.unwrapKey().orElseThrow(), TFBlocks.MINING_LOG_CORE.unwrapKey().orElseThrow(), TFBlocks.SORTING_LOG_CORE.unwrapKey().orElseThrow())
 			.add(TFBlocks.GIANT_OBSIDIAN.unwrapKey().orElseThrow());
 
-		this.tag(TFBlockTags.SMALL_LAKES_DONT_REPLACE).addTags(BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.LOGS, BlockTags.LEAVES)
+		this.tag(TFBlockTags.SMALL_LAKES_DONT_REPLACE).twilightforest$addTags(BlockTags.FEATURES_CANNOT_REPLACE, BlockTags.LOGS, BlockTags.LEAVES)
 			.add(TFBlocks.ROOT_BLOCK.unwrapKey().orElseThrow(), TFBlocks.LIVEROOT_BLOCK.unwrapKey().orElseThrow(), BlockItemIds.MUSHROOM_STEM.block());
 
 		this.tag(BlockTags.BLOCKS_MOTION_NO_LEAVES)
 			.addTag(TFBlockTags.MAZESTONE)
 			.addTag(TFBlockTags.DEADROCK)
-			.add(
+			.twilightforest$add(
 				TFBlocks.HEDGE.unwrapKey().orElseThrow(),
 				TFBlocks.MASON_JAR.unwrapKey().orElseThrow(),
 				TFBlocks.FIREFLY_JAR.unwrapKey().orElseThrow(),
@@ -579,7 +586,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 
 	@SuppressWarnings("unchecked")
 	private void toolTierTags() {
-		this.tag(BlockTags.MINEABLE_WITH_AXE).add(
+		this.tag(BlockTags.MINEABLE_WITH_AXE).twilightforest$add(
 			TFBlocks.HEDGE.unwrapKey().orElseThrow(),
 			TFBlocks.ROOT_BLOCK.unwrapKey().orElseThrow(),
 			TFBlocks.LIVEROOT_BLOCK.unwrapKey().orElseThrow(),
@@ -623,7 +630,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.SORTING_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 			TFBlocks.HUGE_LILY_PAD.unwrapKey().orElseThrow(),
 			TFBlocks.ENCASED_TOWERWOOD.unwrapKey().orElseThrow()
-		).addTags(TFBlockTags.BANISTERS, TFBlockTags.HOLLOW_LOGS, TFBlockTags.TOWERWOOD, TFBlockTags.DRYING_RACKS);
+		).twilightforest$addTags(TFBlockTags.BANISTERS, TFBlockTags.HOLLOW_LOGS, TFBlockTags.TOWERWOOD, TFBlockTags.DRYING_RACKS);
 
 		this.tag(BlockTags.MINEABLE_WITH_HOE).add(
 			//vanilla doesnt use the leaves tag
@@ -643,7 +650,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.ARCTIC_FUR_BLOCK.unwrapKey().orElseThrow()
 		);
 
-		this.tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
+		this.tag(BlockTags.MINEABLE_WITH_PICKAXE).twilightforest$add(
 			TFBlocks.NAGASTONE.unwrapKey().orElseThrow(),
 			TFBlocks.NAGASTONE_HEAD.unwrapKey().orElseThrow(),
 			TFBlocks.STRONGHOLD_SHIELD.unwrapKey().orElseThrow(),
@@ -703,7 +710,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.TERRORCOTTA_LINES.unwrapKey().orElseThrow(),
 			TFBlocks.TERRORCOTTA_ARCS.unwrapKey().orElseThrow(),
 			TFBlocks.SINISTER_SPAWNER.unwrapKey().orElseThrow()
-		).addTags(TFBlockTags.MAZESTONE, TFBlockTags.CASTLE_BLOCKS, TFBlockTags.DEADROCK);
+		).twilightforest$addTags(TFBlockTags.MAZESTONE, TFBlockTags.CASTLE_BLOCKS, TFBlockTags.DEADROCK);
 
 		this.tag(BlockTags.MINEABLE_WITH_SHOVEL).add(
 			TFBlocks.SMOKER.unwrapKey().orElseThrow(),
@@ -726,7 +733,7 @@ public class BlockTagGenerator extends ModdedBlockTagGenerator {
 			TFBlocks.KNIGHTMETAL_BLOCK.unwrapKey().orElseThrow()
 		);
 
-		this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(TFBlocks.AURORA_BLOCK.unwrapKey().orElseThrow()).addTags(TFBlockTags.CASTLE_BLOCKS, TFBlockTags.MAZESTONE, TFBlockTags.DEADROCK);
+		this.tag(BlockTags.NEEDS_DIAMOND_TOOL).add(TFBlocks.AURORA_BLOCK.unwrapKey().orElseThrow()).twilightforest$addTags(TFBlockTags.CASTLE_BLOCKS, TFBlockTags.MAZESTONE, TFBlockTags.DEADROCK);
 
 		this.tag(TFBlockTags.INCORRECT_FOR_IRONWOOD_TOOL).addTag(BlockTags.INCORRECT_FOR_IRON_TOOL);
 		this.tag(TFBlockTags.INCORRECT_FOR_FIERY_TOOL).addTag(BlockTags.INCORRECT_FOR_NETHERITE_TOOL);

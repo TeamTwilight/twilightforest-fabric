@@ -21,12 +21,12 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
 		super.addTags(provider);
-		this.tag(EntityTypeTags.SKELETONS).addAll(List.of(TFEntities.SKELETON_DRUID.unwrapKey().orElseThrow(), TFEntities.LICH.unwrapKey().orElseThrow(), TFEntities.KNIGHT_PHANTOM.unwrapKey().orElseThrow()));
-		this.tag(EntityTypeTags.ZOMBIES).addAll(List.of(TFEntities.LICH_MINION.unwrapKey().orElseThrow(), TFEntities.LOYAL_ZOMBIE.unwrapKey().orElseThrow(), TFEntities.RISING_ZOMBIE.unwrapKey().orElseThrow()));
-		this.tag(EntityTypeTags.UNDEAD).add(TFEntities.WRAITH.unwrapKey().orElseThrow());
-		this.tag(EntityTypeTags.BURN_IN_DAYLIGHT).add(TFEntities.SKELETON_DRUID.unwrapKey().orElseThrow());
-		this.tag(EntityTypeTags.ARROWS).addAll(List.of(TFEntities.ICE_ARROW.unwrapKey().orElseThrow(), TFEntities.SEEKER_ARROW.unwrapKey().orElseThrow()));
-		this.tag(EntityTypeTags.IMPACT_PROJECTILES).addAll(List.of(
+		this.tag(EntityTypeTags.SKELETONS).twilightforest$addAll(List.of(TFEntities.SKELETON_DRUID.unwrapKey().orElseThrow(), TFEntities.LICH.unwrapKey().orElseThrow(), TFEntities.KNIGHT_PHANTOM.unwrapKey().orElseThrow()));
+		this.tag(EntityTypeTags.ZOMBIES).twilightforest$addAll(List.of(TFEntities.LICH_MINION.unwrapKey().orElseThrow(), TFEntities.LOYAL_ZOMBIE.unwrapKey().orElseThrow(), TFEntities.RISING_ZOMBIE.unwrapKey().orElseThrow()));
+		this.tag(EntityTypeTags.UNDEAD).twilightforest$add(TFEntities.WRAITH.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.BURN_IN_DAYLIGHT).twilightforest$add(TFEntities.SKELETON_DRUID.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.ARROWS).twilightforest$addAll(List.of(TFEntities.ICE_ARROW.unwrapKey().orElseThrow(), TFEntities.SEEKER_ARROW.unwrapKey().orElseThrow()));
+		this.tag(EntityTypeTags.IMPACT_PROJECTILES).twilightforest$addAll(List.of(
 			TFEntities.NATURE_BOLT.unwrapKey().orElseThrow(),
 			TFEntities.LICH_BOLT.unwrapKey().orElseThrow(),
 			TFEntities.WAND_BOLT.unwrapKey().orElseThrow(),
@@ -39,7 +39,7 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.ICE_SNOWBALL.unwrapKey().orElseThrow(),
 			TFEntities.CHAIN_BLOCK.unwrapKey().orElseThrow()));
 
-		this.tag(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS).addAll(List.of(
+		this.tag(EntityTypeTags.POWDER_SNOW_WALKABLE_MOBS).twilightforest$addAll(List.of(
 			TFEntities.PENGUIN.unwrapKey().orElseThrow(),
 			TFEntities.STABLE_ICE_CORE.unwrapKey().orElseThrow(),
 			TFEntities.UNSTABLE_ICE_CORE.unwrapKey().orElseThrow(),
@@ -55,7 +55,7 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.TOWERWOOD_BORER.unwrapKey().orElseThrow()
 		));
 
-		this.tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES).addAll(List.of(
+		this.tag(EntityTypeTags.FREEZE_IMMUNE_ENTITY_TYPES).twilightforest$addAll(List.of(
 			TFEntities.PENGUIN.unwrapKey().orElseThrow(),
 			TFEntities.STABLE_ICE_CORE.unwrapKey().orElseThrow(),
 			TFEntities.UNSTABLE_ICE_CORE.unwrapKey().orElseThrow(),
@@ -67,10 +67,10 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.YETI.unwrapKey().orElseThrow()
 		)).addTag(TFEntityTypeTags.BOSSES);
 
-		this.tag(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES).add(TFEntities.FIRE_BEETLE.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.FREEZE_HURTS_EXTRA_TYPES).twilightforest$add(TFEntities.FIRE_BEETLE.unwrapKey().orElseThrow());
 		this.tag(EntityTypeTags.CAN_BREATHE_UNDER_WATER).addTag(TFEntityTypeTags.BOSSES);
-		this.tag(EntityTypeTags.FROG_FOOD).add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
-		this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).addAll(List.of(
+		this.tag(EntityTypeTags.FROG_FOOD).twilightforest$add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.FALL_DAMAGE_IMMUNE).twilightforest$addAll(List.of(
 			TFEntities.NAGA.unwrapKey().orElseThrow(),
 			TFEntities.SQUIRREL.unwrapKey().orElseThrow(),
 			TFEntities.WRAITH.unwrapKey().orElseThrow(),
@@ -90,8 +90,8 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.CARMINITE_GHASTGUARD.unwrapKey().orElseThrow(),
 			TFEntities.TINY_BIRD.unwrapKey().orElseThrow()));
 
-		this.tag(EntityTypeTags.NON_CONTROLLING_RIDER).add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
-		this.tag(EntityTypeTags.ARTHROPOD).addAll(List.of(
+		this.tag(EntityTypeTags.NON_CONTROLLING_RIDER).twilightforest$add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.ARTHROPOD).twilightforest$addAll(List.of(
 			TFEntities.CARMINITE_BROODLING.unwrapKey().orElseThrow(),
 			TFEntities.FIRE_BEETLE.unwrapKey().orElseThrow(),
 			TFEntities.HEDGE_SPIDER.unwrapKey().orElseThrow(),
@@ -104,10 +104,10 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.MOSQUITO_SWARM.unwrapKey().orElseThrow()
 		));
 
-		this.tag(EntityTypeTags.REDIRECTABLE_PROJECTILE).addAll(List.of(TFEntities.HYDRA_MORTAR.unwrapKey().orElseThrow(), TFEntities.LICH_BOLT.unwrapKey().orElseThrow()));
-		this.tag(EntityTypeTags.IMMUNE_TO_INFESTED).add(TFEntities.TOWERWOOD_BORER.unwrapKey().orElseThrow());
-		this.tag(EntityTypeTags.IMMUNE_TO_OOZING).add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
-		this.tag(EntityTypeTags.BOAT).addAll(List.of(
+		this.tag(EntityTypeTags.REDIRECTABLE_PROJECTILE).twilightforest$addAll(List.of(TFEntities.HYDRA_MORTAR.unwrapKey().orElseThrow(), TFEntities.LICH_BOLT.unwrapKey().orElseThrow()));
+		this.tag(EntityTypeTags.IMMUNE_TO_INFESTED).twilightforest$add(TFEntities.TOWERWOOD_BORER.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.IMMUNE_TO_OOZING).twilightforest$add(TFEntities.MAZE_SLIME.unwrapKey().orElseThrow());
+		this.tag(EntityTypeTags.BOAT).twilightforest$addAll(List.of(
 			TFEntities.TWILIGHT_OAK_BOAT.unwrapKey().orElseThrow(),
 			TFEntities.CANOPY_BOAT.unwrapKey().orElseThrow(),
 			TFEntities.MANGROVE_BOAT.unwrapKey().orElseThrow(),
@@ -117,7 +117,7 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.MINING_BOAT.unwrapKey().orElseThrow(),
 			TFEntities.SORTING_BOAT.unwrapKey().orElseThrow()));
 
-		this.tag(EntityTypeTags.FOLLOWABLE_FRIENDLY_MOBS).addAll(List.of(
+		this.tag(EntityTypeTags.FOLLOWABLE_FRIENDLY_MOBS).twilightforest$addAll(List.of(
 			TFEntities.DEER.unwrapKey().orElseThrow(),
 			TFEntities.TINY_BIRD.unwrapKey().orElseThrow(),
 			TFEntities.RAVEN.unwrapKey().orElseThrow(),
@@ -128,7 +128,7 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.SQUIRREL.unwrapKey().orElseThrow()
 		));
 
-		this.tag(EntityTypeTags.CANNOT_BE_PUSHED_ONTO_BOATS).addAll(List.of(
+		this.tag(EntityTypeTags.CANNOT_BE_PUSHED_ONTO_BOATS).twilightforest$addAll(List.of(
 			TFEntities.ADHERENT.unwrapKey().orElseThrow(),
 			TFEntities.CARMINITE_GHASTLING.unwrapKey().orElseThrow(),
 			TFEntities.CARMINITE_GHASTGUARD.unwrapKey().orElseThrow(),
@@ -140,7 +140,7 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.WRAITH.unwrapKey().orElseThrow()
 		)).addTag(TFEntityTypeTags.BOSSES);
 
-		this.tag(TFEntityTypeTags.BOSSES).addAll(List.of(
+		this.tag(TFEntityTypeTags.BOSSES).twilightforest$addAll(List.of(
 			TFEntities.NAGA.unwrapKey().orElseThrow(),
 			TFEntities.LICH.unwrapKey().orElseThrow(),
 			TFEntities.MINOSHROOM.unwrapKey().orElseThrow(),
@@ -154,10 +154,10 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 
 		this.tag(TFEntityTypeTags.LICH_POPPABLES)
 			.addTag(EntityTypeTags.SKELETONS)
-			.addAll(List.of(EntityTypes.ZOMBIE.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.ENDERMAN.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.SPIDER.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.CREEPER.builtInRegistryHolder().unwrapKey().orElseThrow(), TFEntities.SWARM_SPIDER.unwrapKey().orElseThrow()))
-			.remove(ConventionalEntityTypeTags.BOSSES);
+			.twilightforest$addAll(List.of(EntityTypes.ZOMBIE.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.ENDERMAN.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.SPIDER.builtInRegistryHolder().unwrapKey().orElseThrow(), EntityTypes.CREEPER.builtInRegistryHolder().unwrapKey().orElseThrow(), TFEntities.SWARM_SPIDER.unwrapKey().orElseThrow()))
+			.removeTag(ConventionalEntityTypeTags.BOSSES);
 
-		this.tag(TFEntityTypeTags.LIFEDRAIN_DROPS_NO_FLESH).addTag(EntityTypeTags.SKELETONS).addTag(EntityTypeTags.FROG_FOOD).addAll(List.of(
+		this.tag(TFEntityTypeTags.LIFEDRAIN_DROPS_NO_FLESH).addTag(EntityTypeTags.SKELETONS).addTag(EntityTypeTags.FROG_FOOD).twilightforest$addAll(List.of(
 			EntityTypes.BLAZE.builtInRegistryHolder().unwrapKey().orElseThrow(),
 			EntityTypes.BREEZE.builtInRegistryHolder().unwrapKey().orElseThrow(),
 			EntityTypes.IRON_GOLEM.builtInRegistryHolder().unwrapKey().orElseThrow(),
@@ -179,8 +179,8 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			TFEntities.WRAITH.unwrapKey().orElseThrow()));
 
 		// These entities forcefully take players from the entity they're riding
-		this.tag(TFEntityTypeTags.RIDES_OBSTRUCT_SNATCHING).addAll(List.of(TFEntities.PINCH_BEETLE.unwrapKey().orElseThrow(), TFEntities.YETI.unwrapKey().orElseThrow(), TFEntities.ALPHA_YETI.unwrapKey().orElseThrow()));
-		this.tag(TFEntityTypeTags.DONT_KILL_BUGS).add(TFEntities.MOONWORM_SHOT.unwrapKey().orElseThrow());
+		this.tag(TFEntityTypeTags.RIDES_OBSTRUCT_SNATCHING).twilightforest$addAll(List.of(TFEntities.PINCH_BEETLE.unwrapKey().orElseThrow(), TFEntities.YETI.unwrapKey().orElseThrow(), TFEntities.ALPHA_YETI.unwrapKey().orElseThrow()));
+		this.tag(TFEntityTypeTags.DONT_KILL_BUGS).twilightforest$add(TFEntities.MOONWORM_SHOT.unwrapKey().orElseThrow());
 		this.tag(TFEntityTypeTags.SORTABLE_ENTITIES).addAll(List.of(
 			EntityTypes.CHEST_MINECART.builtInRegistryHolder().unwrapKey().orElseThrow(),
 			EntityTypes.HOPPER_MINECART.builtInRegistryHolder().unwrapKey().orElseThrow(),
@@ -189,7 +189,7 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			EntityTypes.DONKEY.builtInRegistryHolder().unwrapKey().orElseThrow(),
 			EntityTypes.MULE.builtInRegistryHolder().unwrapKey().orElseThrow()));
 
-		this.tag(TFEntityTypeTags.MULTIPLAYER_INCLUSIVE_ENTITIES).addAll(List.of(
+		this.tag(TFEntityTypeTags.MULTIPLAYER_INCLUSIVE_ENTITIES).twilightforest$addAll(List.of(
 			TFEntities.NAGA.unwrapKey().orElseThrow(),
 			TFEntities.LICH.unwrapKey().orElseThrow(),
 			TFEntities.MINOSHROOM.unwrapKey().orElseThrow(),
@@ -201,9 +201,9 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 		));
 
 		this.tag(ConventionalEntityTypeTags.BOSSES).addTag(TFEntityTypeTags.BOSSES);
-		this.tag(TFEntityTypeTags.LICH_DEFLECTS_PHASE_2).addAll(List.of(TFEntities.WAND_BOLT.unwrapKey().orElseThrow(), TFEntities.LICH_BOLT.unwrapKey().orElseThrow(), TFEntities.LICH_BOMB.unwrapKey().orElseThrow()));
+		this.tag(TFEntityTypeTags.LICH_DEFLECTS_PHASE_2).twilightforest$addAll(List.of(TFEntities.WAND_BOLT.unwrapKey().orElseThrow(), TFEntities.LICH_BOLT.unwrapKey().orElseThrow(), TFEntities.LICH_BOMB.unwrapKey().orElseThrow()));
 
-		this.tag(TFEntityTypeTags.HEDGE_DAMAGE_IMMUNE).addAll(List.of(
+		this.tag(TFEntityTypeTags.HEDGE_DAMAGE_IMMUNE).twilightforest$addAll(List.of(
 			EntityTypes.SPIDER.builtInRegistryHolder().unwrapKey().orElseThrow(),
 			EntityTypes.CAVE_SPIDER.builtInRegistryHolder().unwrapKey().orElseThrow(),
 			TFEntities.HEDGE_SPIDER.unwrapKey().orElseThrow(),
@@ -213,7 +213,7 @@ public class EntityTypeTagGenerator extends ModdedEntityTypeTagGenerator {
 			EntityTypes.ITEM.builtInRegistryHolder().unwrapKey().orElseThrow()
 		));
 
-		this.tag(TFEntityTypeTags.PROGRESSION_LOCK_VULNERABLE).add(TFEntities.KOBOLD.unwrapKey().orElseThrow());
+		this.tag(TFEntityTypeTags.PROGRESSION_LOCK_VULNERABLE).twilightforest$add(TFEntities.KOBOLD.unwrapKey().orElseThrow());
 	}
 
 

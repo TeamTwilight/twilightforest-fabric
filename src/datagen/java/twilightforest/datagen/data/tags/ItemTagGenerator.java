@@ -50,7 +50,7 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 			TFItems.TIME_CHEST_BOAT.unwrapKey().orElseThrow(), TFItems.TRANSFORMATION_CHEST_BOAT.unwrapKey().orElseThrow(),
 			TFItems.MINING_CHEST_BOAT.unwrapKey().orElseThrow(), TFItems.SORTING_CHEST_BOAT.unwrapKey().orElseThrow()
 		);
-		this.tag(ItemTags.BEACON_PAYMENT_ITEMS).addTags(TFItemTags.IRONWOOD_INGOTS, TFItemTags.STEELEAF_INGOTS, TFItemTags.KNIGHTMETAL_INGOTS, TFItemTags.FIERY_INGOTS);
+		this.tag(ItemTags.BEACON_PAYMENT_ITEMS).twilightforest$addTags(TFItemTags.IRONWOOD_INGOTS, TFItemTags.STEELEAF_INGOTS, TFItemTags.KNIGHTMETAL_INGOTS, TFItemTags.FIERY_INGOTS);
 		this.tag(ItemTags.PIGLIN_LOVED).add(TFItems.GOLDEN_MINOTAUR_AXE.unwrapKey().orElseThrow(), TFItems.CHARM_OF_KEEPING_3.unwrapKey().orElseThrow(), TFItems.CHARM_OF_LIFE_2.unwrapKey().orElseThrow(), TFItems.LAMP_OF_CINDERS.unwrapKey().orElseThrow());
 		this.tag(ItemTags.FOX_FOOD).add(TFItems.TORCHBERRIES.unwrapKey().orElseThrow());
 
@@ -345,7 +345,7 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 			.add(BlockItemIds.POINTED_DRIPSTONE.item(), ItemIds.RECOVERY_COMPASS, ItemIds.CLOCK, ItemIds.SPYGLASS, ItemIds.TRIDENT)
 			.addTag(ItemTags.BANNERS)
 			.addTag(ConventionalItemTags.TOOLS)
-			.remove(ConventionalItemTags.SHIELD_TOOLS);
+			.removeTag(ConventionalItemTags.SHIELD_TOOLS);
 
 		this.tag(TFItemTags.TROPHIES).add(
 			TFItems.NAGA_TROPHY.unwrapKey().orElseThrow(), TFItems.LICH_TROPHY.unwrapKey().orElseThrow(),

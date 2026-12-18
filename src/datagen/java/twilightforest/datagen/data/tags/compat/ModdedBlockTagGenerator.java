@@ -19,13 +19,13 @@ public class ModdedBlockTagGenerator extends TagsProvider<Block> {
 
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
-		this.tag(TFBlockTags.AC_FERROMAGNETIC_BLOCKS).addTag(TFBlockTags.STORAGE_BLOCKS_IRONWOOD).addTag(TFBlockTags.STORAGE_BLOCKS_STEELEAF).addTag(TFBlockTags.STORAGE_BLOCKS_KNIGHTMETAL).add(TFBlocks.CANDELABRA.unwrapKey().orElseThrow()).add(TFBlocks.WROUGHT_IRON_FENCE.unwrapKey().orElseThrow());
-		this.tag(TFBlockTags.AC_GLOOMOTH_LIGHT_SOURCES).addAll(List.of(TFBlocks.FIREFLY_SPAWNER.unwrapKey().orElseThrow(), TFBlocks.FIREFLY_JAR.unwrapKey().orElseThrow()));
+		this.tag(TFBlockTags.AC_FERROMAGNETIC_BLOCKS).addTag(TFBlockTags.STORAGE_BLOCKS_IRONWOOD).addTag(TFBlockTags.STORAGE_BLOCKS_STEELEAF).addTag(TFBlockTags.STORAGE_BLOCKS_KNIGHTMETAL).add(TFBlocks.CANDELABRA.unwrapKey().orElseThrow()).twilightforest$add(TFBlocks.WROUGHT_IRON_FENCE.unwrapKey().orElseThrow());
+		this.tag(TFBlockTags.AC_GLOOMOTH_LIGHT_SOURCES).twilightforest$addAll(List.of(TFBlocks.FIREFLY_SPAWNER.unwrapKey().orElseThrow(), TFBlocks.FIREFLY_JAR.unwrapKey().orElseThrow()));
 		this.tag(TFBlockTags.AC_UNDERZEALOT_LIGHT_SOURCES).addAll(List.of(TFBlocks.FIREFLY.unwrapKey().orElseThrow(), TFBlocks.MOONWORM.unwrapKey().orElseThrow()));
 
 		this.tag(TFBlockTags.ARTIFACTS_CAMPSITE_CHESTS).addTag(TFBlockTags.TF_CHESTS);
 
-		this.tag(TFBlockTags.CHEST_MOUNTED_STORAGE).addTag(TFBlockTags.TF_CHESTS).addAll(List.of(
+		this.tag(TFBlockTags.CHEST_MOUNTED_STORAGE).addTag(TFBlockTags.TF_CHESTS).twilightforest$addAll(List.of(
 			TFBlocks.TWILIGHT_OAK_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_TRAPPED_CHEST.unwrapKey().orElseThrow(),
 			TFBlocks.MANGROVE_TRAPPED_CHEST.unwrapKey().orElseThrow(),
