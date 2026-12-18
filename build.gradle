@@ -302,7 +302,6 @@ tasks.register('generateModJson', FabricModJsonV1Task) {
 		licenses = ["GNU LESSER GENERAL PUBLIC LICENSE Version 2.1"]
 		icon("twilightforest_icon.png")
 		environment = "*"
-		entrypoint("preLaunch", "twilightforest.TFPreLaunch")
 		entrypoint("main", "twilightforest.TFCommon")
 		entrypoint("client", "twilightforest.TFClient")
 		entrypoint("fabric-datagen", "twilightforest.datagen.TFData")

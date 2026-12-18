@@ -4,7 +4,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.stats.StatFormatter;
 import net.minecraft.stats.Stats;
-import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.fabric.util.RegistryUtil;
 
@@ -12,9 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class TFStats {
-
-	@Autowired
-	private static RegistryUtil registryUtil;
 
 	private static final List<Runnable> STAT_SETUP = new ArrayList<>();
 
@@ -32,7 +28,7 @@ public class TFStats {
 	private static Holder<Identifier> makeTFStat(String key) {
 		Identifier identifier = TFCommon.prefix(key);
 		STAT_SETUP.add(() -> Stats.CUSTOM.get(identifier, StatFormatter.DEFAULT));
-		return registryUtil.registerCustomStat(key, identifier);
+		return RegistryUtil.registerCustomStat(key, identifier);
 	}
 
 	public static void register() {

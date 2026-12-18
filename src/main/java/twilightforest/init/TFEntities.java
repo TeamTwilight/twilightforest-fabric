@@ -6,7 +6,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.vehicle.boat.Boat;
 import net.minecraft.world.entity.vehicle.boat.ChestBoat;
-import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.entity.*;
 import twilightforest.entity.boss.*;
@@ -16,9 +15,6 @@ import twilightforest.entity.projectile.*;
 import twilightforest.fabric.util.RegistryUtil;
 
 public class TFEntities {
-
-	@Autowired
-	private static RegistryUtil registryUtil;
 
 	public static final Holder<EntityType<Adherent>> ADHERENT = registerEntity("adherent", EntityType.Builder.of(Adherent::new, MobCategory.MONSTER).sized(0.8F, 2.2F).clientTrackingRange(8).notInPeaceful());
 	public static final Holder<EntityType<AlphaYeti>> ALPHA_YETI = registerEntity("alpha_yeti", EntityType.Builder.of(AlphaYeti::new, MobCategory.MONSTER).sized(3.8F, 5.0F).clientTrackingRange(16).notInPeaceful());
@@ -120,11 +116,11 @@ public class TFEntities {
 	public static final Holder<EntityType<ChestBoat>> SORTING_CHEST_BOAT = registerMisc("sorting_chest_boat", EntityType.Builder.<ChestBoat>of((type, level) -> new ChestBoat(type, level, TFItems.SORTING_CHEST_BOAT::value), MobCategory.MISC).sized(1.375F, 0.5625F).eyeHeight(0.5625F).clientTrackingRange(10));
 
 	public static <E extends Entity> Holder<EntityType<E>> registerMisc(String name, EntityType.Builder<E> builder) {
-		return registryUtil.registerEntityType(name, builder.noLootTable().build(createIDFor(name)));
+		return RegistryUtil.registerEntityType(name, builder.noLootTable().build(createIDFor(name)));
 	}
 
 	public static <E extends LivingEntity> Holder<EntityType<E>> registerEntity(String name, EntityType.Builder<E> builder) {
-		return registryUtil.registerEntityType(name, builder.build(createIDFor(name)));
+		return RegistryUtil.registerEntityType(name, builder.build(createIDFor(name)));
 	}
 
 	private static ResourceKey<EntityType<?>> createIDFor(String name) {

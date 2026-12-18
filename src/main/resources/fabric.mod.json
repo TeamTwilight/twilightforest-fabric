@@ -9,9 +9,6 @@
     ],
     "main": [
       "twilightforest.TFCommon"
-    ],
-    "preLaunch": [
-      "twilightforest.TFPreLaunch"
     ]
   },
   "mixins": [

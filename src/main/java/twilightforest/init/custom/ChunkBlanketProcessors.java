@@ -9,7 +9,6 @@ import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
-import tamaized.beanification.Autowired;
 import twilightforest.TFRegistries;
 import twilightforest.TFCommon;
 import twilightforest.fabric.util.RegistryUtil;
@@ -25,14 +24,11 @@ import java.util.stream.Stream;
 
 public final class ChunkBlanketProcessors {
 
-	@Autowired
-	private static RegistryUtil registryUtil;
-
 	public static final Codec<ChunkBlanketType> TYPE_CODEC = Codec.lazyInitialized(TFRegistries.CHUNK_BLANKET_TYPES::byNameCodec);
 	public static final Codec<ChunkBlanketProcessor> DISPATCH_CODEC = TYPE_CODEC.dispatch("type", ChunkBlanketProcessor::getType, ChunkBlanketType::getCodec);
 
-	public static final Holder<ChunkBlanketType> CANOPY = registryUtil.registerChunkBlanketType("canopy", CanopyBlanketProcessor.CODEC);
-	public static final Holder<ChunkBlanketType> GLACIER = registryUtil.registerChunkBlanketType("glacier", GlacierBlanketProcessor.CODEC);
+	public static final Holder<ChunkBlanketType> CANOPY = RegistryUtil.registerChunkBlanketType("canopy", CanopyBlanketProcessor.CODEC);
+	public static final Holder<ChunkBlanketType> GLACIER = RegistryUtil.registerChunkBlanketType("glacier", GlacierBlanketProcessor.CODEC);
 
 	public static final ResourceKey<ChunkBlanketProcessor> DARK_FOREST_CANOPY = ResourceKey.create(TFRegistries.Keys.CHUNK_BLANKET_PROCESSORS, TFCommon.prefix("dark_forest_canopy"));
 	public static final ResourceKey<ChunkBlanketProcessor> SNOWY_FOREST_GLACIER = ResourceKey.create(TFRegistries.Keys.CHUNK_BLANKET_PROCESSORS, TFCommon.prefix("snowy_forest_glacier"));

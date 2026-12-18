@@ -34,13 +34,11 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.pathfinder.PathType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import tamaized.beanification.Autowired;
-import tamaized.beanification.Configurable;
+import tamaized.beanification.connector.fabric.FabricBeanContextConnector;
 import twilightforest.block.ChiseledCanopyShelfBlock;
 import twilightforest.block.FireJetBlock;
 import twilightforest.block.entity.JarBlockEntity;
 import twilightforest.block.entity.TFChestBlockEntity;
-import twilightforest.command.TFCommand;
 import twilightforest.config.ConfigSetup;
 import twilightforest.dispenser.TFDispenserBehaviors;
 import twilightforest.entity.MagicPaintingVariant;
@@ -52,13 +50,13 @@ import twilightforest.entity.passive.quest.QuestReloadListener;
 import twilightforest.enums.FireJetVariant;
 import twilightforest.events.LootEvents;
 import twilightforest.fabric.util.AdvancedAddEntityPayload;
+import twilightforest.fabric.util.BeanAccess;
 import twilightforest.fabric.util.PartEntity;
 import twilightforest.fabric.interfaces.PayloadContext;
 import twilightforest.init.*;
 import twilightforest.init.custom.*;
 import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
 import twilightforest.network.*;
-import twilightforest.util.HolidayEvent;
 import twilightforest.util.Restriction;
 import twilightforest.util.TFRemapper;
 import twilightforest.util.woods.WoodPalette;
@@ -66,22 +64,11 @@ import twilightforest.world.components.biomesources.TFBiomeProvider;
 import twilightforest.world.components.layer.BiomeDensitySource;
 import twilightforest.world.components.speleothem.StalactiteReloadListener;
 import twilightforest.world.components.structures.StructureSpeleothemConfig;
-import twilightforest.world.components.structures.util.StructureTemplateDefinitions;
 import twilightforest.world.components.structures.util.TemplateMarkerHandlerList;
 
 import java.util.Locale;
 
-@Configurable
 public final class TFCommon implements ModInitializer {
-
-	@Autowired
-	private static TFCommand tfCommand;
-
-	@Autowired
-	private static HolidayEvent holidayEvent;
-
-	@Autowired
-	private static StructureTemplateDefinitions structureTemplateDefinitions;
 
 	private static final String MODEL_DIR = "textures/entity/";
 	private static final String GUI_DIR = "textures/gui/";
@@ -92,6 +79,7 @@ public final class TFCommon implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		FabricBeanContextConnector.init(TFCommon.ID);
 		Reflection.initialize(ConfigSetup.class);
 
 		TFItems.register();
@@ -149,11 +137,11 @@ public final class TFCommon implements ModInitializer {
 		DynamicRegistries.registerSynced(TFRegistries.Keys.TINY_BIRD_VARIANT, TinyBirdVariant.DIRECT_CODEC, TinyBirdVariant.DIRECT_CODEC);
 		DynamicRegistries.registerSynced(TFRegistries.Keys.TRAVELLERS_MODIFIERS, TravellersModifier.CODEC, TravellersModifier.CODEC);
 
-		TFRemapper.addRegistryAliases();
+		// FIXME TFRemapper.addRegistryAliases(); This always seems to cause issues on Fabric
 
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(prefix("quest"), new QuestReloadListener());
 		StalactiteReloadListener.INSTANCE.registerListener();
-		structureTemplateDefinitions.registerListener();
+		BeanAccess.structureTemplateDefinitions.registerListener();
 
 		PayloadTypeRegistry.clientboundPlay().register(AdvancedAddEntityPayload.TYPE, AdvancedAddEntityPayload.STREAM_CODEC);
 		PayloadTypeRegistry.clientboundPlay().register(AreaProtectionPacket.TYPE, AreaProtectionPacket.STREAM_CODEC);
@@ -199,7 +187,7 @@ public final class TFCommon implements ModInitializer {
 		ServerPlayNetworking.registerGlobalReceiver(GogglesZoomPacket.TYPE, (payload, context) -> GogglesZoomPacket.handle(payload, PayloadContext.ofServer(context)));
 		ServerPlayNetworking.registerGlobalReceiver(GradualGlidePacket.TYPE, (payload, context) -> GradualGlidePacket.handle(payload, PayloadContext.ofServer(context)));
 
-		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, _) -> tfCommand.register(dispatcher, buildContext));
+		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, _) -> BeanAccess.tfCommand.register(dispatcher, buildContext));
 
 		ItemStorage.SIDED.registerForBlocks(
 			(world, pos, state, _, _) -> state.getBlock() instanceof ChestBlock chest ? chest.combine(state, world, pos, true).apply(new TFChestBlockEntity.ItemHandlerProvider()).orElse(null) : null,
@@ -534,7 +522,7 @@ public final class TFCommon implements ModInitializer {
 		JarBlockEntity.addLid(TFBlocks.CINDER_LOG.value().asItem());
 		JarBlockEntity.addLid(Items.BAMBOO_BLOCK);
 		JarBlockEntity.addLid(Items.STRIPPED_BAMBOO_BLOCK);
-		JarBlockEntity.addLid(Items.PUMPKIN, () -> holidayEvent.isHalloweenWeek());
+		JarBlockEntity.addLid(Items.PUMPKIN, () -> BeanAccess.holidayEvent.isHalloweenWeek());
 
 		SpawnPlacements.register(TFEntities.BOAR.value(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);
 		SpawnPlacements.register(TFEntities.BIGHORN_SHEEP.value(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, Animal::checkAnimalSpawnRules);

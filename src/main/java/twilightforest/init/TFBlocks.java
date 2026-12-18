@@ -20,7 +20,6 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.block.*;
 import twilightforest.enums.BlockLoggingEnum;
@@ -37,9 +36,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class TFBlocks {
-
-	@Autowired
-	private static RegistryUtil registryUtil;
 
 	public static final Holder<TFPortalBlock> TWILIGHT_PORTAL = register("twilight_portal", TFPortalBlock::new, () -> BlockBehaviour.Properties.of().pushReaction(PushReaction.IMMOVEABLE).strength(-1.0F).sound(SoundType.GLASS).lightLevel((_) -> 11).noCollision().noOcclusion().noLootTable());
 
@@ -672,11 +668,11 @@ public class TFBlocks {
 	public static final Holder<FlowerPotBlock> POTTED_DEAD_THORN = register("potted_dead_thorn", properties -> new SpecialFlowerPotBlock(BURNT_THORNS, properties), () -> BlockBehaviour.Properties.ofFullCopy(Blocks.FLOWER_POT));
 
 	public static <T extends Block> Holder<T> register(String name, Function<BlockBehaviour.Properties, T> block, Supplier<BlockBehaviour.Properties> properties) {
-		return registryUtil.registerBlock(name, block.apply(properties.get().setId(ResourceKey.create(Registries.BLOCK, TFCommon.prefix(name)))));
+		return RegistryUtil.registerBlock(name, block.apply(properties.get().setId(ResourceKey.create(Registries.BLOCK, TFCommon.prefix(name)))));
 	}
 
 	public static <T extends Block> Holder<T> registerCustomID(String name, Function<BlockBehaviour.Properties, T> block, Supplier<BlockBehaviour.Properties> properties, String id) {
-		return registryUtil.registerBlock(name, block.apply(properties.get().setId(ResourceKey.create(Registries.BLOCK, TFCommon.prefix(name))).overrideDescription("block.twilightforest." + id)));
+		return RegistryUtil.registerBlock(name, block.apply(properties.get().setId(ResourceKey.create(Registries.BLOCK, TFCommon.prefix(name))).overrideDescription("block.twilightforest." + id)));
 	}
 
 	public static <T extends Block> Holder<T> registerWithItem(String name, Function<BlockBehaviour.Properties, T> block, Supplier<BlockBehaviour.Properties> properties) {

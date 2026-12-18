@@ -39,7 +39,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.events.ToolEvents;
 import twilightforest.fabric.TFCommonEvents;
-import twilightforest.fabric.util.MixinBeanAccess;
+import twilightforest.fabric.util.BeanAccess;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.TFItems;
@@ -172,7 +172,7 @@ abstract class LivingEntityMixin extends Entity {
 		if (!self.isInvisible())
 			return visibilityPercent;
 		float cover = self.getArmorCoverPercentage();
-		return Math.max(0, visibilityPercent * Math.max(cover - MixinBeanAccess.armorUtil.getShroudedArmorPercentage(self), 0.1F) / Math.max(cover, 0.1F));
+		return Math.max(0, visibilityPercent * Math.max(cover - BeanAccess.armorUtil.getShroudedArmorPercentage(self), 0.1F) / Math.max(cover, 0.1F));
 	}
 
 	@ModifyExpressionValue(

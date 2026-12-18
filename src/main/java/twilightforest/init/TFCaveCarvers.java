@@ -5,7 +5,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.levelgen.carver.WorldCarver;
-import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.fabric.util.RegistryUtil;
 import twilightforest.world.components.carver.HighlandCavesCarver;
@@ -13,11 +12,8 @@ import twilightforest.world.components.carver.TFCavesCarver;
 
 public class TFCaveCarvers {
 
-	@Autowired
-	private static RegistryUtil registryUtil;
-
-	public static final Holder<MapCodec<? extends WorldCarver>> TF_CAVES = registryUtil.registerCarverType("tf_caves", TFCavesCarver.MAP_CODEC);
-	public static final Holder<MapCodec<? extends WorldCarver>> HIGHLAND_CAVES = registryUtil.registerCarverType("highland_caves", HighlandCavesCarver.MAP_CODEC);
+	public static final Holder<MapCodec<? extends WorldCarver>> TF_CAVES = RegistryUtil.registerCarverType("tf_caves", TFCavesCarver.MAP_CODEC);
+	public static final Holder<MapCodec<? extends WorldCarver>> HIGHLAND_CAVES = RegistryUtil.registerCarverType("highland_caves", HighlandCavesCarver.MAP_CODEC);
 
 	public static final ResourceKey<WorldCarver> TFCAVES_CONFIGURED = registerKey("tf_caves");
 	public static final ResourceKey<WorldCarver> HIGHLANDCAVES_CONFIGURED = registerKey("highland_caves");

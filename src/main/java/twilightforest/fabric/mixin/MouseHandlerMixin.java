@@ -24,7 +24,7 @@ abstract class MouseHandlerMixin {
 		method = "turnPlayer(D)V",
 		at = @At(
 			value = "STORE",
-			ordinal = 1
+			ordinal = 0
 		),
 		name = "ss",
 		allow = 1

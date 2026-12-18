@@ -2,14 +2,10 @@ package twilightforest.init;
 
 import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundEvent;
-import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.fabric.util.RegistryUtil;
 
 public final class TFSounds {
-
-	@Autowired
-	private static RegistryUtil registryUtil;
 
 	public static final Holder<SoundEvent> ACID_RAIN_BURNS = createEvent("environment.twilightforest.acid_rain");
 	public static final Holder<SoundEvent> ALPHA_YETI_ALERT = createEvent("entity.twilightforest.alpha_yeti.alert");
@@ -348,7 +344,7 @@ public final class TFSounds {
 	public static final Holder<SoundEvent> MUSIC_DISC_MOTION = createEvent("music_disc.twilightforest.motion");
 
 	private static Holder<SoundEvent> createEvent(String sound) {
-		return registryUtil.registerSoundEvent(sound, SoundEvent.createVariableRangeEvent(TFCommon.prefix(sound)));
+		return RegistryUtil.registerSoundEvent(sound, SoundEvent.createVariableRangeEvent(TFCommon.prefix(sound)));
 	}
 
 	public static void register() {

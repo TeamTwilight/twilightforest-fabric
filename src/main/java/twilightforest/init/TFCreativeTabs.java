@@ -16,7 +16,6 @@ import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentInstance;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.ItemLike;
-import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.TFRegistries;
 import twilightforest.block.AbstractSkullCandleBlock;
@@ -30,10 +29,7 @@ import java.util.List;
 
 public class TFCreativeTabs {
 
-	@Autowired
-	private static RegistryUtil registryUtil;
-
-	public static final Holder<CreativeModeTab> BLOCKS = registryUtil.registerCreativeModeTab("blocks", FabricCreativeModeTab.builder()
+	public static final Holder<CreativeModeTab> BLOCKS = RegistryUtil.registerCreativeModeTab("blocks", FabricCreativeModeTab.builder()
 		.title(Component.translatable("itemGroup.twilightforest.blocks"))
 		.icon(() -> new ItemStack(TFBlocks.NAGA_COURTYARD_MINIATURE_STRUCTURE.value()))
 		.displayItems((_, output) -> {
@@ -429,7 +425,7 @@ public class TFCreativeTabs {
 			output.accept(TFBlocks.ARCTIC_FUR_BLOCK.value());
 		}).build());
 
-	public static final Holder<CreativeModeTab> ITEMS = registryUtil.registerCreativeModeTab("items", FabricCreativeModeTab.builder()
+	public static final Holder<CreativeModeTab> ITEMS = RegistryUtil.registerCreativeModeTab("items", FabricCreativeModeTab.builder()
 		.title(Component.translatable("itemGroup.twilightforest.items"))
 		.icon(() -> new ItemStack(TFBlocks.TWILIGHT_PORTAL_MINIATURE_STRUCTURE.value()))
 		.displayItems((_, output) -> {
@@ -564,7 +560,7 @@ public class TFCreativeTabs {
 			output.accept(TFItems.YETI_SPAWN_EGG.value());
 		}).build());
 
-	public static final Holder<CreativeModeTab> EQUIPMENT = registryUtil.registerCreativeModeTab("equipment", FabricCreativeModeTab.builder()
+	public static final Holder<CreativeModeTab> EQUIPMENT = RegistryUtil.registerCreativeModeTab("equipment", FabricCreativeModeTab.builder()
 		.title(Component.translatable("itemGroup.twilightforest.equipment"))
 		.icon(() -> new ItemStack(TFItems.KNIGHTMETAL_PICKAXE.value()))
 		.displayItems((parameters, output) -> {
@@ -648,7 +644,7 @@ public class TFCreativeTabs {
 			output.accept(TFItems.MOONWORM_QUEEN.value());
 		}).build());
 
-	public static final Holder<CreativeModeTab> FOOD = registryUtil.registerCreativeModeTab("food", FabricCreativeModeTab.builder()
+	public static final Holder<CreativeModeTab> FOOD = RegistryUtil.registerCreativeModeTab("food", FabricCreativeModeTab.builder()
 		.title(Component.translatable("itemGroup.twilightforest.food"))
 		.icon(() -> new ItemStack(TFItems.COOKED_MEEF.value()))
 		.displayItems((_, output) -> {

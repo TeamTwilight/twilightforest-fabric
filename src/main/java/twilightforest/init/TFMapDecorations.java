@@ -2,14 +2,10 @@ package twilightforest.init;
 
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.saveddata.maps.MapDecorationType;
-import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.fabric.util.RegistryUtil;
 
 public class TFMapDecorations {
-
-	@Autowired
-	private static RegistryUtil registryUtil;
 
 	public static final Holder<MapDecorationType> HEDGE_MAZE = register("hedge_maze");
 	public static final Holder<MapDecorationType> SMALL_HOLLOW_HILL = register("small_hollow_hill");
@@ -28,7 +24,7 @@ public class TFMapDecorations {
 	public static final Holder<MapDecorationType> FINAL_CASTLE = register("final_castle");
 
 	private static Holder<MapDecorationType> register(String name) {
-		return registryUtil.registerMapDecorationType(name, new MapDecorationType(TFCommon.prefix(name), true, true));
+		return RegistryUtil.registerMapDecorationType(name, new MapDecorationType(TFCommon.prefix(name), true, true));
 	}
 
 	public static void register() {

@@ -47,7 +47,6 @@ import net.minecraft.world.level.saveddata.maps.MapDecorationType;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
-import tamaized.beanification.Component;
 import twilightforest.TFRegistries;
 import twilightforest.TFCommon;
 import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
@@ -58,10 +57,9 @@ import twilightforest.world.components.chunkblanketing.ChunkBlanketType;
 import twilightforest.world.components.layer.vanillalegacy.BiomeLayerType;
 import twilightforest.world.components.structures.markerhandler.TemplateMarkerHandlerType;
 
-@Component
-public class RegistryUtil {
+public final class RegistryUtil {
 
-	public Holder<BiomeLayerType> registerBiomeLayerType(String name, BiomeLayerType value) {
+	public static Holder<BiomeLayerType> registerBiomeLayerType(String name, BiomeLayerType value) {
 		return Registry.registerForHolder(
 			TFRegistries.BIOME_LAYER_TYPE,
 			TFCommon.prefix(name),
@@ -69,7 +67,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<ChunkBlanketType> registerChunkBlanketType(String name, MapCodec<? extends ChunkBlanketProcessor> codec) {
+	public static Holder<ChunkBlanketType> registerChunkBlanketType(String name, MapCodec<? extends ChunkBlanketProcessor> codec) {
 		return Registry.registerForHolder(
 			TFRegistries.CHUNK_BLANKET_TYPES,
 			TFCommon.prefix(name),
@@ -77,7 +75,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<Enforcement> registerEnforcement(String name, Enforcement value) {
+	public static Holder<Enforcement> registerEnforcement(String name, Enforcement value) {
 		return Registry.registerForHolder(
 			TFRegistries.ENFORCEMENT,
 			TFCommon.prefix(name),
@@ -85,7 +83,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<ItemDisplayType> registerItemDisplayType(String name, ItemDisplayType value) {
+	public static Holder<ItemDisplayType> registerItemDisplayType(String name, ItemDisplayType value) {
 		return Registry.registerForHolder(
 			TFRegistries.ITEM_DISPLAY_TYPE,
 			TFCommon.prefix(name),
@@ -93,7 +91,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<TemplateMarkerHandlerType> registerTemplateMarkerHandlerType(String name, TemplateMarkerHandlerType value) {
+	public static Holder<TemplateMarkerHandlerType> registerTemplateMarkerHandlerType(String name, TemplateMarkerHandlerType value) {
 		return Registry.registerForHolder(
 			TFRegistries.TEMPLATE_MARKER_HANDLER_TYPES,
 			TFCommon.prefix(name),
@@ -101,7 +99,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends TravellersModifier>> registerTravellersModifierType(String name, MapCodec<? extends TravellersModifier> codec) {
+	public static Holder<MapCodec<? extends TravellersModifier>> registerTravellersModifierType(String name, MapCodec<? extends TravellersModifier> codec) {
 		return Registry.registerForHolder(
 			TFRegistries.TRAVELLERS_MODIFIER_TYPE,
 			TFCommon.prefix(name),
@@ -109,7 +107,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends CriterionTriggerInstance, C extends CriterionTrigger<T>> Holder<C> registerCriterionTrigger(String name, C value) {
+	public static <T extends CriterionTriggerInstance, C extends CriterionTrigger<T>> Holder<C> registerCriterionTrigger(String name, C value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.TRIGGER_TYPES,
 			TFCommon.prefix(name),
@@ -117,7 +115,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<Attribute> registerAttribute(String name, Attribute value) {
+	public static Holder<Attribute> registerAttribute(String name, Attribute value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.ATTRIBUTE,
 			TFCommon.prefix(name),
@@ -125,7 +123,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends BlockEntity> Holder<BlockEntityType<T>> registerBlockEntityType(String name, BlockEntityType<T> value) {
+	public static <T extends BlockEntity> Holder<BlockEntityType<T>> registerBlockEntityType(String name, BlockEntityType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.BLOCK_ENTITY_TYPE,
 			TFCommon.prefix(name),
@@ -133,7 +131,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends Block> Holder<T> registerBlock(String name, T value) {
+	public static <T extends Block> Holder<T> registerBlock(String name, T value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.BLOCK,
 			TFCommon.prefix(name),
@@ -141,7 +139,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends WorldCarver>> registerCarverType(String name, MapCodec<? extends WorldCarver> codec) {
+	public static Holder<MapCodec<? extends WorldCarver>> registerCarverType(String name, MapCodec<? extends WorldCarver> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.CARVER_TYPE,
 			TFCommon.prefix(name),
@@ -149,7 +147,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<ConsumeEffect.Type<?>> registerConsumeEffectType(String name, ConsumeEffect.Type<?> value) {
+	public static Holder<ConsumeEffect.Type<?>> registerConsumeEffectType(String name, ConsumeEffect.Type<?> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.CONSUME_EFFECT_TYPE,
 			TFCommon.prefix(name),
@@ -157,7 +155,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<CreativeModeTab> registerCreativeModeTab(String name, CreativeModeTab value) {
+	public static Holder<CreativeModeTab> registerCreativeModeTab(String name, CreativeModeTab value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.CREATIVE_MODE_TAB,
 			TFCommon.prefix(name),
@@ -165,7 +163,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T> Holder<DataComponentType<T>> registerDataComponentType(String name, DataComponentType<T> value) {
+	public static <T> Holder<DataComponentType<T>> registerDataComponentType(String name, DataComponentType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
 			TFCommon.prefix(name),
@@ -173,7 +171,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends DensityFunction>> registerDensityFunctionType(String name, MapCodec<? extends DensityFunction> codec) {
+	public static Holder<MapCodec<? extends DensityFunction>> registerDensityFunctionType(String name, MapCodec<? extends DensityFunction> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.DENSITY_FUNCTION_TYPE,
 			TFCommon.prefix(name),
@@ -181,7 +179,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends EnchantmentEntityEffect>> registerEnchantmentEntityEffectType(String name, MapCodec<? extends EnchantmentEntityEffect> codec) {
+	public static Holder<MapCodec<? extends EnchantmentEntityEffect>> registerEnchantmentEntityEffectType(String name, MapCodec<? extends EnchantmentEntityEffect> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.ENCHANTMENT_ENTITY_EFFECT_TYPE,
 			TFCommon.prefix(name),
@@ -189,7 +187,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends Entity> Holder<EntityType<T>> registerEntityType(String name, EntityType<T> value) {
+	public static <T extends Entity> Holder<EntityType<T>> registerEntityType(String name, EntityType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.ENTITY_TYPE,
 			TFCommon.prefix(name),
@@ -197,7 +195,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends FoliagePlacer> Holder<FoliagePlacerType<T>> registerFoliagePlacerType(String name, FoliagePlacerType<T> value) {
+	public static <T extends FoliagePlacer> Holder<FoliagePlacerType<T>> registerFoliagePlacerType(String name, FoliagePlacerType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.FOLIAGE_PLACER_TYPE,
 			TFCommon.prefix(name),
@@ -205,7 +203,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends TreeDecorator> Holder<TreeDecoratorType<T>> registerTreeDecoratorType(String name, TreeDecoratorType<T> value) {
+	public static <T extends TreeDecorator> Holder<TreeDecoratorType<T>> registerTreeDecoratorType(String name, TreeDecoratorType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.TREE_DECORATOR_TYPE,
 			TFCommon.prefix(name),
@@ -213,7 +211,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends PlacementModifier>> registerPlacementModifierType(String name, MapCodec<? extends PlacementModifier> codec) {
+	public static Holder<MapCodec<? extends PlacementModifier>> registerPlacementModifierType(String name, MapCodec<? extends PlacementModifier> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.PLACEMENT_MODIFIER_TYPE,
 			TFCommon.prefix(name),
@@ -221,7 +219,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends TrunkPlacer> Holder<TrunkPlacerType<T>> registerTrunkPlacerType(String name, TrunkPlacerType<T> value) {
+	public static <T extends TrunkPlacer> Holder<TrunkPlacerType<T>> registerTrunkPlacerType(String name, TrunkPlacerType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.TRUNK_PLACER_TYPE,
 			TFCommon.prefix(name),
@@ -229,7 +227,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends Feature>> registerFeatureType(String name, MapCodec<? extends Feature> codec) {
+	public static Holder<MapCodec<? extends Feature>> registerFeatureType(String name, MapCodec<? extends Feature> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.FEATURE_TYPE,
 			TFCommon.prefix(name),
@@ -237,7 +235,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T> Holder<GameRule<T>> registerGameRule(String name, GameRule<T> value) {
+	public static <T> Holder<GameRule<T>> registerGameRule(String name, GameRule<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.GAME_RULE,
 			TFCommon.prefix(name),
@@ -245,7 +243,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends Item> Holder<T> registerItem(String name, T value) {
+	public static <T extends Item> Holder<T> registerItem(String name, T value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.ITEM,
 			TFCommon.prefix(name),
@@ -253,7 +251,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<DataComponentPredicate.Type<?>> registerDataComponentPredicateType(String name, DataComponentPredicate.Type<?> value) {
+	public static Holder<DataComponentPredicate.Type<?>> registerDataComponentPredicateType(String name, DataComponentPredicate.Type<?> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.DATA_COMPONENT_PREDICATE_TYPE,
 			TFCommon.prefix(name),
@@ -261,7 +259,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends LootItemCondition>> registerLootConditionType(String name, MapCodec<? extends LootItemCondition> codec) {
+	public static Holder<MapCodec<? extends LootItemCondition>> registerLootConditionType(String name, MapCodec<? extends LootItemCondition> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.LOOT_CONDITION_TYPE,
 			TFCommon.prefix(name),
@@ -269,7 +267,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends LootItemFunction>> registerLootFunctionType(String name, MapCodec<? extends LootItemFunction> codec) {
+	public static Holder<MapCodec<? extends LootItemFunction>> registerLootFunctionType(String name, MapCodec<? extends LootItemFunction> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.LOOT_FUNCTION_TYPE,
 			TFCommon.prefix(name),
@@ -277,7 +275,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends ContextIntProvider>> registerContextIntProviderType(String name, MapCodec<? extends ContextIntProvider> codec) {
+	public static Holder<MapCodec<? extends ContextIntProvider>> registerContextIntProviderType(String name, MapCodec<? extends ContextIntProvider> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.CONTEXT_INT_PROVIDER_TYPE,
 			TFCommon.prefix(name),
@@ -285,7 +283,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapDecorationType> registerMapDecorationType(String name, MapDecorationType value) {
+	public static Holder<MapDecorationType> registerMapDecorationType(String name, MapDecorationType value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.MAP_DECORATION_TYPE,
 			TFCommon.prefix(name),
@@ -293,7 +291,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends AbstractContainerMenu> Holder<MenuType<T>> registerMenuType(String name, MenuType<T> value) {
+	public static <T extends AbstractContainerMenu> Holder<MenuType<T>> registerMenuType(String name, MenuType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.MENU,
 			TFCommon.prefix(name),
@@ -301,7 +299,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MobEffect> registerMobEffect(String name, MobEffect value) {
+	public static Holder<MobEffect> registerMobEffect(String name, MobEffect value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.MOB_EFFECT,
 			TFCommon.prefix(name),
@@ -309,7 +307,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends ParticleType<?>> Holder<T> registerParticleType(String name, T value) {
+	public static <T extends ParticleType<?>> Holder<T> registerParticleType(String name, T value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.PARTICLE_TYPE,
 			TFCommon.prefix(name),
@@ -317,7 +315,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends Recipe<?>> Holder<RecipeSerializer<T>> registerRecipeSerializer(String name, RecipeSerializer<T> value) {
+	public static <T extends Recipe<?>> Holder<RecipeSerializer<T>> registerRecipeSerializer(String name, RecipeSerializer<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.RECIPE_SERIALIZER,
 			TFCommon.prefix(name),
@@ -325,7 +323,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends Recipe<?>> Holder<RecipeType<T>> registerRecipeType(String name, RecipeType<T> value) {
+	public static <T extends Recipe<?>> Holder<RecipeType<T>> registerRecipeType(String name, RecipeType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.RECIPE_TYPE,
 			TFCommon.prefix(name),
@@ -333,7 +331,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<SoundEvent> registerSoundEvent(String name, SoundEvent value) {
+	public static Holder<SoundEvent> registerSoundEvent(String name, SoundEvent value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.SOUND_EVENT,
 			TFCommon.prefix(name),
@@ -341,7 +339,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<Identifier> registerCustomStat(String name, Identifier value) {
+	public static Holder<Identifier> registerCustomStat(String name, Identifier value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.CUSTOM_STAT,
 			TFCommon.prefix(name),
@@ -349,7 +347,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<StructurePieceType> registerStructurePiece(String name, StructurePieceType value) {
+	public static Holder<StructurePieceType> registerStructurePiece(String name, StructurePieceType value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.STRUCTURE_PIECE,
 			TFCommon.prefix(name),
@@ -357,7 +355,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends StructurePlacement>> registerStructurePlacement(String name, MapCodec<? extends StructurePlacement> codec) {
+	public static Holder<MapCodec<? extends StructurePlacement>> registerStructurePlacement(String name, MapCodec<? extends StructurePlacement> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.STRUCTURE_PLACEMENT,
 			TFCommon.prefix(name),
@@ -365,7 +363,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public Holder<MapCodec<? extends StructureProcessor>> registerStructureProcessor(String name, MapCodec<? extends StructureProcessor> codec) {
+	public static Holder<MapCodec<? extends StructureProcessor>> registerStructureProcessor(String name, MapCodec<? extends StructureProcessor> codec) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.STRUCTURE_PROCESSOR,
 			TFCommon.prefix(name),
@@ -373,7 +371,7 @@ public class RegistryUtil {
 		);
 	}
 
-	public <T extends Structure> Holder<StructureType<?>> registerStructureType(String name, StructureType<T> value) {
+	public static <T extends Structure> Holder<StructureType<?>> registerStructureType(String name, StructureType<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.STRUCTURE_TYPE,
 			TFCommon.prefix(name),

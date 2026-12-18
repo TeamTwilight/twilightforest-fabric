@@ -25,7 +25,6 @@ import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.enchantment.Repairable;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
-import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.components.item.PotionFlaskComponent;
 import twilightforest.fabric.util.RegistryUtil;
@@ -44,9 +43,6 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class TFItems {
-
-	@Autowired
-	private static RegistryUtil registryUtil;
 
 	public static final Holder<Item> NAGA_SCALE = register("naga_scale", Item::new, () -> new Item.Properties().rarity(Rarity.UNCOMMON).trimMaterial(TFTrimMaterials.NAGA_SCALE));
 	public static final Holder<Item> NAGA_CHESTPLATE = register("naga_chestplate", Item::new, () -> new Item.Properties().humanoidArmor(TFArmorMaterials.NAGA, ArmorType.CHESTPLATE).rarity(Rarity.UNCOMMON));
@@ -390,7 +386,7 @@ public class TFItems {
 	}
 
 	public static <T extends Item> Holder<T> register(String name, Function<Item.Properties, T> item, Supplier<Item.Properties> properties) {
-		return registryUtil.registerItem(name, item.apply(properties.get().setId(ResourceKey.create(Registries.ITEM, TFCommon.prefix(name)))));
+		return RegistryUtil.registerItem(name, item.apply(properties.get().setId(ResourceKey.create(Registries.ITEM, TFCommon.prefix(name)))));
 	}
 
 	public static void register() {
