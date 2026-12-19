@@ -24,7 +24,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jspecify.annotations.Nullable;
-import twilightforest.config.TFConfig;
+import twilightforest.TFCommon;
 import twilightforest.init.TFParticleType;
 import twilightforest.network.ParticlePacket;
 
@@ -101,7 +101,7 @@ public class CloudBlock extends Block {
 	 */
 	@Override
 	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		if (!level.hasChunksAt(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)) || TFConfig.commonCloudBlockPrecipitationDistance == 0)
+		if (!level.hasChunksAt(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)) || TFCommon.config().getCommonCloudBlockPrecipitationDistance() == 0)
 			return;
 
 		Pair<Biome.Precipitation, Float> pair = this.getCurrentPrecipitation(pos, level, level.getRainLevel(1.0F));
@@ -109,7 +109,7 @@ public class CloudBlock extends Block {
 			Biome.Precipitation precipitation = pair.getLeft();
 			if (precipitation == Biome.Precipitation.RAIN || precipitation == Biome.Precipitation.SNOW) {
 				int highestRainyBlock = pos.getY() - 1;
-				for (int y = pos.getY() - 1; y > pos.getY() - TFConfig.commonCloudBlockPrecipitationDistance; y--) {
+				for (int y = pos.getY() - 1; y > pos.getY() - TFCommon.config().getCommonCloudBlockPrecipitationDistance(); y--) {
 					if (!Heightmap.Types.MOTION_BLOCKING.isOpaque().test(level.getBlockState(pos.atY(y))))
 						highestRainyBlock = y - 1;
 					else

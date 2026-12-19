@@ -10,6 +10,9 @@
     "fabric-datagen": [
       "twilightforest.datagen.DataGenerators"
     ],
+    "modmenu": [
+      "twilightforest.compat.config.screen.ModMenuCompat"
+    ],
     "jade": [
       "twilightforest.compat.jade.JadeCompat"
     ],

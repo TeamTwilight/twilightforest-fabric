@@ -27,7 +27,6 @@ import tamaized.beanification.Autowired;
 import twilightforest.client.overlay.ItemDisplayOverlay;
 import twilightforest.client.overlay.PortalOverlay;
 import twilightforest.components.item.OreScannerData;
-import twilightforest.config.TFConfig;
 import twilightforest.entity.passive.QuestRam;
 import twilightforest.entity.passive.quest.ram.QuestingRamCurrentContext;
 import twilightforest.events.HostileMountEvents;
@@ -58,7 +57,7 @@ public class OverlayHandler {
 			Minecraft minecraft = Minecraft.getInstance();
 			LocalPlayer player = minecraft.player;
 			Gui gui = minecraft.gui;
-			if (player != null && !minecraft.gui.hud.isHidden() && TFConfig.showQuestRamCrosshairIndicator) {
+			if (player != null && !minecraft.gui.hud.isHidden() && TFCommon.config().getShowQuestRamCrosshairIndicator()) {
 				renderIndicator(minecraft, graphics, gui, player, graphics.guiWidth(), graphics.guiHeight());
 			}
 		});
@@ -105,7 +104,7 @@ public class OverlayHandler {
 	}
 
 	private static boolean shouldRenderShields(@Nullable Player player, Minecraft minecraft) {
-		return player != null && !minecraft.gui.hud.isHidden() && (minecraft.gameMode.canHurtPlayer() || TFConfig.showFortificationShieldIndicatorInCreative) && player.hasAttached(TFDataAttachments.FORTIFICATION_SHIELDS) && player.getAttachedOrCreate(TFDataAttachments.FORTIFICATION_SHIELDS).shieldsLeft() > 0 && TFConfig.showFortificationShieldIndicator;
+		return player != null && !minecraft.gui.hud.isHidden() && (minecraft.gameMode.canHurtPlayer() || TFCommon.config().getShowFortificationShieldIndicatorInCreative()) && player.hasAttached(TFDataAttachments.FORTIFICATION_SHIELDS) && player.getAttachedOrCreate(TFDataAttachments.FORTIFICATION_SHIELDS).shieldsLeft() > 0 && TFCommon.config().getShowFortificationShieldIndicator();
 	}
 
 	private static void renderIndicator(Minecraft minecraft, GuiGraphicsExtractor graphics, Gui gui, Player player, int screenWidth, int screenHeight) {
@@ -186,7 +185,7 @@ public class OverlayHandler {
 			.sorted(Comparator.comparing(Pair::getSecond)) // Sort Pairs by second element (quantity)
 			.toList(); // Make sorted immutable list
 
-		if (TFConfig.prettifyOreMeterGui) {
+		if (TFCommon.config().getPrettifyOreMeterGui()) {
 			ComponentColumn padding = ComponentColumn.padding(1);
 			List<Integer> counts = scanData.stream().map(Pair::getSecond).toList();
 

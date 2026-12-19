@@ -20,8 +20,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import twilightforest.TFCommon;
 import twilightforest.block.CloudBlock;
-import twilightforest.config.TFConfig;
 import twilightforest.fabric.interfaces.extensions.TwilightForestLevelExtension;
 import twilightforest.fabric.util.PartEntity;
 
@@ -106,11 +106,11 @@ abstract class LevelMixin implements TwilightForestLevelExtension {
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
 		Level self = (Level) (Object) this;
-		if (original != Biome.Precipitation.RAIN && TFConfig.commonCloudBlockPrecipitationDistance > 0) {
+		if (original != Biome.Precipitation.RAIN && TFCommon.config().getCommonCloudBlockPrecipitationDistance() > 0) {
 			if (!self.hasChunkAt(pos))
 				return original;
 			LevelChunk chunk = self.getChunkAt(pos);
-			for (int y = pos.getY(); y < pos.getY() + TFConfig.commonCloudBlockPrecipitationDistance; y++) {
+			for (int y = pos.getY(); y < pos.getY() + TFCommon.config().getCommonCloudBlockPrecipitationDistance(); y++) {
 				BlockPos newPos = pos.atY(y);
 				BlockState state = chunk.getBlockState(newPos);
 				if (state.getBlock() instanceof CloudBlock cloudBlock) {

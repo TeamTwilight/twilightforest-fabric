@@ -10,7 +10,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProvider;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
-import twilightforest.config.TFConfig;
+import twilightforest.TFCommon;
 import twilightforest.init.TFDataAttachments;
 
 public record MultiplayerBasedNumberProvider(ContextFloatProvider rollsPerPlayer, ContextFloatProvider defaultRolls) implements ContextIntProvider {
@@ -32,7 +32,7 @@ public record MultiplayerBasedNumberProvider(ContextFloatProvider rollsPerPlayer
 	@Override
 	public int getIntUnsafe(LootContext lootContext) throws ArithmeticException {
 		float total = this.defaultRolls.getFloat(lootContext);
-		if (TFConfig.multiplayerFightAdjuster.adjustsLootRolls()) {
+		if (TFCommon.config().getMultiplayerAdjustsLootRolls()) {
 			if (lootContext.getOptional(LootContextParams.THIS_ENTITY) instanceof Entity entity && entity.hasAttached(TFDataAttachments.MULTIPLAYER_FIGHT)) {
 				int qualifiedPlayers = entity.getAttachedOrCreate(TFDataAttachments.MULTIPLAYER_FIGHT).getQualifiedPlayers().size();
 				for (int i = 0; i < qualifiedPlayers - 1; i++) {

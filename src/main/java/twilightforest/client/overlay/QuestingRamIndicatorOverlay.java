@@ -11,7 +11,6 @@ import net.minecraft.world.level.GameType;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.connector.fabric.RequiresEnv;
 import twilightforest.TFCommon;
-import twilightforest.config.TFConfig;
 import twilightforest.entity.passive.QuestRam;
 import twilightforest.entity.passive.quest.ram.QuestingRamCurrentContext;
 
@@ -25,7 +24,7 @@ public class QuestingRamIndicatorOverlay {
 	private static QuestingRamCurrentContext questingRamCurrentContext;
 
 	public static void render(Minecraft minecraft, GuiGraphicsExtractor graphics, Gui gui, Player player) {
-		if (player != null && !minecraft.gui.hud.isHidden() && TFConfig.showQuestRamCrosshairIndicator) {
+		if (player != null && !minecraft.gui.hud.isHidden() && TFCommon.config().getShowQuestRamCrosshairIndicator()) {
 			if (minecraft.options.getCameraType().isFirstPerson() && (minecraft.gameMode.getPlayerMode() != GameType.SPECTATOR || gui.hud.canRenderCrosshairForSpectator(minecraft.hitResult)) && minecraft.crosshairPickEntity instanceof QuestRam ram) {
 				ItemStack stack = player.getInventory().getItem(player.getInventory().getSelectedSlot());
 				if (!stack.isEmpty()) {

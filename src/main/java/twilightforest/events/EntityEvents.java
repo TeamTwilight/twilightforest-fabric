@@ -50,12 +50,12 @@ import net.minecraft.world.phys.HitResult;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.PostConstruct;
 import tamaized.beanification.Autowired;
+import twilightforest.TFCommon;
 import twilightforest.block.*;
 import twilightforest.block.entity.SkullCandleBlockEntity;
 import twilightforest.block.entity.SkullChestBlockEntity;
 import twilightforest.components.entity.MultiplayerInclusivityAttachment;
 import twilightforest.components.item.SkullCandles;
-import twilightforest.config.TFConfig;
 import twilightforest.fabric.TFCommonEvents;
 import twilightforest.tags.TFEntityTypeTags;
 import twilightforest.enchantment.ApplyFrostedEffect;
@@ -185,12 +185,12 @@ public class EntityEvents {
 
 	// Parrying
 	private boolean onParryProjectile(Projectile projectile, HitResult ray) {
-		if (!projectile.level().isClientSide() && !SHIELD_PARRY_MOD_LOADED && (TFConfig.parryNonTwilightAttacks || projectile instanceof ITFProjectile)) {
+		if (!projectile.level().isClientSide() && !SHIELD_PARRY_MOD_LOADED && (TFCommon.config().getParryNonTwilightAttacks() || projectile instanceof ITFProjectile)) {
 			if (ray instanceof EntityHitResult result) {
 				Entity entity = result.getEntity();
 
 				if (entity instanceof LivingEntity entityBlocking) {
-					if (entityBlocking.isBlocking() && entityBlocking.getUseItem().getUseDuration(entityBlocking) - entityBlocking.getUseItemRemainingTicks() <= TFConfig.shieldParryTicks) {
+					if (entityBlocking.isBlocking() && entityBlocking.getUseItem().getUseDuration(entityBlocking) - entityBlocking.getUseItemRemainingTicks() <= TFCommon.config().getShieldParryTicks()) {
 						projectile.deflect(ProjectileDeflection.AIM_DEFLECT, entityBlocking, EntityReference.of(entityBlocking), true, 1.0F);
 						return false;
 					}
@@ -207,7 +207,7 @@ public class EntityEvents {
 	// Worst case some stupid mod adds their own stuff to the minecraft namespace and breaks this, then you can disable this via config.
 	private @Nullable InteractionResult createSkullCandle(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
 		BlockState state = level.getBlockState(blockPos);
-		if (!TFConfig.disableSkullCandles) {
+		if (!TFCommon.config().getDisableSkullCandles()) {
 			if (itemStack.is(ItemTags.CANDLES) && BuiltInRegistries.ITEM.getKey(itemStack.getItem()).getNamespace().equals("minecraft") && !player.isShiftKeyDown()) {
 				if (state.getBlock() instanceof AbstractSkullBlock skull && BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("minecraft")) {
 					SkullBlock.Types type = (SkullBlock.Types) skull.getType();

@@ -40,9 +40,9 @@ import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import tamaized.beanification.connector.fabric.RequiresEnv;
+import twilightforest.TFCommon;
 import twilightforest.block.CloudBlock;
 import twilightforest.client.renderer.TFWeatherRenderer;
-import twilightforest.config.TFConfig;
 import twilightforest.util.Vec2i;
 
 import java.util.ArrayList;
@@ -68,7 +68,7 @@ public class CloudEvents {
 
 	private void tickWeatherEffects(Minecraft client) {
 		if (!client.isPaused()) {
-			if (client.level != null && TFConfig.getClientCloudBlockPrecipitationDistance() > 0) { // Semi vanilla copy of the weather tick, but made to work with cloud blocks instead
+			if (client.level != null && TFCommon.config().getClientCloudBlockPrecipitationDistance() > 0) { // Semi vanilla copy of the weather tick, but made to work with cloud blocks instead
 				Vec3 vec3 = client.gameRenderer.mainCamera().position();
 				if (client.level.getGameTime() % 10L == 0L) {
 					RENDER_HELPER.clear();
@@ -82,7 +82,7 @@ public class CloudEvents {
 					int floorZ = Mth.floor(camZ);
 
 					int renderDistance = client.options.weatherRadius().get();
-					int precipitationDistance = TFConfig.getClientCloudBlockPrecipitationDistance();
+					int precipitationDistance = TFCommon.config().getClientCloudBlockPrecipitationDistance();
 					BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
 
 					for (int roofZ = floorZ - renderDistance; roofZ <= floorZ + renderDistance; ++roofZ) {
@@ -194,7 +194,7 @@ public class CloudEvents {
 	}
 
 	private void renderPrecipitation(RenderPass renderPass, RenderPipeline renderPipeline, LevelRenderState levelRenderState) {
-		if (TFConfig.getClientCloudBlockPrecipitationDistance() > 0 && !RENDER_HELPER.isEmpty()) {
+		if (TFCommon.config().getClientCloudBlockPrecipitationDistance() > 0 && !RENDER_HELPER.isEmpty()) {
 			Minecraft minecraft = Minecraft.getInstance();
 			if (minecraft.level == null)
 				return;

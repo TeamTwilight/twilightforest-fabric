@@ -165,6 +165,10 @@ repositories {
 		url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/"
 	}
 	maven {
+		name = "Terraformers" // Mod Menu
+		url = "https://maven.terraformersmc.com/"
+	}
+	maven {
 		name 'Jared\'s Maven' // JEI
 		url 'https://maven.blamejared.com/'
 	}
@@ -190,6 +194,7 @@ dependencies {
 
 	// Compatibility
 	implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_api_port_version}"
+	implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 	implementation "mezz.jei:jei-${project.base_minecraft_version}-fabric:${project.jei_version}"
 	implementation "curse.maven:jade-324717:9042194"
 }
@@ -297,6 +302,7 @@ tasks.register('generateModJson', FabricModJsonV1Task) {
 		entrypoint("fabric-datagen", "twilightforest.datagen.DataGenerators")
 		entrypoint("jei_mod_plugin", "twilightforest.compat.jei.JEICompat")
 		entrypoint("jade", "twilightforest.compat.jade.JadeCompat")
+		entrypoint("modmenu", "twilightforest.compat.config.screen.ModMenuCompat")
 		accessWidener = "twilightforest.ct"
 		mixin("twilightforest.mixins.json")
 		depends("fabricloader", ">=${project.fabric_loader_version}")

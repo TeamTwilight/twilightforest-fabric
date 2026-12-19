@@ -16,7 +16,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import twilightforest.TFCommon;
-import twilightforest.config.TFConfig;
 import twilightforest.entity.CharmEffect;
 import twilightforest.fabric.interfaces.PayloadContext;
 import twilightforest.init.TFEntities;
@@ -50,7 +49,7 @@ public record SpawnCharmPacket(ItemStack charm, ResourceKey<SoundEvent> event, i
 					Player player = ctx.player();
 					ClientLevel level = (ClientLevel) player.level();
 					Entity camera = Minecraft.getInstance().getCameraEntity();
-					if (TFConfig.spawnCharmAnimationAsTotem) {
+					if (TFCommon.config().getSpawnCharmAnimationAsTotem()) {
 						Minecraft.getInstance().player.displayItemActivation(packet.charm());
 						//prefer the camera pos over the player as the player position isnt quite synced to the client yet
 						Minecraft.getInstance().particleEngine.createTrackingEmitter(camera != null ? camera : player, new ItemParticleOption(ParticleTypes.ITEM, packet.charm().getItem()), 20);

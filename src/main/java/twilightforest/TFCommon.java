@@ -1,6 +1,5 @@
 package twilightforest;
 
-import com.google.common.reflect.Reflection;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
@@ -13,6 +12,7 @@ import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.registry.LandPathTypeRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -44,7 +44,9 @@ import twilightforest.block.FireJetBlock;
 import twilightforest.block.SortLogCoreBlock;
 import twilightforest.block.entity.JarBlockEntity;
 import twilightforest.block.entity.TFChestBlockEntity;
-import twilightforest.config.ConfigSetup;
+import twilightforest.compat.config.FCAPCompat;
+import twilightforest.config.DefaultConfig;
+import twilightforest.config.TFConfigAccess;
 import twilightforest.dispenser.TFDispenserBehaviors;
 import twilightforest.entity.MagicPaintingVariant;
 import twilightforest.entity.RovingCube;
@@ -80,12 +82,18 @@ public final class TFCommon implements ModInitializer {
 	private static final String ENVIRO_DIR = "textures/environment/";
 
 	public static final String ID = "twilightforest";
+	public static final String CONFIG_ID = "config." + ID + ".";
 	public static final Logger LOGGER = LoggerFactory.getLogger(ID);
+
+	private static TFConfigAccess config = new DefaultConfig();
 
 	@Override
 	public void onInitialize() {
 		FabricBeanContextConnector.init(TFCommon.ID);
-		Reflection.initialize(ConfigSetup.class);
+
+		if (FabricLoader.getInstance().isModLoaded("forgeconfigapiport"))
+			FCAPCompat.setup();
+
 		ServerAccess.init();
 
 		TFItems.register();
@@ -747,4 +755,11 @@ public final class TFCommon implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(ID, ENVIRO_DIR + name);
 	}
 
+	public static TFConfigAccess config() {
+		return config;
+	}
+
+	public static void setConfig(TFConfigAccess config) {
+		TFCommon.config = config;
+	}
 }

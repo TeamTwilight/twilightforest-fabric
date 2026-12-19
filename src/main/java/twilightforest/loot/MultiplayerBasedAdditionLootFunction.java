@@ -13,7 +13,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import twilightforest.TFCommon;
-import twilightforest.config.TFConfig;
 import twilightforest.init.TFDataAttachments;
 
 import java.util.Optional;
@@ -43,7 +42,7 @@ public class MultiplayerBasedAdditionLootFunction extends LootItemConditionalFun
 
 	@Override
 	protected ItemStack run(ItemStack stack, LootContext context) {
-		if (TFConfig.multiplayerFightAdjuster.adjustsLootRolls()) {
+		if (TFCommon.config().getMultiplayerAdjustsLootRolls()) {
 			if (context.getOptional(LootContextParams.THIS_ENTITY) instanceof Entity entity && entity.hasAttached(TFDataAttachments.MULTIPLAYER_FIGHT)) {
 				int qualifiedPlayers = entity.getAttachedOrCreate(TFDataAttachments.MULTIPLAYER_FIGHT).getQualifiedPlayers().size();
 				if (qualifiedPlayers > 1) {
