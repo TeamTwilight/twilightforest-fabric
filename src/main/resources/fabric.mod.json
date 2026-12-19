@@ -1,11 +1,17 @@
 {
   "schemaVersion": 1,
   "id": "twilightforest",
-  "version": "0.20.1",
+  "version": "4.11",
   "environment": "*",
   "entrypoints": {
+    "jei_mod_plugin": [
+      "twilightforest.compat.jei.JEICompat"
+    ],
     "fabric-datagen": [
       "twilightforest.datagen.DataGenerators"
+    ],
+    "jade": [
+      "twilightforest.compat.jade.JadeCompat"
     ],
     "client": [
       "twilightforest.TFClient"
@@ -22,7 +28,7 @@
     "fabricloader": "\u003e\u003d0.20.1",
     "minecraft": "~26.3",
     "java": "\u003e\u003d25",
-    "fabric-api": "\u003e\u003d0.169.4+26.3"
+    "fabric-api": "\u003e\u003d0.170.0+26.3"
   },
   "suggests": {
     "forgeconfigapiport": "*",

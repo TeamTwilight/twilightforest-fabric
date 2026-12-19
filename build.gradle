@@ -108,7 +108,7 @@ base {
 
 loom {
 	def mod_id = project.mod_id
-	version = project.fabric_loader_version
+	version = project.mod_version
 
 	accessWidenerPath = file("src/main/resources/twilightforest.ct")
 
@@ -296,6 +296,8 @@ tasks.register('generateModJson', FabricModJsonV1Task) {
 		entrypoint("main", "twilightforest.TFCommon")
 		entrypoint("client", "twilightforest.TFClient")
 		entrypoint("fabric-datagen", "twilightforest.datagen.DataGenerators")
+		entrypoint("jei_mod_plugin", "twilightforest.compat.jei.JEICompat")
+		entrypoint("jade", "twilightforest.compat.jade.JadeCompat")
 		accessWidener = "twilightforest.ct"
 		mixin("twilightforest.mixins.json")
 		depends("fabricloader", ">=${project.fabric_loader_version}")
