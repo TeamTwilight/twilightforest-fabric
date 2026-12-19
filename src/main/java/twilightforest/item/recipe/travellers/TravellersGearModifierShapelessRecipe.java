@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
 import twilightforest.TFRegistries;
-import twilightforest.fabric.RecipeMatcher;
+import twilightforest.fabric.util.RecipeMatcher;
 import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
 
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package twilightforest.fabric;
+package twilightforest.fabric.util;
 
 import java.util.Arrays;
 import java.util.BitSet;
