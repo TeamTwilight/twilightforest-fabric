@@ -31,7 +31,6 @@
           "name": "twilightforest:knightmetal_axe"
         }
       ],
-      "name": "knight_phantom_weapon",
       "rolls": {
         "type": "minecraft:binomial",
         "n": {
@@ -67,7 +66,6 @@
           "name": "twilightforest:phantom_chestplate"
         }
       ],
-      "name": "knight_phantom_armor",
       "rolls": {
         "type": "minecraft:binomial",
         "n": {
@@ -103,7 +101,6 @@
           "name": "twilightforest:phantom_chestplate"
         }
       ],
-      "name": "knight_phantom_rare_armor",
       "rolls": {
         "type": "minecraft:binomial",
         "n": {

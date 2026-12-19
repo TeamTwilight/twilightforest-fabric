@@ -1,7 +1,0 @@
-{
-  "type": "twilightforest:giant_block_grouping",
-  "condition": {
-    "type": "twilightforest:giant_pick_used",
-    "entity": "this"
-  }
-}

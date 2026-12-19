@@ -11,10 +11,7 @@
               "condition": {
                 "type": "minecraft:any_of",
                 "terms": [
-                  {
-                    "type": "neoforge:can_item_perform_ability",
-                    "ability": "shears_dig"
-                  },
+                  "minecraft:tool/can_shear",
                   "minecraft:tool/can_silk_touch"
                 ]
               },

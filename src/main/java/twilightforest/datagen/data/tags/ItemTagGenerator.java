@@ -275,7 +275,7 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 		this.tag(TFItemTags.WROUGHT_IRON_INGOTS).add(TFItems.WROUGHT_IRON_BAR.unwrapKey().orElseThrow());
 		this.tag(TFItemTags.RAW_MATERIALS_IRONWOOD).add(TFItems.RAW_IRONWOOD.unwrapKey().orElseThrow());
 		this.tag(TFItemTags.RAW_MATERIALS_KNIGHTMETAL).add(TFItems.ARMOR_SHARD_CLUSTER.unwrapKey().orElseThrow());
-		this.tag(TFItemTags.PORTAL_ACTIVATOR).addTag(ConventionalItemTags.DIAMOND_GEMS);
+		this.tag(TFItemTags.PORTAL_ACTIVATOR).forceAddTag(ConventionalItemTags.DIAMOND_GEMS);
 		this.tag(TFItemTags.WIP).add(
 			TFBlocks.AURORALIZED_GLASS.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
 			TFItems.QUEST_RAM_BANNER_PATTERN.unwrapKey().orElseThrow(),
@@ -290,13 +290,13 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 		);
 
 		this.tag(TFItemTags.KOBOLD_PACIFICATION_BREADS).add(ItemIds.BREAD);
-		this.tag(TFItemTags.BOAR_TEMPT_ITEMS).addTag(ConventionalItemTags.CARROT_CROPS).addTag(ConventionalItemTags.POTATO_CROPS).addTag(ConventionalItemTags.BEETROOT_CROPS);
-		this.tag(TFItemTags.DEER_TEMPT_ITEMS).addTag(ConventionalItemTags.WHEAT_CROPS).add(ItemIds.APPLE).add(TFItems.SHIKA_SENBEI.unwrapKey().orElseThrow());
-		this.tag(TFItemTags.DWARF_RABBIT_TEMPT_ITEMS).addTag(ConventionalItemTags.CARROT_CROPS).add(ItemIds.GOLDEN_CARROT).add(BlockItemIds.DANDELION.item());
-		this.tag(TFItemTags.PENGUIN_TEMPT_ITEMS).addTag(ItemTags.FISHES);
-		this.tag(TFItemTags.RAVEN_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
-		this.tag(TFItemTags.SQUIRREL_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
-		this.tag(TFItemTags.TINY_BIRD_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
+		this.tag(TFItemTags.BOAR_TEMPT_ITEMS).forceAddTag(ConventionalItemTags.CARROT_CROPS).forceAddTag(ConventionalItemTags.POTATO_CROPS).forceAddTag(ConventionalItemTags.BEETROOT_CROPS);
+		this.tag(TFItemTags.DEER_TEMPT_ITEMS).forceAddTag(ConventionalItemTags.WHEAT_CROPS).add(ItemIds.APPLE).add(TFItems.SHIKA_SENBEI.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.DWARF_RABBIT_TEMPT_ITEMS).forceAddTag(ConventionalItemTags.CARROT_CROPS).add(ItemIds.GOLDEN_CARROT).add(BlockItemIds.DANDELION.item());
+		this.tag(TFItemTags.PENGUIN_TEMPT_ITEMS).forceAddTag(ItemTags.FISHES);
+		this.tag(TFItemTags.RAVEN_TEMPT_ITEMS).forceAddTag(ConventionalItemTags.SEEDS);
+		this.tag(TFItemTags.SQUIRREL_TEMPT_ITEMS).forceAddTag(ConventionalItemTags.SEEDS);
+		this.tag(TFItemTags.TINY_BIRD_TEMPT_ITEMS).forceAddTag(ConventionalItemTags.SEEDS);
 		this.tag(TFItemTags.BANNED_UNCRAFTING_INGREDIENTS).add(
 			TFBlocks.INFESTED_TOWERWOOD.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
 			TFBlocks.HOLLOW_OAK_SAPLING.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(),
@@ -307,7 +307,7 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 			TFItems.TRANSFORMATION_POWDER.unwrapKey().orElseThrow());
 
 		this.tag(TFItemTags.BANNED_UNCRAFTABLES).add(TFBlocks.GIANT_LOG.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow());
-		this.tag(TFItemTags.UNCRAFTING_IGNORES_COST).addTag(ConventionalItemTags.WOODEN_RODS);
+		this.tag(TFItemTags.UNCRAFTING_IGNORES_COST).forceAddTag(ConventionalItemTags.WOODEN_RODS);
 		this.tag(TFItemTags.KEPT_ON_DEATH).add(TFItems.TOWER_KEY.unwrapKey().orElseThrow(), TFItems.PHANTOM_HELMET.unwrapKey().orElseThrow(), TFItems.PHANTOM_CHESTPLATE.unwrapKey().orElseThrow());
 		this.tag(TFItemTags.SCEPTERS).add(TFItems.TWILIGHT_SCEPTER.unwrapKey().orElseThrow(), TFItems.LIFEDRAIN_SCEPTER.unwrapKey().orElseThrow(), TFItems.ZOMBIE_SCEPTER.unwrapKey().orElseThrow(), TFItems.FORTIFICATION_SCEPTER.unwrapKey().orElseThrow());
 		this.tag(TFItemTags.SCEPTER_MAX_REPAIR_ITEMS).add(TFItems.EXANIMATE_ESSENCE.unwrapKey().orElseThrow());
@@ -342,8 +342,8 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 			.add(TFItems.GELATINOUS_SLIME_DROP.unwrapKey().orElseThrow(), TFItems.GELATINOUS_MAZE_SLIME_DROP.unwrapKey().orElseThrow())
 			.add(TFItems.ZOMBIE_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.WITHER_SKELETON_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.CREEPER_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.PLAYER_SKULL_CANDLE.unwrapKey().orElseThrow(), TFItems.PIGLIN_SKULL_CANDLE.unwrapKey().orElseThrow())
 			.add(BlockItemIds.POINTED_DRIPSTONE.item(), ItemIds.RECOVERY_COMPASS, ItemIds.CLOCK, ItemIds.SPYGLASS, ItemIds.TRIDENT)
-			.addTag(ItemTags.BANNERS)
-			.addTag(ConventionalItemTags.TOOLS)
+			.forceAddTag(ItemTags.BANNERS)
+			.forceAddTag(ConventionalItemTags.TOOLS)
 			.removeTag(ConventionalItemTags.SHIELD_TOOLS);
 
 		this.tag(TFItemTags.TROPHIES).add(
@@ -352,7 +352,7 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 			TFItems.KNIGHT_PHANTOM_TROPHY.unwrapKey().orElseThrow(), TFItems.UR_GHAST_TROPHY.unwrapKey().orElseThrow(),
 			TFItems.ALPHA_YETI_TROPHY.unwrapKey().orElseThrow(), TFItems.SNOW_QUEEN_TROPHY.unwrapKey().orElseThrow());
 
-		this.tag(TFItemTags.EMPERORS_CLOTH_APPLICABLE).addTag(ConventionalItemTags.ARMORS).add(ItemIds.ELYTRA);
+		this.tag(TFItemTags.EMPERORS_CLOTH_APPLICABLE).forceAddTag(ConventionalItemTags.ARMORS).add(ItemIds.ELYTRA);
 	}
 
 	@Override

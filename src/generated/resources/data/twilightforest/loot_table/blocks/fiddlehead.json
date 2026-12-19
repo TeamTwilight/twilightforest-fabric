@@ -2,10 +2,7 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "condition": {
-        "type": "neoforge:can_item_perform_ability",
-        "ability": "shears_dig"
-      },
+      "condition": "minecraft:tool/can_shear",
       "entries": [
         {
           "type": "minecraft:item",

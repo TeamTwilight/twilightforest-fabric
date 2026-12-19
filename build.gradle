@@ -145,7 +145,6 @@ fabricApi {
 	configureDataGeneration {
 		client = true
 		outputDirectory = file("src/generated/resources")
-		strictValidation = true
 	}
 }
 

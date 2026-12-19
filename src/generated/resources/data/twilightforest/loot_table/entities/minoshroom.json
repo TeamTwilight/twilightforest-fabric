@@ -17,7 +17,6 @@
           "name": "twilightforest:meef_stroganoff"
         }
       ],
-      "name": "minoshroom_stroganoff",
       "rolls": {
         "type": "twilightforest:multiplayer_rolls",
         "default_rolls": {
@@ -39,7 +38,6 @@
           "name": "twilightforest:minoshroom_trophy"
         }
       ],
-      "name": "minoshroom_trophy",
       "rolls": 1
     },
     {
@@ -57,7 +55,6 @@
           "name": "twilightforest:diamond_minotaur_axe"
         }
       ],
-      "name": "minoshroom_axe",
       "rolls": 1
     }
   ],

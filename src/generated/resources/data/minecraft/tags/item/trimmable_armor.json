@@ -1,5 +1,5 @@
 {
-  "remove": [
+  "fabric:remove": [
     "twilightforest:yeti_helmet",
     "twilightforest:travellers_goggles",
     "twilightforest:travellers_vest",

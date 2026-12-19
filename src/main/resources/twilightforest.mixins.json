@@ -13,6 +13,7 @@
     "BeardifierMixin",
     "BiomeSpecialEffects$GrassColorModifierMixin",
     "BlockBehaviour$BlockStateBaseMixin",
+    "BlockLootSubProviderMixin",
     "BreakDoorGoalMixin",
     "BucketItemMixin",
     "BundleContentsMixin",
@@ -27,6 +28,7 @@
     "EnderDragonMixin",
     "EndermanMixin",
     "EntityAccessor",
+    "EntityLootSubProviderMixin",
     "EntityMixin",
     "ExplosionDamageCalculatorMixin",
     "FireBlockMixin",
@@ -109,6 +111,7 @@
     "MapRendererMixin",
     "MinecraftMixin",
     "ModelFeatureRendererMixin",
+    "ModelLocationUtilsMixin",
     "MouseHandlerMixin",
     "MultiPlayerGameModeMixin",
     "ResolvedModelMixin"

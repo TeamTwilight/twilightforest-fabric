@@ -35,7 +35,6 @@
           "name": "twilightforest:carminite"
         }
       ],
-      "name": "ur_ghast_carminite",
       "rolls": 4
     },
     {
@@ -72,7 +71,6 @@
           "name": "twilightforest:fiery_tears"
         }
       ],
-      "name": "ur_ghast_tears",
       "rolls": 2
     },
     {
@@ -82,7 +80,6 @@
           "name": "twilightforest:ur_ghast_trophy"
         }
       ],
-      "name": "ur_ghast_trophy",
       "rolls": 1
     }
   ],
