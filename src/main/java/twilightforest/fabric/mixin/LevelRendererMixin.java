@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import twilightforest.client.TwilightForestRenderInfo;
-import twilightforest.fabric.util.BeanAccess;
+import twilightforest.fabric.util.ClientBeanAccess;
 import twilightforest.init.TFDimension;
 
 @Mixin(LevelRenderer.class)
@@ -45,7 +45,7 @@ abstract class LevelRendererMixin {
 	) {
 		if (Minecraft.getInstance().level.dimensionTypeRegistration().is(TFDimension.TWILIGHT_DIM_TYPE)) {
 			TwilightForestRenderInfo.prepare(this.levelRenderState, cameraState.pos);
-			BeanAccess.cloudEvents.prepareTextures();
+			ClientBeanAccess.cloudEvents.prepareTextures();
 		}
 	}
 
@@ -86,7 +86,7 @@ abstract class LevelRendererMixin {
 		if (Minecraft.getInstance().level.dimensionTypeRegistration().is(TFDimension.TWILIGHT_DIM_TYPE) && TwilightForestRenderInfo.renderSnowAndRainOit(stage, renderPass))
 			return;
 		original.call(instance, stage, renderState, renderPass);
-		BeanAccess.cloudEvents.renderPrecipitationOit(renderPass, this.levelRenderState, stage);
+		ClientBeanAccess.cloudEvents.renderPrecipitationOit(renderPass, this.levelRenderState, stage);
 	}
 
 	@WrapOperation(
@@ -106,7 +106,7 @@ abstract class LevelRendererMixin {
 		if (Minecraft.getInstance().level.dimensionTypeRegistration().is(TFDimension.TWILIGHT_DIM_TYPE) && TwilightForestRenderInfo.renderSnowAndRain(renderPass))
 			return;
 		original.call(instance, renderState, renderPass);
-		BeanAccess.cloudEvents.renderPrecipitationClassic(renderPass, this.levelRenderState);
-		BeanAccess.clientGameEvents.renderAurora(renderPass, this.levelRenderState);
+		ClientBeanAccess.cloudEvents.renderPrecipitationClassic(renderPass, this.levelRenderState);
+		ClientBeanAccess.clientGameEvents.renderAurora(renderPass, this.levelRenderState);
 	}
 }

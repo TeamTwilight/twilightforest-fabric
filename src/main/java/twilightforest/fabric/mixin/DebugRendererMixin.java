@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.util.BeanAccess;
+import twilightforest.fabric.util.ClientBeanAccess;
 
 import java.util.List;
 
@@ -24,6 +24,6 @@ abstract class DebugRendererMixin {
 		allow = 1
 	)
 	private void twilightforest$addMultipartRenderDispatcher(CallbackInfo ci) {
-		this.renderers.add(BeanAccess.multipartRenderDispatcher);
+		this.renderers.add(ClientBeanAccess.multipartRenderDispatcher);
 	}
 }

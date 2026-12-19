@@ -1,6 +1,7 @@
 package twilightforest.client;
 
 import com.google.common.collect.MapMaker;
+import net.fabricmc.api.EnvType;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
@@ -9,6 +10,7 @@ import net.minecraft.world.level.biome.Biome;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
+import tamaized.beanification.connector.fabric.RequiresEnv;
 import twilightforest.init.TFBiomes;
 import twilightforest.world.components.BiomeColorAlgorithms;
 
@@ -16,6 +18,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @Component
+@RequiresEnv(EnvType.CLIENT)
 public final class FoliageColorHandler {
 
 	@Autowired
