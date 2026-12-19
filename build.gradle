@@ -15,7 +15,7 @@ buildscript {
 		}
 	}
 	dependencies {
-		classpath "tamaized:beanification-fabric-connector:${beanification_version}:gradle"
+		classpath files("libs/beanification-fabric-connector-${beanification_version}-gradle.jar")
 	}
 }
 
@@ -153,7 +153,6 @@ jar {
 }
 
 repositories {
-	mavenLocal()
 	maven {
 		name 'Tama\'s Maven' // Beanification
 		url 'https://maven.tamaized.com/releases/'
@@ -180,7 +179,7 @@ repositories {
 
 dependencies {
 	// Beanification
-	def beanification = "tamaized:beanification-fabric-connector:${project.beanification_version}"
+	def beanification = files("libs/beanification-fabric-connector-${project.beanification_version}.jar")
 	implementation beanification
 	shade beanification
 
