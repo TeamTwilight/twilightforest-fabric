@@ -31,7 +31,7 @@ public class DefaultModifiedTravellersGearGetter {
 	}
 
 	private static ItemStack getDefaultGoggles(HolderLookup.Provider registries) {
-		ItemStack goggles = new ItemStack(TFItems.TRAVELLERS_GOGGLES.get());
+		ItemStack goggles = new ItemStack(TFItems.TRAVELLERS_GOGGLES.value());
 		addModifier(registries, goggles, TravellersModifiersManager.AUTO_REPAIR_MODIFIER);
 		addModifier(registries, goggles, TravellersModifiersManager.RED_THREAD_VISION_MODIFIER);
 		addModifier(registries, goggles, TravellersModifiersManager.ALL_NIGHT_GOGGLES_MODIFIER);
@@ -39,7 +39,7 @@ public class DefaultModifiedTravellersGearGetter {
 	}
 
 	private static ItemStack getDefaultVest(HolderLookup.Provider registries) {
-		ItemStack vest = new ItemStack(TFItems.TRAVELLERS_VEST.get());
+		ItemStack vest = new ItemStack(TFItems.TRAVELLERS_VEST.value());
 		addModifier(registries, vest, TravellersModifiersManager.AUTO_REPAIR_MODIFIER);
 		addModifier(registries, vest, TravellersModifiersManager.PERFECT_DODGE_MODIFIER);
 		addModifier(registries, vest, TravellersModifiersManager.STEALTH_MODIFIER);
@@ -47,7 +47,7 @@ public class DefaultModifiedTravellersGearGetter {
 	}
 
 	private static ItemStack getDefaultWings(HolderLookup.Provider registries) {
-		ItemStack wings = new ItemStack(TFItems.TRAVELLERS_WINGS.get());
+		ItemStack wings = new ItemStack(TFItems.TRAVELLERS_WINGS.value());
 		addModifier(registries, wings, TravellersModifiersManager.AUTO_REPAIR_MODIFIER);
 		addModifier(registries, wings, TravellersModifiersManager.AGILE_RANGER_MODIFIER);
 		addModifier(registries, wings, TravellersModifiersManager.SIDESTEP_MODIFIER);
@@ -55,7 +55,7 @@ public class DefaultModifiedTravellersGearGetter {
 	}
 
 	private static ItemStack getDefaultBoots(HolderLookup.Provider registries) {
-		ItemStack boots = new ItemStack(TFItems.TRAVELLERS_BOOTS.get());
+		ItemStack boots = new ItemStack(TFItems.TRAVELLERS_BOOTS.value());
 		addModifier(registries, boots, TravellersModifiersManager.AUTO_REPAIR_MODIFIER);
 		addModifier(registries, boots, TravellersModifiersManager.STRAIGHT_AHEAD_MODIFIER);
 		addModifier(registries, boots, TravellersModifiersManager.WATER_WALK_MODIFIER);

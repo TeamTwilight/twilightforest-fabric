@@ -34,9 +34,9 @@ public class DryingCategory implements IRecipeCategory<DryingRecipe> {
 
 	public DryingCategory(IGuiHelper helper) {
 		this.arrow = helper.createAnimatedRecipeArrow(20 * 60);
-		this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, TFBlocks.SORTING_DRYING_RACK.get().asItem().getDefaultInstance());
+		this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, TFBlocks.SORTING_DRYING_RACK.value().asItem().getDefaultInstance());
 		this.localizedName = Component.translatable("gui.twilightforest.drying_jei");
-		this.rack = TFBlocks.OAK_DRYING_RACK.get().defaultBlockState();
+		this.rack = TFBlocks.OAK_DRYING_RACK.value().defaultBlockState();
 	}
 
 	@Override
@@ -74,9 +74,9 @@ public class DryingCategory implements IRecipeCategory<DryingRecipe> {
 		graphics.text(font, time, 35 - font.width(time.getString()) / 2, 20, 0xFF808080, false);
 
 		Matrix3x2f pose = new Matrix3x2f(graphics.pose());
-		ScreenRectangle scissor = graphics.peekScissorStack();
-		graphics.submitPictureInPictureRenderState(new GuiBlockRenderState(this.rack, pose, -1, -1, 19, 19, 20.0F, scissor));
-		graphics.submitPictureInPictureRenderState(new GuiBlockRenderState(this.rack, pose, 51, -1, 71, 19, 20.0F, scissor));
+		ScreenRectangle scissor = graphics.scissorStack.peek();
+		graphics.guiRenderState.addPicturesInPictureState(new GuiBlockRenderState(this.rack, pose, -1, -1, 19, 19, 20.0F, scissor));
+		graphics.guiRenderState.addPicturesInPictureState(new GuiBlockRenderState(this.rack, pose, 51, -1, 71, 19, 20.0F, scissor));
 	}
 
 	@Override

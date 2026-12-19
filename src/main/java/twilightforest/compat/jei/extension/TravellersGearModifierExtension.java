@@ -45,7 +45,7 @@ public class TravellersGearModifierExtension implements ICraftingCategoryExtensi
 		List<ItemStack> outputs = new ArrayList<>();
 		for (List<ItemStack> stacks : inputs) {
 			for (ItemStack stack : stacks) {
-				if (stack.has(TFDataComponents.IS_TRAVELLERS_GEAR.get()) && !stack.is(TFItems.TRAVELLERS_BELT)) {
+				if (stack.has(TFDataComponents.IS_TRAVELLERS_GEAR.value()) && !stack.is(TFItems.TRAVELLERS_BELT)) {
 					outputs.add(recipe.applyModifier(stack.copy(), input));
 				}
 			}

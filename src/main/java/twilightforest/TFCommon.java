@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.fabricmc.fabric.api.registry.LandPathTypeRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
@@ -143,6 +144,9 @@ public final class TFCommon implements ModInitializer {
 		DynamicRegistries.registerSynced(TFRegistries.Keys.TRAVELLERS_MODIFIERS, TravellersModifier.CODEC, TravellersModifier.CODEC);
 
 		// FIXME TFRemapper.addRegistryAliases(); This always seems to cause issues on Fabric
+
+		RecipeSynchronization.synchronizeRecipeSerializer(TFRecipes.UNCRAFTING_SERIALIZER.value());
+		RecipeSynchronization.synchronizeRecipeSerializer(TFRecipes.DRYING_SERIALIZER.value());
 
 		ResourceLoader.get(PackType.SERVER_DATA).registerReloadListener(prefix("quest"), new QuestReloadListener());
 		StalactiteReloadListener.INSTANCE.registerListener();

@@ -32,7 +32,7 @@ public class CrumbleHornCategory implements IRecipeCategory<CrumbleRecipe> {
 
 	public CrumbleHornCategory(IGuiHelper helper) {
 		this.arrow = helper.getRecipeArrow();
-		this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, TFItems.CRUMBLE_HORN.get().getDefaultInstance());
+		this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, TFItems.CRUMBLE_HORN.value().getDefaultInstance());
 		this.localizedName = Component.translatable("gui.twilightforest.crumble_horn_jei");
 	}
 

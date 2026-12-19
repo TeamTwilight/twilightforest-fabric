@@ -39,7 +39,7 @@ public class JEIUncraftingCategory implements IRecipeCategory<RecipeHolder<Craft
 
 	public JEIUncraftingCategory(IGuiHelper guiHelper) {
 		this.arrow = guiHelper.getRecipeArrow();
-		this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(TFBlocks.UNCRAFTING_TABLE.get()));
+		this.icon = guiHelper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(TFBlocks.UNCRAFTING_TABLE.value()));
 		this.localizedName = Component.translatable("gui.twilightforest.uncrafting_jei");
 	}
 

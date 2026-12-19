@@ -7,21 +7,17 @@ import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.ingredients.IIngredientType;
 import mezz.jei.api.registration.*;
 import mezz.jei.api.runtime.IJeiRuntime;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.RecipeAccess;
 import net.minecraft.world.item.crafting.RecipeHolder;
-import net.minecraft.world.item.crafting.RecipeMap;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.fml.ModList;
-import tamaized.beanification.Autowired;
-import tamaized.beanification.connector.fml.RequiresDist;
-import tamaized.beanification.connector.fml.RequiresMods;
 import twilightforest.TFCommon;
 import twilightforest.client.UncraftingScreen;
 import twilightforest.compat.RecipeViewerConstants;
-import twilightforest.compat.RecipeViewerRecipes;
 import twilightforest.compat.jei.categories.*;
 import twilightforest.compat.jei.extension.*;
 import twilightforest.compat.jei.renderers.EntityHelper;
@@ -54,14 +50,9 @@ public class JEICompat implements IModPlugin {
 	public static final IIngredientType<FakeEntityType> ENTITY_TYPE = () -> FakeEntityType.class;
 	public static final IIngredientType<FakeItemEntity> FAKE_ITEM_ENTITY = () -> FakeItemEntity.class;
 
-	@Autowired
-	@RequiresDist(Dist.CLIENT)
-	@RequiresMods("jei")
-	private static RecipeViewerRecipes recipeCache;
-
 	public static boolean isEmiInstalled() {
 		//Skip handling if both EMI and JEI are loaded as otherwise some things behave strangely
-		return ModList.get().isLoaded("emi");
+		return FabricLoader.getInstance().isModLoaded("emi");
 	}
 
 	@Override
@@ -74,12 +65,12 @@ public class JEICompat implements IModPlugin {
 		if (isEmiInstalled())
 			return;
 		if (!TFConfig.disableEntireTable) {
-			registration.addCraftingStation(RecipeTypes.CRAFTING, new ItemStack(TFBlocks.UNCRAFTING_TABLE.get()));
-			registration.addCraftingStation(JEIUncraftingCategory.UNCRAFTING, new ItemStack(TFBlocks.UNCRAFTING_TABLE.get()));
+			registration.addCraftingStation(RecipeTypes.CRAFTING, new ItemStack(TFBlocks.UNCRAFTING_TABLE.value()));
+			registration.addCraftingStation(JEIUncraftingCategory.UNCRAFTING, new ItemStack(TFBlocks.UNCRAFTING_TABLE.value()));
 		}
-		registration.addCraftingStation(TransformationPowderCategory.TRANSFORMATION, new ItemStack(TFItems.TRANSFORMATION_POWDER.get()));
-		registration.addCraftingStation(OminousFireCategory.OMINOUS_FIRE, new ItemStack(TFItems.EXANIMATE_ESSENCE.get()));
-		registration.addCraftingStation(CrumbleHornCategory.CRUMBLE_HORN, new ItemStack(TFItems.CRUMBLE_HORN.get()));
+		registration.addCraftingStation(TransformationPowderCategory.TRANSFORMATION, new ItemStack(TFItems.TRANSFORMATION_POWDER.value()));
+		registration.addCraftingStation(OminousFireCategory.OMINOUS_FIRE, new ItemStack(TFItems.EXANIMATE_ESSENCE.value()));
+		registration.addCraftingStation(CrumbleHornCategory.CRUMBLE_HORN, new ItemStack(TFItems.CRUMBLE_HORN.value()));
 
 		for (var block : BuiltInRegistries.BLOCK.getTagOrEmpty(TFBlockTags.DRYING_RACKS)) {
 			registration.addCraftingStation(DryingCategory.DRYING, new ItemStack(block.value()));
@@ -90,14 +81,14 @@ public class JEICompat implements IModPlugin {
 	public void registerItemSubtypes(ISubtypeRegistration registration) {
 		if (isEmiInstalled())
 			return;
-		registration.registerSubtypeInterpreter(TFItems.KEEPSAKE_CASKET.asItem(), CasketSubtypeInterpreter.INSTANCE);
+		registration.registerSubtypeInterpreter(TFItems.KEEPSAKE_CASKET.value().asItem(), CasketSubtypeInterpreter.INSTANCE);
 	}
 
 	@Override
 	public void registerRecipeTransferHandlers(IRecipeTransferRegistration registration) {
 		if (isEmiInstalled())
 			return;
-		registration.addRecipeTransferHandler(UncraftingMenu.class, TFMenuTypes.UNCRAFTING.get(), RecipeTypes.CRAFTING, 11, 9, 20, 36);
+		registration.addRecipeTransferHandler(UncraftingMenu.class, TFMenuTypes.UNCRAFTING.value(), RecipeTypes.CRAFTING, 11, 9, 20, 36);
 	}
 
 	@Override
@@ -137,7 +128,7 @@ public class JEICompat implements IModPlugin {
 	public void registerRecipes(IRecipeRegistration registration) {
 		if (isEmiInstalled())
 			return;
-		RecipeMap recipes = recipeCache.getRecipeMap();
+		RecipeAccess recipes = Minecraft.getInstance().level.recipeAccess();
 		ContextMap context = registration.getContextMap();
 		if (!TFConfig.disableEntireTable) {
 			registration.addRecipes(JEIUncraftingCategory.UNCRAFTING, RecipeViewerConstants.getAllUncraftingRecipes(recipes, context));
@@ -145,7 +136,7 @@ public class JEICompat implements IModPlugin {
 		registration.addRecipes(TransformationPowderCategory.TRANSFORMATION, RecipeViewerConstants.getTransformationPowderRecipes().stream().map(info -> new TransformationRecipe(new FakeEntityType(info.input()), new FakeEntityType(info.output()), info.reversible())).toList());
 		registration.addRecipes(OminousFireCategory.OMINOUS_FIRE, RecipeViewerConstants.getOminousFireRecipes().stream().map(info -> new OminousFireRecipe(new FakeEntityType(info.input()), new FakeEntityType(info.output()))).toList());
 		registration.addRecipes(CrumbleHornCategory.CRUMBLE_HORN, RecipeViewerConstants.getCrumbleHornRecipes().stream().map(info -> new CrumbleRecipe(info.getFirst(), info.getSecond())).toList());
-		registration.addRecipes(DryingCategory.DRYING, recipes.byType(TFRecipes.DRYING_RECIPE.get()).stream().filter(holder -> !holder.id().identifier().getPath().contains("stale_bread")).map(RecipeHolder::value).toList());
+		registration.addRecipes(DryingCategory.DRYING, recipes.getSynchronizedRecipes().getAllOfType(TFRecipes.DRYING_RECIPE.value()).stream().filter(holder -> !holder.id().identifier().getPath().contains("stale_bread")).map(RecipeHolder::value).toList());
 		registration.addRecipes(RecipeTypes.GRINDSTONE, GrindstoneTravellersRecipesGetter.getRecipes());
 	}
 
@@ -159,6 +150,6 @@ public class JEICompat implements IModPlugin {
 
 	@Override
 	public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
-		jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, List.of(TFItems.MAGIC_PAINTING.toStack()));
+		jeiRuntime.getIngredientManager().removeIngredientsAtRuntime(VanillaTypes.ITEM_STACK, List.of(TFItems.MAGIC_PAINTING.value().getDefaultInstance()));
 	}
 }

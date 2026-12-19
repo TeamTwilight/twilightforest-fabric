@@ -13,13 +13,14 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.crafting.display.RecipeDisplay;
 import net.minecraft.world.item.crafting.display.ShapedCraftingRecipeDisplay;
 import net.minecraft.world.level.block.Block;
+import twilightforest.block.OminousFireBlock;
 import twilightforest.config.TFConfig;
+import twilightforest.item.CrumbleHornItem;
+import twilightforest.item.TransformPowderItem;
 import twilightforest.tags.TFItemTags;
 import twilightforest.init.TFItems;
 import twilightforest.init.TFRecipes;
 import twilightforest.inventory.UncraftingMenu;
-import twilightforest.util.datamaps.CrumbledBlock;
-import twilightforest.util.datamaps.EntityTransformation;
 
 import java.util.ArrayList;
 import java.util.Collection;
@@ -31,20 +32,20 @@ public class RecipeViewerConstants {
 	public static final int GENERIC_RECIPE_HEIGHT = 54;
 	public static final Component MOONWORM_QUEEN_TOOLTIP = Component.translatable("item.twilightforest.moonworm_queen.jei_info_message").withStyle(ChatFormatting.GREEN);
 
-	public static final ItemStack DAMAGED_MOONWORM_QUEEN = Util.make(new ItemStack(TFItems.MOONWORM_QUEEN.get()), stack -> stack.setDamageValue(256));
+	public static final ItemStack DAMAGED_MOONWORM_QUEEN = Util.make(new ItemStack(TFItems.MOONWORM_QUEEN.value()), stack -> stack.setDamageValue(256));
 	//trickery is afoot
-	public static final List<ItemStack> BERRY_2_LIST = List.of(ItemStack.EMPTY, new ItemStack(TFItems.TORCHBERRIES.get()), new ItemStack(TFItems.TORCHBERRIES.get()), new ItemStack(TFItems.TORCHBERRIES.get()));
-	public static final List<ItemStack> BERRY_3_LIST = List.of(ItemStack.EMPTY, ItemStack.EMPTY, new ItemStack(TFItems.TORCHBERRIES.get()), new ItemStack(TFItems.TORCHBERRIES.get()));
-	public static final List<ItemStack> BERRY_4_LIST = List.of(ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, new ItemStack(TFItems.TORCHBERRIES.get()));
+	public static final List<ItemStack> BERRY_2_LIST = List.of(ItemStack.EMPTY, new ItemStack(TFItems.TORCHBERRIES.value()), new ItemStack(TFItems.TORCHBERRIES.value()), new ItemStack(TFItems.TORCHBERRIES.value()));
+	public static final List<ItemStack> BERRY_3_LIST = List.of(ItemStack.EMPTY, ItemStack.EMPTY, new ItemStack(TFItems.TORCHBERRIES.value()), new ItemStack(TFItems.TORCHBERRIES.value()));
+	public static final List<ItemStack> BERRY_4_LIST = List.of(ItemStack.EMPTY, ItemStack.EMPTY, ItemStack.EMPTY, new ItemStack(TFItems.TORCHBERRIES.value()));
 	public static final List<ItemStack> MOONWORM_QUEEN_LIST = List.of(
-		Util.make(new ItemStack(TFItems.MOONWORM_QUEEN.get()), stack -> stack.setDamageValue(192)),
-		Util.make(new ItemStack(TFItems.MOONWORM_QUEEN.get()), stack -> stack.setDamageValue(128)),
-		Util.make(new ItemStack(TFItems.MOONWORM_QUEEN.get()), stack -> stack.setDamageValue(64)),
-		new ItemStack(TFItems.MOONWORM_QUEEN.get()));
+		Util.make(new ItemStack(TFItems.MOONWORM_QUEEN.value()), stack -> stack.setDamageValue(192)),
+		Util.make(new ItemStack(TFItems.MOONWORM_QUEEN.value()), stack -> stack.setDamageValue(128)),
+		Util.make(new ItemStack(TFItems.MOONWORM_QUEEN.value()), stack -> stack.setDamageValue(64)),
+		new ItemStack(TFItems.MOONWORM_QUEEN.value()));
 
-	public static List<RecipeHolder<CraftingRecipe>> getAllUncraftingRecipes(RecipeMap recipes, ContextMap context) {
+	public static List<RecipeHolder<CraftingRecipe>> getAllUncraftingRecipes(RecipeAccess recipes, ContextMap context) {
 		if (!TFConfig.disableUncraftingOnly) { //we only do this if uncrafting is not disabled
-			List<RecipeHolder<CraftingRecipe>> filtered = recipes.byType(RecipeType.CRAFTING).stream()
+			List<RecipeHolder<CraftingRecipe>> filtered = recipes.getSynchronizedRecipes().getAllOfType(RecipeType.CRAFTING).stream()
 				.filter(recipe -> {
 					ItemStack result = getDisplayResult(recipe.value(), context);
 					return !result.isEmpty() && //get rid of empty items
@@ -61,9 +62,9 @@ public class RecipeViewerConstants {
 		}
 	}
 
-	private static List<RecipeHolder<CraftingRecipe>> getUncraftingOnly(RecipeMap recipes) {
+	private static List<RecipeHolder<CraftingRecipe>> getUncraftingOnly(RecipeAccess recipes) {
 		@SuppressWarnings("unchecked") // Yuck
-		List<RecipeHolder<CraftingRecipe>> uncrafting = new ArrayList<>((Collection<RecipeHolder<CraftingRecipe>>) (Collection<?>) recipes.byType(TFRecipes.UNCRAFTING_RECIPE.get()));
+		List<RecipeHolder<CraftingRecipe>> uncrafting = new ArrayList<>((Collection<RecipeHolder<CraftingRecipe>>) (Collection<?>) recipes.getSynchronizedRecipes().getAllOfType(TFRecipes.UNCRAFTING_RECIPE.value()));
 		return uncrafting;
 	}
 
@@ -93,23 +94,17 @@ public class RecipeViewerConstants {
 
 	//all recipe viewers run this once when initializing recipes
 	public static List<TransformationPowderInfo> getTransformationPowderRecipes() {
-		List<EntityType<?>> inputs = new ArrayList<>();
+		List<EntityType<?>> inputs = new ArrayList<>(TransformPowderItem.TRANSFORMATION_POWDER.keySet());
 		List<TransformationPowderInfo> info = new ArrayList<>();
-		for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
-			if (type.builtInRegistryHolder().getData(TFDataMaps.TRANSFORMATION_POWDER) != null) {
-				inputs.add(type);
-			}
-		}
-
 		for (EntityType<?> input : new ArrayList<>(inputs)) {
-			EntityTransformation output = input.builtInRegistryHolder().getData(TFDataMaps.TRANSFORMATION_POWDER);
+			EntityType<?> output = TransformPowderItem.TRANSFORMATION_POWDER.get(input);
 			if (output != null) {
-				TransformationPowderInfo dummy = new TransformationPowderInfo(output.result(), input, true);
+				TransformationPowderInfo dummy = new TransformationPowderInfo(output, input, true);
 				if (!info.contains(dummy)) {
-					if (inputs.contains(output.result())) {
-						info.add(new TransformationPowderInfo(input, output.result(), true));
+					if (inputs.contains(output)) {
+						info.add(new TransformationPowderInfo(input, output, true));
 					} else {
-						info.add(new TransformationPowderInfo(input, output.result(), false));
+						info.add(new TransformationPowderInfo(input, output, false));
 					}
 				}
 			}
@@ -118,22 +113,15 @@ public class RecipeViewerConstants {
 	}
 
 	//all recipe viewers run this once when initializing recipes
-	@SuppressWarnings("deprecation")
 	public static List<OminousFireInfo> getOminousFireRecipes() {
-		List<EntityType<?>> inputs = new ArrayList<>();
+		List<EntityType<?>> inputs = new ArrayList<>(OminousFireBlock.OMINOUS_FIRE.keySet());
 		List<OminousFireInfo> info = new ArrayList<>();
-		for (EntityType<?> type : BuiltInRegistries.ENTITY_TYPE) {
-			if (type.builtInRegistryHolder().getData(TFDataMaps.OMINOUS_FIRE) != null) {
-				inputs.add(type);
-			}
-		}
-
 		for (EntityType<?> input : new ArrayList<>(inputs)) {
-            EntityTransformation output = input.builtInRegistryHolder().getData(TFDataMaps.OMINOUS_FIRE);
+			EntityType<?> output = OminousFireBlock.OMINOUS_FIRE.get(input);
 			if (output != null) {
-				OminousFireInfo dummy = new OminousFireInfo(output.result(), input);
+				OminousFireInfo dummy = new OminousFireInfo(output, input);
 				if (!info.contains(dummy)) {
-                    info.add(new OminousFireInfo(input, output.result()));
+                    info.add(new OminousFireInfo(input, output));
                 }
 			}
 		}
@@ -144,9 +132,9 @@ public class RecipeViewerConstants {
 	public static List<Pair<Block, Block>> getCrumbleHornRecipes() {
 		List<Pair<Block, Block>> info = new ArrayList<>();
 		for (Block input : BuiltInRegistries.BLOCK) {
-			CrumbledBlock output = input.builtInRegistryHolder().getData(TFDataMaps.CRUMBLE_HORN);
+			Pair<Block, Float> output = CrumbleHornItem.CRUMBLE_HORN.get(input);
 			if (output != null) {
-				info.add(Pair.of(input, output.result()));
+				info.add(Pair.of(input, output.getFirst()));
 			}
 		}
 		return info;

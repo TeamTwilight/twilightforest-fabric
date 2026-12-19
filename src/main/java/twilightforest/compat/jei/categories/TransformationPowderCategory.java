@@ -17,27 +17,29 @@ import twilightforest.TFCommon;
 import twilightforest.compat.RecipeViewerConstants;
 import twilightforest.compat.jei.JEICompat;
 import twilightforest.compat.jei.renderers.EntityRenderer;
-import twilightforest.compat.jei.util.OminousFireRecipe;
+import twilightforest.compat.jei.util.TransformationRecipe;
 import twilightforest.init.TFItems;
 
-public class OminousFireCategory implements IRecipeCategory<OminousFireRecipe> {
-	public static final IRecipeType<OminousFireRecipe> OMINOUS_FIRE = IRecipeType.create(TFCommon.ID, "ominous_fire", OminousFireRecipe.class);
+public class TransformationPowderCategory implements IRecipeCategory<TransformationRecipe> {
+	public static final IRecipeType<TransformationRecipe> TRANSFORMATION = IRecipeType.create(TFCommon.ID, "transformation_powder", TransformationRecipe.class);
 	private final IDrawable icon;
 	private final IDrawable arrow;
 	private final IDrawable slot;
+	private final IDrawable doubleArrow;
 	private final Component localizedName;
 	private final EntityRenderer entityRenderer = new EntityRenderer(32);
 
-	public OminousFireCategory(IGuiHelper helper) {
-		this.arrow = helper.getRecipeArrow();
+	public TransformationPowderCategory(IGuiHelper helper) {
+		this.arrow = helper.drawableBuilder(TFCommon.getGuiTexture("transformation_arrow.png"), 0, 0, 23, 30).setTextureSize(23, 30).build();
+		this.doubleArrow = helper.drawableBuilder(TFCommon.getGuiTexture("transformation_double_arrow.png"), 0, 0, 23, 30).setTextureSize(23, 30).build();
 		this.slot = helper.drawableBuilder(TFCommon.getGuiTexture("big_slot.png"), 0, 0, 34, 34).setTextureSize(34, 34).build();
-		this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, new ItemStack(TFItems.EXANIMATE_ESSENCE.get()));
-		this.localizedName = Component.translatable("gui.twilightforest.ominous_fire_jei");
+		this.icon = helper.createDrawableIngredient(VanillaTypes.ITEM_STACK, TFItems.TRANSFORMATION_POWDER.value().getDefaultInstance());
+		this.localizedName = Component.translatable("gui.twilightforest.transformation_jei");
 	}
 
 	@Override
-	public IRecipeType<OminousFireRecipe> getRecipeType() {
-		return OMINOUS_FIRE;
+	public IRecipeType<TransformationRecipe> getRecipeType() {
+		return TRANSFORMATION;
 	}
 
 	@Override
@@ -61,14 +63,18 @@ public class OminousFireCategory implements IRecipeCategory<OminousFireRecipe> {
 	}
 
 	@Override
-	public void draw(OminousFireRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
-		this.arrow.draw(graphics, 46, 19);
+	public void draw(TransformationRecipe recipe, IRecipeSlotsView recipeSlotsView, GuiGraphicsExtractor graphics, double mouseX, double mouseY) {
+		if (recipe.isReversible()) {
+			this.doubleArrow.draw(graphics, 46, 7);
+		} else {
+			this.arrow.draw(graphics, 46, 7);
+		}
 		this.slot.draw(graphics, 7, 10);
 		this.slot.draw(graphics, 75, 10);
 	}
 
 	@Override
-	public void setRecipe(IRecipeLayoutBuilder builder, OminousFireRecipe recipe, IFocusGroup focuses) {
+	public void setRecipe(IRecipeLayoutBuilder builder, TransformationRecipe recipe, IFocusGroup focuses) {
 		builder.addSlot(RecipeIngredientRole.INPUT, 8, 11)
 			.setCustomRenderer(JEICompat.ENTITY_TYPE, this.entityRenderer)
 			.add(JEICompat.ENTITY_TYPE, recipe.input());
