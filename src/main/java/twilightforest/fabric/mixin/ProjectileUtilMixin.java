@@ -12,10 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(ProjectileUtil.class)
 abstract class ProjectileUtilMixin {
 
-	@Definition(id = "entity", local = @Local(name = "entity"))
 	@Definition(id = "getRootVehicle", method = "Lnet/minecraft/world/entity/Entity;getRootVehicle()Lnet/minecraft/world/entity/Entity;")
-	@Definition(id = "except", local = @Local(argsOnly = true, name = "except"))
-	@Expression("entity.getRootVehicle() == except.getRootVehicle()")
+	@Expression("?.getRootVehicle() == ?.getRootVehicle()")
 	@ModifyExpressionValue(
 		method = "getEntityHitResult(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;D)Lnet/minecraft/world/phys/EntityHitResult;",
 		at = @At("MIXINEXTRAS:EXPRESSION"),

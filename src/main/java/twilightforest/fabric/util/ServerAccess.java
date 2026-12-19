@@ -3,14 +3,12 @@ package twilightforest.fabric.util;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.server.MinecraftServer;
 import org.jspecify.annotations.Nullable;
-import tamaized.beanification.PostConstruct;
 
 public final class ServerAccess {
 
 	private static @Nullable MinecraftServer currentServer;
 
-	@PostConstruct
-	private void init() {
+	public static void init() {
 		ServerLifecycleEvents.SERVER_STARTING.register(server -> currentServer = server);
 		ServerLifecycleEvents.SERVER_STOPPED.register(_ -> currentServer = null);
 	}

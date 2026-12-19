@@ -23,8 +23,8 @@ public class SmartGrassProcessor implements StructureProcessor {
 	}
 
 	@Override
-	public StructureTemplate.@Nullable StructureBlockInfo processBlock(LevelReader level, BlockPos origin, BlockPos centerBottom, BlockPos templateRelativePos, StructureTemplate.StructureBlockInfo modifiedBlockInfo, StructurePlaceSettings settings) {
-		if (level.getBlockState(templateRelativePos).getBlock() != Blocks.GRASS_BLOCK)
+	public StructureTemplate.@Nullable StructureBlockInfo twilightforest$processBlock(LevelReader level, BlockPos origin, BlockPos centerBottom, StructureTemplate.StructureBlockInfo originalBlockInfo, StructureTemplate.StructureBlockInfo modifiedBlockInfo, StructurePlaceSettings settings) {
+		if (originalBlockInfo.state().getBlock() != Blocks.GRASS_BLOCK)
 			return modifiedBlockInfo;
 
 		if (level.getBlockState(modifiedBlockInfo.pos()).is(BlockTags.SUBSTRATE_OVERWORLD) || !level.isEmptyBlock(modifiedBlockInfo.pos().above()))

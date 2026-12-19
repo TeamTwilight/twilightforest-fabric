@@ -40,6 +40,7 @@ import org.slf4j.LoggerFactory;
 import tamaized.beanification.connector.fabric.FabricBeanContextConnector;
 import twilightforest.block.ChiseledCanopyShelfBlock;
 import twilightforest.block.FireJetBlock;
+import twilightforest.block.SortLogCoreBlock;
 import twilightforest.block.entity.JarBlockEntity;
 import twilightforest.block.entity.TFChestBlockEntity;
 import twilightforest.config.ConfigSetup;
@@ -56,6 +57,7 @@ import twilightforest.fabric.util.AdvancedAddEntityPayload;
 import twilightforest.fabric.util.BeanAccess;
 import twilightforest.fabric.util.PartEntity;
 import twilightforest.fabric.interfaces.PayloadContext;
+import twilightforest.fabric.util.ServerAccess;
 import twilightforest.init.*;
 import twilightforest.init.custom.*;
 import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
@@ -83,6 +85,7 @@ public final class TFCommon implements ModInitializer {
 	public void onInitialize() {
 		FabricBeanContextConnector.init(TFCommon.ID);
 		Reflection.initialize(ConfigSetup.class);
+		ServerAccess.init();
 
 		TFItems.register();
 		TFStats.register();
@@ -190,6 +193,8 @@ public final class TFCommon implements ModInitializer {
 		ServerPlayNetworking.registerGlobalReceiver(GradualGlidePacket.TYPE, (payload, context) -> GradualGlidePacket.handle(payload, PayloadContext.ofServer(context)));
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, _) -> BeanAccess.tfCommand.register(dispatcher, buildContext));
+
+		SortLogCoreBlock.init();
 
 		ItemStorage.SIDED.registerForBlocks(
 			(world, pos, state, _, _) -> state.getBlock() instanceof ChestBlock chest ? chest.combine(state, world, pos, true).apply(new TFChestBlockEntity.ItemHandlerProvider()).orElse(null) : null,

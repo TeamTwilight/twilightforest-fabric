@@ -27,6 +27,8 @@ inject-interface net/minecraft/client/renderer/blockentity/BlockEntityRenderDisp
 
 inject-interface net/minecraft/data/tags/TagAppender twilightforest/fabric/interfaces/extensions/TwilightForestTagAppenderExtension<TT;>
 
+inject-interface net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessor twilightforest/fabric/interfaces/extensions/TwilightForestStructureProcessorExtension
+
 # Enum Extensions
 
 extend-enum net/minecraft/world/level/biome/BiomeSpecialEffects$GrassColorModifier TWILIGHTFOREST_ENCHANTED_FOREST

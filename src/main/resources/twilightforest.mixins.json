@@ -79,6 +79,7 @@
     "SnowyBlockMixin",
     "SpreadPlayersCommandMixin",
     "StructureAccessor",
+    "StructureTemplateMixin",
     "TeleportCommandMixin",
     "TemplateStructurePieceAccessor",
     "ThrowableProjectileMixin",
