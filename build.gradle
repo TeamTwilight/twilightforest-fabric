@@ -182,6 +182,7 @@ repositories {
 }
 
 dependencies {
+	// TODO: Would be great to publish this on Maven at some point so we don't have to use files
 	// Beanification
 	def beanification = files("libs/beanification-fabric-connector-${project.beanification_version}.jar")
 	implementation beanification
