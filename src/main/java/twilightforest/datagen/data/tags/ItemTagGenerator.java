@@ -315,6 +315,18 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 		this.tag(TFItemTags.KEEPSAKE_CASKET_REPAIR_ITEMS).add(TFItems.CHARM_OF_KEEPING_3.unwrapKey().orElseThrow());
 		this.tag(TFItemTags.IMMUNE_TO_THORNS).add(TFBlocks.THORN_LEAVES.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow(), TFBlocks.THORN_ROSE.value().asItem().builtInRegistryHolder().unwrapKey().orElseThrow());
 		this.tag(TFItemTags.TRAVELLERS_AGILE_RANGER_WHITELISTED).add(TFItems.MOONWORM_QUEEN.unwrapKey().orElseThrow());
+
+		this.tag(TFItemTags.REPAIRS_IRONWOOD_ARMOR).add(TFItems.IRONWOOD_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_STEELEAF_ARMOR).add(TFItems.STEELEAF_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_NAGA_ARMOR).add(TFItems.NAGA_SCALE.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_FIERY_ARMOR).add(TFItems.FIERY_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_KNIGHTMETAL_ARMOR).add(TFItems.KNIGHTMETAL_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_PHANTOM_ARMOR).add(TFItems.KNIGHTMETAL_INGOT.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_ARCTIC_ARMOR).add(TFItems.ARCTIC_FUR.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_YETI_ARMOR).add(TFItems.ALPHA_YETI_FUR.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_TRAVELLERS_GEAR).add(TFItems.TANNED_LEATHER.unwrapKey().orElseThrow());
+		this.tag(TFItemTags.REPAIRS_GLASS_TOOLS);
+
 		this.tag(TFItemTags.REPAIRS_IRONWOOD_TOOLS).addTag(TFItemTags.IRONWOOD_INGOTS);
 		this.tag(TFItemTags.REPAIRS_STEELEAF_TOOLS).addTag(TFItemTags.STEELEAF_INGOTS);
 		this.tag(TFItemTags.REPAIRS_KNIGHTMETAL_TOOLS).addTag(TFItemTags.KNIGHTMETAL_INGOTS);
