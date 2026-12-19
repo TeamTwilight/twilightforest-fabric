@@ -1,14 +1,12 @@
 package twilightforest.datagen.helpers.models;
 
 import com.mojang.datafixers.util.Pair;
-import com.mojang.math.Quadrant;
 import net.minecraft.client.color.item.ItemTintSource;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.blockstates.*;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.renderer.block.dispatch.Variant;
 import net.minecraft.client.renderer.block.dispatch.VariantMutator;
 import net.minecraft.client.renderer.block.dispatch.multipart.CombinedCondition;
 import net.minecraft.client.renderer.block.dispatch.multipart.Condition;
@@ -29,7 +27,6 @@ import twilightforest.block.SpecialMagicLogBlock;
 import twilightforest.datagen.assets.models.TFModelTemplates;
 import twilightforest.datagen.assets.models.TFTextureMapping;
 import twilightforest.datagen.assets.models.TFTextureSlot;
-import twilightforest.init.TFBlocks;
 
 import java.util.List;
 import java.util.function.BiConsumer;
@@ -44,38 +41,6 @@ public abstract class WoodBlockBuilders extends BlockModelGenerators {
 
 	@Override
 	public abstract void run();
-
-	public void generateSortingLeaves() {
-		Block block = TFBlocks.SORTING_LEAVES.get();
-
-		// we create 4 variants of leaves and choose 1 of 4 flowing direction for each face of each variant
-		int[][] CHOSEN_VARIANTS = {{0, 2, 2, 3, 0, 0}, {2, 0, 3, 0, 2, 1}, {3, 3, 1, 2, 3, 2}, {1, 1, 0, 1, 1, 3}};
-		Variant[] modelFiles = new Variant[CHOSEN_VARIANTS.length];
-		for (int i = 0; i < CHOSEN_VARIANTS.length; i++) {
-			int finalI = i;
-			Identifier model = TFModelTemplates.CUBE_ALL.extend().element(builder -> builder.from(0, 0, 0).to(16, 16, 16).allFaces((direction, faceBuilder) -> {
-				Quadrant rotation = Quadrant.values()[CHOSEN_VARIANTS[finalI][direction.ordinal()]];
-				faceBuilder.cullface(direction).texture(TextureSlot.ALL).rotation(rotation).tintindex(0);
-			})).build().createWithSuffix(block, (i > 0 ? "_" + i : ""), TextureMapping.cube(block), this.modelOutput);
-
-			modelFiles[i] = plainModel(model);
-		}
-
-		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(block, variants(modelFiles)));
-
-	}
-
-	public void generateMagicLeaves(Block leaves, int rotation, int tint) {
-		Quadrant faceRotation = rotation % 180 == 0 ? Quadrant.R0 : Quadrant.values()[rotation / 90];
-		boolean isRotation180 = rotation == 180;
-		float u1 = isRotation180 ? 16 : 0;
-		float v1 = isRotation180 ? 16 : 0;
-		float u2 = isRotation180 ? 0 : 16;
-		float v2 = isRotation180 ? 0 : 16;
-
-		Identifier model = ModelTemplates.CUBE_ALL.extend().element(builder -> builder.from(0, 0, 0).to(16, 16, 16).allFaces(((dir, faceBuilder) -> faceBuilder.cullface(dir).uvs(u1, v1, u2, v2).tintindex(0).rotation(faceRotation).texture(TextureSlot.ALL)))).build().create(leaves, TextureMapping.cube(leaves), this.modelOutput);
-		this.wrapTintedBlockItem(leaves, ItemModelUtils.constantTint(tint), block -> this.blockStateOutput.accept(createSimpleBlock(block, plainVariant(model))));
-	}
 
 	public void generateSapling(Block block, Block pottedBlock, BlockModelGenerators.PlantType type) {
 		MultiVariant sapling = plainVariant(type.getCross().create(block, type.getTextureMapping(block), this.modelOutput));

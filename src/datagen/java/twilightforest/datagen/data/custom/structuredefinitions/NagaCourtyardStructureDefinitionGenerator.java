@@ -1,15 +1,14 @@
 package twilightforest.datagen.data.custom.structuredefinitions;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import twilightforest.TFCommon;
 import twilightforest.world.components.structures.courtyard.CourtyardMain;
 
 import java.util.concurrent.CompletableFuture;
 
 public class NagaCourtyardStructureDefinitionGenerator extends StructureTemplateDefinitionProvider {
-	public NagaCourtyardStructureDefinitionGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, TFCommon.ID, "Naga Courtyard");
+	public NagaCourtyardStructureDefinitionGenerator(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+		super(output, lookupProvider, "Naga Courtyard");
 	}
 
 	@Override

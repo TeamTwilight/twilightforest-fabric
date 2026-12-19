@@ -3,7 +3,6 @@ package twilightforest.datagen.helpers;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.TagEntry;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -44,14 +43,8 @@ public class BlockToItemConverter implements TagAppender<Block> {
 	}
 
 	@Override
-	public TagAppender<Block> add(TagEntry entry) {
-		this.itemAppender.add(entry);
-		return this;
-	}
-
-	@Override
-	public TagAppender<Block> replace(boolean value) {
-		this.itemAppender.replace(value);
+	public TagAppender<Block> setReplace(boolean replace) {
+		this.itemAppender.setReplace(replace);
 		return this;
 	}
 
@@ -62,8 +55,8 @@ public class BlockToItemConverter implements TagAppender<Block> {
 	}
 
 	@Override
-	public TagAppender<Block> remove(TagKey<Block> tag) {
-		this.itemAppender.remove(blockTagToItemTag(tag));
+	public TagAppender<Block> removeTag(TagKey<Block> tag) {
+		this.itemAppender.removeTag(blockTagToItemTag(tag));
 		return this;
 	}
 }

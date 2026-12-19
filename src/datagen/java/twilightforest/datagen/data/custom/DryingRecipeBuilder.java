@@ -4,6 +4,7 @@ import net.minecraft.advancements.triggers.Criterion;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeBuilder;
+import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeUnlockAdvancementBuilder;
 import net.minecraft.resources.ResourceKey;
@@ -70,6 +71,6 @@ public class DryingRecipeBuilder implements RecipeBuilder {
 	@Override
 	public void save(RecipeOutput output, ResourceKey<Recipe<?>> id) {
 		DryingRecipe recipe = new DryingRecipe(RecipeBuilder.createCraftingCommonInfo(false), this.input, this.result, this.time);
-		output.accept(id, recipe, this.hasCriteria ? this.advancementBuilder.build(output, id, "") : null);
+		output.accept(id, recipe, this.hasCriteria ? this.advancementBuilder.build(output, id, RecipeCategory.MISC) : null);
 	}
 }

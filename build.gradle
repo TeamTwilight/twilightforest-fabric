@@ -304,7 +304,7 @@ tasks.register('generateModJson', FabricModJsonV1Task) {
 		environment = "*"
 		entrypoint("main", "twilightforest.TFCommon")
 		entrypoint("client", "twilightforest.TFClient")
-		entrypoint("fabric-datagen", "twilightforest.datagen.TFData")
+		entrypoint("fabric-datagen", "twilightforest.datagen.DataGenerators")
 		accessWidener = "twilightforest.ct"
 		mixin("twilightforest.mixins.json")
 		depends("fabricloader", ">=${project.fabric_loader_version}")

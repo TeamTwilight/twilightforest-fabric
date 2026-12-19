@@ -1,6 +1,7 @@
 package twilightforest.datagen.data.custom;
 
 import com.mojang.datafixers.util.Pair;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
@@ -9,7 +10,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.item.Item;
-import net.neoforged.neoforge.common.Tags;
 import twilightforest.client.MagicPaintingAtlasInfo;
 import twilightforest.entity.MagicPaintingVariant;
 import twilightforest.init.custom.MagicPaintingVariants;
@@ -28,7 +28,7 @@ public class MagicPaintingVariantGenerator {
             new MagicPaintingVariant.Layer("lightning", null, new MagicPaintingVariant.Layer.OpacityModifier(MagicPaintingVariant.Layer.OpacityModifier.Type.LIGHTNING, 1.0F, false, 0.0F, 1.0F), true, true),
             new MagicPaintingVariant.Layer("frame", null, null, false, false)
         ));
-        HolderSet<Item> goldIngots = context.lookup(Registries.ITEM).getOrThrow(Tags.Items.INGOTS_GOLD);
+        HolderSet<Item> goldIngots = context.lookup(Registries.ITEM).getOrThrow(ConventionalItemTags.GOLD_INGOTS);
         register(context, MagicPaintingVariants.LUCID_LANDS, "Lucid Lands", "Androsa", 3, 3, MagicPaintingAtlasInfo.BACK_SPRITE_LOCATION, List.of(
             new MagicPaintingVariant.Layer("background", null, null, true, true),
             new MagicPaintingVariant.Layer("clouds", new MagicPaintingVariant.Layer.Parallax(MagicPaintingVariant.Layer.Parallax.Type.LINEAR_TIME, 0.00075F, 122, 48), null, true, true),

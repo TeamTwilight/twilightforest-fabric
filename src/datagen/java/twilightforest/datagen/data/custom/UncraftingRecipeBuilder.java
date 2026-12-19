@@ -39,7 +39,7 @@ public class UncraftingRecipeBuilder implements RecipeBuilder {
 
 	@Override
 	public ResourceKey<Recipe<?>> defaultId() {
-		return RecipeBuilder.getDefaultRecipeId(new ItemStackTemplate(this.input.getValues().get(0).value())); //TODO: idk
+		return RecipeBuilder.getDefaultRecipeId(new ItemStackTemplate(this.input.values.get(0).value())); //TODO: idk
 	}
 
 	public static UncraftingRecipeBuilder uncrafting(HolderGetter<Item> getter, ItemLike input) {

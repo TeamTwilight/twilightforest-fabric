@@ -3,7 +3,6 @@ package twilightforest.datagen.assets.models;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.model.*;
-import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.RangeSelectItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.Broken;
@@ -13,24 +12,23 @@ import net.minecraft.client.renderer.item.properties.numeric.Count;
 import net.minecraft.client.renderer.item.properties.numeric.UseDuration;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
-import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.client.resources.model.sprite.Material;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
 import twilightforest.TFCommon;
+import twilightforest.client.model.item.EmissiveItemModel;
 import twilightforest.client.model.item.TravellersGearItemModel;
 import twilightforest.client.properties.*;
 import twilightforest.client.renderer.special.*;
 import twilightforest.datagen.helpers.ItemModelBuilders;
 import twilightforest.init.*;
-import twilightforest.item.ArcticArmorItem;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiConsumer;
 
 public class ItemModelGenerator extends ItemModelBuilders {
@@ -47,7 +45,7 @@ public class ItemModelGenerator extends ItemModelBuilders {
 		this.generateFlatItem(TFItems.FILLED_MAGIC_MAP.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.FILLED_MAZE_MAP.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.FILLED_ORE_MAP.value(), ModelTemplates.FLAT_ITEM);
-		this.generateFlatItem(TFItems.TORCHBERRIES.value(), TFExtendedModelTemplates.FULL_BRIGHT_FLAT_ITEM);
+		this.generateEmissiveFlatItem(TFItems.TORCHBERRIES.value(), 15);
 		this.generateFlatItem(TFItems.RAVEN_FEATHER.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.MAGIC_MAP_FOCUS.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.MAZE_MAP_FOCUS.value(), ModelTemplates.FLAT_ITEM);
@@ -79,21 +77,21 @@ public class ItemModelGenerator extends ItemModelBuilders {
 		this.generateFlatItem(TFItems.KNIGHTMETAL_RING.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.FIERY_BLOOD.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.FIERY_TEARS.value(), ModelTemplates.FLAT_ITEM);
-		this.generateFlatItem(TFItems.FIERY_INGOT.value(), TFExtendedModelTemplates.FULL_BRIGHT_FLAT_ITEM);
+		this.generateEmissiveFlatItem(TFItems.FIERY_INGOT.value(), 15);
 		this.generateFlatItem(TFItems.ARCTIC_FUR.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.ALPHA_YETI_FUR.value(), ModelTemplates.FLAT_ITEM);
 		Identifier empty = ModelTemplates.FLAT_ITEM.create(TFCommon.prefix("item/potion_flask_empty"), TextureMapping.layer0(new Material(TFCommon.prefix("block/blank"))), this.modelOutput);
 		this.generatePotionFlask(TFItems.BRITTLE_FLASK.value(), true, empty);
 		this.generatePotionFlask(TFItems.GREATER_FLASK.value(), false, empty);
-		this.generateTwoLayerItem(TFItems.EXANIMATE_ESSENCE.value(), "_flames", TFExtendedModelTemplates.emissiveItem(ModelTemplates.TWO_LAYERED_ITEM, "layer1", 15));
+		this.itemModelOutput.accept(TFItems.EXANIMATE_ESSENCE.value(), new EmissiveItemModel.Unbaked(ItemModelUtils.plainModel(this.twoLayerItem(TFItems.EXANIMATE_ESSENCE.value(), "_flames", ModelTemplates.TWO_LAYERED_ITEM)), 15));
 		this.generateFlatItem(TFItems.CROWN_SPLINTER.value(), ModelTemplates.FLAT_ITEM);
 		this.itemModelOutput.accept(TFBlocks.RED_THREAD.value().asItem(), ItemModelUtils.rangeSelect(new Count(true), ItemModelUtils.plainModel(this.createFlatItemModel(TFBlocks.RED_THREAD.value().asItem(), ModelTemplates.FLAT_ITEM)), List.of(
 			ItemModelUtils.override(ItemModelUtils.plainModel(this.createFlatItemModel(TFBlocks.RED_THREAD.value().asItem(), "_bundle_0", ModelTemplates.FLAT_ITEM)), 4.0F / 64.0F),
 			ItemModelUtils.override(ItemModelUtils.plainModel(this.createFlatItemModel(TFBlocks.RED_THREAD.value().asItem(), "_bundle_1", ModelTemplates.FLAT_ITEM)), 16.0F / 64.0F),
 			ItemModelUtils.override(ItemModelUtils.plainModel(this.createFlatItemModel(TFBlocks.RED_THREAD.value().asItem(), "_bundle_2", ModelTemplates.FLAT_ITEM)), 32.0F / 64.0F))));
 		this.generateTwoLayerItem(TFItems.BORER_ESSENCE.value(), "_particles", ModelTemplates.TWO_LAYERED_ITEM);
-		this.generateFlatItem(TFItems.CARMINITE.value(), TFExtendedModelTemplates.emissiveItem(ModelTemplates.FLAT_ITEM, "layer0", 7));
-		this.generateFlatItem(TFItems.TOWER_KEY.value(), TFExtendedModelTemplates.FULL_BRIGHT_FLAT_ITEM);
+		this.generateEmissiveFlatItem(TFItems.CARMINITE.value(), 7);
+		this.generateEmissiveFlatItem(TFItems.TOWER_KEY.value(), 15);
 		this.generateFlatItem(TFItems.MAGIC_BEANS.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.MUSIC_DISC_THREAD.value(), ModelTemplates.MUSIC_DISC);
 		this.generateFlatItem(TFItems.MUSIC_DISC_FINDINGS.value(), ModelTemplates.MUSIC_DISC);
@@ -133,30 +131,21 @@ public class ItemModelGenerator extends ItemModelBuilders {
 		this.generateChestBoat(TFItems.MINING_CHEST_BOAT.value());
 		this.generateChestBoat(TFItems.SORTING_CHEST_BOAT.value());
 
-		this.generateDynamicTrimmableItem(TFItems.IRONWOOD_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-		this.generateDynamicTrimmableItem(TFItems.IRONWOOD_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-		this.generateDynamicTrimmableItem(TFItems.IRONWOOD_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-		this.generateDynamicTrimmableItem(TFItems.IRONWOOD_BOOTS.value(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
+		this.generateTrimmableArmorSet(TFItems.IRONWOOD_HELMET.value(), TFItems.IRONWOOD_CHESTPLATE.value(), TFItems.IRONWOOD_LEGGINGS.value(), TFItems.IRONWOOD_BOOTS.value(), false, Map.of());
 		this.generateFlatItem(TFItems.IRONWOOD_SWORD.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.IRONWOOD_PICKAXE.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.IRONWOOD_AXE.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.IRONWOOD_SHOVEL.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.IRONWOOD_HOE.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
-		this.generateDynamicTrimmableItem(TFItems.STEELEAF_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-		this.generateDynamicTrimmableItem(TFItems.STEELEAF_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-		this.generateDynamicTrimmableItem(TFItems.STEELEAF_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-		this.generateDynamicTrimmableItem(TFItems.STEELEAF_BOOTS.value(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
+		this.generateTrimmableArmorSet(TFItems.STEELEAF_HELMET.value(), TFItems.STEELEAF_CHESTPLATE.value(), TFItems.STEELEAF_LEGGINGS.value(), TFItems.STEELEAF_BOOTS.value(), false, Map.of());
 		this.generateFlatItem(TFItems.STEELEAF_SWORD.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.STEELEAF_PICKAXE.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.STEELEAF_AXE.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.STEELEAF_SHOVEL.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.STEELEAF_HOE.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 
-		this.generateDynamicTrimmableItem(TFItems.KNIGHTMETAL_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-		this.generateDynamicTrimmableItem(TFItems.KNIGHTMETAL_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-		this.generateDynamicTrimmableItem(TFItems.KNIGHTMETAL_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-		this.generateDynamicTrimmableItem(TFItems.KNIGHTMETAL_BOOTS.value(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
+		this.generateTrimmableArmorSet(TFItems.KNIGHTMETAL_HELMET.value(), TFItems.KNIGHTMETAL_CHESTPLATE.value(), TFItems.KNIGHTMETAL_LEGGINGS.value(), TFItems.KNIGHTMETAL_BOOTS.value(), false, Map.of());
 		this.generateFlatItem(TFItems.KNIGHTMETAL_SWORD.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.KNIGHTMETAL_PICKAXE.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.generateFlatItem(TFItems.KNIGHTMETAL_AXE.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -164,29 +153,16 @@ public class ItemModelGenerator extends ItemModelBuilders {
 			ItemModelUtils.plainModel(this.createFlatItemModel(TFItems.BLOCK_AND_CHAIN.value(), "_thrown", ModelTemplates.FLAT_HANDHELD_ITEM)),
 			ItemModelUtils.plainModel(this.createFlatItemModel(TFItems.BLOCK_AND_CHAIN.value(), ModelTemplates.FLAT_HANDHELD_ITEM))));
 		this.generateKnightmetalShield(TFItems.KNIGHTMETAL_SHIELD.value());
+		this.generateEmissiveFlatHandheldItem(TFItems.FIERY_SWORD.value(), 15);
+		this.generateEmissiveFlatHandheldItem(TFItems.FIERY_PICKAXE.value(), 15);
 
-		this.generateFullbrightDynamicTrimmableItem(TFItems.FIERY_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-		this.generateFullbrightDynamicTrimmableItem(TFItems.FIERY_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-		this.generateFullbrightDynamicTrimmableItem(TFItems.FIERY_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-		this.generateFullbrightDynamicTrimmableItem(TFItems.FIERY_BOOTS.value(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
-		this.generateFlatItem(TFItems.FIERY_SWORD.value(), TFExtendedModelTemplates.FULL_BRIGHT_FLAT_HANDHELD_ITEM);
-		this.generateFlatItem(TFItems.FIERY_PICKAXE.value(), TFExtendedModelTemplates.FULL_BRIGHT_FLAT_HANDHELD_ITEM);
+		this.generateTrimmableArmorSet(TFItems.YETI_HELMET.value(), TFItems.YETI_CHESTPLATE.value(), TFItems.YETI_LEGGINGS.value(), TFItems.YETI_BOOTS.value(), false, Map.of());
 
-		this.generateDynamicTrimmableItem(TFItems.ARCTIC_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET, ArcticArmorItem.DEFAULT_COLOR);
-		this.generateDynamicTrimmableItem(TFItems.ARCTIC_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, ArcticArmorItem.DEFAULT_COLOR);
-		this.generateDynamicTrimmableItem(TFItems.ARCTIC_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, ArcticArmorItem.DEFAULT_COLOR);
-		this.generateDynamicTrimmableItem(TFItems.ARCTIC_BOOTS.value(), ItemModelGenerators.TRIM_PREFIX_BOOTS, ArcticArmorItem.DEFAULT_COLOR);
+		this.generateTrimmableItem(TFItems.PHANTOM_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of());
+		this.generateTrimmableItem(TFItems.PHANTOM_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, Map.of());
 
-		this.generateDynamicTrimmableItem(TFItems.YETI_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-		this.generateDynamicTrimmableItem(TFItems.YETI_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-		this.generateDynamicTrimmableItem(TFItems.YETI_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
-		this.generateDynamicTrimmableItem(TFItems.YETI_BOOTS.value(), ItemModelGenerators.TRIM_PREFIX_BOOTS);
-
-		this.generateDynamicTrimmableItem(TFItems.PHANTOM_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET);
-		this.generateDynamicTrimmableItem(TFItems.PHANTOM_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-
-		this.generateDynamicTrimmableItem(TFItems.NAGA_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE);
-		this.generateDynamicTrimmableItem(TFItems.NAGA_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS);
+		this.generateTrimmableItem(TFItems.NAGA_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, Map.of());
+		this.generateTrimmableItem(TFItems.NAGA_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, Map.of());
 
 		Identifier mysticCrown = ModelLocationUtils.getModelLocation(TFItems.MYSTIC_CROWN.value());
 		this.itemModelOutput.accept(TFItems.MYSTIC_CROWN.value(), ItemModelUtils.select(new DisplayContext(),
@@ -203,9 +179,6 @@ public class ItemModelGenerator extends ItemModelBuilders {
 		this.generateBow(TFItems.SEEKER_BOW.value(), false);
 		this.generateBow(TFItems.ICE_BOW.value(), true);
 		this.generateBow(TFItems.ENDER_BOW.value(), false);
-
-		this.generateGiantTool(TFItems.GIANT_SWORD.value(), Items.STONE_SWORD, 3.0F, 5.0F, 11.0F, 13.0F);
-		this.generateGiantTool(TFItems.GIANT_PICKAXE.value(), Items.STONE_PICKAXE, 7.0F, 2.0F, 15.0F, 10.0F);
 
 		this.generateFlatItem(TFItems.ICE_BOMB.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.TWILIGHT_SCEPTER.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -225,8 +198,8 @@ public class ItemModelGenerator extends ItemModelBuilders {
 			ItemModelUtils.plainModel(TFModelTemplates.createItem(Identifier.withDefaultNamespace("goat_horn").toString(), TextureSlot.LAYER0).create(TFItems.CRUMBLE_HORN.value(), TextureMapping.layer0(TFItems.CRUMBLE_HORN.value()), this.modelOutput)));
 		this.generateFlatItem(TFItems.PEACOCK_FEATHER_FAN.value(), ModelTemplates.FLAT_HANDHELD_ITEM);
 		this.itemModelOutput.accept(TFItems.MOONWORM_QUEEN.value(), ItemModelUtils.conditional(new MoonwormQueenPulse(),
-			ItemModelUtils.plainModel(this.createFlatItemModel(TFItems.MOONWORM_QUEEN.value(), "_alt", TFExtendedModelTemplates.FULL_BRIGHT_FLAT_HANDHELD_ITEM)),
-			ItemModelUtils.plainModel(this.createFlatItemModel(TFItems.MOONWORM_QUEEN.value(), TFExtendedModelTemplates.FULL_BRIGHT_FLAT_HANDHELD_ITEM))));
+			new EmissiveItemModel.Unbaked(ItemModelUtils.plainModel(this.createFlatItemModel(TFItems.MOONWORM_QUEEN.value(), "_alt", ModelTemplates.FLAT_HANDHELD_ITEM)), 15),
+			new EmissiveItemModel.Unbaked(ItemModelUtils.plainModel(this.createFlatItemModel(TFItems.MOONWORM_QUEEN.value(), ModelTemplates.FLAT_HANDHELD_ITEM)), 15)));
 		this.generateFlatItem(TFItems.MAGIC_PAINTING.value(), ModelTemplates.FLAT_ITEM);
 
 		this.generateFlatItem(TFItems.CUBE_TALISMAN.value(), ModelTemplates.FLAT_ITEM);
@@ -246,7 +219,7 @@ public class ItemModelGenerator extends ItemModelBuilders {
 		this.generateFlatItem(TFItems.COPPER_BERRY.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.IRON_BERRY.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.GOLD_BERRY.value(), ModelTemplates.FLAT_ITEM);
-		this.generateFlatItem(TFItems.ESSENCE_BERRY.value(), TFExtendedModelTemplates.FULL_BRIGHT_FLAT_ITEM);
+		this.generateEmissiveFlatItem(TFItems.ESSENCE_BERRY.value(), 15);
 
 		this.generateFlatItem(TFItems.BEEF_JERKY.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.CHICKEN_JERKY.value(), ModelTemplates.FLAT_ITEM);
@@ -271,7 +244,6 @@ public class ItemModelGenerator extends ItemModelBuilders {
 		this.generateFlatItem(TFItems.TANNIN.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.TREATED_LEATHER.value(), ModelTemplates.FLAT_ITEM);
 		this.generateFlatItem(TFItems.TANNED_LEATHER.value(), ModelTemplates.FLAT_ITEM);
-		this.itemModelOutput.register(TFCommon.prefix("stale_bread"), new ClientItem(ItemModelUtils.plainModel(ModelTemplates.FLAT_HANDHELD_ITEM.create(TFCommon.prefix("item/stale_bread"), TextureMapping.layer0(Items.BREAD), this.modelOutput)), ClientItem.Properties.DEFAULT));
 
 		this.generateTravellersGear(TFItems.TRAVELLERS_GOGGLES.value(), TFCommon.prefix("travellers_modifiers/goggles"));
 		this.generateLayeredTravellersGear(TFItems.TRAVELLERS_VEST.value(), TFItems.TRAVELLERS_GLOVES.value(), "gloves", new HasComponent(TFDataComponents.TRAVELLERS_HAS_GLOVES.value(), true), TFCommon.prefix("travellers_modifiers/vest"));
@@ -344,23 +316,6 @@ public class ItemModelGenerator extends ItemModelBuilders {
 		this.itemModelOutput.accept(item, ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(item, TextureMapping.layer0(new Material(TFCommon.prefix("item/tf_banner_pattern"))), this.modelOutput)));
 	}
 
-	public void generateGiantTool(Item tool, Item baseTool, float u0, float v0, float u1, float v1) {
-		Material toolTexture = TextureMapping.getItemTexture(baseTool);
-		TextureMapping textures = new TextureMapping().put(TextureSlot.LAYER0, toolTexture).put(TextureSlot.PARTICLE, toolTexture);
-		ItemModel.Unbaked base = ItemModelUtils.plainModel(TFModelTemplates.GIANT_TOOL.create(tool, textures, this.modelOutput));
-		ItemModel.Unbaked gui = ItemModelUtils.plainModel(ExtendedModelTemplateBuilder.builder()
-			.suffix("_gui")
-			.guiLight(UnbakedModel.GuiLight.FRONT)
-			.requiredTextureSlot(TextureSlot.LAYER0)
-			.requiredTextureSlot(TextureSlot.PARTICLE)
-			.element(elementBuilder ->
-				elementBuilder.from(0.0F, 0.0F, 0.0F).to(16.0F, 16.0F, 0.0F)
-					.face(Direction.SOUTH, faceBuilder -> faceBuilder.texture(TextureSlot.LAYER0).uvs(u0, v0, u1, v1)))
-			.build()
-			.create(tool, textures, this.modelOutput));
-		this.itemModelOutput.accept(tool, ItemModelUtils.select(new DisplayContext(), base, ItemModelUtils.when(ItemDisplayContext.GUI, gui)));
-	}
-
 	public void generateChestBoat(Item boat) {
 		this.itemModelOutput.accept(boat, ItemModelUtils.plainModel(ModelTemplates.TWO_LAYERED_ITEM.create(boat, TextureMapping.layered(new Material(ModelLocationUtils.getModelLocation(Items.OAK_CHEST_BOAT)), new Material(ModelLocationUtils.getModelLocation(boat))), this.modelOutput)));
 	}
@@ -369,18 +324,6 @@ public class ItemModelGenerator extends ItemModelBuilders {
 		ItemModel.Unbaked normal = ItemModelUtils.specialModel(ModelLocationUtils.getModelLocation(shieldItem), new KnightmetalShieldSpecialRenderer.Unbaked());
 		ItemModel.Unbaked blocking = ItemModelUtils.specialModel(ModelLocationUtils.getModelLocation(shieldItem, "_blocking"), new KnightmetalShieldSpecialRenderer.Unbaked());
 		this.itemModelOutput.accept(shieldItem, ItemModelUtils.conditional(ShieldSpecialRenderer.DEFAULT_TRANSFORMATION, ItemModelUtils.isUsingItem(), blocking, normal));
-	}
-
-	public void generateDynamicTrimmableItem(Item armor, Identifier slotTrimPrefix) {
-		this.generateDynamicTrimmableItem(armor, this.createFlatItemModel(armor, ModelTemplates.FLAT_ITEM), slotTrimPrefix, null);
-	}
-
-	public void generateDynamicTrimmableItem(Item armor, Identifier slotTrimPrefix, int color) {
-		this.generateDynamicTrimmableItem(armor, this.twoLayerItem(armor, "", "_0", "", ModelTemplates.TWO_LAYERED_ITEM), slotTrimPrefix, color, null);
-	}
-
-	public void generateFullbrightDynamicTrimmableItem(Item armor, Identifier slotTrimPrefix) {
-		this.generateDynamicTrimmableItem(armor, this.createFlatItemModel(armor, TFExtendedModelTemplates.FULL_BRIGHT_FLAT_ITEM), slotTrimPrefix, null);
 	}
 
 	public void generateBow(Item bowItem, boolean twoLayered) {
@@ -479,5 +422,23 @@ public class ItemModelGenerator extends ItemModelBuilders {
 	public Identifier attachedOverlayModel(Identifier sprite) {
 		Identifier texture = sprite.withPrefix("item/");
 		return ModelTemplates.FLAT_ITEM.create(texture, TextureMapping.layer0(new Material(texture)), this.modelOutput);
+	}
+
+	public void generateEmissiveFlatItem(Item item, int lightEmission) {
+		this.itemModelOutput.accept(item,
+			new EmissiveItemModel.Unbaked(
+				ItemModelUtils.plainModel(this.createFlatItemModel(item, ModelTemplates.FLAT_ITEM)),
+				lightEmission
+			)
+		);
+	}
+
+	public void generateEmissiveFlatHandheldItem(Item item, int lightEmission) {
+		this.itemModelOutput.accept(item,
+			new EmissiveItemModel.Unbaked(
+				ItemModelUtils.plainModel(this.createFlatItemModel(item, ModelTemplates.FLAT_HANDHELD_ITEM)),
+				lightEmission
+			)
+		);
 	}
 }

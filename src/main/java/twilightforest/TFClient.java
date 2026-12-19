@@ -66,6 +66,7 @@ import twilightforest.client.model.block.giantblock.UnbakedGiantBlockStateModel;
 import twilightforest.client.model.block.patch.UnbakedPlantPatchBlockStateModel;
 import twilightforest.client.model.entity.*;
 import twilightforest.client.model.item.AnimatedItemModel;
+import twilightforest.client.model.item.EmissiveItemModel;
 import twilightforest.client.model.item.TravellersGearItemModel;
 import twilightforest.client.model.item.TrollsteinnItemModel;
 import twilightforest.client.particle.*;
@@ -145,6 +146,7 @@ public final class TFClient implements ClientModInitializer {
 		ItemModels.ID_MAPPER.put(TFCommon.prefix("travellers_gear"), TravellersGearItemModel.Unbaked.MAP_CODEC);
 		ItemModels.ID_MAPPER.put(TFCommon.prefix("trollsteinn"), TrollsteinnItemModel.Unbaked.MAP_CODEC);
 		ItemModels.ID_MAPPER.put(TFCommon.prefix("animated_item_model"), AnimatedItemModel.Unbaked.MAP_CODEC);
+		ItemModels.ID_MAPPER.put(TFCommon.prefix("emissive_item_model"), EmissiveItemModel.Unbaked.MAP_CODEC);
 
 		ConditionalItemModelProperties.ID_MAPPER.put(TFCommon.prefix("moonworm_queen_pulse"), MoonwormQueenPulse.TYPE);
 		ConditionalItemModelProperties.ID_MAPPER.put(TFCommon.prefix("ore_meter_flash"), OreMeterFlash.TYPE);

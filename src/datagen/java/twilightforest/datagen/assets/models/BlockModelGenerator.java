@@ -26,7 +26,6 @@ import twilightforest.datagen.helpers.models.BlockModelBuilders;
 import twilightforest.init.TFBlocks;
 
 import java.util.List;
-import java.util.Set;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
@@ -54,9 +53,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.spawner(TFBlocks.FINAL_BOSS_BOSS_SPAWNER.value(), "block/boss_spawner");
 		this.spawner(TFBlocks.SINISTER_SPAWNER.value(), "block/sinister_spawner");
 
-		this.thorns(TFBlocks.BROWN_THORNS.value(), TFBlocks.POTTED_THORN.value());
-		this.thorns(TFBlocks.GREEN_THORNS.value(), TFBlocks.POTTED_GREEN_THORN.value());
-		this.thorns(TFBlocks.BURNT_THORNS.value(), TFBlocks.POTTED_DEAD_THORN.value());
 		this.directionalCrossModel(TFBlocks.THORN_ROSE.value(), PlantType.NOT_TINTED);
 		this.createTintedLeaves(TFBlocks.THORN_LEAVES.value(), TexturedModel.createDefault(_ -> TextureMapping.cube(Blocks.SPRUCE_LEAVES), ModelTemplates.LEAVES), -10380959);
 		this.wrapBlockItem(TFBlocks.DEADROCK.value(), this::createTrivialCube);
@@ -69,9 +65,9 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.blockStateOutput.accept(createSimpleBlock(TFBlocks.MAYAPPLE.value(), plainVariant(ModelLocationUtils.getModelLocation(TFBlocks.MAYAPPLE.value()))));
 		this.blockStateOutput.accept(createSimpleBlock(TFBlocks.POTTED_MAYAPPLE.value(), plainVariant(ModelLocationUtils.getModelLocation(TFBlocks.POTTED_MAYAPPLE.value()))));
 		this.registerSimpleFlatItemModel(TFBlocks.MAYAPPLE.value());
-		this.blockStateOutput.accept(createSimpleBlock(TFBlocks.CLOVER_PATCH.value(), MultiVariant.of(new CustomBlockStateModelBuilder.Simple(new UnbakedPlantPatchBlockStateModel(new Material(TFCommon.prefix("block/cloverpatch")), false)))));
+		this.blockStateOutput.accept(ctmVariant(TFBlocks.CLOVER_PATCH.value(), new UnbakedPlantPatchBlockStateModel(new Material(TFCommon.prefix("block/cloverpatch")), false)));
         this.registerSimpleItemModel(TFBlocks.CLOVER_PATCH.value().asItem(), ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(TFBlocks.CLOVER_PATCH.value().asItem()), TextureMapping.layer0(new Material(TFCommon.prefix("block/patch/clover"))), this.modelOutput));
-		this.blockStateOutput.accept(createSimpleBlock(TFBlocks.MOSS_PATCH.value(), MultiVariant.of(new CustomBlockStateModelBuilder.Simple(new UnbakedPlantPatchBlockStateModel(new Material(TFCommon.prefix("block/mosspatch")), true)))));
+		this.blockStateOutput.accept(ctmVariant(TFBlocks.MOSS_PATCH.value(), new UnbakedPlantPatchBlockStateModel(new Material(TFCommon.prefix("block/mosspatch")), true)));
 		this.registerSimpleItemModel(TFBlocks.MOSS_PATCH.value().asItem(), ModelTemplates.FLAT_ITEM.create(ModelLocationUtils.getModelLocation(TFBlocks.MOSS_PATCH.value().asItem()), TextureMapping.layer0(new Material(TFCommon.prefix("block/patch/moss"))), this.modelOutput));
 		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(TFBlocks.TORCHBERRY_PLANT.value()).with(createBooleanModelDispatch(TorchberryPlantBlock.HAS_BERRIES,
 			plainVariant(ModelTemplates.CROSS_EMISSIVE.createWithSuffix(TFBlocks.TORCHBERRY_PLANT.value(), "_berries", TextureMapping.crossEmissive(TFBlocks.TORCHBERRY_PLANT.value()), this.modelOutput)),
@@ -85,14 +81,7 @@ public class BlockModelGenerator extends BlockModelBuilders {
 			new Weighted<>(plainModel(ModelTemplates.CUBE_ALL.createWithSuffix(block, "_rose", TextureMapping.cube(TextureMapping.getBlockTexture(block, "_rose")), this.modelOutput)), 1))))));
 		this.blockStateOutput.accept(createSimpleBlock(TFBlocks.ROOT_STRAND.value(), plainVariant(ModelLocationUtils.getModelLocation(TFBlocks.ROOT_STRAND.value()))));
 		this.registerSimpleFlatItemModel(TFBlocks.ROOT_STRAND.value());
-		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(TFBlocks.FALLEN_LEAVES.value()).with(
-			PropertyDispatch.initial(BlockStateProperties.LAYERS).generate(layer -> plainVariant(TFModelTemplates.create("block", String.valueOf(layer), TextureSlot.TEXTURE, TextureSlot.PARTICLE)
-				.extend().element(builder -> builder.from(0.0F, 0.0F, 0.0F).to(16.0F, layer == 1 ? 0.2F : (layer - 1) * 2, 16.0F)
-					.allFacesExcept((_, face) -> face.tintindex(0).texture(TextureSlot.TEXTURE), Set.of(Direction.DOWN))
-					.face(Direction.DOWN, face -> face.cullface(Direction.DOWN).texture(TextureSlot.TEXTURE).tintindex(0))).build().create(TFBlocks.FALLEN_LEAVES.value(), TextureMapping.cube(Blocks.OAK_LEAVES), this.modelOutput)))));
 		this.registerSimpleTintedItemModel(TFBlocks.FALLEN_LEAVES.value(), this.createFlatItemModelWithBlockTexture(TFBlocks.FALLEN_LEAVES.value().asItem(), Blocks.OAK_LEAVES), ItemModelUtils.constantTint(-12012264));
-
-		this.nagaStone();
 
 		this.blockStateOutput.accept(MultiVariantGenerator.dispatch(TFBlocks.SPIRAL_BRICKS.value()).with(PropertyDispatch.initial(SpiralBrickBlock.AXIS_FACING, SpiralBrickBlock.DIAGONAL).generate((axis, diagonals) ->
 			plainVariant(TFCommon.prefix("block/spiral_bricks/" + axis.getName() + "_spiral_" + diagonals.getSerializedName())))));
@@ -101,13 +90,12 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.wrapBlockItem(TFBlocks.TWISTED_STONE.value(), block -> this.createRotatedPillarWithHorizontalVariant(block, TexturedModel.COLUMN_ALT, TexturedModel.COLUMN_HORIZONTAL_ALT));
 		this.wrapBlockItem(TFBlocks.BOLD_STONE_PILLAR.value(), block -> this.createRotatedPillarWithHorizontalVariant(block, TexturedModel.COLUMN_ALT, TexturedModel.COLUMN_HORIZONTAL_ALT));
 		this.wrapBlockItem(TFBlocks.CORONATION_CARPET.value(), block -> {
-			this.blockStateOutput.accept(createSimpleBlock(block, ctmVariant(UnbakedConnectedTextureModel.builder(TextureMapping.getBlockTexture(block)).connectsTo(block).connectionFaces(Direction.UP, Direction.DOWN).element(new Vector3f(0, 0, 0), new Vector3f(16, 1, 16)).build())));
+			this.blockStateOutput.accept(ctmVariant(block, UnbakedConnectedTextureModel.builder(TextureMapping.getBlockTexture(block)).connectsTo(block).connectionFaces(Direction.UP, Direction.DOWN).element(new Vector3f(0, 0, 0), new Vector3f(16, 1, 16)).build()));
 			ModelTemplates.CARPET.create(block, TextureMapping.wool(block), this.modelOutput);
 		});
 		this.stonePillar();
 		this.wroughtIronFence();
 		this.terrorcotta();
-		this.makeJars();
 		MultiVariant floorOminous = this.createFloorFireModels(TFBlocks.OMINOUS_FIRE.value());
 		MultiVariant sideOminous = this.createSideFireModels(TFBlocks.OMINOUS_FIRE.value());
 		this.blockStateOutput.accept(MultiPartGenerator.multiPart(TFBlocks.OMINOUS_FIRE.value())
@@ -135,10 +123,8 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.createParticleOnlyBlock(TFBlocks.OMINOUS_MAGENTA_CANDLE.value(), Blocks.DYED_CANDLE.magenta());
 		this.createParticleOnlyBlock(TFBlocks.OMINOUS_PINK_CANDLE.value(), Blocks.DYED_CANDLE.pink());
 
-		this.generateHugeLilyPad();
 		this.createCrossBlockWithDefaultItem(TFBlocks.HUGE_WATER_LILY.value(), PlantType.NOT_TINTED);
 		this.blockStateOutput.accept(createSimpleBlock(TFBlocks.RED_THREAD.value(), plainVariant(ModelTemplates.PARTICLE_ONLY.create(TFBlocks.RED_THREAD.value(), TextureMapping.particle(new Material(TFCommon.prefix("block/blank"))), this.modelOutput))));
-		this.wrapBlockItem(TFBlocks.MAZE_SLIME_BLOCK.value(), block -> this.blockStateOutput.accept(createSimpleBlock(block, plainVariant(TFModelTemplates.create(TFCommon.prefix("maze_slime_block").toString(), TextureSlot.TEXTURE, TextureSlot.PARTICLE).extend().parent(Identifier.withDefaultNamespace("block/slime_block")).build().create(block, TextureMapping.cube(block).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(block)), this.modelOutput)))));
 		this.wrapBlockItem(TFBlocks.MAZESTONE.value(), this::createTrivialCube);
 		this.wrapBlockItem(TFBlocks.MAZESTONE_BRICK.value(), this::createTrivialCube);
 		this.wrapBlockItem(TFBlocks.CRACKED_MAZESTONE.value(), this::createTrivialCube);
@@ -226,7 +212,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 			return plainVariant(model);
 		})));
 
-		this.generateAuroraBlocks();
 		this.wrapBlockItem(TFBlocks.HUGE_STALK.value(), block -> this.createRotatedPillarWithHorizontalVariant(block, TexturedModel.COLUMN_ALT, TexturedModel.COLUMN_HORIZONTAL_ALT));
 		this.createParticleOnlyBlock(TFBlocks.BEANSTALK_GROWER.value(), TFBlocks.HUGE_STALK.value());
 		this.wrapBlockItem(TFBlocks.BEANSTALK_LEAVES.value(), block -> this.createTrivialBlock(block, TexturedModel.createDefault(_ -> TextureMapping.cube(Blocks.AZALEA_LEAVES), ModelTemplates.LEAVES)));
@@ -253,11 +238,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.wrapBlockItem(TFBlocks.SNOWY_CLOUD.value(), this::createTrivialCube);
 		this.wrapBlockItem(TFBlocks.UBEROUS_SOIL.value(), block -> this.createTrivialBlock(block, TexturedModel.createDefault(_ -> new TextureMapping().put(TextureSlot.TOP, TextureMapping.getBlockTexture(block)).put(TextureSlot.BOTTOM, TextureMapping.getBlockTexture(block)).put(TextureSlot.SIDE, TextureMapping.getBlockTexture(block)), ModelTemplates.CUBE_BOTTOM_TOP_INDENTED)));
 
-		this.giantBlock(TFBlocks.GIANT_COBBLESTONE.value(), TFTextureMapping.giantBlock(Blocks.COBBLESTONE));
-		this.giantBlock(TFBlocks.GIANT_LOG.value(), TFTextureMapping.giantBlock(TextureMapping.getBlockTexture(Blocks.OAK_LOG), TextureMapping.getBlockTexture(Blocks.OAK_LOG, "_top")));
-		this.giantBlock(TFBlocks.GIANT_LEAVES.value(), TFTextureMapping.giantBlock(Blocks.OAK_LEAVES), -12012264);
-		this.giantBlock(TFBlocks.GIANT_OBSIDIAN.value(), TFTextureMapping.giantBlock(Blocks.OBSIDIAN));
-
 		this.wrapBlockItem(TFBlocks.CASTLE_BRICK.value(), this::createTrivialCube);
 		this.wrapBlockItem(TFBlocks.WORN_CASTLE_BRICK.value(), this::createTrivialCube);
 		this.wrapBlockItem(TFBlocks.CRACKED_CASTLE_BRICK.value(), this::createTrivialCube);
@@ -278,16 +258,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generateRuneBlock(TFBlocks.YELLOW_CASTLE_RUNE_BRICK.value(), 16776960);
 		this.generateRuneBlock(TFBlocks.BLUE_CASTLE_RUNE_BRICK.value(), 65535);
 		this.generateRuneBlock(TFBlocks.VIOLET_CASTLE_RUNE_BRICK.value(), 4915330);
-
-		this.castleDoor(TFBlocks.PINK_CASTLE_DOOR.value(), 16711935);
-		this.castleDoor(TFBlocks.YELLOW_CASTLE_DOOR.value(), 16776960);
-		this.castleDoor(TFBlocks.BLUE_CASTLE_DOOR.value(), 65535);
-		this.castleDoor(TFBlocks.VIOLET_CASTLE_DOOR.value(), 4915330);
-		this.forcefield(TFBlocks.PINK_FORCE_FIELD.value(), 0xFFFA057E);
-		this.forcefield(TFBlocks.ORANGE_FORCE_FIELD.value(), 0xFFFF5B02);
-		this.forcefield(TFBlocks.GREEN_FORCE_FIELD.value(), 0xFF89E701);
-		this.forcefield(TFBlocks.BLUE_FORCE_FIELD.value(), 0xFF0DDEFF);
-		this.forcefield(TFBlocks.VIOLET_FORCE_FIELD.value(), 0xFF5C1074);
 
 		this.skullCasketModels();
 
@@ -347,19 +317,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.wrapBlockItem(TFBlocks.KNIGHTMETAL_BLOCK.value(), block -> this.blockStateOutput.accept(createSimpleBlock(block, plainVariant(ModelLocationUtils.getModelLocation(block)))));
 		this.wrapBlockItem(TFBlocks.FIERY_BLOCK.value(), block -> this.blockStateOutput.accept(createSimpleBlock(block, plainVariant(ModelLocationUtils.getModelLocation(block)))));
 		this.wrapBlockItem(TFBlocks.CARMINITE_BLOCK.value(), block -> this.blockStateOutput.accept(createSimpleBlock(block, plainVariant(ModelLocationUtils.getModelLocation(block)))));
-
-		this.generateBush(TFBlocks.RASPBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.BLACKBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.BLUEBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.MALOBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.BLIGHTBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.DUSKBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.SKYBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.STINGBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.COPPER_OREBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.IRON_OREBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.GOLD_OREBERRY_BUSH.value(), false);
-		this.generateBush(TFBlocks.ESSENCE_OREBERRY_BUSH.value(), true);
 
 		this.generateSpecialModel(TFBlocks.BRAZIER.value(), TFBlocks.CANOPY_PLANKS.value(), _ -> ItemModelUtils.specialModel(TFCommon.prefix("item/brazier"), new BrazierSpecialRenderer.Unbaked()));
 		this.wrapBlockItem(TFBlocks.SLIDER.value(), block -> this.blockStateOutput.accept(createRotatedPillarWithHorizontalVariant(block, plainVariant(ModelLocationUtils.getModelLocation(block)), plainVariant(ModelLocationUtils.getModelLocation(block, "_horiz")))));
@@ -473,7 +430,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generateTreeCore(TFBlocks.TIME_LOG.value(), TFBlocks.TIME_LOG_CORE.value());
 		this.generateHollowLog(TFBlocks.TIME_LOG.value(), TFBlocks.STRIPPED_TIME_LOG.value(), TFBlocks.HOLLOW_TIME_LOG_HORIZONTAL.value(), TFBlocks.HOLLOW_TIME_LOG_VERTICAL.value(), TFBlocks.HOLLOW_TIME_LOG_CLIMBABLE.value());
 		this.generateSapling(TFBlocks.TIME_SAPLING.value(), TFBlocks.POTTED_TIME_SAPLING.value(), PlantType.NOT_TINTED);
-		this.generateMagicLeaves(TFBlocks.TIME_LEAVES.value(), 180, 6986775);
 		this.wrapBlockItem(TFBlocks.TIME_PLANKS.value(), this::createTrivialCube);
 		TextureMapping time = TextureMapping.cube(TFBlocks.TIME_PLANKS.value());
 		this.generateStairs(TFBlocks.TIME_STAIRS.value(), time);
@@ -494,7 +450,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generateTreeCore(TFBlocks.TRANSFORMATION_LOG.value(), TFBlocks.TRANSFORMATION_LOG_CORE.value());
 		this.generateHollowLog(TFBlocks.TRANSFORMATION_LOG.value(), TFBlocks.STRIPPED_TRANSFORMATION_LOG.value(), TFBlocks.HOLLOW_TRANSFORMATION_LOG_HORIZONTAL.value(), TFBlocks.HOLLOW_TRANSFORMATION_LOG_VERTICAL.value(), TFBlocks.HOLLOW_TRANSFORMATION_LOG_CLIMBABLE.value());
 		this.generateSapling(TFBlocks.TRANSFORMATION_SAPLING.value(), TFBlocks.POTTED_TRANSFORMATION_SAPLING.value(), PlantType.NOT_TINTED);
-		this.generateMagicLeaves(TFBlocks.TRANSFORMATION_LEAVES.value(), 270, 7130346);
 		this.wrapBlockItem(TFBlocks.TRANSFORMATION_PLANKS.value(), this::createTrivialCube);
 		TextureMapping transformation = TextureMapping.cube(TFBlocks.TRANSFORMATION_PLANKS.value());
 		this.generateStairs(TFBlocks.TRANSFORMATION_STAIRS.value(), transformation);
@@ -515,7 +470,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generateTreeCore(TFBlocks.MINING_LOG.value(), TFBlocks.MINING_LOG_CORE.value());
 		this.generateHollowLog(TFBlocks.MINING_LOG.value(), TFBlocks.STRIPPED_MINING_LOG.value(), TFBlocks.HOLLOW_MINING_LOG_HORIZONTAL.value(), TFBlocks.HOLLOW_MINING_LOG_VERTICAL.value(), TFBlocks.HOLLOW_MINING_LOG_CLIMBABLE.value());
 		this.generateSapling(TFBlocks.MINING_SAPLING.value(), TFBlocks.POTTED_MINING_SAPLING.value(), PlantType.NOT_TINTED);
-		this.generateMagicLeaves(TFBlocks.MINING_LEAVES.value(), 90, 16576836);
 		this.wrapBlockItem(TFBlocks.MINING_PLANKS.value(), this::createTrivialCube);
 		TextureMapping mining = TextureMapping.cube(TFBlocks.MINING_PLANKS.value());
 		this.generateStairs(TFBlocks.MINING_STAIRS.value(), mining);
@@ -536,7 +490,6 @@ public class BlockModelGenerator extends BlockModelBuilders {
 		this.generateTreeCore(TFBlocks.SORTING_LOG.value(), TFBlocks.SORTING_LOG_CORE.value());
 		this.generateHollowLog(TFBlocks.SORTING_LOG.value(), TFBlocks.STRIPPED_SORTING_LOG.value(), TFBlocks.HOLLOW_SORTING_LOG_HORIZONTAL.value(), TFBlocks.HOLLOW_SORTING_LOG_VERTICAL.value(), TFBlocks.HOLLOW_SORTING_LOG_CLIMBABLE.value());
 		this.generateSapling(TFBlocks.SORTING_SAPLING.value(), TFBlocks.POTTED_SORTING_SAPLING.value(), PlantType.NOT_TINTED);
-		this.wrapTintedBlockItem(TFBlocks.SORTING_LEAVES.value(), ItemModelUtils.constantTint(3558403), _ -> this.generateSortingLeaves());
 		this.wrapBlockItem(TFBlocks.SORTING_PLANKS.value(), this::createTrivialCube);
 		TextureMapping sorting = TextureMapping.cube(TFBlocks.SORTING_PLANKS.value());
 		this.generateStairs(TFBlocks.SORTING_STAIRS.value(), sorting);

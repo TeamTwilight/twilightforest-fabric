@@ -1,15 +1,14 @@
 package twilightforest.datagen.data.custom.structuredefinitions;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import twilightforest.TFCommon;
 import twilightforest.world.components.structures.lichtowerrevamp.LichTowerPieces;
 
 import java.util.concurrent.CompletableFuture;
 
 public class LichTowerStructureDefinitionGenerator extends StructureTemplateDefinitionProvider {
-	public LichTowerStructureDefinitionGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, TFCommon.ID, "Lich Tower");
+	public LichTowerStructureDefinitionGenerator(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+		super(output, lookupProvider, "Lich Tower");
 	}
 
 	@Override

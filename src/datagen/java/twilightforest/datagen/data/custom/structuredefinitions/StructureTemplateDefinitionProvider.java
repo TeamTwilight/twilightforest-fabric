@@ -1,8 +1,9 @@
 package twilightforest.datagen.data.custom.structuredefinitions;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricCodecDataProvider;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.CachedOutput;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -11,7 +12,6 @@ import net.minecraft.world.level.levelgen.structure.TerrainAdjustment;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.GravityProcessor;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessorList;
-import net.neoforged.neoforge.common.data.JsonCodecProvider;
 import org.jspecify.annotations.Nullable;
 import twilightforest.TFRegistries;
 import twilightforest.TFCommon;
@@ -25,36 +25,27 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
+import java.util.function.BiConsumer;
 
-public abstract class StructureTemplateDefinitionProvider extends JsonCodecProvider<StructureTemplateDefinition> {
+public abstract class StructureTemplateDefinitionProvider extends FabricCodecDataProvider<StructureTemplateDefinition> {
 	private final Map<Identifier, Map<Identifier, TemplatePoolInstance>> poolsForTemplateWeights = new HashMap<>();
 
 	private final String name;
 
-	public StructureTemplateDefinitionProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String modId, String name) {
-		super(output, PackOutput.Target.DATA_PACK, StructureTemplateDefinitions.DIRECTORY, StructureTemplateDefinition.CODEC, lookupProvider, modId);
+	public StructureTemplateDefinitionProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider, String name) {
+		super(output, lookupProvider, PackOutput.Target.DATA_PACK, StructureTemplateDefinitions.DIRECTORY, StructureTemplateDefinition.CODEC);
 		this.name = name;
 	}
 
 	protected abstract void generatePools(HolderLookup.Provider provider);
 
 	@Override
-	public CompletableFuture<?> run(CachedOutput cache) {
-		return this.lookupProvider.thenCompose(provider -> {
-			this.generatePools(provider);
-
-			for(Map.Entry<Identifier, Map<Identifier, TemplatePoolInstance>> poolWeightsForTemplate : this.poolsForTemplateWeights.entrySet()) {
-				Identifier templateId = poolWeightsForTemplate.getKey();
-
-				this.unconditional(templateId, new StructureTemplateDefinition(poolWeightsForTemplate.getValue()));
-			}
-
-			return super.run(cache);
-		});
-	}
-
-	@Override
-	protected void gather() {
+	protected void configure(BiConsumer<Identifier, StructureTemplateDefinition> provider, HolderLookup.Provider registryLookup) {
+		this.generatePools(registryLookup);
+		for(Map.Entry<Identifier, Map<Identifier, TemplatePoolInstance>> poolWeightsForTemplate : this.poolsForTemplateWeights.entrySet()) {
+			Identifier templateId = poolWeightsForTemplate.getKey();
+			provider.accept(templateId, new StructureTemplateDefinition(poolWeightsForTemplate.getValue()));
+		}
 	}
 
 	protected void addToAllPools(String roomId, int weight, Identifier... poolIds) {
@@ -133,6 +124,6 @@ public abstract class StructureTemplateDefinitionProvider extends JsonCodecProvi
 
 	@Override
 	public String getName() {
-		return String.format("%s generator for %s in %s", this.directory, this.name, this.modid);
+		return String.format("%s generator for %s in %s", StructureTemplateDefinitions.DIRECTORY, this.name, TFCommon.ID);
 	}
 }

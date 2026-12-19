@@ -4,6 +4,9 @@
   "version": "0.20.1",
   "environment": "*",
   "entrypoints": {
+    "fabric-datagen": [
+      "twilightforest.datagen.DataGenerators"
+    ],
     "client": [
       "twilightforest.TFClient"
     ],

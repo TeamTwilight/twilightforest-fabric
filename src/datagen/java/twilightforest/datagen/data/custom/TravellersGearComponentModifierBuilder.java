@@ -59,8 +59,8 @@ public class TravellersGearComponentModifierBuilder {
 
 	private Identifier makeId(ResourceKey<TravellersModifier> travellersModifier, Stream<Ingredient> ingredients) {
 		Item armor = ingredients
-			.filter(ingredient -> !ingredient.isCustom())
-			.flatMap(ingredient -> ingredient.getValues().unwrap().right().stream())
+			.filter(ingredient -> ingredient.getCustomIngredient() == null)
+			.flatMap(ingredient -> ingredient.values.unwrap().right().stream())
 			.flatMap(List::stream)
 			.map(Holder::value)
 			.filter(item -> item instanceof TravellersModifiable modifiable && modifiable.getModifierSlots() > 0)

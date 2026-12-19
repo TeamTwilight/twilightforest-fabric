@@ -25,7 +25,7 @@ public class WoodPalette {
 		BuiltInRegistries.BLOCK.byNameCodec().fieldOf("banister").forGetter(p -> p.banister)
 	).apply(instance, WoodPalette::new));
 
-	public WoodPalette(Holder<Block> planks, Holder<Block> stairs, Holder<Block> slab, Holder<Block> button, Holder<Block> fence, Holder<Block> gate, Holder<Block> plate, Holder<Block> banister) {
+	public WoodPalette(Holder<? extends Block> planks, Holder<? extends Block> stairs, Holder<? extends Block> slab, Holder<? extends Block> button, Holder<? extends Block> fence, Holder<? extends Block> gate, Holder<? extends Block> plate, Holder<? extends Block> banister) {
 		this(planks.value(), stairs.value(), slab.value(), button.value(), fence.value(), gate.value(), plate.value(), banister.value());
 	}
 

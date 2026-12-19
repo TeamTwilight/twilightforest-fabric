@@ -20,7 +20,7 @@ abstract class AbstractCartesianRecipeBuilder<R> {
 
 	protected List<Ingredient> wrap(Ingredient ingredient) {
 		return this.shouldSplit.test(ingredient)
-			? ingredient.getValues().stream().map(Holder::value).map(Ingredient::of).toList()
+			? ingredient.values.stream().map(Holder::value).map(Ingredient::of).toList()
 			: List.of(ingredient);
 	}
 

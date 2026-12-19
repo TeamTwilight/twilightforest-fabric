@@ -1,8 +1,7 @@
 package twilightforest.datagen.data.custom.structuredefinitions;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
-import twilightforest.TFCommon;
 import twilightforest.world.components.structures.finalcastle.FinalCastleBellTower21Component;
 import twilightforest.world.components.structures.finalcastle.FinalCastleBossGazeboComponent;
 import twilightforest.world.components.structures.finalcastle.FinalCastleLargeTowerComponent;
@@ -10,8 +9,8 @@ import twilightforest.world.components.structures.finalcastle.FinalCastleLargeTo
 import java.util.concurrent.CompletableFuture;
 
 public class FinalCastleStructureDefinitionGenerator extends StructureTemplateDefinitionProvider {
-	public FinalCastleStructureDefinitionGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, TFCommon.ID, "Final Castle");
+	public FinalCastleStructureDefinitionGenerator(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+		super(output, lookupProvider, "Final Castle");
 	}
 
 	@Override

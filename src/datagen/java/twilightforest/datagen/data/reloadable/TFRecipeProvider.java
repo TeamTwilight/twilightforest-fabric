@@ -199,15 +199,6 @@ public class TFRecipeProvider extends CraftingDataHelper {
 			.unlockedBy("has_item", has(TFItems.TORCHBERRIES.value()))
 			.save(this.output, this.createKey("berry_torch"));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.UNCRAFTING_TABLE.value())
-			.pattern("###")
-			.pattern("#X#")
-			.pattern("###")
-			.define('#', Blocks.CRAFTING_TABLE)
-			.define('X', TFItems.MAZE_MAP_FOCUS.value())
-			.unlockedBy("has_uncrafting_table", has(TFBlocks.UNCRAFTING_TABLE.value()))
-			.save(this.output.withConditions(UncraftingTableCondition.INSTANCE), this.createKey("uncrafting_table"));
-
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, TFItems.MOSS_SOUP.value())
 			.requires(TFBlocks.MOSS_PATCH.value())
 			.requires(Items.BOWL)
@@ -490,7 +481,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 			.group("fiery_sword")
 			.save(this.output, locEquip(TFItems.FIERY_SWORD.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.NAGA_CHESTPLATE, 1, this.buildEnchants(lookup, Pair.of(Enchantments.FIRE_PROTECTION, 3)).build()))
+		shapedWithComponents(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.NAGA_CHESTPLATE, 1, this.buildEnchants(lookup, Pair.of(Enchantments.FIRE_PROTECTION, 3)).build()))
 			.pattern("# #")
 			.pattern("###")
 			.pattern("###")
@@ -498,7 +489,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 			.unlockedBy("has_item", has(TFItems.NAGA_SCALE.value()))
 			.save(this.output, locEquip(TFItems.NAGA_CHESTPLATE.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.NAGA_LEGGINGS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 3)).build()))
+		shapedWithComponents(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.NAGA_LEGGINGS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 3)).build()))
 			.pattern("###")
 			.pattern("# #")
 			.pattern("# #")
@@ -506,14 +497,14 @@ public class TFRecipeProvider extends CraftingDataHelper {
 			.unlockedBy("has_item", has(TFItems.NAGA_SCALE.value()))
 			.save(this.output, locEquip(TFItems.NAGA_LEGGINGS.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_HELMET, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
+		shapedWithComponents(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_HELMET, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
 			.pattern("###")
 			.pattern("# #")
 			.define('#', TFItems.ALPHA_YETI_FUR.value())
 			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR.value()))
 			.save(this.output, locEquip(TFItems.YETI_HELMET.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_CHESTPLATE, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
+		shapedWithComponents(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_CHESTPLATE, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
 			.pattern("# #")
 			.pattern("###")
 			.pattern("###")
@@ -521,7 +512,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR.value()))
 			.save(this.output, locEquip(TFItems.YETI_CHESTPLATE.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_LEGGINGS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
+		shapedWithComponents(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_LEGGINGS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
 			.pattern("###")
 			.pattern("# #")
 			.pattern("# #")
@@ -529,7 +520,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR.value()))
 			.save(this.output, locEquip(TFItems.YETI_LEGGINGS.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_BOOTS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2), Pair.of(Enchantments.FEATHER_FALLING, 4)).build()))
+		shapedWithComponents(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_BOOTS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2), Pair.of(Enchantments.FEATHER_FALLING, 4)).build()))
 			.pattern("# #")
 			.pattern("# #")
 			.define('#', TFItems.ALPHA_YETI_FUR.value())

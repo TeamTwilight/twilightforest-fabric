@@ -1,8 +1,8 @@
 package twilightforest.datagen.data.custom.structuredefinitions;
 
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.data.PackOutput;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.templatesystem.AlwaysTrueTest;
@@ -10,7 +10,6 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTes
 import net.minecraft.world.level.levelgen.structure.templatesystem.ProcessorRule;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureProcessor;
 import tamaized.beanification.Autowired;
-import twilightforest.TFCommon;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.custom.TemplateMarkerHandlers;
 import twilightforest.world.components.processors.StateTransfiguringProcessor;
@@ -26,8 +25,8 @@ public class CampStructureDefinitionGenerator extends StructureTemplateDefinitio
 	@Autowired
 	private static CampPieces campPieces;
 
-	public CampStructureDefinitionGenerator(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-		super(output, lookupProvider, TFCommon.ID, "Camp");
+	public CampStructureDefinitionGenerator(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
+		super(output, lookupProvider, "Camp");
 	}
 
 	@Override
