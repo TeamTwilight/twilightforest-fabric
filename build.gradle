@@ -106,15 +106,6 @@ base {
 	archivesName = "${project.mod_id}-${project.minecraft_version}"
 }
 
-fabricApi {
-	configureDataGeneration {
-		outputDirectory = file("src/generated/resources")
-		createSourceSet = true
-		modId = "${mod_id}-data"
-		strictValidation = true
-	}
-}
-
 loom {
 	def mod_id = project.mod_id
 	version = project.fabric_loader_version
@@ -125,11 +116,6 @@ loom {
 		"${mod_id}" {
 			it.sourceSet this.sourceSets.main
 			configuration configurations.shade
-		}
-
-		"${mod_id}-data" {
-			it.sourceSet this.sourceSets.main
-			it.sourceSet this.sourceSets.datagen
 		}
 	}
 
@@ -152,6 +138,14 @@ loom {
 			server()
 			programArguments.add('--nogui')
 		}
+	}
+}
+
+fabricApi {
+	configureDataGeneration {
+		client = true
+		outputDirectory = file("src/generated/resources")
+		strictValidation = true
 	}
 }
 
@@ -236,8 +230,6 @@ publishing {
 			afterEvaluate {
 				artifact this.project.jar
 				artifact this.project.sourceJar
-				artifact this.project.dataJar
-				artifact this.project.dataSourceJar
 			}
 			groupId 'team-twilight'
 			artifactId this.project.mod_id
@@ -322,24 +314,6 @@ tasks.register('sourceJar', Jar) {
 	dependsOn 'classes'
 	from sourceSets.main.allSource
 	archiveClassifier = 'sources'
-}
-
-tasks.register('dataClassesForPublishing', JavaCompile) {
-	dependsOn "dataClasses"
-	source = fileTree('src/data/java')
-	classpath = sourceSets.named('data').get().compileClasspath
-	destinationDirectory = layout.buildDirectory.dir("classes/java/dataForPublishing")
-}
-
-tasks.register('dataJar', Jar) {
-	dependsOn 'dataClassesForPublishing'
-	from layout.buildDirectory.dir("classes/java/dataForPublishing")
-	archiveClassifier = 'data'
-}
-
-tasks.register('dataSourceJar', Jar) {
-	from sourceSets.datagen.allSource
-	archiveClassifier = 'data-sources'
 }
 
 build.dependsOn shadowJar

@@ -1,6 +1,5 @@
 package twilightforest.datagen.assets.models;
 
-import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ItemModel;
@@ -158,11 +157,11 @@ public class ItemModelGenerator extends ItemModelBuilders {
 
 		this.generateTrimmableArmorSet(TFItems.YETI_HELMET.value(), TFItems.YETI_CHESTPLATE.value(), TFItems.YETI_LEGGINGS.value(), TFItems.YETI_BOOTS.value(), false, Map.of());
 
-		this.generateTrimmableItem(TFItems.PHANTOM_HELMET.value(), ItemModelGenerators.TRIM_PREFIX_HELMET, false, Map.of());
-		this.generateTrimmableItem(TFItems.PHANTOM_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, Map.of());
+		this.generateTrimmableItem(TFItems.PHANTOM_HELMET.value(), TRIM_PREFIX_HELMET, false, Map.of());
+		this.generateTrimmableItem(TFItems.PHANTOM_CHESTPLATE.value(), TRIM_PREFIX_CHESTPLATE, false, Map.of());
 
-		this.generateTrimmableItem(TFItems.NAGA_CHESTPLATE.value(), ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, Map.of());
-		this.generateTrimmableItem(TFItems.NAGA_LEGGINGS.value(), ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, Map.of());
+		this.generateTrimmableItem(TFItems.NAGA_CHESTPLATE.value(), TRIM_PREFIX_CHESTPLATE, false, Map.of());
+		this.generateTrimmableItem(TFItems.NAGA_LEGGINGS.value(), TRIM_PREFIX_LEGGINGS, false, Map.of());
 
 		Identifier mysticCrown = ModelLocationUtils.getModelLocation(TFItems.MYSTIC_CROWN.value());
 		this.itemModelOutput.accept(TFItems.MYSTIC_CROWN.value(), ItemModelUtils.select(new DisplayContext(),
