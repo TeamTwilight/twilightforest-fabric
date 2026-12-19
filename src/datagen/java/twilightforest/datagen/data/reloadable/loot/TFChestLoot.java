@@ -112,7 +112,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
 					.add(LootItem.lootTableItem(Items.BREAD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))))
-					.add(LootItem.lootTableItem(TFItems.SHIKA_SENBEI).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFItems.SHIKA_SENBEI.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.COOKED_BEEF).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
 					.add(LootItem.lootTableItem(Items.COOKED_PORKCHOP).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))))
 					.add(LootItem.lootTableItem(Items.BAKED_POTATO).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))))
@@ -124,15 +124,15 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.GLISTERING_MELON_SLICE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.APPLE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.MAP).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()).setWeight(75))
 					//ultrarare loot
 					.add(LootItem.lootTableItem(Items.GOLDEN_APPLE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(25))
 					.add(LootItem.lootTableItem(Items.GOLDEN_CARROT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(25))
 					.add(LootItem.lootTableItem(Items.CAKE).setWeight(25))
 					.add(LootItem.lootTableItem(Items.OAK_BOAT).setWeight(25))
-					.add(LootItem.lootTableItem(TFBlocks.HOLLOW_OAK_SAPLING).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_HOME).setWeight(15))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_RADIANCE).setWeight(15))));
+					.add(LootItem.lootTableItem(TFBlocks.HOLLOW_OAK_SAPLING.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_HOME.value()).setWeight(15))
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_RADIANCE.value()).setWeight(15))));
 
 		output.accept(TFLootTables.FOUNDATION_BASEMENT,
 			LootTable.lootTable()
@@ -161,13 +161,13 @@ public class TFChestLoot implements LootTableSubProvider {
 					//rare loot
 					.add(LootItem.lootTableItem(Items.GLISTERING_MELON_SLICE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.MAP).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_THREAD).setWeight(50))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_THREAD.value()).setWeight(50))
 					//ultrarare loot
 					.add(LootItem.lootTableItem(Items.GOLDEN_APPLE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(25))
 					.add(LootItem.lootTableItem(Items.GOLDEN_CARROT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(25))
 					.add(LootItem.lootTableItem(Items.OAK_BOAT).setWeight(25))
-					.add(LootItem.lootTableItem(TFBlocks.HOLLOW_OAK_SAPLING).setWeight(25))));
+					.add(LootItem.lootTableItem(TFBlocks.HOLLOW_OAK_SAPLING.value()).setWeight(25))));
 
 		output.accept(TFLootTables.WELL,
 			LootTable.lootTable()
@@ -188,7 +188,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.INK_SAC).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
 					.add(LootItem.lootTableItem(Items.WATER_BUCKET))
 					.add(LootItem.lootTableItem(Items.BOWL))
-					.add(LootItem.lootTableItem(TFItems.RAW_IRONWOOD))
+					.add(LootItem.lootTableItem(TFItems.RAW_IRONWOOD.value()))
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
 					.add(LootItem.lootTableItem(Items.GOLD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
 					.add(LootItem.lootTableItem(Items.COPPER_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))))
@@ -214,7 +214,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					//uncommon loot
 					.add(LootItem.lootTableItem(Items.BUCKET))
 					.add(LootItem.lootTableItem(Items.WATER_BUCKET))
-					.add(LootItem.lootTableItem(TFItems.RAW_IRONWOOD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 7))))
+					.add(LootItem.lootTableItem(TFItems.RAW_IRONWOOD.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 7))))
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))))
 					.add(LootItem.lootTableItem(Items.GOLD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
 					.add(LootItem.lootTableItem(Items.COPPER_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 8)))))
@@ -222,13 +222,13 @@ public class TFChestLoot implements LootTableSubProvider {
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
 					.add(LootItem.lootTableItem(Items.EXPERIENCE_BOTTLE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(5, 9))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_STEPS).setWeight(50))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value()).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_STEPS.value()).setWeight(50))
 					//ultrarare loot
 					.add(LootItem.lootTableItem(Items.EMERALD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 9))).setWeight(25))
 					.add(LootItem.lootTableItem(Items.DIAMOND).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_2).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(5, 17))).setWeight(25))));
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_2.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(5, 17))).setWeight(25))));
 
 		output.accept(TFLootTables.HEDGE_MAZE,
 			LootTable.lootTable()
@@ -249,7 +249,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.MELON_SEEDS).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.PUMPKIN_SEEDS).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
@@ -263,7 +263,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.MUSHROOM_STEW).setWeight(25))
 					.add(LootItem.lootTableItem(Items.DIAMOND).setWeight(25))
 					.add(LootItem.lootTableItem(Items.DIAMOND_HOE).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_MOTION).setWeight(15))));
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_MOTION.value()).setWeight(15))));
 
 		output.accept(TFLootTables.HEDGE_CLOTH,
 			LootTable.lootTable()
@@ -291,7 +291,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.GOLD_NUGGET).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
-					.add(LootItem.lootTableItem(TFItems.EMPERORS_CLOTH))));
+					.add(LootItem.lootTableItem(TFItems.EMPERORS_CLOTH.value()))));
 
 		output.accept(TFLootTables.TREE_CACHE,
 			LootTable.lootTable()
@@ -310,24 +310,24 @@ public class TFChestLoot implements LootTableSubProvider {
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFBlocks.TWILIGHT_OAK_SAPLING).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.CANOPY_SAPLING).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.MANGROVE_SAPLING).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.DARKWOOD_SAPLING).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12)))))
+					.add(LootItem.lootTableItem(TFBlocks.TWILIGHT_OAK_SAPLING.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.CANOPY_SAPLING.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.MANGROVE_SAPLING.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.DARKWOOD_SAPLING.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
 					.add(LootItem.lootTableItem(Items.PUMPKIN_PIE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.APPLE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value()).setWeight(75))
 					//ultrarare loot
-					.add(LootItem.lootTableItem(TFBlocks.HOLLOW_OAK_SAPLING).setWeight(25))
-					.add(LootItem.lootTableItem(TFBlocks.TIME_SAPLING).setWeight(25))
-					.add(LootItem.lootTableItem(TFBlocks.TRANSFORMATION_SAPLING).setWeight(25))
-					.add(LootItem.lootTableItem(TFBlocks.MINING_SAPLING).setWeight(25))
-					.add(LootItem.lootTableItem(TFBlocks.SORTING_SAPLING).setWeight(25))));
+					.add(LootItem.lootTableItem(TFBlocks.HOLLOW_OAK_SAPLING.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFBlocks.TIME_SAPLING.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFBlocks.TRANSFORMATION_SAPLING.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFBlocks.MINING_SAPLING.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFBlocks.SORTING_SAPLING.value()).setWeight(25))));
 
 		output.accept(TFLootTables.FALLEN_TRUNK_LOOT,
 			LootTable.lootTable()
@@ -341,27 +341,27 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.CARROT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.MELON_SLICE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.MELON_SEEDS).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.SHIKA_SENBEI).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 6))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.SHIKA_SENBEI.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 6))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.WATER_BUCKET).setWeight(75))
 					.add(LootItem.lootTableItem(Items.MILK_BUCKET).setWeight(75)))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFBlocks.TWILIGHT_OAK_SAPLING).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.CANOPY_SAPLING).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.MANGROVE_SAPLING).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.DARKWOOD_SAPLING).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12)))))
+					.add(LootItem.lootTableItem(TFBlocks.TWILIGHT_OAK_SAPLING.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.CANOPY_SAPLING.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.MANGROVE_SAPLING.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.DARKWOOD_SAPLING.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
 					.add(LootItem.lootTableItem(Items.PUMPKIN_PIE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.APPLE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value()).setWeight(75))
 					//ultrarare loot
-					.add(LootItem.lootTableItem(TFBlocks.HOLLOW_OAK_SAPLING).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_SUPERSTITIOUS).setWeight(25))));
+					.add(LootItem.lootTableItem(TFBlocks.HOLLOW_OAK_SAPLING.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_SUPERSTITIOUS.value()).setWeight(25))));
 
 		output.accept(TFLootTables.GRAVEYARD,
 			LootTable.lootTable()
@@ -370,34 +370,34 @@ public class TFChestLoot implements LootTableSubProvider {
 					//common loot
 					.add(LootItem.lootTableItem(Items.PUMPKIN_SEEDS).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 32))))
 					.add(LootItem.lootTableItem(Items.PUMPKIN_PIE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFItems.TORCHBERRIES).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 16)))))
+					.add(LootItem.lootTableItem(TFItems.TORCHBERRIES.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 16)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
 					.add(LootItem.lootTableItem(Items.DIAMOND).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFItems.MOON_DIAL)))
+					.add(LootItem.lootTableItem(TFItems.MOON_DIAL.value())))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
-					.add(LootItem.lootTableItem(TFBlocks.UNCRAFTING_TABLE).when(UncraftingTableEnabledCondition.uncraftingTableEnabled()))
+					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
+					.add(LootItem.lootTableItem(TFBlocks.UNCRAFTING_TABLE.value()).when(UncraftingTableEnabledCondition.uncraftingTableEnabled()))
 					.add(LootItem.lootTableItem(Items.GOLDEN_APPLE))));
 
 		output.accept(TFLootTables.CAMP_TENT,
 			LootTable.lootTable()
-				.withPool(LootPool.lootPool().add(LootItem.lootTableItem(TFItems.TANNIN).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))) // Guaranteed Tannin
+				.withPool(LootPool.lootPool().add(LootItem.lootTableItem(TFItems.TANNIN.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))) // Guaranteed Tannin
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//one of the jerkys
-					.add(LootItem.lootTableItem(TFItems.VENISON_JERKY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
-					.add(LootItem.lootTableItem(TFItems.MUTTON_JERKY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
-					.add(LootItem.lootTableItem(TFItems.PORK_JERKY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
+					.add(LootItem.lootTableItem(TFItems.VENISON_JERKY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
+					.add(LootItem.lootTableItem(TFItems.MUTTON_JERKY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
+					.add(LootItem.lootTableItem(TFItems.PORK_JERKY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
 				)
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.between(1, 2))
 					//uncommon loot
 					.add(LootItem.lootTableItem(Items.LEATHER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
-					.add(LootItem.lootTableItem(TFBlocks.BIRCH_DRYING_RACK).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
+					.add(LootItem.lootTableItem(TFBlocks.BIRCH_DRYING_RACK.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.exactly(1))))
 					.add(LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
 					.add(LootItem.lootTableItem(Items.APPLE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
 				)
@@ -431,14 +431,14 @@ public class TFChestLoot implements LootTableSubProvider {
 					//empty
 					.add(EmptyLootItem.emptyItem().setWeight(20))
 					//common
-					.add(LootItem.lootTableItem(TFItems.CHICKEN_JERKY).setWeight(8))
-					.add(LootItem.lootTableItem(TFItems.MUTTON_JERKY).setWeight(8))
-					.add(LootItem.lootTableItem(TFItems.PORK_JERKY).setWeight(8))
-					.add(LootItem.lootTableItem(TFItems.VENISON_JERKY).setWeight(8))
+					.add(LootItem.lootTableItem(TFItems.CHICKEN_JERKY.value()).setWeight(8))
+					.add(LootItem.lootTableItem(TFItems.MUTTON_JERKY.value()).setWeight(8))
+					.add(LootItem.lootTableItem(TFItems.PORK_JERKY.value()).setWeight(8))
+					.add(LootItem.lootTableItem(TFItems.VENISON_JERKY.value()).setWeight(8))
 					//uncommon
-					.add(LootItem.lootTableItem(TFItems.BEEF_JERKY).setWeight(4))
-					.add(LootItem.lootTableItem(TFItems.TANNED_LEATHER).setWeight(4))
-					.add(LootItem.lootTableItem(TFItems.RABBIT_JERKY).setWeight(4))
+					.add(LootItem.lootTableItem(TFItems.BEEF_JERKY.value()).setWeight(4))
+					.add(LootItem.lootTableItem(TFItems.TANNED_LEATHER.value()).setWeight(4))
+					.add(LootItem.lootTableItem(TFItems.RABBIT_JERKY.value()).setWeight(4))
 					//rare
 					.add(LootItem.lootTableItem(Items.LEATHER).setWeight(2))
 					.add(NestedLootTable.inlineLootTable(LootTable.lootTable().withPool(LootPool.lootPool()
@@ -448,7 +448,7 @@ public class TFChestLoot implements LootTableSubProvider {
 						.add(LootItem.lootTableItem(Items.LEATHER_BOOTS))
 					).build()).setWeight(2))
 					//very rare
-					.add(LootItem.lootTableItem(TFItems.GELATINOUS_SLIME_DROP))
+					.add(LootItem.lootTableItem(TFItems.GELATINOUS_SLIME_DROP.value()))
 				)
 		);
 
@@ -456,16 +456,16 @@ public class TFChestLoot implements LootTableSubProvider {
 			LootTable.lootTable()
 				.withPool(LootPool.lootPool()
 					//common
-					.add(LootItem.lootTableItem(TFItems.CHICKEN_JERKY).setWeight(8).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
-					.add(LootItem.lootTableItem(TFItems.MUTTON_JERKY).setWeight(8).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
-					.add(LootItem.lootTableItem(TFItems.PORK_JERKY).setWeight(8).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
-					.add(LootItem.lootTableItem(TFItems.VENISON_JERKY).setWeight(8).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
+					.add(LootItem.lootTableItem(TFItems.CHICKEN_JERKY.value()).setWeight(8).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
+					.add(LootItem.lootTableItem(TFItems.MUTTON_JERKY.value()).setWeight(8).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
+					.add(LootItem.lootTableItem(TFItems.PORK_JERKY.value()).setWeight(8).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
+					.add(LootItem.lootTableItem(TFItems.VENISON_JERKY.value()).setWeight(8).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 4))))
 					//uncommon
-					.add(LootItem.lootTableItem(TFItems.BEEF_JERKY).setWeight(4).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))))
-					.add(LootItem.lootTableItem(TFItems.TANNED_LEATHER).setWeight(4).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))))
-					.add(LootItem.lootTableItem(TFItems.RABBIT_JERKY).setWeight(4).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))))
+					.add(LootItem.lootTableItem(TFItems.BEEF_JERKY.value()).setWeight(4).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))))
+					.add(LootItem.lootTableItem(TFItems.TANNED_LEATHER.value()).setWeight(4).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))))
+					.add(LootItem.lootTableItem(TFItems.RABBIT_JERKY.value()).setWeight(4).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))))
 					//very rare
-					.add(LootItem.lootTableItem(TFItems.GELATINOUS_SLIME_DROP).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
+					.add(LootItem.lootTableItem(TFItems.GELATINOUS_SLIME_DROP.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
 				)
 		);
 
@@ -486,19 +486,19 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
 					.add(LootItem.lootTableItem(Items.GUNPOWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.BREAD))
-					.add(LootItem.lootTableItem(TFItems.ORE_MAGNET)))
+					.add(LootItem.lootTableItem(TFItems.ORE_MAGNET.value())))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.LIVEROOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.LIVEROOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.GOLD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.IRON_PICKAXE).setWeight(75))
 					//ultrarare loot
 					.add(LootItem.lootTableItem(Items.DIAMOND).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.ORE_METER).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_FINDINGS).setWeight(25))));
+					.add(LootItem.lootTableItem(TFItems.ORE_METER.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_FINDINGS.value()).setWeight(25))));
 
 		output.accept(TFLootTables.MEDIUM_HOLLOW_HILL,
 			LootTable.lootTable()
@@ -516,21 +516,21 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.BAKED_POTATO).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
 					.add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
 					.add(LootItem.lootTableItem(Items.TORCH).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
-					.add(LootItem.lootTableItem(TFItems.ORE_MAGNET))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)))))
+					.add(LootItem.lootTableItem(TFItems.ORE_MAGNET.value()))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.MAGIC_MAP).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
-					.add(LootItem.lootTableItem(TFBlocks.UNCRAFTING_TABLE).when(UncraftingTableEnabledCondition.uncraftingTableEnabled()).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.MAGIC_MAP.value()).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
+					.add(LootItem.lootTableItem(TFBlocks.UNCRAFTING_TABLE.value()).when(UncraftingTableEnabledCondition.uncraftingTableEnabled()).setWeight(75))
 					//ultrarare loot
 					.add(LootItem.lootTableItem(Items.DIAMOND).setWeight(25))
 					.add(LootItem.lootTableItem(Items.EMERALD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.PEACOCK_FEATHER_FAN).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.POCKET_WATCH).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_WAYFARER).setWeight(25))));
+					.add(LootItem.lootTableItem(TFItems.PEACOCK_FEATHER_FAN.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.POCKET_WATCH.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_WAYFARER.value()).setWeight(25))));
 
 		output.accept(TFLootTables.LARGE_HOLLOW_HILL,
 			LootTable.lootTable()
@@ -541,29 +541,29 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.GOLD_NUGGET).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.POTATO).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.COD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.TORCHBERRIES).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75)))
+					.add(LootItem.lootTableItem(TFItems.TORCHBERRIES.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75)))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
 					.add(LootItem.lootTableItem(Items.TORCH).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
 					.add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
 					.add(LootItem.lootTableItem(Items.GUNPOWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.PUMPKIN_PIE))
-					.add(LootItem.lootTableItem(TFItems.ORE_MAGNET)))
+					.add(LootItem.lootTableItem(TFItems.ORE_MAGNET.value())))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_PICKAXE).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(1)).withEnchantment(lookup.getOrThrow(Enchantments.FORTUNE), ContextIntProviders.exactly(1))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.MAGIC_MAP).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_PICKAXE.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(1)).withEnchantment(lookup.getOrThrow(Enchantments.FORTUNE), ContextIntProviders.exactly(1))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.MAGIC_MAP.value()).setWeight(75))
 					//ultrarare loot
 					.add(LootItem.lootTableItem(Items.DIAMOND).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.MOONWORM_QUEEN).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1).setWeight(25))
-					.add(LootItem.lootTableItem(TFBlocks.IRONWOOD_BLOCK).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_MAKER).setWeight(20))));
+					.add(LootItem.lootTableItem(TFItems.MOONWORM_QUEEN.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFBlocks.IRONWOOD_BLOCK.value()).setWeight(25))
+					.add(LootItem.lootTableItem(TFItems.MUSIC_DISC_MAKER.value()).setWeight(20))));
 
 		output.accept(TFLootTables.QUEST_GROVE,
 			LootTable.lootTable()
@@ -603,9 +603,9 @@ public class TFChestLoot implements LootTableSubProvider {
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
 					.add(EmptyLootItem.emptyItem().setWeight(3))
-					.add(LootItem.lootTableItem(TFItems.BRITTLE_FLASK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(2))
+					.add(LootItem.lootTableItem(TFItems.BRITTLE_FLASK.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(2))
 					.add(LootItem.lootTableItem(Items.EXPERIENCE_BOTTLE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(4, 6))).setWeight(2))
-					.add(LootItem.lootTableItem(TFItems.CROWN_SPLINTER))
+					.add(LootItem.lootTableItem(TFItems.CROWN_SPLINTER.value()))
 					.add(LootItem.lootTableItem(Items.DIAMOND))
 					.add(LootItem.lootTableItem(Items.WRITABLE_BOOK).setWeight(2))
 					.add(LootItem.lootTableItem(Items.BOOK).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.between(20, 30))).setWeight(2))
@@ -629,11 +629,11 @@ public class TFChestLoot implements LootTableSubProvider {
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))))
-					.add(LootItem.lootTableItem(TFItems.MAGIC_MAP))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 9))))
-					.add(LootItem.lootTableItem(TFItems.EXANIMATE_ESSENCE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))))
-					.add(LootItem.lootTableItem(TFItems.BRITTLE_FLASK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))))
+					.add(LootItem.lootTableItem(TFItems.TRANSFORMATION_POWDER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))))
+					.add(LootItem.lootTableItem(TFItems.MAGIC_MAP.value()))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 9))))
+					.add(LootItem.lootTableItem(TFItems.EXANIMATE_ESSENCE.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))))
+					.add(LootItem.lootTableItem(TFItems.BRITTLE_FLASK.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))))
 					.add(LootItem.lootTableItem(Items.AMETHYST_SHARD).apply((SetItemCountFunction.setCount(ContextIntProviders.between(4, 13)))))
 					.add(LootItem.lootTableItem(Items.ENDER_PEARL).apply((SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))))
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(Potions.HEALING)))
@@ -646,12 +646,12 @@ public class TFChestLoot implements LootTableSubProvider {
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
 					.add(EmptyLootItem.emptyItem().setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.LIVEROOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.LIVEROOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.DIAMOND).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CROWN_SPLINTER).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.CROWN_SPLINTER.value()).setWeight(75))
 					.add(LootItem.lootTableItem(Items.OBSIDIAN).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.GOLDEN_HELMET).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.between(10, 15))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value()).setWeight(75))
 					.add(LootItem.lootTableItem(Items.BOOK).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.between(20, 30))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.GOLDEN_AXE).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(20))).setWeight(75))
 					//TODO XP Charm
@@ -687,12 +687,12 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(Potions.STRONG_HEALING)).setWeight(75))
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(Potions.SWIFTNESS)).setWeight(75))
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(Potions.REGENERATION)).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.CROWN_SPLINTER).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.CROWN_SPLINTER.value()).setWeight(75))
 					.add(LootItem.lootTableItem(Items.BREWING_STAND).setWeight(25))
-					.add(LootItem.lootTableItem(TFItems.GREATER_FLASK).setWeight(25)))
+					.add(LootItem.lootTableItem(TFItems.GREATER_FLASK.value()).setWeight(25)))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
-					.add(LootItem.lootTableItem(TFItems.BRITTLE_FLASK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))))));
+					.add(LootItem.lootTableItem(TFItems.BRITTLE_FLASK.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))))));
 
 		output.accept(TFLootTables.JUST_BONES, LootTable.lootTable()
 			.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
@@ -713,7 +713,7 @@ public class TFChestLoot implements LootTableSubProvider {
 			.withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 				.add(LootItem.lootTableItem(Items.DIAMOND))
 				.add(LootItem.lootTableItem(Items.GOLDEN_APPLE))
-				.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1)))
+				.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value())))
 		);
 
 		output.accept(TFLootTables.TOWER_GRAVE_LOWER, LootTable.lootTable()
@@ -738,8 +738,8 @@ public class TFChestLoot implements LootTableSubProvider {
 				.add(LootItem.lootTableItem(Items.FERMENTED_SPIDER_EYE))
 				.add(LootItem.lootTableItem(Items.BROWN_MUSHROOM))
 				.add(LootItem.lootTableItem(Items.RED_MUSHROOM))
-				.add(LootItem.lootTableItem(TFItems.RAVEN_FEATHER))
-				.add(LootItem.lootTableItem(TFItems.LIVEROOT))
+				.add(LootItem.lootTableItem(TFItems.RAVEN_FEATHER.value()))
+				.add(LootItem.lootTableItem(TFItems.LIVEROOT.value()))
 				.add(LootItem.lootTableItem(Items.BONE_MEAL))
 				.add(LootItem.lootTableItem(Items.INK_SAC))
 				.add(LootItem.lootTableItem(Items.PAPER))
@@ -753,13 +753,13 @@ public class TFChestLoot implements LootTableSubProvider {
 				.add(LootItem.lootTableItem(Items.ROTTEN_FLESH).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(6))
 				.add(LootItem.lootTableItem(Items.BONE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(6))
 				.add(LootItem.lootTableItem(Items.CHARCOAL).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))).setWeight(6))
-				.add(LootItem.lootTableItem(TFItems.RAVEN_FEATHER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))).setWeight(6))
-				.add(LootItem.lootTableItem(TFItems.TORCHBERRIES).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).setWeight(6))
+				.add(LootItem.lootTableItem(TFItems.RAVEN_FEATHER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))).setWeight(6))
+				.add(LootItem.lootTableItem(TFItems.TORCHBERRIES.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))).setWeight(6))
 				.add(LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))).setWeight(6))
 				.add(LootItem.lootTableItem(Items.BREAD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(2, 3))).setWeight(3))
 				.add(LootItem.lootTableItem(Items.POTATO).apply(SetItemCountFunction.setCount(ContextIntProviders.between(3, 5))).setWeight(3))
 				.add(NestedLootTable.lootTableReference(output.lookup(Registries.LOOT_TABLE).getOrThrow(TFLootTables.SUSPICIOUS_STEW)).setWeight(3))
-				.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1))
+				.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()))
 				.add(LootItem.lootTableItem(Items.DIAMOND))
 			));
 
@@ -779,7 +779,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.COAL).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.MUSHROOM_STEW).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.PAPER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.LEATHER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(75)))
 				.withPool(LootPool.lootPool()
@@ -788,17 +788,17 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.MILK_BUCKET))
 					.add(LootItem.lootTableItem(Items.PAPER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1)))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value())))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
 					.add(LootItem.lootTableItem(Items.GOLDEN_APPLE))
-					.add(LootItem.lootTableItem(TFBlocks.RED_THREAD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(5, 18))))
+					.add(LootItem.lootTableItem(TFBlocks.RED_THREAD.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(5, 18))))
 					.add(LootItem.lootTableItem(Items.BLAZE_ROD))
 					.add(LootItem.lootTableItem(Items.BOOK).apply(new EnchantRandomlyFunction.Builder().withEnchantment(lookup.getOrThrow(TFEnchantments.FIRE_REACT))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))));
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))));
 
 		output.accept(TFLootTables.LABYRINTH_ROOM,
 			LootTable.lootTable()
@@ -807,28 +807,28 @@ public class TFChestLoot implements LootTableSubProvider {
 					//common loot
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.GUNPOWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.MILK_BUCKET))
-					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5)))))
+					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_HELMET))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_CHESTPLATE))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_LEGGINGS))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_BOOTS))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_PICKAXE))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_CHESTPLATE))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD))
-					.add(LootItem.lootTableItem(TFBlocks.RED_THREAD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(5, 15)))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_HELMET.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_CHESTPLATE.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_LEGGINGS.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_BOOTS.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_PICKAXE.value()))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_CHESTPLATE.value()))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD.value()))
+					.add(LootItem.lootTableItem(TFBlocks.RED_THREAD.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(5, 15)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.MAZE_MAP_FOCUS))
-					.add(LootItem.lootTableItem(TFItems.MAZE_MAP))
+					.add(LootItem.lootTableItem(TFItems.MAZE_MAP_FOCUS.value()))
+					.add(LootItem.lootTableItem(TFItems.MAZE_MAP.value()))
 					.add(LootItem.lootTableItem(Items.TNT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3))))
 					.add(LootItem.lootTableItem(Items.BOOK).apply(new EnchantRandomlyFunction.Builder().withEnchantment(lookup.getOrThrow(TFEnchantments.FIRE_REACT))))
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(Potions.STRONG_HEALING)))));
@@ -840,8 +840,8 @@ public class TFChestLoot implements LootTableSubProvider {
 					//common loot
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))))
 					.add(LootItem.lootTableItem(Items.EMERALD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))))
-					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))))
+					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(Potions.STRONG_REGENERATION)))
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(Potions.STRONG_HEALING)))
 					.add(LootItem.lootTableItem(Items.POTION).apply(SetPotionFunction.setPotion(Potions.STRONG_SWIFTNESS))))
@@ -851,21 +851,21 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.BOW).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.INFINITY), ContextIntProviders.exactly(1)).withEnchantment(lookup.getOrThrow(Enchantments.PUNCH), ContextIntProviders.exactly(2))))
 					.add(LootItem.lootTableItem(Items.BOW).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.POWER), ContextIntProviders.exactly(3)).withEnchantment(lookup.getOrThrow(Enchantments.FLAME), ContextIntProviders.exactly(1))))
 					.add(LootItem.lootTableItem(Items.BOOK).apply(new EnchantRandomlyFunction.Builder().withEnchantment(lookup.getOrThrow(TFEnchantments.FIRE_REACT))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_SHOVEL).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(4)).withEnchantment(lookup.getOrThrow(Enchantments.UNBREAKING), ContextIntProviders.exactly(2))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_AXE).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(5))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_CHESTPLATE).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.PROTECTION), ContextIntProviders.exactly(3))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_BOOTS).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.PROTECTION), ContextIntProviders.exactly(2))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_LEGGINGS).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.FIRE_PROTECTION), ContextIntProviders.exactly(4))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_HELMET).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.RESPIRATION), ContextIntProviders.exactly(3)))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_SHOVEL.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(4)).withEnchantment(lookup.getOrThrow(Enchantments.UNBREAKING), ContextIntProviders.exactly(2))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_AXE.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(5))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_CHESTPLATE.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.PROTECTION), ContextIntProviders.exactly(3))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_BOOTS.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.PROTECTION), ContextIntProviders.exactly(2))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_LEGGINGS.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.FIRE_PROTECTION), ContextIntProviders.exactly(4))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_HELMET.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.RESPIRATION), ContextIntProviders.exactly(3)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
 					.add(LootItem.lootTableItem(Items.EMERALD_BLOCK))
 					.add(LootItem.lootTableItem(Items.ENDER_CHEST))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_PICKAXE).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(4)).withEnchantment(lookup.getOrThrow(Enchantments.SILK_TOUCH), ContextIntProviders.exactly(1))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_SWORD).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.SHARPNESS), ContextIntProviders.exactly(4)).withEnchantment(lookup.getOrThrow(Enchantments.KNOCKBACK), ContextIntProviders.exactly(2))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_SWORD).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.BANE_OF_ARTHROPODS), ContextIntProviders.exactly(5)).withEnchantment(lookup.getOrThrow(Enchantments.FIRE_ASPECT), ContextIntProviders.exactly(2))))));
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_PICKAXE.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(4)).withEnchantment(lookup.getOrThrow(Enchantments.SILK_TOUCH), ContextIntProviders.exactly(1))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_SWORD.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.SHARPNESS), ContextIntProviders.exactly(4)).withEnchantment(lookup.getOrThrow(Enchantments.KNOCKBACK), ContextIntProviders.exactly(2))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_SWORD.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.BANE_OF_ARTHROPODS), ContextIntProviders.exactly(5)).withEnchantment(lookup.getOrThrow(Enchantments.FIRE_ASPECT), ContextIntProviders.exactly(2))))));
 
 		//Same as the one above, but with a 100% chance to get a mazebreaker
 		output.accept(TFLootTables.LABYRINTH_VAULT_JACKPOT,
@@ -876,7 +876,7 @@ public class TFChestLoot implements LootTableSubProvider {
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//jackpot guaranteed mazebreaker
-					.add(LootItem.lootTableItem(TFItems.MAZEBREAKER_PICKAXE).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(4)).withEnchantment(lookup.getOrThrow(Enchantments.UNBREAKING), ContextIntProviders.exactly(3)).withEnchantment(lookup.getOrThrow(Enchantments.FORTUNE), ContextIntProviders.exactly(2))))));
+					.add(LootItem.lootTableItem(TFItems.MAZEBREAKER_PICKAXE.value()).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(4)).withEnchantment(lookup.getOrThrow(Enchantments.UNBREAKING), ContextIntProviders.exactly(3)).withEnchantment(lookup.getOrThrow(Enchantments.FORTUNE), ContextIntProviders.exactly(2))))));
 
 		output.accept(TFLootTables.STRONGHOLD_CACHE,
 			LootTable.lootTable()
@@ -886,7 +886,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
 					.add(LootItem.lootTableItem(Items.COAL).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
 					.add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
-					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))))
+					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))))
 					.add(LootItem.lootTableItem(Items.WOOL.blue()))
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))))
 				.withPool(LootPool.lootPool()
@@ -894,18 +894,18 @@ public class TFChestLoot implements LootTableSubProvider {
 					//uncommon loot
 					.add(LootItem.lootTableItem(Items.BUCKET))
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1))
-					.add(LootItem.lootTableItem(TFItems.ARMOR_SHARD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()))
+					.add(LootItem.lootTableItem(TFItems.ARMOR_SHARD.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.KNIGHTMETAL_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.KNIGHTMETAL_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.BOW).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(20))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.IRON_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(20))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(15))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(10))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD.value()).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(15))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_SWORD.value()).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(10))).setWeight(75))
 					//ultrarare loot
 					.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.BANE_OF_ARTHROPODS), ContextIntProviders.exactly(4))).setWeight(25))
 					.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.SHARPNESS), ContextIntProviders.exactly(4))).setWeight(25))
@@ -925,31 +925,31 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.GUNPOWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.MILK_BUCKET).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75)))
+					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75)))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_HELMET))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_CHESTPLATE))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_LEGGINGS))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_BOOTS))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_PICKAXE))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_CHESTPLATE))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD)))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_HELMET.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_CHESTPLATE.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_LEGGINGS.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_BOOTS.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_PICKAXE.value()))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_CHESTPLATE.value()))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD.value())))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(25))))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(20))))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD.value()).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(25))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_SWORD.value()).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(20))))
 					.add(LootItem.lootTableItem(Items.IRON_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(30))))
 					.add(LootItem.lootTableItem(Items.BOW).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(30))))
 					.add(LootItem.lootTableItem(Items.DIAMOND_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(15))))
 					.add(LootItem.lootTableItem(Items.BOOK).apply(new EnchantRandomlyFunction.Builder().withEnchantment(lookup.getOrThrow(TFEnchantments.DESTRUCTION))))
-					.add(LootItem.lootTableItem(TFItems.MAZE_MAP_FOCUS))));
+					.add(LootItem.lootTableItem(TFItems.MAZE_MAP_FOCUS.value()))));
 
 		output.accept(TFLootTables.DARKTOWER_CACHE,
 			LootTable.lootTable()
@@ -960,7 +960,7 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.STICK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.CHARCOAL).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.EXPERIMENT_115).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.EXPERIMENT_115.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.WOOL.red()).setWeight(75))
 					.add(LootItem.lootTableItem(Items.REDSTONE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))).setWeight(75)))
 				.withPool(LootPool.lootPool()
@@ -968,13 +968,13 @@ public class TFChestLoot implements LootTableSubProvider {
 					//uncommon loot
 					.add(LootItem.lootTableItem(Items.REDSTONE_LAMP).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1)))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value())))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))))
 					.add(LootItem.lootTableItem(Items.DIAMOND).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))))));
 
 		output.accept(TFLootTables.DARKTOWER_KEY,
@@ -985,46 +985,46 @@ public class TFChestLoot implements LootTableSubProvider {
 					//common loot
 					.add(LootItem.lootTableItem(Items.IRON_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.GUNPOWDER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.EXPERIMENT_115).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.EXPERIMENT_115.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.GLOWSTONE_DUST).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.REDSTONE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))).setWeight(75)))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_HELMET))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_CHESTPLATE))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_LEGGINGS))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_BOOTS))
-					.add(LootItem.lootTableItem(TFItems.STEELEAF_PICKAXE))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_CHESTPLATE))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD)))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_HELMET.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_CHESTPLATE.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_LEGGINGS.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_BOOTS.value()))
+					.add(LootItem.lootTableItem(TFItems.STEELEAF_PICKAXE.value()))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_CHESTPLATE.value()))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_SWORD.value())))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value()))
 					.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.FEATHER_FALLING), ContextIntProviders.exactly(3))))
 					.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.KNOCKBACK), ContextIntProviders.exactly(2))))
 					.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.EFFICIENCY), ContextIntProviders.exactly(3)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
-					.add(LootItem.lootTableItem(TFItems.TOWER_KEY))));
+					.add(LootItem.lootTableItem(TFItems.TOWER_KEY.value()))));
 
 		// Keeping this here for legacy generated chests
 		output.accept(TFLootTables.DARKTOWER_BOSS,
 			LootTable.lootTable()
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(4))
-					.add(LootItem.lootTableItem(TFItems.CARMINITE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))))
+					.add(LootItem.lootTableItem(TFItems.CARMINITE.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
-					.add(LootItem.lootTableItem(TFItems.FIERY_TEARS).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5)))))
+					.add(LootItem.lootTableItem(TFItems.FIERY_TEARS.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
-					.add(LootItem.lootTableItem(TFBlocks.UR_GHAST_TROPHY))));
+					.add(LootItem.lootTableItem(TFBlocks.UR_GHAST_TROPHY.value()))));
 
 		output.accept(TFLootTables.AURORA_CACHE,
 			LootTable.lootTable()
@@ -1037,23 +1037,23 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(LootItem.lootTableItem(Items.ARROW).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.ICE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
 					.add(LootItem.lootTableItem(Items.PACKED_ICE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))).setWeight(75)))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 9))).setWeight(75)))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1))
-					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
-					.add(LootItem.lootTableItem(TFBlocks.AURORA_BLOCK).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
-					.add(LootItem.lootTableItem(TFItems.ARCTIC_FUR).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_KEEPING_1.value()))
+					.add(LootItem.lootTableItem(TFItems.IRONWOOD_INGOT.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
+					.add(LootItem.lootTableItem(TFBlocks.AURORA_BLOCK.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
+					.add(LootItem.lootTableItem(TFItems.ARCTIC_FUR.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.ARCTIC_FUR).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.ICE_BOW).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.ENDER_BOW).setWeight(75))
-					.add(LootItem.lootTableItem(TFItems.ICE_SWORD).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.ARCTIC_FUR.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8))).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.ICE_BOW.value()).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.ENDER_BOW.value()).setWeight(75))
+					.add(LootItem.lootTableItem(TFItems.ICE_SWORD.value()).setWeight(75))
 					//ultrarare loot
 					.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.SHARPNESS), ContextIntProviders.exactly(4))).setWeight(25))
 					.add(LootItem.lootTableItem(Items.ENCHANTED_BOOK).apply(new SetEnchantmentsFunction.Builder(false).withEnchantment(lookup.getOrThrow(Enchantments.POWER), ContextIntProviders.exactly(4))).setWeight(25))
@@ -1067,30 +1067,30 @@ public class TFChestLoot implements LootTableSubProvider {
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(4))
 					//common loot
-					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
-					.add(LootItem.lootTableItem(TFItems.ICE_BOMB).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
-					.add(LootItem.lootTableItem(TFBlocks.FIREFLY).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
+					.add(LootItem.lootTableItem(TFItems.MAZE_WAFER.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 12))))
+					.add(LootItem.lootTableItem(TFItems.ICE_BOMB.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
+					.add(LootItem.lootTableItem(TFBlocks.FIREFLY.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 5))))
 					.add(LootItem.lootTableItem(Items.ICE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))))
 					.add(LootItem.lootTableItem(Items.PACKED_ICE).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFItems.ARCTIC_FUR).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
-					.add(LootItem.lootTableItem(TFItems.ARCTIC_HELMET))
-					.add(LootItem.lootTableItem(TFItems.ARCTIC_CHESTPLATE))
-					.add(LootItem.lootTableItem(TFItems.ARCTIC_LEGGINGS))
-					.add(LootItem.lootTableItem(TFItems.ARCTIC_BOOTS))
-					.add(LootItem.lootTableItem(TFItems.KNIGHTMETAL_CHESTPLATE))
-					.add(LootItem.lootTableItem(TFItems.KNIGHTMETAL_SWORD))
-					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1)))
+					.add(LootItem.lootTableItem(TFItems.ARCTIC_FUR.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
+					.add(LootItem.lootTableItem(TFItems.ARCTIC_HELMET.value()))
+					.add(LootItem.lootTableItem(TFItems.ARCTIC_CHESTPLATE.value()))
+					.add(LootItem.lootTableItem(TFItems.ARCTIC_LEGGINGS.value()))
+					.add(LootItem.lootTableItem(TFItems.ARCTIC_BOOTS.value()))
+					.add(LootItem.lootTableItem(TFItems.KNIGHTMETAL_CHESTPLATE.value()))
+					.add(LootItem.lootTableItem(TFItems.KNIGHTMETAL_SWORD.value()))
+					.add(LootItem.lootTableItem(TFItems.CHARM_OF_LIFE_1.value())))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.ICE_BOW).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(30))))
-					.add(LootItem.lootTableItem(TFItems.ENDER_BOW).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(5))))
-					.add(LootItem.lootTableItem(TFItems.ICE_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(25))))
+					.add(LootItem.lootTableItem(TFItems.ICE_BOW.value()).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(30))))
+					.add(LootItem.lootTableItem(TFItems.ENDER_BOW.value()).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(5))))
+					.add(LootItem.lootTableItem(TFItems.ICE_SWORD.value()).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(25))))
 					.add(LootItem.lootTableItem(Items.BOOK).apply(new EnchantRandomlyFunction.Builder().withEnchantment(lookup.getOrThrow(TFEnchantments.CHILL_AURA))))
-					.add(LootItem.lootTableItem(TFItems.GLASS_SWORD).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(20))))));
+					.add(LootItem.lootTableItem(TFItems.GLASS_SWORD.value()).apply(EnchantWithLevelsFunction.enchantWithLevels(lookup, ContextIntProviders.exactly(20))))));
 
 		output.accept(TFLootTables.TROLL_GARDEN,
 			LootTable.lootTable()
@@ -1107,11 +1107,11 @@ public class TFChestLoot implements LootTableSubProvider {
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFBlocks.UBEROUS_SOIL).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6)))))
+					.add(LootItem.lootTableItem(TFBlocks.UBEROUS_SOIL.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
 					//rare loot
-					.add(LootItem.lootTableItem(TFItems.MAGIC_BEANS))));
+					.add(LootItem.lootTableItem(TFItems.MAGIC_BEANS.value()))));
 
 		output.accept(TFLootTables.TROLL_VAULT,
 			LootTable.lootTable()
@@ -1119,12 +1119,12 @@ public class TFChestLoot implements LootTableSubProvider {
 					.setRolls(ContextIntProviders.exactly(4))
 					//common loot
 					.add(LootItem.lootTableItem(Items.COAL).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 16))))
-					.add(LootItem.lootTableItem(TFItems.TORCHBERRIES).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 16))))
+					.add(LootItem.lootTableItem(TFItems.TORCHBERRIES.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 16))))
 					.add(LootItem.lootTableItem(Items.EMERALD).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6)))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(2))
 					//uncommon loot
-					.add(LootItem.lootTableItem(TFBlocks.TROLLSTEINN).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
+					.add(LootItem.lootTableItem(TFBlocks.TROLLSTEINN.value()).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))
 					.add(LootItem.lootTableItem(Items.OBSIDIAN).apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 6))))));
 
 		output.accept(TFLootTables.TROLL_VAULT_WITH_LAMP,
@@ -1134,6 +1134,6 @@ public class TFChestLoot implements LootTableSubProvider {
 					.add(NestedLootTable.lootTableReference(output.lookup(Registries.LOOT_TABLE).getOrThrow(TFLootTables.TROLL_VAULT))))
 				.withPool(LootPool.lootPool()
 					.setRolls(ContextIntProviders.exactly(1))
-					.add(LootItem.lootTableItem(TFItems.LAMP_OF_CINDERS))));
+					.add(LootItem.lootTableItem(TFItems.LAMP_OF_CINDERS.value()))));
 	}
 }

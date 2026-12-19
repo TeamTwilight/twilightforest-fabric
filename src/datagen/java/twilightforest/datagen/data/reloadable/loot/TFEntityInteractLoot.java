@@ -18,6 +18,6 @@ public class TFEntityInteractLoot implements LootTableSubProvider {
 
 	@Override
 	public void run() {
-		output.accept(TFLootTables.RAVEN_INTERACTION, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(TFItems.RAVEN_FEATHER))));
+		output.accept(TFLootTables.RAVEN_INTERACTION, LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ContextIntProviders.exactly(1)).add(LootItem.lootTableItem(TFItems.RAVEN_FEATHER.value()))));
 	}
 }

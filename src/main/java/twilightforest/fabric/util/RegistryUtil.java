@@ -251,7 +251,7 @@ public final class RegistryUtil {
 		);
 	}
 
-	public static Holder<DataComponentPredicate.Type<?>> registerDataComponentPredicateType(String name, DataComponentPredicate.Type<?> value) {
+	public static <T extends DataComponentPredicate> Holder<DataComponentPredicate.Type<T>> registerDataComponentPredicateType(String name, DataComponentPredicate.Type<T> value) {
 		return Registry.registerForHolder(
 			BuiltInRegistries.DATA_COMPONENT_PREDICATE_TYPE,
 			TFCommon.prefix(name),

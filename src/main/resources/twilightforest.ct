@@ -216,3 +216,5 @@ extendable method net/minecraft/server/packs/resources/SimplePreparableReloadLis
 accessible field net/minecraft/world/entity/animal/parrot/Parrot MOB_SOUND_MAP Ljava/util/Map;
 
 accessible field net/minecraft/data/recipes/RecipeProvider items Lnet/minecraft/core/HolderGetter;
+
+accessible field net/minecraft/world/item/crafting/Ingredient values Lnet/minecraft/core/HolderSet;

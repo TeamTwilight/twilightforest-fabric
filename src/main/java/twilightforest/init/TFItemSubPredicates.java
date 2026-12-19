@@ -8,7 +8,7 @@ import twilightforest.fabric.util.RegistryUtil;
 
 public class TFItemSubPredicates {
 
-	public static final Holder<DataComponentPredicate.Type<?>> COLOR = RegistryUtil.registerDataComponentPredicateType("color", ItemColorPredicate.TYPE);
+	public static final Holder<DataComponentPredicate.Type<ItemColorPredicate>> COLOR = RegistryUtil.registerDataComponentPredicateType("color", ItemColorPredicate.TYPE);
 
 	public static void register() {
 		TFCommon.LOGGER.info("Registering data component predicate types...");

@@ -1,6 +1,9 @@
 package twilightforest.datagen.data.reloadable;
 
 import com.mojang.datafixers.util.Pair;
+import net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockItemTags;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -32,10 +35,6 @@ import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.crafting.CompoundIngredient;
-import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
-import net.neoforged.neoforge.common.crafting.DifferenceIngredient;
 import twilightforest.TFRegistries;
 import twilightforest.TFCommon;
 import twilightforest.datagen.data.custom.CartesianShapedRecipeBuilder;
@@ -95,137 +94,137 @@ public class TFRecipeProvider extends CraftingDataHelper {
 //		bannerPattern(items, "questing_ram_banner_pattern", TFBlocks.QUEST_RAM_TROPHY, TFItems.QUEST_RAM_BANNER_PATTERN);
 
 		slabBlock(items, "aurora_slab", TFBlocks.AURORA_SLAB, TFBlocks.AURORA_BLOCK);
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.AURORA_PILLAR, 2)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.AURORA_PILLAR.value(), 2)
 			.pattern("#")
 			.pattern("#")
-			.define('#', Ingredient.of(TFBlocks.AURORA_BLOCK))
-			.unlockedBy("has_slab", has(TFBlocks.AURORA_SLAB))
+			.define('#', Ingredient.of(TFBlocks.AURORA_BLOCK.value()))
+			.unlockedBy("has_slab", has(TFBlocks.AURORA_SLAB.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.IRON_LADDER, 3)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.IRON_LADDER.value(), 3)
 			.pattern("-#-")
 			.pattern("-#-")
 			.define('#', Ingredient.of(Blocks.IRON_BARS))
-			.define('-', Tags.Items.NUGGETS_IRON)
+			.define('-', ConventionalItemTags.IRON_NUGGETS)
 			.unlockedBy("has_iron_bars", has(Blocks.IRON_BARS))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.WROUGHT_IRON_FENCE, 3)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.WROUGHT_IRON_FENCE.value(), 3)
 			.pattern("###")
 			.pattern("###")
 			.define('#', TFItemTags.WROUGHT_IRON_INGOTS)
 			.unlockedBy("has_wrought_iron", has(TFItemTags.WROUGHT_IRON_INGOTS))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.CANDELABRA, 2)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.CANDELABRA.value(), 2)
 			.pattern("###")
 			.pattern(" # ")
 			.define('#', TFItemTags.WROUGHT_IRON_INGOTS)
 			.unlockedBy("has_wrought_iron", has(TFItemTags.WROUGHT_IRON_INGOTS))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.ROPE, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.ROPE.value(), 8)
 			.pattern("#")
 			.pattern("#")
 			.pattern("#")
-			.define('#', Ingredient.of(TFBlocks.ROOT_STRAND))
-			.unlockedBy("has_root_strand", has(TFBlocks.ROOT_STRAND))
+			.define('#', Ingredient.of(TFBlocks.ROOT_STRAND.value()))
+			.unlockedBy("has_root_strand", has(TFBlocks.ROOT_STRAND.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.CANOPY_WINDOW, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.CANOPY_WINDOW.value(), 4)
 			.pattern("GPG")
 			.pattern("PPP")
 			.pattern("GPG")
-			.define('G', Ingredient.of(items.getOrThrow(Tags.BlockItems.GLASS_BLOCKS.item())))
-			.define('P', Ingredient.of(TFBlocks.CANOPY_PLANKS))
-			.unlockedBy("has_planks", has(TFBlocks.CANOPY_PLANKS))
+			.define('G', Ingredient.of(items.getOrThrow(ConventionalBlockItemTags.GLASS_BLOCKS.item())))
+			.define('P', Ingredient.of(TFBlocks.CANOPY_PLANKS.value()))
+			.unlockedBy("has_planks", has(TFBlocks.CANOPY_PLANKS.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.CANOPY_WINDOW_PANE, 16)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.CANOPY_WINDOW_PANE.value(), 16)
 			.pattern("GGG")
 			.pattern("GGG")
-			.define('G', Ingredient.of(TFBlocks.CANOPY_WINDOW))
-			.unlockedBy("has_windows", has(TFBlocks.CANOPY_WINDOW))
+			.define('G', Ingredient.of(TFBlocks.CANOPY_WINDOW.value()))
+			.unlockedBy("has_windows", has(TFBlocks.CANOPY_WINDOW.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFItems.MASON_JAR, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFItems.MASON_JAR.value(), 4)
 			.pattern("GLG")
 			.pattern("G G")
 			.pattern("GGG")
 			.define('G', Ingredient.of(Items.GLASS))
-			.define('L', Ingredient.of(TFBlocks.TWILIGHT_OAK_LOG))
+			.define('L', Ingredient.of(TFBlocks.TWILIGHT_OAK_LOG.value()))
 			.unlockedBy("has_tf_oak", has(TFBlocks.TWILIGHT_OAK_LOG.value()))
 			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.DECORATIONS, TFBlocks.FIREFLY_JAR)
-			.requires(Ingredient.of(TFBlocks.FIREFLY))
-			.requires(Ingredient.of(TFItems.MASON_JAR))
-			.unlockedBy("has_item", has(TFBlocks.FIREFLY))
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.DECORATIONS, TFBlocks.FIREFLY_JAR.value())
+			.requires(Ingredient.of(TFBlocks.FIREFLY.value()))
+			.requires(Ingredient.of(TFItems.MASON_JAR.value()))
+			.unlockedBy("has_item", has(TFBlocks.FIREFLY.value()))
 			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.DECORATIONS, TFBlocks.FIREFLY_SPAWNER)
-			.requires(Ingredient.of(TFBlocks.FIREFLY_JAR))
-			.requires(Ingredient.of(TFBlocks.FIREFLY))
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.DECORATIONS, TFBlocks.FIREFLY_SPAWNER.value())
+			.requires(Ingredient.of(TFBlocks.FIREFLY_JAR.value()))
+			.requires(Ingredient.of(TFBlocks.FIREFLY.value()))
 			.requires(Ingredient.of(Blocks.POPPY))
-			.unlockedBy("has_jar", has(TFBlocks.FIREFLY_JAR))
+			.unlockedBy("has_jar", has(TFBlocks.FIREFLY_JAR.value()))
 			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.DECORATIONS, TFBlocks.CICADA_JAR)
-			.requires(Ingredient.of(TFBlocks.CICADA))
-			.requires(Ingredient.of(TFItems.MASON_JAR))
-			.unlockedBy("has_item", has(TFBlocks.CICADA))
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.DECORATIONS, TFBlocks.CICADA_JAR.value())
+			.requires(Ingredient.of(TFBlocks.CICADA.value()))
+			.requires(Ingredient.of(TFItems.MASON_JAR.value()))
+			.unlockedBy("has_item", has(TFBlocks.CICADA.value()))
 			.save(this.output);
 
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.DYE.magenta())
-			.requires(Ingredient.of(TFBlocks.HUGE_WATER_LILY))
-			.unlockedBy("has_item", has(TFBlocks.HUGE_WATER_LILY))
+			.requires(Ingredient.of(TFBlocks.HUGE_WATER_LILY.value()))
+			.unlockedBy("has_item", has(TFBlocks.HUGE_WATER_LILY.value()))
 			.save(this.output, this.createKey("waterlily_to_magenta"));
 
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.DYE.red())
-			.requires(Ingredient.of(TFBlocks.THORN_ROSE))
-			.unlockedBy("has_item", has(TFBlocks.THORN_ROSE))
+			.requires(Ingredient.of(TFBlocks.THORN_ROSE.value()))
+			.unlockedBy("has_item", has(TFBlocks.THORN_ROSE.value()))
 			.save(this.output, this.createKey("thorn_rose_to_red"));
 
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, Items.STICK)
-			.requires(Ingredient.of(TFBlocks.ROOT_STRAND))
-			.unlockedBy("has_item", has(TFBlocks.ROOT_STRAND))
+			.requires(Ingredient.of(TFBlocks.ROOT_STRAND.value()))
+			.unlockedBy("has_item", has(TFBlocks.ROOT_STRAND.value()))
 			.group("sticks")
 			.save(this.output, this.createKey("root_stick"));
 
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, Blocks.TORCH, 5)
 			.pattern("∴")
 			.pattern("|")
-			.define('∴', Ingredient.of(TFItems.TORCHBERRIES))
-			.define('|', Tags.Items.RODS_WOODEN)
-			.unlockedBy("has_item", has(TFItems.TORCHBERRIES))
+			.define('∴', Ingredient.of(TFItems.TORCHBERRIES.value()))
+			.define('|', ConventionalItemTags.WOODEN_RODS)
+			.unlockedBy("has_item", has(TFItems.TORCHBERRIES.value()))
 			.save(this.output, this.createKey("berry_torch"));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.UNCRAFTING_TABLE)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.UNCRAFTING_TABLE.value())
 			.pattern("###")
 			.pattern("#X#")
 			.pattern("###")
 			.define('#', Blocks.CRAFTING_TABLE)
-			.define('X', TFItems.MAZE_MAP_FOCUS)
-			.unlockedBy("has_uncrafting_table", has(TFBlocks.UNCRAFTING_TABLE))
+			.define('X', TFItems.MAZE_MAP_FOCUS.value())
+			.unlockedBy("has_uncrafting_table", has(TFBlocks.UNCRAFTING_TABLE.value()))
 			.save(this.output.withConditions(UncraftingTableCondition.INSTANCE), this.createKey("uncrafting_table"));
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, TFItems.MOSS_SOUP)
-			.requires(TFBlocks.MOSS_PATCH)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, TFItems.MOSS_SOUP.value())
+			.requires(TFBlocks.MOSS_PATCH.value())
 			.requires(Items.BOWL)
 			.requires(this.potionIngredient(Potions.WATER))
-			.unlockedBy("has_moss", this.has(TFBlocks.MOSS_PATCH))
+			.unlockedBy("has_moss", this.has(TFBlocks.MOSS_PATCH.value()))
 			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, TFItems.BERRY_MEDLEY)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.FOOD, TFItems.BERRY_MEDLEY.value())
 			.requires(Items.BOWL)
-			.requires(TFItems.RASPBERRY)
-			.requires(TFItems.BLUEBERRY)
-			.requires(TFItems.BLACKBERRY)
-			.requires(TFItems.MALOBERRY)
-			.unlockedBy("has_raspberry", this.has(TFItems.RASPBERRY))
-			.unlockedBy("has_blueberry", this.has(TFItems.BLUEBERRY))
-			.unlockedBy("has_blackberry", this.has(TFItems.BLACKBERRY))
-			.unlockedBy("has_maloberry", this.has(TFItems.MALOBERRY))
+			.requires(TFItems.RASPBERRY.value())
+			.requires(TFItems.BLUEBERRY.value())
+			.requires(TFItems.BLACKBERRY.value())
+			.requires(TFItems.MALOBERRY.value())
+			.unlockedBy("has_raspberry", this.has(TFItems.RASPBERRY.value()))
+			.unlockedBy("has_blueberry", this.has(TFItems.BLUEBERRY.value()))
+			.unlockedBy("has_blackberry", this.has(TFItems.BLACKBERRY.value()))
+			.unlockedBy("has_maloberry", this.has(TFItems.MALOBERRY.value()))
 			.save(this.output);
 
 		cookingRecipes("smelted", SmeltingRecipe::new, 200);
@@ -242,22 +241,22 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		crackedStoneRecipes();
 		dyedRecipes();
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.CHISELED_CANOPY_BOOKSHELF)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.CHISELED_CANOPY_BOOKSHELF.value())
 			.pattern("---")
 			.pattern("sss")
 			.pattern("---")
-			.define('-', TFBlocks.CANOPY_PLANKS)
-			.define('s', TFBlocks.CANOPY_SLAB)
-			.unlockedBy("has_item", has(TFBlocks.CANOPY_SLAB))
+			.define('-', TFBlocks.CANOPY_PLANKS.value())
+			.define('s', TFBlocks.CANOPY_SLAB.value())
+			.unlockedBy("has_item", has(TFBlocks.CANOPY_SLAB.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.CANOPY_BOOKSHELF)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.CANOPY_BOOKSHELF.value())
 			.pattern("---")
 			.pattern("B B")
 			.pattern("---")
-			.define('-', TFBlocks.CANOPY_PLANKS)
+			.define('-', TFBlocks.CANOPY_PLANKS.value())
 			.define('B', Items.BOOK)
-			.unlockedBy("has_item", has(TFBlocks.CANOPY_PLANKS))
+			.unlockedBy("has_item", has(TFBlocks.CANOPY_PLANKS.value()))
 			.save(this.output);
 
 //		ShapedRecipeBuilder.shaped(items, RecipeCategory.DECORATIONS, TFBlocks.CANDELABRA)
@@ -268,137 +267,137 @@ public class TFRecipeProvider extends CraftingDataHelper {
 //			.unlockedBy("has_item", has(TFBlocks.WROUGHT_IRON_FENCE))
 //			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.ARMOR_SHARD_CLUSTER)
-			.requires(Ingredient.of(TFItems.ARMOR_SHARD), 9)
-			.unlockedBy("has_item", has(TFItems.ARMOR_SHARD))
-			.save(this.output, this.createKey("material/" + TFItems.ARMOR_SHARD_CLUSTER.getId().getPath()));
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.ARMOR_SHARD_CLUSTER.value())
+			.requires(Ingredient.of(TFItems.ARMOR_SHARD.value()), 9)
+			.unlockedBy("has_item", has(TFItems.ARMOR_SHARD.value()))
+			.save(this.output, this.createKey("material/" + TFItems.ARMOR_SHARD_CLUSTER.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_UNDERBRICK, 1)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_UNDERBRICK.value(), 1)
 			.requires(Ingredient.of(Blocks.VINE, Blocks.MOSS_BLOCK))
-			.requires(Ingredient.of(TFBlocks.UNDERBRICK))
-			.unlockedBy("has_item", has(TFBlocks.UNDERBRICK))
+			.requires(Ingredient.of(TFBlocks.UNDERBRICK.value()))
+			.unlockedBy("has_item", has(TFBlocks.UNDERBRICK.value()))
 			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_MAZESTONE, 1)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_MAZESTONE.value(), 1)
 			.requires(Ingredient.of(Blocks.VINE, Blocks.MOSS_BLOCK))
-			.requires(Ingredient.of(TFBlocks.MAZESTONE_BRICK))
-			.unlockedBy("has_item", has(TFBlocks.MAZESTONE_BRICK))
+			.requires(Ingredient.of(TFBlocks.MAZESTONE_BRICK.value()))
+			.unlockedBy("has_item", has(TFBlocks.MAZESTONE_BRICK.value()))
 			.save(this.output, this.createKey("maze_stone/mossy_mazestone"));
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.CARMINITE)
-			.requires(Ingredient.of(TFItems.BORER_ESSENCE))
-			.requires(Tags.Items.DUSTS_REDSTONE)
-			.requires(Ingredient.of(TFItems.BORER_ESSENCE))
-			.requires(Tags.Items.DUSTS_REDSTONE)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.CARMINITE.value())
+			.requires(Ingredient.of(TFItems.BORER_ESSENCE.value()))
+			.requires(ConventionalItemTags.REDSTONE_DUSTS)
+			.requires(Ingredient.of(TFItems.BORER_ESSENCE.value()))
+			.requires(ConventionalItemTags.REDSTONE_DUSTS)
 			.requires(Ingredient.of(Items.GHAST_TEAR))
-			.requires(Tags.Items.DUSTS_REDSTONE)
-			.requires(Ingredient.of(TFItems.BORER_ESSENCE))
-			.requires(Tags.Items.DUSTS_REDSTONE)
-			.requires(Ingredient.of(TFItems.BORER_ESSENCE))
-			.unlockedBy("has_item", has(TFItems.BORER_ESSENCE))
-			.save(this.output, this.createKey("material/" + TFItems.CARMINITE.getId().getPath()));
+			.requires(ConventionalItemTags.REDSTONE_DUSTS)
+			.requires(Ingredient.of(TFItems.BORER_ESSENCE.value()))
+			.requires(ConventionalItemTags.REDSTONE_DUSTS)
+			.requires(Ingredient.of(TFItems.BORER_ESSENCE.value()))
+			.unlockedBy("has_item", has(TFItems.BORER_ESSENCE.value()))
+			.save(this.output, this.createKey("material/" + TFItems.CARMINITE.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.RAW_IRONWOOD, 2)
-			.requires(Ingredient.of(TFItems.LIVEROOT))
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.RAW_IRONWOOD.value(), 2)
+			.requires(Ingredient.of(TFItems.LIVEROOT.value()))
 			.requires(Ingredient.of(Items.RAW_IRON))
-			.requires(Tags.Items.NUGGETS_GOLD)
-			.unlockedBy("has_item", has(TFItems.LIVEROOT))
-			.save(this.output, this.createKey("material/" + TFItems.RAW_IRONWOOD.getId().getPath()));
+			.requires(ConventionalItemTags.GOLD_NUGGETS)
+			.unlockedBy("has_item", has(TFItems.LIVEROOT.value()))
+			.save(this.output, this.createKey("material/" + TFItems.RAW_IRONWOOD.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.RAINY_CLOUD, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.RAINY_CLOUD.value(), 8)
 			.pattern("ccc")
 			.pattern("cbc")
 			.pattern("ccc")
-			.define('c', Ingredient.of(TFBlocks.FLUFFY_CLOUD))
+			.define('c', Ingredient.of(TFBlocks.FLUFFY_CLOUD.value()))
 			.define('b', Ingredient.of(Items.WATER_BUCKET))
-			.unlockedBy("has_item", has(TFBlocks.FLUFFY_CLOUD))
+			.unlockedBy("has_item", has(TFBlocks.FLUFFY_CLOUD.value()))
 			.save(this.output, this.createKey("rainy_cloud"));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.SNOWY_CLOUD, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.SNOWY_CLOUD.value(), 8)
 			.pattern("ccc")
 			.pattern("cbc")
 			.pattern("ccc")
-			.define('c', Ingredient.of(TFBlocks.FLUFFY_CLOUD))
+			.define('c', Ingredient.of(TFBlocks.FLUFFY_CLOUD.value()))
 			.define('b', Ingredient.of(Items.POWDER_SNOW_BUCKET))
-			.unlockedBy("has_item", has(TFBlocks.FLUFFY_CLOUD))
+			.unlockedBy("has_item", has(TFBlocks.FLUFFY_CLOUD.value()))
 			.save(this.output, this.createKey("snowy_cloud"));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.MYSTIC_CROWN)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.MYSTIC_CROWN.value())
 			.pattern("ttt")
 			.pattern("t t")
 			.pattern("ttt")
-			.define('t', Ingredient.of(TFItems.CROWN_SPLINTER))
-			.unlockedBy("has_item", has(TFItems.CROWN_SPLINTER))
+			.define('t', Ingredient.of(TFItems.CROWN_SPLINTER.value()))
+			.unlockedBy("has_item", has(TFItems.CROWN_SPLINTER.value()))
 			.save(this.output);
 	}
 
 	private void darkTowerRecipes(HolderGetter<Item> items) {
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.ENCASED_FIRE_JET)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.ENCASED_FIRE_JET.value())
 			.pattern("#∴#")
 			.pattern("∴^∴")
 			.pattern("uuu")
-			.define('∴', Tags.Items.DUSTS_REDSTONE)
-			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD))
-			.define('^', Ingredient.of(TFBlocks.FIRE_JET))
+			.define('∴', ConventionalItemTags.REDSTONE_DUSTS)
+			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.value()))
+			.define('^', Ingredient.of(TFBlocks.FIRE_JET.value()))
 			.define('u', Ingredient.of(Items.LAVA_BUCKET))
-			.unlockedBy("has_item", has(TFBlocks.FIRE_JET))
+			.unlockedBy("has_item", has(TFBlocks.FIRE_JET.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.ENCASED_SMOKER)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.ENCASED_SMOKER.value())
 			.pattern("#∴#")
 			.pattern("∴^∴")
 			.pattern("#∴#")
-			.define('∴', Tags.Items.DUSTS_REDSTONE)
-			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD))
-			.define('^', Ingredient.of(TFBlocks.SMOKER))
-			.unlockedBy("has_item", has(TFBlocks.SMOKER))
+			.define('∴', ConventionalItemTags.REDSTONE_DUSTS)
+			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.value()))
+			.define('^', Ingredient.of(TFBlocks.SMOKER.value()))
+			.unlockedBy("has_item", has(TFBlocks.SMOKER.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.CARMINITE_BUILDER)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.CARMINITE_BUILDER.value())
 			.pattern("#6#")
 			.pattern("6o6")
 			.pattern("#6#")
 			.define('6', TFItemTags.CARMINITE_GEMS)
-			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD))
+			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.value()))
 			.define('o', Ingredient.of(Blocks.DISPENSER))
 			.unlockedBy("has_item", has(TFItemTags.CARMINITE_GEMS))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.CARMINITE_REACTOR)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.CARMINITE_REACTOR.value())
 			.pattern("#6#")
 			.pattern("6%6")
 			.pattern("#6#")
 			.define('6', TFItemTags.CARMINITE_GEMS)
-			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD))
-			.define('%', Tags.BlockItems.ORES_REDSTONE.item())
+			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.value()))
+			.define('%', ConventionalBlockItemTags.REDSTONE_ORES.item())
 			.unlockedBy("has_item", has(TFItemTags.CARMINITE_GEMS))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.REAPPEARING_BLOCK, 2)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.REAPPEARING_BLOCK.value(), 2)
 			.pattern("#∴#")
 			.pattern("∴6∴")
 			.pattern("#∴#")
-			.define('∴', Tags.Items.DUSTS_REDSTONE)
-			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD))
+			.define('∴', ConventionalItemTags.REDSTONE_DUSTS)
+			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.value()))
 			.define('6', TFItemTags.CARMINITE_GEMS)
-			.unlockedBy("has_item", has(TFBlocks.REAPPEARING_BLOCK))
+			.unlockedBy("has_item", has(TFBlocks.REAPPEARING_BLOCK.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.VANISHING_BLOCK, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.REDSTONE, TFBlocks.VANISHING_BLOCK.value(), 8)
 			.pattern("#w#")
 			.pattern("w6w")
 			.pattern("#w#")
 			.define('w', TFItemTags.TOWERWOOD)
-			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD))
+			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.value()))
 			.define('6', TFItemTags.CARMINITE_GEMS)
-			.unlockedBy("has_item", has(TFBlocks.REAPPEARING_BLOCK))
+			.unlockedBy("has_item", has(TFBlocks.REAPPEARING_BLOCK.value()))
 			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_TOWERWOOD)
-			.requires(Ingredient.of(TFBlocks.TOWERWOOD))
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_TOWERWOOD.value())
+			.requires(Ingredient.of(TFBlocks.TOWERWOOD.value()))
 			.requires(Ingredient.of(Blocks.VINE, Blocks.MOSS_BLOCK))
-			.unlockedBy("has_item", has(TFBlocks.TOWERWOOD))
-			.save(this.output, this.createKey("wood/" + TFBlocks.MOSSY_TOWERWOOD.getId().getPath()));
+			.unlockedBy("has_item", has(TFBlocks.TOWERWOOD.value()))
+			.save(this.output, this.createKey("wood/" + TFBlocks.MOSSY_TOWERWOOD.unwrapKey().orElseThrow().identifier().getPath()));
 
 	}
 
@@ -408,21 +407,21 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		leggingsItem(items, TFItems.IRONWOOD_LEGGINGS, TFItemTags.IRONWOOD_INGOTS, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 1)));
 		chestplateItem(items, TFItems.IRONWOOD_CHESTPLATE, TFItemTags.IRONWOOD_INGOTS, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 1)));
 		helmetItem(items, TFItems.IRONWOOD_HELMET, TFItemTags.IRONWOOD_INGOTS, this.buildEnchants(lookup, Pair.of(Enchantments.AQUA_AFFINITY, 1)));
-		swordItem(items, TFItems.IRONWOOD_SWORD, TFItemTags.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.KNOCKBACK, 1)));
-		pickaxeItem(items, TFItems.IRONWOOD_PICKAXE, TFItemTags.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.EFFICIENCY, 1)));
-		axeItem(items, TFItems.IRONWOOD_AXE, TFItemTags.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.FORTUNE, 1)));
-		shovelItem(items, TFItems.IRONWOOD_SHOVEL, TFItemTags.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.UNBREAKING, 1)));
-		hoeItem(items, TFItems.IRONWOOD_HOE, TFItemTags.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.EFFICIENCY, 1)));
+		swordItem(items, TFItems.IRONWOOD_SWORD, TFItemTags.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.KNOCKBACK, 1)));
+		pickaxeItem(items, TFItems.IRONWOOD_PICKAXE, TFItemTags.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.EFFICIENCY, 1)));
+		axeItem(items, TFItems.IRONWOOD_AXE, TFItemTags.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.FORTUNE, 1)));
+		shovelItem(items, TFItems.IRONWOOD_SHOVEL, TFItemTags.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.UNBREAKING, 1)));
+		hoeItem(items, TFItems.IRONWOOD_HOE, TFItemTags.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.EFFICIENCY, 1)));
 
 		bootsItem(items, TFItems.STEELEAF_BOOTS, TFItemTags.STEELEAF_INGOTS, this.buildEnchants(lookup, Pair.of(Enchantments.FEATHER_FALLING, 2)));
 		leggingsItem(items, TFItems.STEELEAF_LEGGINGS, TFItemTags.STEELEAF_INGOTS, this.buildEnchants(lookup, Pair.of(Enchantments.FIRE_PROTECTION, 2)));
 		chestplateItem(items, TFItems.STEELEAF_CHESTPLATE, TFItemTags.STEELEAF_INGOTS, this.buildEnchants(lookup, Pair.of(Enchantments.BLAST_PROTECTION, 2)));
 		helmetItem(items, TFItems.STEELEAF_HELMET, TFItemTags.STEELEAF_INGOTS, this.buildEnchants(lookup, Pair.of(Enchantments.PROJECTILE_PROTECTION, 2)));
-		swordItem(items, TFItems.STEELEAF_SWORD, TFItemTags.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.LOOTING, 2)));
-		pickaxeItem(items, TFItems.STEELEAF_PICKAXE, TFItemTags.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.FORTUNE, 2)));
-		axeItem(items, TFItems.STEELEAF_AXE, TFItemTags.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.EFFICIENCY, 2)));
-		shovelItem(items, TFItems.STEELEAF_SHOVEL, TFItemTags.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.EFFICIENCY, 2)));
-		hoeItem(items, TFItems.STEELEAF_HOE, TFItemTags.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(lookup, Pair.of(Enchantments.FORTUNE, 2)));
+		swordItem(items, TFItems.STEELEAF_SWORD, TFItemTags.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.LOOTING, 2)));
+		pickaxeItem(items, TFItems.STEELEAF_PICKAXE, TFItemTags.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.FORTUNE, 2)));
+		axeItem(items, TFItems.STEELEAF_AXE, TFItemTags.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.EFFICIENCY, 2)));
+		shovelItem(items, TFItems.STEELEAF_SHOVEL, TFItemTags.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.EFFICIENCY, 2)));
+		hoeItem(items, TFItems.STEELEAF_HOE, TFItemTags.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(lookup, Pair.of(Enchantments.FORTUNE, 2)));
 
 		bootsItem(items, TFItems.ARCTIC_BOOTS, TFItemTags.ARCTIC_FUR);
 		chestplateItem(items, TFItems.ARCTIC_CHESTPLATE, TFItemTags.ARCTIC_FUR);
@@ -433,127 +432,127 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		chestplateItem(items, TFItems.KNIGHTMETAL_CHESTPLATE, TFItemTags.KNIGHTMETAL_INGOTS);
 		helmetItem(items, TFItems.KNIGHTMETAL_HELMET, TFItemTags.KNIGHTMETAL_INGOTS);
 		leggingsItem(items, TFItems.KNIGHTMETAL_LEGGINGS, TFItemTags.KNIGHTMETAL_INGOTS);
-		pickaxeItem(items, TFItems.KNIGHTMETAL_PICKAXE, TFItemTags.KNIGHTMETAL_INGOTS, Tags.Items.RODS_WOODEN);
-		swordItem(items, TFItems.KNIGHTMETAL_SWORD, TFItemTags.KNIGHTMETAL_INGOTS, Tags.Items.RODS_WOODEN);
-		axeItem(items, TFItems.KNIGHTMETAL_AXE, TFItemTags.KNIGHTMETAL_INGOTS, Tags.Items.RODS_WOODEN);
+		pickaxeItem(items, TFItems.KNIGHTMETAL_PICKAXE, TFItemTags.KNIGHTMETAL_INGOTS, ConventionalItemTags.WOODEN_RODS);
+		swordItem(items, TFItems.KNIGHTMETAL_SWORD, TFItemTags.KNIGHTMETAL_INGOTS, ConventionalItemTags.WOODEN_RODS);
+		axeItem(items, TFItems.KNIGHTMETAL_AXE, TFItemTags.KNIGHTMETAL_INGOTS, ConventionalItemTags.WOODEN_RODS);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_BOOTS)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_BOOTS.value())
 			.pattern("# #")
 			.pattern("# #")
 			.define('#', TFItemTags.FIERY_INGOTS)
 			.unlockedBy("has_item", has(TFItemTags.FIERY_INGOTS))
 			.group("fiery_boots")
-			.save(this.output, locEquip(TFItems.FIERY_BOOTS.getId().getPath()));
+			.save(this.output, locEquip(TFItems.FIERY_BOOTS.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_LEGGINGS)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_LEGGINGS.value())
 			.pattern("###")
 			.pattern("# #")
 			.pattern("# #")
 			.define('#', TFItemTags.FIERY_INGOTS)
 			.unlockedBy("has_item", has(TFItemTags.FIERY_INGOTS))
 			.group("fiery_leggings")
-			.save(this.output, locEquip(TFItems.FIERY_LEGGINGS.getId().getPath()));
+			.save(this.output, locEquip(TFItems.FIERY_LEGGINGS.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_CHESTPLATE)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_CHESTPLATE.value())
 			.pattern("# #")
 			.pattern("###")
 			.pattern("###")
 			.define('#', TFItemTags.FIERY_INGOTS)
 			.unlockedBy("has_item", has(TFItemTags.FIERY_INGOTS))
 			.group("fiery_chestplate")
-			.save(this.output, locEquip(TFItems.FIERY_CHESTPLATE.getId().getPath()));
+			.save(this.output, locEquip(TFItems.FIERY_CHESTPLATE.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_HELMET)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_HELMET.value())
 			.pattern("###")
 			.pattern("# #")
 			.define('#', TFItemTags.FIERY_INGOTS)
 			.unlockedBy("has_item", has(TFItemTags.FIERY_INGOTS))
 			.group("fiery_helmet")
-			.save(this.output, locEquip(TFItems.FIERY_HELMET.getId().getPath()));
+			.save(this.output, locEquip(TFItems.FIERY_HELMET.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, TFItems.FIERY_PICKAXE)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, TFItems.FIERY_PICKAXE.value())
 			.pattern("###")
 			.pattern(" X ")
 			.pattern(" X ")
 			.define('#', TFItemTags.FIERY_INGOTS)
-			.define('X', Tags.Items.RODS_BLAZE)
+			.define('X', ConventionalItemTags.BLAZE_RODS)
 			.unlockedBy("has_item", has(TFItemTags.FIERY_INGOTS))
 			.group("fiery_pickaxe")
-			.save(this.output, locEquip(TFItems.FIERY_PICKAXE.getId().getPath()));
+			.save(this.output, locEquip(TFItems.FIERY_PICKAXE.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_SWORD)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.FIERY_SWORD.value())
 			.pattern("#")
 			.pattern("#")
 			.pattern("X")
 			.define('#', TFItemTags.FIERY_INGOTS)
-			.define('X', Tags.Items.RODS_BLAZE)
+			.define('X', ConventionalItemTags.BLAZE_RODS)
 			.unlockedBy("has_item", has(TFItemTags.FIERY_INGOTS))
 			.group("fiery_sword")
-			.save(this.output, locEquip(TFItems.FIERY_SWORD.getId().getPath()));
+			.save(this.output, locEquip(TFItems.FIERY_SWORD.unwrapKey().orElseThrow().identifier().getPath()));
 
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.NAGA_CHESTPLATE, 1, this.buildEnchants(lookup, Pair.of(Enchantments.FIRE_PROTECTION, 3)).build()))
 			.pattern("# #")
 			.pattern("###")
 			.pattern("###")
-			.define('#', TFItems.NAGA_SCALE)
-			.unlockedBy("has_item", has(TFItems.NAGA_SCALE))
-			.save(this.output, locEquip(TFItems.NAGA_CHESTPLATE.getId().getPath()));
+			.define('#', TFItems.NAGA_SCALE.value())
+			.unlockedBy("has_item", has(TFItems.NAGA_SCALE.value()))
+			.save(this.output, locEquip(TFItems.NAGA_CHESTPLATE.unwrapKey().orElseThrow().identifier().getPath()));
 
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.NAGA_LEGGINGS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 3)).build()))
 			.pattern("###")
 			.pattern("# #")
 			.pattern("# #")
-			.define('#', TFItems.NAGA_SCALE)
-			.unlockedBy("has_item", has(TFItems.NAGA_SCALE))
-			.save(this.output, locEquip(TFItems.NAGA_LEGGINGS.getId().getPath()));
+			.define('#', TFItems.NAGA_SCALE.value())
+			.unlockedBy("has_item", has(TFItems.NAGA_SCALE.value()))
+			.save(this.output, locEquip(TFItems.NAGA_LEGGINGS.unwrapKey().orElseThrow().identifier().getPath()));
 
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_HELMET, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
 			.pattern("###")
 			.pattern("# #")
-			.define('#', TFItems.ALPHA_YETI_FUR)
-			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR))
-			.save(this.output, locEquip(TFItems.YETI_HELMET.getId().getPath()));
+			.define('#', TFItems.ALPHA_YETI_FUR.value())
+			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR.value()))
+			.save(this.output, locEquip(TFItems.YETI_HELMET.unwrapKey().orElseThrow().identifier().getPath()));
 
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_CHESTPLATE, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
 			.pattern("# #")
 			.pattern("###")
 			.pattern("###")
-			.define('#', TFItems.ALPHA_YETI_FUR)
-			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR))
-			.save(this.output, locEquip(TFItems.YETI_CHESTPLATE.getId().getPath()));
+			.define('#', TFItems.ALPHA_YETI_FUR.value())
+			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR.value()))
+			.save(this.output, locEquip(TFItems.YETI_CHESTPLATE.unwrapKey().orElseThrow().identifier().getPath()));
 
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_LEGGINGS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2)).build()))
 			.pattern("###")
 			.pattern("# #")
 			.pattern("# #")
-			.define('#', TFItems.ALPHA_YETI_FUR)
-			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR))
-			.save(this.output, locEquip(TFItems.YETI_LEGGINGS.getId().getPath()));
+			.define('#', TFItems.ALPHA_YETI_FUR.value())
+			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR.value()))
+			.save(this.output, locEquip(TFItems.YETI_LEGGINGS.unwrapKey().orElseThrow().identifier().getPath()));
 
 		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, new ItemStackTemplate(TFItems.YETI_BOOTS, 1, this.buildEnchants(lookup, Pair.of(Enchantments.PROTECTION, 2), Pair.of(Enchantments.FEATHER_FALLING, 4)).build()))
 			.pattern("# #")
 			.pattern("# #")
-			.define('#', TFItems.ALPHA_YETI_FUR)
-			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR))
-			.save(this.output, locEquip(TFItems.YETI_BOOTS.getId().getPath()));
+			.define('#', TFItems.ALPHA_YETI_FUR.value())
+			.unlockedBy("has_item", has(TFItems.ALPHA_YETI_FUR.value()))
+			.save(this.output, locEquip(TFItems.YETI_BOOTS.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, TFItems.GIANT_PICKAXE)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, TFItems.GIANT_PICKAXE.value())
 			.pattern("###")
 			.pattern(" X ")
 			.pattern(" X ")
-			.define('#', TFBlocks.GIANT_COBBLESTONE)
-			.define('X', TFBlocks.GIANT_LOG)
-			.unlockedBy("has_item", has(TFBlocks.GIANT_COBBLESTONE))
-			.save(this.output, locEquip(TFItems.GIANT_PICKAXE.getId().getPath()));
+			.define('#', TFBlocks.GIANT_COBBLESTONE.value())
+			.define('X', TFBlocks.GIANT_LOG.value())
+			.unlockedBy("has_item", has(TFBlocks.GIANT_COBBLESTONE.value()))
+			.save(this.output, locEquip(TFItems.GIANT_PICKAXE.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, TFItems.GIANT_SWORD)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TOOLS, TFItems.GIANT_SWORD.value())
 			.pattern("#")
 			.pattern("#")
 			.pattern("X")
-			.define('#', TFBlocks.GIANT_COBBLESTONE)
-			.define('X', TFBlocks.GIANT_LOG)
-			.unlockedBy("has_item", has(TFBlocks.GIANT_COBBLESTONE))
-			.save(this.output, locEquip(TFItems.GIANT_SWORD.getId().getPath()));
+			.define('#', TFBlocks.GIANT_COBBLESTONE.value())
+			.define('X', TFBlocks.GIANT_LOG.value())
+			.unlockedBy("has_item", has(TFBlocks.GIANT_COBBLESTONE.value()))
+			.save(this.output, locEquip(TFItems.GIANT_SWORD.unwrapKey().orElseThrow().identifier().getPath()));
 
 		this.travellersGearRecipes(items);
 
@@ -564,140 +563,140 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		SpecialRecipeBuilder.special(() -> EmperorsClothRecipe.INSTANCE).save(this.output, this.createKey("emperors_cloth_recipe"));
 		SpecialRecipeBuilder.special(() -> CasketRepairRecipe.INSTANCE).save(this.output, this.createKey("casket_repair_recipe"));
 		SpecialRecipeBuilder.special(() -> TravellersVestGlovesMergeRecipe.INSTANCE).save(this.output, this.createKey("travellers_vest_gloves_merge_recipe"));
-		TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, Ingredient.of(TFItems.FILLED_MAGIC_MAP), Ingredient.of(TFItems.MAGIC_MAP), new ItemStackTemplate(TFItems.FILLED_MAGIC_MAP))
+		TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, Ingredient.of(TFItems.FILLED_MAGIC_MAP.value()), Ingredient.of(TFItems.MAGIC_MAP.value()), new ItemStackTemplate(TFItems.FILLED_MAGIC_MAP.value()))
 			.addMaterialCountToOutput()
 			.setMaterialCount(TransmuteRecipe.FULL_RANGE_MATERIAL_COUNT)
 			.group("map_cloning")
-			.unlockedBy("has_filled_map", this.has(TFItems.FILLED_MAGIC_MAP))
+			.unlockedBy("has_filled_map", this.has(TFItems.FILLED_MAGIC_MAP.value()))
 			.save(this.output, this.createKey("magic_map_cloning"));
-		TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, Ingredient.of(TFItems.FILLED_MAZE_MAP), Ingredient.of(TFItems.MAZE_MAP), new ItemStackTemplate(TFItems.FILLED_MAZE_MAP))
+		TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, Ingredient.of(TFItems.FILLED_MAZE_MAP.value()), Ingredient.of(TFItems.MAZE_MAP.value()), new ItemStackTemplate(TFItems.FILLED_MAZE_MAP.value()))
 			.addMaterialCountToOutput()
 			.setMaterialCount(TransmuteRecipe.FULL_RANGE_MATERIAL_COUNT)
 			.group("map_cloning")
-			.unlockedBy("has_filled_map", this.has(TFItems.FILLED_MAZE_MAP))
+			.unlockedBy("has_filled_map", this.has(TFItems.FILLED_MAZE_MAP.value()))
 			.save(this.output, this.createKey("maze_map_cloning"));
-		TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, Ingredient.of(TFItems.FILLED_ORE_MAP), Ingredient.of(TFItems.ORE_MAP), new ItemStackTemplate(TFItems.FILLED_ORE_MAP))
+		TransmuteRecipeBuilder.transmute(RecipeCategory.MISC, Ingredient.of(TFItems.FILLED_ORE_MAP.value()), Ingredient.of(TFItems.ORE_MAP.value()), new ItemStackTemplate(TFItems.FILLED_ORE_MAP.value()))
 			.addMaterialCountToOutput()
 			.setMaterialCount(TransmuteRecipe.FULL_RANGE_MATERIAL_COUNT)
 			.group("map_cloning")
-			.unlockedBy("has_filled_map", this.has(TFItems.FILLED_ORE_MAP))
+			.unlockedBy("has_filled_map", this.has(TFItems.FILLED_ORE_MAP.value()))
 			.save(this.output, this.createKey("ore_map_cloning"));
 		SpecialRecipeBuilder.special(() -> new SimpleRepairRecipe(Ingredient.of(items.getOrThrow(TFItemTags.SCEPTERS)), Ingredient.of(items.getOrThrow(TFItemTags.SCEPTER_MAX_REPAIR_ITEMS)), 1, 99))
 			.unlockedBy("has_scepter", has(TFItemTags.SCEPTERS))
 			.save(this.output, locEquip("exanimate_essence_scepter_repair"));
-		SpecialRecipeBuilder.special(() -> new SimpleRepairRecipe(Ingredient.of(TFItems.MOONWORM_QUEEN), Ingredient.of(items.getOrThrow(TFItemTags.MOONWORM_QUEEN_REPAIR_ITEMS)), 4, 64))
-			.unlockedBy("has_queen", has(TFItems.MOONWORM_QUEEN))
+		SpecialRecipeBuilder.special(() -> new SimpleRepairRecipe(Ingredient.of(TFItems.MOONWORM_QUEEN.value()), Ingredient.of(items.getOrThrow(TFItemTags.MOONWORM_QUEEN_REPAIR_ITEMS)), 4, 64))
+			.unlockedBy("has_queen", has(TFItems.MOONWORM_QUEEN.value()))
 			.save(this.output, locEquip("moonworm_queen_repair"));
 
 		ComponentSmithingRecipeBuilder
-			.smithing(null, Ingredient.of(items.getOrThrow(TFItemTags.EMPERORS_CLOTH_APPLICABLE)), Ingredient.of(TFItems.EMPERORS_CLOTH.get()), RecipeCategory.MISC)
+			.smithing(null, Ingredient.of(items.getOrThrow(TFItemTags.EMPERORS_CLOTH_APPLICABLE)), Ingredient.of(TFItems.EMPERORS_CLOTH.value()), RecipeCategory.MISC)
 			.attachData(TFDataComponents.EMPERORS_CLOTH::value, Unit.INSTANCE)
-			.unlocks("has_cloth", has(TFItems.EMPERORS_CLOTH))
+			.unlocks("has_cloth", has(TFItems.EMPERORS_CLOTH.value()))
 			.save(this.output, this.createKey("emperors_cloth_smithing"));
 
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, Blocks.COBBLESTONE, 64)
-			.requires(TFBlocks.GIANT_COBBLESTONE)
-			.unlockedBy("has_item", has(TFBlocks.GIANT_COBBLESTONE))
-			.save(this.output, this.createKey(TFBlocks.GIANT_COBBLESTONE.getId().getPath() + "_to_" + BuiltInRegistries.ITEM.getKey(Items.COBBLESTONE).getPath()));
+			.requires(TFBlocks.GIANT_COBBLESTONE.value())
+			.unlockedBy("has_item", has(TFBlocks.GIANT_COBBLESTONE.value()))
+			.save(this.output, this.createKey(TFBlocks.GIANT_COBBLESTONE.unwrapKey().orElseThrow().identifier().getPath() + "_to_" + BuiltInRegistries.ITEM.getKey(Items.COBBLESTONE).getPath()));
 
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, Blocks.OAK_PLANKS, 64)
-			.requires(TFBlocks.GIANT_LOG)
-			.unlockedBy("has_item", has(TFBlocks.GIANT_LOG))
-			.save(this.output, this.createKey(TFBlocks.GIANT_LOG.getId().getPath() + "_to_" + BuiltInRegistries.ITEM.getKey(Items.OAK_PLANKS).getPath()));
+			.requires(TFBlocks.GIANT_LOG.value())
+			.unlockedBy("has_item", has(TFBlocks.GIANT_LOG.value()))
+			.save(this.output, this.createKey(TFBlocks.GIANT_LOG.unwrapKey().orElseThrow().identifier().getPath() + "_to_" + BuiltInRegistries.ITEM.getKey(Items.OAK_PLANKS).getPath()));
 
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, Blocks.OAK_LEAVES, 64)
-			.requires(TFBlocks.GIANT_LEAVES)
-			.unlockedBy("has_item", has(TFBlocks.GIANT_LEAVES))
-			.save(this.output, this.createKey(TFBlocks.GIANT_LEAVES.getId().getPath() + "_to_" + BuiltInRegistries.ITEM.getKey(Items.OAK_LEAVES).getPath()));
+			.requires(TFBlocks.GIANT_LEAVES.value())
+			.unlockedBy("has_item", has(TFBlocks.GIANT_LEAVES.value()))
+			.save(this.output, this.createKey(TFBlocks.GIANT_LEAVES.unwrapKey().orElseThrow().identifier().getPath() + "_to_" + BuiltInRegistries.ITEM.getKey(Items.OAK_LEAVES).getPath()));
 
 		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, Blocks.OBSIDIAN, 64)
-			.requires(TFBlocks.GIANT_OBSIDIAN)
-			.unlockedBy("has_item", has(TFBlocks.GIANT_OBSIDIAN))
-			.save(this.output, this.createKey(TFBlocks.GIANT_OBSIDIAN.getId().getPath() + "_to_" + BuiltInRegistries.ITEM.getKey(Items.OBSIDIAN).getPath()));
+			.requires(TFBlocks.GIANT_OBSIDIAN.value())
+			.unlockedBy("has_item", has(TFBlocks.GIANT_OBSIDIAN.value()))
+			.save(this.output, this.createKey(TFBlocks.GIANT_OBSIDIAN.unwrapKey().orElseThrow().identifier().getPath() + "_to_" + BuiltInRegistries.ITEM.getKey(Items.OBSIDIAN).getPath()));
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.COMBAT, TFItems.BLOCK_AND_CHAIN)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.COMBAT, TFItems.BLOCK_AND_CHAIN.value())
 			.requires(Ingredient.of(items.getOrThrow(TFItemTags.STORAGE_BLOCKS_KNIGHTMETAL)))
 			.requires(Ingredient.of(items.getOrThrow(TFItemTags.KNIGHTMETAL_INGOTS)), 3)
-			.requires(Ingredient.of(TFItems.KNIGHTMETAL_RING))
+			.requires(Ingredient.of(TFItems.KNIGHTMETAL_RING.value()))
 			.unlockedBy("has_block", has(TFItemTags.STORAGE_BLOCKS_KNIGHTMETAL))
 			.unlockedBy("has_ingot", has(TFItemTags.KNIGHTMETAL_INGOTS))
-			.unlockedBy("has_ring", has(TFItems.KNIGHTMETAL_RING))
-			.save(this.output, locEquip(TFItems.BLOCK_AND_CHAIN.getId().getPath()));
+			.unlockedBy("has_ring", has(TFItems.KNIGHTMETAL_RING.value()))
+			.save(this.output, locEquip(TFItems.BLOCK_AND_CHAIN.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.TANNIN)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.TANNIN.value())
 			.requires(this.potionIngredient(Potions.WATER))
-			.requires(TFBlocks.TWILIGHT_OAK_SAPLING)
-			.requires(TFBlocks.ROOT_STRAND)
-			.requires(TFBlocks.TWILIGHT_OAK_LEAVES)
-			.unlockedBy("has_block", this.has(TFBlocks.TWILIGHT_OAK_SAPLING))
-			.unlockedBy("has_block", this.has(TFBlocks.ROOT_STRAND))
-			.unlockedBy("has_block", this.has(TFBlocks.TWILIGHT_OAK_LEAVES))
+			.requires(TFBlocks.TWILIGHT_OAK_SAPLING.value())
+			.requires(TFBlocks.ROOT_STRAND.value())
+			.requires(TFBlocks.TWILIGHT_OAK_LEAVES.value())
+			.unlockedBy("has_block", this.has(TFBlocks.TWILIGHT_OAK_SAPLING.value()))
+			.unlockedBy("has_block", this.has(TFBlocks.ROOT_STRAND.value()))
+			.unlockedBy("has_block", this.has(TFBlocks.TWILIGHT_OAK_LEAVES.value()))
 			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.TREATED_LEATHER)
-			.requires(TFItems.TANNIN)
-			.requires(Tags.Items.LEATHERS)
-			.unlockedBy("has_tannin", this.has(TFItems.TANNIN))
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.TREATED_LEATHER.value())
+			.requires(TFItems.TANNIN.value())
+			.requires(ConventionalItemTags.LEATHERS)
+			.unlockedBy("has_tannin", this.has(TFItems.TANNIN.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, TFItems.KNIGHTMETAL_RING)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, TFItems.KNIGHTMETAL_RING.value())
 			.pattern(" - ")
 			.pattern("- -")
 			.pattern(" - ")
 			.define('-', TFItemTags.KNIGHTMETAL_INGOTS)
 			.unlockedBy("has_item", has(TFItemTags.KNIGHTMETAL_INGOTS))
-			.save(this.output, locEquip(TFItems.KNIGHTMETAL_RING.getId().getPath()));
+			.save(this.output, locEquip(TFItems.KNIGHTMETAL_RING.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.KNIGHTMETAL_SHIELD)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.COMBAT, TFItems.KNIGHTMETAL_SHIELD.value())
 			.pattern("-#")
 			.pattern("-o")
 			.pattern("-#")
 			.define('-', TFItemTags.KNIGHTMETAL_INGOTS)
 			.define('#', TFItemTags.TOWERWOOD)
-			.define('o', Ingredient.of(TFItems.KNIGHTMETAL_RING))
+			.define('o', Ingredient.of(TFItems.KNIGHTMETAL_RING.value()))
 			.unlockedBy("has_ingot", has(TFItemTags.KNIGHTMETAL_INGOTS))
-			.unlockedBy("has_ring", has(TFItems.KNIGHTMETAL_RING))
-			.save(this.output, locEquip(TFItems.KNIGHTMETAL_SHIELD.getId().getPath()));
+			.unlockedBy("has_ring", has(TFItems.KNIGHTMETAL_RING.value()))
+			.save(this.output, locEquip(TFItems.KNIGHTMETAL_SHIELD.unwrapKey().orElseThrow().identifier().getPath()));
 
-		SpecialRecipeBuilder.special(() -> new ComplexRepairRecipe(Ingredient.of(TFItems.LIFEDRAIN_SCEPTER),
+		SpecialRecipeBuilder.special(() -> new ComplexRepairRecipe(Ingredient.of(TFItems.LIFEDRAIN_SCEPTER.value()),
 				List.of(Ingredient.of(Items.FERMENTED_SPIDER_EYE)), 9))
-			.unlockedBy("has_scepter", has(TFItems.LIFEDRAIN_SCEPTER))
-			.save(this.output, locEquip(TFItems.LIFEDRAIN_SCEPTER.getId().getPath()));
+			.unlockedBy("has_scepter", has(TFItems.LIFEDRAIN_SCEPTER.value()))
+			.save(this.output, locEquip(TFItems.LIFEDRAIN_SCEPTER.unwrapKey().orElseThrow().identifier().getPath()));
 
-		SpecialRecipeBuilder.special(() -> new ComplexRepairRecipe(Ingredient.of(TFItems.FORTIFICATION_SCEPTER),
+		SpecialRecipeBuilder.special(() -> new ComplexRepairRecipe(Ingredient.of(TFItems.FORTIFICATION_SCEPTER.value()),
 				List.of(Ingredient.of(Items.GOLDEN_APPLE)), 9))
-			.unlockedBy("has_scepter", has(TFItems.FORTIFICATION_SCEPTER))
-			.save(this.output, locEquip(TFItems.FORTIFICATION_SCEPTER.getId().getPath()));
+			.unlockedBy("has_scepter", has(TFItems.FORTIFICATION_SCEPTER.value()))
+			.save(this.output, locEquip(TFItems.FORTIFICATION_SCEPTER.unwrapKey().orElseThrow().identifier().getPath()));
 
-		SpecialRecipeBuilder.special(() -> new ComplexRepairRecipe(Ingredient.of(TFItems.TWILIGHT_SCEPTER),
-				List.of(Ingredient.of(items.getOrThrow(Tags.Items.ENDER_PEARLS))), 9))
-			.unlockedBy("has_scepter", has(TFItems.TWILIGHT_SCEPTER))
-			.save(this.output, locEquip(TFItems.TWILIGHT_SCEPTER.getId().getPath()));
+		SpecialRecipeBuilder.special(() -> new ComplexRepairRecipe(Ingredient.of(TFItems.TWILIGHT_SCEPTER.value()),
+				List.of(Ingredient.of(items.getOrThrow(ConventionalItemTags.ENDER_PEARLS))), 9))
+			.unlockedBy("has_scepter", has(TFItems.TWILIGHT_SCEPTER.value()))
+			.save(this.output, locEquip(TFItems.TWILIGHT_SCEPTER.unwrapKey().orElseThrow().identifier().getPath()));
 
-		SpecialRecipeBuilder.special(() -> new ComplexRepairRecipe(Ingredient.of(TFItems.ZOMBIE_SCEPTER),
+		SpecialRecipeBuilder.special(() -> new ComplexRepairRecipe(Ingredient.of(TFItems.ZOMBIE_SCEPTER.value()),
 				List.of(
 					Ingredient.of(Items.ROTTEN_FLESH),
-					CompoundIngredient.of(
-						DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRENGTH), Items.POTION),
-						DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.LONG_STRENGTH), Items.POTION),
-						DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRONG_STRENGTH), Items.POTION)
+					DefaultCustomIngredients.any(
+						DefaultCustomIngredients.components(Ingredient.of(Items.POTION), DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRENGTH)).build()),
+						DefaultCustomIngredients.components(Ingredient.of(Items.POTION), DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.LONG_STRENGTH)).build()),
+						DefaultCustomIngredients.components(Ingredient.of(Items.POTION), DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRONG_STRENGTH)).build())
 					)), 9))
-			.unlockedBy("has_scepter", has(TFItems.ZOMBIE_SCEPTER))
-			.save(this.output, locEquip(TFItems.ZOMBIE_SCEPTER.getId().getPath()));
+			.unlockedBy("has_scepter", has(TFItems.ZOMBIE_SCEPTER.value()))
+			.save(this.output, locEquip(TFItems.ZOMBIE_SCEPTER.unwrapKey().orElseThrow().identifier().getPath()));
 
 		this.travellersModifierRecipes(items, output.lookup(TFRegistries.Keys.TRAVELLERS_MODIFIERS));
 	}
 
 	private void travellersModifierRecipes(HolderGetter<Item> items, HolderGetter<TravellersModifier> modifiers) {
-		Predicate<Ingredient> splitTravellersModifiersRecipes = ingredient -> !ingredient.isCustom() && ingredient.getValues().unwrap().right()
+		Predicate<Ingredient> splitTravellersModifiersRecipes = ingredient -> ingredient.getCustomIngredient() == null && ingredient.values.unwrap().right()
 			.map(i -> i.stream().map(Holder::value).allMatch(item -> item instanceof TravellersModifiable modifiable && modifiable.getModifierSlots() > 0))
 			.orElse(false);
 
 		TravellersGearComponentModifierBuilder.buildShaped(modifiers, CartesianShapedRecipeBuilder.create(items, splitTravellersModifiersRecipes)
 				.pattern(" R ")
 				.pattern("RGR")
-				.define('R', TFBlocks.RED_THREAD)
-				.define('G', TFItems.TRAVELLERS_GOGGLES)
+				.define('R', TFBlocks.RED_THREAD.value())
+				.define('G', TFItems.TRAVELLERS_GOGGLES.value())
 				.build(),
 			TravellersModifiersManager.RED_THREAD_VISION_MODIFIER).save(this.output);
 
@@ -707,7 +706,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern(" S ")
 				.define('E', Items.ENDER_EYE)
 				.define('P', Items.ENDER_PEARL)
-				.define('V', TFItems.TRAVELLERS_VEST)
+				.define('V', TFItems.TRAVELLERS_VEST.value())
 				.define('S', Items.SUGAR)
 				.build(),
 			TravellersModifiersManager.PERFECT_DODGE_MODIFIER).save(this.output);
@@ -717,7 +716,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.ingredient(Items.ENDER_EYE)
 				.ingredient(Items.SPIDER_EYE)
 				.ingredient(Items.GOLDEN_CARROT)
-				.ingredient(TFItems.TRAVELLERS_VEST)
+				.ingredient(TFItems.TRAVELLERS_VEST.value())
 				.build(),
 			TravellersModifiersManager.STEALTH_MODIFIER).save(this.output);
 
@@ -726,32 +725,32 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("RVR")
 				.pattern("OOO")
 				.define('R', Items.REDSTONE_BLOCK)
-				.define('V', TFItems.TRAVELLERS_VEST)
+				.define('V', TFItems.TRAVELLERS_VEST.value())
 				.define('O', Items.OBSIDIAN)
 				.build(),
 			TravellersModifiersManager.HASTE_MODIFIER).save(this.output);
 
 		TravellersGearComponentModifierBuilder.buildShapeless(modifiers, CartesianShapelessRecipeBuilder.create(splitTravellersModifiersRecipes)
-				.ingredient(TFItems.EXANIMATE_ESSENCE)
-				.ingredient(TFItems.ORE_MAGNET)
-				.ingredient(TFItems.LIVEROOT)
+				.ingredient(TFItems.EXANIMATE_ESSENCE.value())
+				.ingredient(TFItems.ORE_MAGNET.value())
+				.ingredient(TFItems.LIVEROOT.value())
 				.ingredient(Items.CHICKEN)
-				.ingredient(TFItems.TRAVELLERS_VEST)
+				.ingredient(TFItems.TRAVELLERS_VEST.value())
 				.build(),
 			TravellersModifiersManager.ARROW_MAGNETISM_MODIFIER).save(this.output);
 
 		TravellersGearComponentModifierBuilder.buildShapeless(modifiers, CartesianShapelessRecipeBuilder.create(splitTravellersModifiersRecipes)
-				.ingredient(TFItems.HYDRA_CHOP)
-				.ingredient(TFItems.HYDRA_CHOP)
-				.ingredient(TFItems.HYDRA_CHOP)
+				.ingredient(TFItems.HYDRA_CHOP.value())
+				.ingredient(TFItems.HYDRA_CHOP.value())
+				.ingredient(TFItems.HYDRA_CHOP.value())
 				.ingredient(Items.BUNDLE)
-				.ingredient(TFItems.TRAVELLERS_VEST)
+				.ingredient(TFItems.TRAVELLERS_VEST.value())
 				.build(),
 			TravellersModifiersManager.EFFICIENT_EATER_MODIFIER).save(this.output);
 
 		TravellersGearComponentModifierBuilder.buildShapeless(modifiers, CartesianShapelessRecipeBuilder.create(splitTravellersModifiersRecipes)
-				.ingredient(TFItems.TRAVELLERS_WINGS)
-				.ingredient(TFItems.TRAVELLERS_BELT)
+				.ingredient(TFItems.TRAVELLERS_WINGS.value())
+				.ingredient(TFItems.TRAVELLERS_BELT.value())
 				.build(),
 			TravellersModifiersManager.SWAP_HOTBAR_MODIFIER).save(this.output);
 
@@ -761,8 +760,8 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("FEF")
 				.define('F', Items.FEATHER)
 				.define('C', Items.COBWEB)
-				.define('W', TFItems.TRAVELLERS_WINGS)
-				.define('E', TFItems.BORER_ESSENCE)
+				.define('W', TFItems.TRAVELLERS_WINGS.value())
+				.define('E', TFItems.BORER_ESSENCE.value())
 				.build(),
 			TravellersModifiersManager.GRADUAL_GLIDE_MODIFIER).save(this.output);
 
@@ -771,8 +770,8 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("SWS")
 				.pattern("P P")
 				.define('L', potionsIngredient(Potions.LEAPING, Potions.LONG_LEAPING, Potions.STRONG_LEAPING))
-				.define('S', Tags.Items.STRINGS)
-				.define('W', TFItems.TRAVELLERS_WINGS)
+				.define('S', ConventionalItemTags.STRINGS)
+				.define('W', TFItems.TRAVELLERS_WINGS.value())
 				.define('P', Items.PISTON)
 				.build(),
 			TravellersModifiersManager.DOUBLE_JUMP_MODIFIER).save(this.output);
@@ -782,8 +781,8 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("HWH")
 				.define('P', potionsIngredient(Potions.SWIFTNESS, Potions.LONG_SWIFTNESS, Potions.STRONG_SWIFTNESS))
 				.define('H', Items.RABBIT_HIDE)
-				.define('W', TFItems.TRAVELLERS_WINGS)
-				.define('F', TFItems.RAVEN_FEATHER)
+				.define('W', TFItems.TRAVELLERS_WINGS.value())
+				.define('F', TFItems.RAVEN_FEATHER.value())
 				.build(),
 			TravellersModifiersManager.AGILE_RANGER_MODIFIER).save(this.output);
 
@@ -791,17 +790,17 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("SBS")
 				.pattern("PWP")
 				.pattern("SBS")
-				.define('S', Tags.Items.STRINGS)
-				.define('B', Tags.Items.BONES)
+				.define('S', ConventionalItemTags.STRINGS)
+				.define('B', ConventionalItemTags.BONES)
 				.define('P', Items.PISTON)
-				.define('W', TFItems.TRAVELLERS_WINGS)
+				.define('W', TFItems.TRAVELLERS_WINGS.value())
 				.build(),
 			TravellersModifiersManager.SIDESTEP_MODIFIER).save(this.output);
 
 		TravellersGearComponentModifierBuilder.buildShaped(modifiers, CartesianShapedRecipeBuilder.create(items, splitTravellersModifiersRecipes)
 				.pattern("SBS")
 				.pattern("L L")
-				.define('B', TFItems.TRAVELLERS_BOOTS)
+				.define('B', TFItems.TRAVELLERS_BOOTS.value())
 				.define('S', TFItemTags.MAZE_SLIME_BALLS)
 				.define('L', Items.LILY_PAD)
 				.build(),
@@ -811,18 +810,18 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("n n")
 				.pattern("kbk")
 				.pattern("i i")
-				.define('b', TFItems.TRAVELLERS_BOOTS)
+				.define('b', TFItems.TRAVELLERS_BOOTS.value())
 				.define('k', TFItemTags.KNIGHTMETAL_INGOTS)
-				.define('n', Tags.Items.NUGGETS_IRON)
-				.define('i', Tags.Items.INGOTS_IRON)
+				.define('n', ConventionalItemTags.IRON_NUGGETS)
+				.define('i', ConventionalItemTags.IRON_INGOTS)
 				.build(),
 			TravellersModifiersManager.UNRESTRAINED_MODIFIER).save(this.output);
 
 		TravellersGearComponentModifierBuilder.buildShaped(modifiers, CartesianShapedRecipeBuilder.create(items, splitTravellersModifiersRecipes)
 				.pattern("WBW")
 				.pattern("S S")
-				.define('W', Tags.Items.STRINGS)
-				.define('B', TFItems.TRAVELLERS_BOOTS)
+				.define('W', ConventionalItemTags.STRINGS)
+				.define('B', TFItems.TRAVELLERS_BOOTS.value())
 				.define('S', Items.SLIME_BLOCK)
 				.build(),
 			TravellersModifiersManager.SLIMY_SOLES_MODIFIER).save(this.output);
@@ -830,9 +829,9 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		TravellersGearComponentModifierBuilder.buildShaped(modifiers, CartesianShapedRecipeBuilder.create(items, splitTravellersModifiersRecipes)
 				.pattern("MPM")
 				.pattern("HBH")
-				.define('M', TFItems.RAW_MEEF)
+				.define('M', TFItems.RAW_MEEF.value())
 				.define('P', potionsIngredient(Potions.SWIFTNESS, Potions.LONG_SWIFTNESS, Potions.STRONG_SWIFTNESS))
-				.define('B', TFItems.TRAVELLERS_BOOTS)
+				.define('B', TFItems.TRAVELLERS_BOOTS.value())
 				.define('H', Items.RABBIT_HIDE)
 				.build(),
 			TravellersModifiersManager.STRAIGHT_AHEAD_MODIFIER).save(this.output);
@@ -842,8 +841,8 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("MTM")
 				.pattern(" E ")
 				.define('E', Items.EXPERIENCE_BOTTLE)
-				.define('M', TFBlocks.MOSS_PATCH)
-				.define('T', Ingredient.of(TFItems.TRAVELLERS_GOGGLES, TFItems.TRAVELLERS_VEST, TFItems.TRAVELLERS_WINGS, TFItems.TRAVELLERS_BOOTS))
+				.define('M', TFBlocks.MOSS_PATCH.value())
+				.define('T', Ingredient.of(TFItems.TRAVELLERS_GOGGLES.value(), TFItems.TRAVELLERS_VEST.value(), TFItems.TRAVELLERS_WINGS.value(), TFItems.TRAVELLERS_BOOTS.value()))
 				.build(),
 			TravellersModifiersManager.AUTO_REPAIR_MODIFIER).save(this.output);
 
@@ -851,9 +850,9 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern(" M ")
 				.pattern("ETE")
 				.pattern(" M ")
-				.define('M', TFBlocks.MOSS_PATCH)
+				.define('M', TFBlocks.MOSS_PATCH.value())
 				.define('E', Items.EXPERIENCE_BOTTLE)
-				.define('T', Ingredient.of(TFItems.TRAVELLERS_GOGGLES, TFItems.TRAVELLERS_VEST, TFItems.TRAVELLERS_WINGS, TFItems.TRAVELLERS_BOOTS))
+				.define('T', Ingredient.of(TFItems.TRAVELLERS_GOGGLES.value(), TFItems.TRAVELLERS_VEST.value(), TFItems.TRAVELLERS_WINGS.value(), TFItems.TRAVELLERS_BOOTS.value()))
 				.build(),
 			TravellersModifiersManager.AUTO_REPAIR_MODIFIER, true).save(this.output);
 
@@ -863,7 +862,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("M M")
 				.define('M', Items.PHANTOM_MEMBRANE)
 				.define('Y', Items.STAINED_GLASS_PANE.yellow())
-				.define('G', TFItems.TRAVELLERS_GOGGLES)
+				.define('G', TFItems.TRAVELLERS_GOGGLES.value())
 				.build(),
 			TravellersModifiersManager.ALL_NIGHT_GOGGLES_MODIFIER).save(this.output);
 
@@ -872,8 +871,8 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("igi")
 				.pattern("sss")
 				.define('i', Items.ITEM_FRAME)
-				.define('s', Tags.Items.RODS_WOODEN)
-				.define('g', TFItems.TRAVELLERS_GOGGLES)
+				.define('s', ConventionalItemTags.WOODEN_RODS)
+				.define('g', TFItems.TRAVELLERS_GOGGLES.value())
 				.build(),
 			TravellersModifiersManager.ITEM_DISPLAY_MODIFIER).save(this.output);
 
@@ -883,69 +882,69 @@ public class TFRecipeProvider extends CraftingDataHelper {
 				.pattern("sw")
 				.define('b', Items.BAMBOO)
 				.define('w', potionsIngredient(Potions.WATER_BREATHING, Potions.LONG_WATER_BREATHING))
-				.define('s', Tags.Items.SLIME_BALLS)
-				.define('g', TFItems.TRAVELLERS_GOGGLES)
+				.define('s', ConventionalItemTags.SLIME_BALLS)
+				.define('g', TFItems.TRAVELLERS_GOGGLES.value())
 				.build(),
 			TravellersModifiersManager.AQUATIC_AGILITY_MODIFIER).save(this.output);
 	}
 
 	private void travellersGearRecipes(HolderGetter<Item> items) {
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_GOGGLES)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_GOGGLES.value())
 			.pattern("l l")
 			.pattern("plp")
 			.pattern("g g")
-			.define('l', TFItems.TANNED_LEATHER)
-			.define('p', Tags.BlockItems.GLASS_PANES_COLORLESS.item())
-			.define('g', Tags.Items.INGOTS_GOLD)
-			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER))
-			.save(this.output, locEquip(TFItems.TRAVELLERS_GOGGLES.getId().getPath()));
+			.define('l', TFItems.TANNED_LEATHER.value())
+			.define('p', ConventionalBlockItemTags.GLASS_PANES_COLORLESS.item())
+			.define('g', ConventionalItemTags.GOLD_INGOTS)
+			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER.value()))
+			.save(this.output, locEquip(TFItems.TRAVELLERS_GOGGLES.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_VEST)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_VEST.value())
 			.pattern("l l")
 			.pattern("lwl")
 			.pattern("lwl")
-			.define('l', TFItems.TANNED_LEATHER)
+			.define('l', TFItems.TANNED_LEATHER.value())
 			.define('w', ItemTags.WOOL)
-			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER))
-			.save(this.output, locEquip(TFItems.TRAVELLERS_VEST.getId().getPath()));
+			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER.value()))
+			.save(this.output, locEquip(TFItems.TRAVELLERS_VEST.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_WINGS)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_WINGS.value())
 			.pattern("g g")
 			.pattern("ili")
 			.pattern("ici")
-			.define('l', TFItems.TANNED_LEATHER)
-			.define('g', Tags.Items.INGOTS_GOLD)
-			.define('i', Tags.Items.INGOTS_COPPER)
+			.define('l', TFItems.TANNED_LEATHER.value())
+			.define('g', ConventionalItemTags.GOLD_INGOTS)
+			.define('i', ConventionalItemTags.COPPER_INGOTS)
 			.define('c', TFItemTags.CARMINITE_GEMS)
-			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER))
-			.save(this.output, locEquip(TFItems.TRAVELLERS_WINGS.getId().getPath()));
+			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER.value()))
+			.save(this.output, locEquip(TFItems.TRAVELLERS_WINGS.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_BOOTS)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_BOOTS.value())
 			.pattern("s s")
 			.pattern("l l")
 			.pattern("l l")
-			.define('l', TFItems.TANNED_LEATHER)
-			.define('s', Tags.Items.STRINGS)
-			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER))
-			.save(this.output, locEquip(TFItems.TRAVELLERS_BOOTS.getId().getPath()));
+			.define('l', TFItems.TANNED_LEATHER.value())
+			.define('s', ConventionalItemTags.STRINGS)
+			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER.value()))
+			.save(this.output, locEquip(TFItems.TRAVELLERS_BOOTS.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_BELT)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_BELT.value())
 			.pattern("lll")
 			.pattern("ixi")
 			.pattern("lll")
-			.define('l', TFItems.TANNED_LEATHER)
-			.define('x', DifferenceIngredient.of(Ingredient.of(items.getOrThrow(Tags.BlockItems.CHESTS_WOODEN.item())), Ingredient.of(items.getOrThrow(Tags.BlockItems.CHESTS_TRAPPED.item()))))
-			.define('i', Tags.Items.NUGGETS_IRON)
-			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER))
-			.save(this.output, locEquip(TFItems.TRAVELLERS_BELT.getId().getPath()));
+			.define('l', TFItems.TANNED_LEATHER.value())
+			.define('x', DefaultCustomIngredients.difference(Ingredient.of(items.getOrThrow(ConventionalBlockItemTags.WOODEN_CHESTS.item())), Ingredient.of(items.getOrThrow(ConventionalBlockItemTags.TRAPPED_CHESTS.item()))))
+			.define('i', ConventionalItemTags.IRON_NUGGETS)
+			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER.value()))
+			.save(this.output, locEquip(TFItems.TRAVELLERS_BELT.unwrapKey().orElseThrow().identifier().getPath()));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_GLOVES)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.TRANSPORTATION, TFItems.TRAVELLERS_GLOVES.value())
 			.pattern("s s")
 			.pattern("l l")
-			.define('l', TFItems.TANNED_LEATHER)
-			.define('s', Tags.Items.STRINGS)
-			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER))
-			.save(this.output, locEquip(TFItems.TRAVELLERS_GLOVES.getId().getPath()));
+			.define('l', TFItems.TANNED_LEATHER.value())
+			.define('s', ConventionalItemTags.STRINGS)
+			.unlockedBy("has_leather", has(TFItems.TANNED_LEATHER.value()))
+			.save(this.output, locEquip(TFItems.TRAVELLERS_GLOVES.unwrapKey().orElseThrow().identifier().getPath()));
 	}
 
 	@SafeVarargs
@@ -954,11 +953,11 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		for (int i = 0; i < potions.length; i++) {
 			ingredients[i] = this.potionIngredient(potions[i]);
 		}
-		return CompoundIngredient.of(ingredients);
+		return DefaultCustomIngredients.any(ingredients);
 	}
 
 	private Ingredient potionIngredient(Holder<Potion> potion) {
-		return DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(potion), Items.POTION);
+		return DefaultCustomIngredients.components(Ingredient.of(Items.POTION), DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, new PotionContents(potion)).build());
 	}
 
 	private void blockCompressionRecipes(HolderGetter<Item> items) {
@@ -969,7 +968,7 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		reverseCompressBlock(items, "maze_slime_block_to_item", TFItems.MAZE_SLIME_BALL, TFItemTags.STORAGE_BLOCKS_MAZE_SLIME);
 		reverseCompressBlock(items, "steeleaf_block_ingot", TFItems.STEELEAF_INGOT, TFItemTags.STORAGE_BLOCKS_STEELEAF);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.FIERY_INGOT, 9)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.FIERY_INGOT.value(), 9)
 			.requires(TFItemTags.STORAGE_BLOCKS_FIERY)
 			.unlockedBy("has_item", has(TFItemTags.STORAGE_BLOCKS_FIERY))
 			.group("fiery_ingot")
@@ -985,38 +984,38 @@ public class TFRecipeProvider extends CraftingDataHelper {
 	}
 
 	private void emptyMapRecipes(HolderGetter<Item> items) {
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.MAGIC_MAP_FOCUS)
-			.requires(TFItems.RAVEN_FEATHER)
-			.requires(TFItems.TORCHBERRIES)
-			.requires(Tags.Items.DUSTS_GLOWSTONE)
-			.unlockedBy("has_berries", has(TFItems.TORCHBERRIES))
-			.unlockedBy("has_feather", has(TFItems.RAVEN_FEATHER))
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.MAGIC_MAP_FOCUS.value())
+			.requires(TFItems.RAVEN_FEATHER.value())
+			.requires(TFItems.TORCHBERRIES.value())
+			.requires(ConventionalItemTags.GLOWSTONE_DUSTS)
+			.unlockedBy("has_berries", has(TFItems.TORCHBERRIES.value()))
+			.unlockedBy("has_feather", has(TFItems.RAVEN_FEATHER.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, TFItems.MAGIC_MAP)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, TFItems.MAGIC_MAP.value())
 			.pattern("###")
 			.pattern("#•#")
 			.pattern("###")
 			.define('#', TFItemTags.PAPER)
-			.define('•', Ingredient.of(TFItems.MAGIC_MAP_FOCUS))
-			.unlockedBy("has_item", has(TFItems.MAGIC_MAP_FOCUS))
+			.define('•', Ingredient.of(TFItems.MAGIC_MAP_FOCUS.value()))
+			.unlockedBy("has_item", has(TFItems.MAGIC_MAP_FOCUS.value()))
 			.save(this.output);
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, TFItems.MAZE_MAP)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.MISC, TFItems.MAZE_MAP.value())
 			.pattern("###")
 			.pattern("#•#")
 			.pattern("###")
 			.define('#', TFItemTags.PAPER)
-			.define('•', Ingredient.of(TFItems.MAZE_MAP_FOCUS))
-			.unlockedBy("has_item", has(TFItems.MAZE_MAP_FOCUS))
+			.define('•', Ingredient.of(TFItems.MAZE_MAP_FOCUS.value()))
+			.unlockedBy("has_item", has(TFItems.MAZE_MAP_FOCUS.value()))
 			.save(this.output);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.ORE_MAP)
-			.requires(TFItems.MAZE_MAP)
-			.requires(Tags.BlockItems.STORAGE_BLOCKS_DIAMOND.item())
-			.requires(Tags.BlockItems.STORAGE_BLOCKS_GOLD.item())
-			.requires(Tags.BlockItems.STORAGE_BLOCKS_IRON.item())
-			.unlockedBy("has_item", has(TFItems.MAZE_MAP))
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.ORE_MAP.value())
+			.requires(TFItems.MAZE_MAP.value())
+			.requires(ConventionalBlockItemTags.STORAGE_BLOCKS_DIAMOND.item())
+			.requires(ConventionalBlockItemTags.STORAGE_BLOCKS_GOLD.item())
+			.requires(ConventionalBlockItemTags.STORAGE_BLOCKS_IRON.item())
+			.unlockedBy("has_item", has(TFItems.MAZE_MAP.value()))
 			.save(this.output);
 	}
 
@@ -1102,14 +1101,14 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		woodenSlabBlock(items, "transformation", TFBlocks.TRANSFORMATION_SLAB, TFBlocks.TRANSFORMATION_PLANKS);
 		woodenSlabBlock(items, "twilight_oak", TFBlocks.TWILIGHT_OAK_SLAB, TFBlocks.TWILIGHT_OAK_PLANKS);
 
-		woodenStairsBlock(items, locWood("canopy_stairs"), TFBlocks.CANOPY_STAIRS, TFBlocks.CANOPY_PLANKS, TFBlocks.CANOPY_PLANKS);
-		woodenStairsBlock(items, locWood("dark_stairs"), TFBlocks.DARK_STAIRS, TFBlocks.DARK_PLANKS, TFBlocks.DARK_PLANKS);
-		woodenStairsBlock(items, locWood("mangrove_stairs"), TFBlocks.MANGROVE_STAIRS, TFBlocks.MANGROVE_PLANKS, TFBlocks.MANGROVE_PLANKS);
-		woodenStairsBlock(items, locWood("mining_stairs"), TFBlocks.MINING_STAIRS, TFBlocks.MINING_PLANKS, TFBlocks.MINING_PLANKS);
-		woodenStairsBlock(items, locWood("sorting_stairs"), TFBlocks.SORTING_STAIRS, TFBlocks.SORTING_PLANKS, TFBlocks.SORTING_PLANKS);
-		woodenStairsBlock(items, locWood("time_stairs"), TFBlocks.TIME_STAIRS, TFBlocks.TIME_PLANKS, TFBlocks.TIME_PLANKS);
-		woodenStairsBlock(items, locWood("transformation_stairs"), TFBlocks.TRANSFORMATION_STAIRS, TFBlocks.TRANSFORMATION_PLANKS, TFBlocks.TRANSFORMATION_PLANKS);
-		woodenStairsBlock(items, locWood("twilight_oak_stairs"), TFBlocks.TWILIGHT_OAK_STAIRS, TFBlocks.TWILIGHT_OAK_PLANKS, TFBlocks.TWILIGHT_OAK_PLANKS);
+		woodenStairsBlock(items, locWood("canopy_stairs"), TFBlocks.CANOPY_STAIRS, TFBlocks.CANOPY_PLANKS, TFBlocks.CANOPY_PLANKS.value());
+		woodenStairsBlock(items, locWood("dark_stairs"), TFBlocks.DARK_STAIRS, TFBlocks.DARK_PLANKS, TFBlocks.DARK_PLANKS.value());
+		woodenStairsBlock(items, locWood("mangrove_stairs"), TFBlocks.MANGROVE_STAIRS, TFBlocks.MANGROVE_PLANKS, TFBlocks.MANGROVE_PLANKS.value());
+		woodenStairsBlock(items, locWood("mining_stairs"), TFBlocks.MINING_STAIRS, TFBlocks.MINING_PLANKS, TFBlocks.MINING_PLANKS.value());
+		woodenStairsBlock(items, locWood("sorting_stairs"), TFBlocks.SORTING_STAIRS, TFBlocks.SORTING_PLANKS, TFBlocks.SORTING_PLANKS.value());
+		woodenStairsBlock(items, locWood("time_stairs"), TFBlocks.TIME_STAIRS, TFBlocks.TIME_PLANKS, TFBlocks.TIME_PLANKS.value());
+		woodenStairsBlock(items, locWood("transformation_stairs"), TFBlocks.TRANSFORMATION_STAIRS, TFBlocks.TRANSFORMATION_PLANKS, TFBlocks.TRANSFORMATION_PLANKS.value());
+		woodenStairsBlock(items, locWood("twilight_oak_stairs"), TFBlocks.TWILIGHT_OAK_STAIRS, TFBlocks.TWILIGHT_OAK_PLANKS, TFBlocks.TWILIGHT_OAK_PLANKS.value());
 
 		trapdoorBlock(items, "canopy", TFBlocks.CANOPY_TRAPDOOR, TFBlocks.CANOPY_PLANKS);
 		trapdoorBlock(items, "dark", TFBlocks.DARK_TRAPDOOR, TFBlocks.DARK_PLANKS);
@@ -1202,8 +1201,8 @@ public class TFRecipeProvider extends CraftingDataHelper {
 	}
 
 	private void dryingRecipes(HolderGetter<Item> items) {
-		DryingRecipeBuilder.drying(items, Tags.Items.FOODS_COOKED_MEAT, Items.LEATHER, 8.5F)
-			.unlockedBy("has_meat", has(Tags.Items.FOODS_COOKED_MEAT))
+		DryingRecipeBuilder.drying(items, ConventionalItemTags.COOKED_MEAT_FOODS, Items.LEATHER, 8.5F)
+			.unlockedBy("has_meat", has(ConventionalItemTags.COOKED_MEAT_FOODS))
 			.save(this.output, this.createKey("drying/cooked_meat_to_leather"));
 
 		DryingRecipeBuilder.drying(items, ItemTags.SAPLINGS, Items.DEAD_BUSH, 6)
@@ -1222,69 +1221,69 @@ public class TFRecipeProvider extends CraftingDataHelper {
 			.unlockedBy("has_kelp", has(Items.KELP))
 			.save(this.output, this.createKey("drying/kelp"));
 
-		DryingRecipeBuilder.drying(Items.ROTTEN_FLESH, TFItems.MONSTER_JERKY)
+		DryingRecipeBuilder.drying(Items.ROTTEN_FLESH, TFItems.MONSTER_JERKY.value())
 			.unlockedBy("has_meat", has(Items.ROTTEN_FLESH))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.BEEF, TFItems.BEEF_JERKY)
+		DryingRecipeBuilder.drying(Items.BEEF, TFItems.BEEF_JERKY.value())
 			.unlockedBy("has_meat", has(Items.BEEF))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.CHICKEN, TFItems.CHICKEN_JERKY)
+		DryingRecipeBuilder.drying(Items.CHICKEN, TFItems.CHICKEN_JERKY.value())
 			.unlockedBy("has_meat", has(Items.CHICKEN))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.PORKCHOP, TFItems.PORK_JERKY)
+		DryingRecipeBuilder.drying(Items.PORKCHOP, TFItems.PORK_JERKY.value())
 			.unlockedBy("has_meat", has(Items.PORKCHOP))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.MUTTON, TFItems.MUTTON_JERKY)
+		DryingRecipeBuilder.drying(Items.MUTTON, TFItems.MUTTON_JERKY.value())
 			.unlockedBy("has_meat", has(Items.MUTTON))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.RABBIT, TFItems.RABBIT_JERKY)
+		DryingRecipeBuilder.drying(Items.RABBIT, TFItems.RABBIT_JERKY.value())
 			.unlockedBy("has_meat", has(Items.RABBIT))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.COD, TFItems.COD_JERKY)
+		DryingRecipeBuilder.drying(Items.COD, TFItems.COD_JERKY.value())
 			.unlockedBy("has_meat", has(Items.COD))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.SALMON, TFItems.SALMON_JERKY)
+		DryingRecipeBuilder.drying(Items.SALMON, TFItems.SALMON_JERKY.value())
 			.unlockedBy("has_meat", has(Items.SALMON))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.TROPICAL_FISH, TFItems.TROPICAL_FISH_JERKY)
+		DryingRecipeBuilder.drying(Items.TROPICAL_FISH, TFItems.TROPICAL_FISH_JERKY.value())
 			.unlockedBy("has_meat", has(Items.TROPICAL_FISH))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.PUFFERFISH, TFItems.FUGU_JERKY)
+		DryingRecipeBuilder.drying(Items.PUFFERFISH, TFItems.FUGU_JERKY.value())
 			.unlockedBy("has_meat", has(Items.PUFFERFISH))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(TFItems.RAW_VENISON, TFItems.VENISON_JERKY)
-			.unlockedBy("has_meat", has(TFItems.RAW_VENISON))
+		DryingRecipeBuilder.drying(TFItems.RAW_VENISON.value(), TFItems.VENISON_JERKY.value())
+			.unlockedBy("has_meat", has(TFItems.RAW_VENISON.value()))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(TFItems.RAW_MEEF, TFItems.MEEF_JERKY)
-			.unlockedBy("has_meat", has(TFItems.RAW_MEEF))
+		DryingRecipeBuilder.drying(TFItems.RAW_MEEF.value(), TFItems.MEEF_JERKY.value())
+			.unlockedBy("has_meat", has(TFItems.RAW_MEEF.value()))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(Items.SLIME_BALL, TFItems.GELATINOUS_SLIME_DROP)
+		DryingRecipeBuilder.drying(Items.SLIME_BALL, TFItems.GELATINOUS_SLIME_DROP.value())
 			.unlockedBy("has_slime_ball", has(Items.SLIME_BALL))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(items, TFItemTags.MAZE_SLIME_BALLS, TFItems.GELATINOUS_MAZE_SLIME_DROP, 5)
+		DryingRecipeBuilder.drying(items, TFItemTags.MAZE_SLIME_BALLS, TFItems.GELATINOUS_MAZE_SLIME_DROP.value(), 5)
 			.unlockedBy("has_maze_slime_ball", has(TFItemTags.MAZE_SLIME_BALLS))
 			.save(this.output);
 
-		DryingRecipeBuilder.drying(TFItems.TREATED_LEATHER, TFItems.TANNED_LEATHER)
-			.unlockedBy("has_treated", has(TFItems.TREATED_LEATHER))
+		DryingRecipeBuilder.drying(TFItems.TREATED_LEATHER.value(), TFItems.TANNED_LEATHER.value())
+			.unlockedBy("has_treated", has(TFItems.TREATED_LEATHER.value()))
 			.save(this.output);
 
 		this.dryingRackCoralRecipes();
 
-		DryingRecipeBuilder.drying(DataComponentIngredient.of(DataComponents.ITEM_NAME, Component.translatable("item.minecraft.bread"), Items.BREAD), new ItemStackTemplate(Items.BREAD, 1, DataComponentPatch.builder()
+		DryingRecipeBuilder.drying(DefaultCustomIngredients.components(Ingredient.of(Items.BREAD), DataComponentPatch.builder().set(DataComponents.ITEM_NAME, Component.translatable("item.minecraft.bread")).build()), new ItemStackTemplate(BuiltInRegistries.ITEM.wrapAsHolder(Items.BREAD), 1, DataComponentPatch.builder()
 			.set(DataComponents.DAMAGE_TYPE, output.lookup(Registries.DAMAGE_TYPE).getOrThrow(TFDamageTypes.STALE_SANDWICH))
 			.set(DataComponents.MAX_STACK_SIZE, 1)
 			.set(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.builder()
@@ -1327,75 +1326,75 @@ public class TFRecipeProvider extends CraftingDataHelper {
 	}
 
 	private void nagastoneRecipes(HolderGetter<Item> items) {
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.SPIRAL_BRICKS, 8)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.SPIRAL_BRICKS.value(), 8)
 			.pattern("BSS")
 			.pattern("BSS")
 			.pattern("BBB")
 			.define('B', Ingredient.of(Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS))//Ingredient.merge(ImmutableList.of(Ingredient.fromTag(Tags.Items.STONE), Ingredient.fromItems(Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS))))
 			.define('S', Ingredient.of(Blocks.STONE_SLAB, Blocks.STONE_BRICK_SLAB))
-			.unlockedBy("has_item", has(TFBlocks.SPIRAL_BRICKS))
+			.unlockedBy("has_item", has(TFBlocks.SPIRAL_BRICKS.value()))
 			.save(this.output, locNaga("nagastone_spiral"));
 
-		stairsBlock(items, locNaga("nagastone_stairs_left"), TFBlocks.NAGASTONE_STAIRS_LEFT, TFBlocks.ETCHED_NAGASTONE, TFBlocks.ETCHED_NAGASTONE);
-		stairsRightBlock(items, locNaga("nagastone_stairs_right"), TFBlocks.NAGASTONE_STAIRS_RIGHT, TFBlocks.ETCHED_NAGASTONE, TFBlocks.ETCHED_NAGASTONE);
+		stairsBlock(items, locNaga("nagastone_stairs_left"), TFBlocks.NAGASTONE_STAIRS_LEFT, TFBlocks.ETCHED_NAGASTONE, TFBlocks.ETCHED_NAGASTONE.value());
+		stairsRightBlock(items, locNaga("nagastone_stairs_right"), TFBlocks.NAGASTONE_STAIRS_RIGHT, TFBlocks.ETCHED_NAGASTONE, TFBlocks.ETCHED_NAGASTONE.value());
 
-		stairsBlock(items, locNaga("mossy_nagastone_stairs_left"), TFBlocks.MOSSY_NAGASTONE_STAIRS_LEFT, TFBlocks.MOSSY_ETCHED_NAGASTONE, TFBlocks.MOSSY_ETCHED_NAGASTONE);
-		stairsRightBlock(items, locNaga("mossy_nagastone_stairs_right"), TFBlocks.MOSSY_NAGASTONE_STAIRS_RIGHT, TFBlocks.MOSSY_ETCHED_NAGASTONE, TFBlocks.MOSSY_ETCHED_NAGASTONE);
+		stairsBlock(items, locNaga("mossy_nagastone_stairs_left"), TFBlocks.MOSSY_NAGASTONE_STAIRS_LEFT, TFBlocks.MOSSY_ETCHED_NAGASTONE, TFBlocks.MOSSY_ETCHED_NAGASTONE.value());
+		stairsRightBlock(items, locNaga("mossy_nagastone_stairs_right"), TFBlocks.MOSSY_NAGASTONE_STAIRS_RIGHT, TFBlocks.MOSSY_ETCHED_NAGASTONE, TFBlocks.MOSSY_ETCHED_NAGASTONE.value());
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_ETCHED_NAGASTONE, 1)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_ETCHED_NAGASTONE.value(), 1)
 			.requires(Ingredient.of(Blocks.VINE, Blocks.MOSS_BLOCK))
-			.requires(Ingredient.of(TFBlocks.ETCHED_NAGASTONE))
-			.unlockedBy("has_item", has(TFBlocks.ETCHED_NAGASTONE))
+			.requires(Ingredient.of(TFBlocks.ETCHED_NAGASTONE.value()))
+			.unlockedBy("has_item", has(TFBlocks.ETCHED_NAGASTONE.value()))
 			.save(this.output, locNaga("mossy_etched_nagastone"));
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_NAGASTONE_PILLAR, 1)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_NAGASTONE_PILLAR.value(), 1)
 			.requires(Ingredient.of(Blocks.VINE, Blocks.MOSS_BLOCK))
-			.requires(Ingredient.of(TFBlocks.NAGASTONE_PILLAR))
-			.unlockedBy("has_item", has(TFBlocks.NAGASTONE_PILLAR))
+			.requires(Ingredient.of(TFBlocks.NAGASTONE_PILLAR.value()))
+			.unlockedBy("has_item", has(TFBlocks.NAGASTONE_PILLAR.value()))
 			.save(this.output, locNaga("mossy_nagastone_pillar"));
 
-		stairsBlock(items, locNaga("cracked_nagastone_stairs_left"), TFBlocks.CRACKED_NAGASTONE_STAIRS_LEFT, TFBlocks.CRACKED_ETCHED_NAGASTONE, TFBlocks.CRACKED_ETCHED_NAGASTONE);
-		stairsRightBlock(items, locNaga("cracked_nagastone_stairs_right"), TFBlocks.CRACKED_NAGASTONE_STAIRS_RIGHT, TFBlocks.CRACKED_ETCHED_NAGASTONE, TFBlocks.CRACKED_ETCHED_NAGASTONE);
+		stairsBlock(items, locNaga("cracked_nagastone_stairs_left"), TFBlocks.CRACKED_NAGASTONE_STAIRS_LEFT, TFBlocks.CRACKED_ETCHED_NAGASTONE, TFBlocks.CRACKED_ETCHED_NAGASTONE.value());
+		stairsRightBlock(items, locNaga("cracked_nagastone_stairs_right"), TFBlocks.CRACKED_NAGASTONE_STAIRS_RIGHT, TFBlocks.CRACKED_ETCHED_NAGASTONE, TFBlocks.CRACKED_ETCHED_NAGASTONE.value());
 	}
 
 	private void castleRecipes(HolderGetter<Item> items) {
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_CASTLE_BRICK, 1)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.MOSSY_CASTLE_BRICK.value(), 1)
 			.requires(Ingredient.of(Blocks.VINE, Blocks.MOSS_BLOCK))
-			.requires(Ingredient.of(TFBlocks.CASTLE_BRICK))
-			.unlockedBy("has_item", has(TFBlocks.CASTLE_BRICK))
+			.requires(Ingredient.of(TFBlocks.CASTLE_BRICK.value()))
+			.unlockedBy("has_item", has(TFBlocks.CASTLE_BRICK.value()))
 			.save(this.output, locCastle("mossy_castle_brick"));
 
-		castleBlock(items, TFBlocks.THICK_CASTLE_BRICK, TFBlocks.CASTLE_BRICK, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.MOSSY_CASTLE_BRICK);
-		castleBlock(items, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, TFBlocks.THICK_CASTLE_BRICK);
-		castleBlock(items, TFBlocks.BOLD_CASTLE_BRICK_TILE, TFBlocks.BOLD_CASTLE_BRICK_PILLAR);
+		castleBlock(items, TFBlocks.THICK_CASTLE_BRICK, TFBlocks.CASTLE_BRICK.value(), TFBlocks.WORN_CASTLE_BRICK.value(), TFBlocks.CRACKED_CASTLE_BRICK.value(), TFBlocks.MOSSY_CASTLE_BRICK.value());
+		castleBlock(items, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, TFBlocks.THICK_CASTLE_BRICK.value());
+		castleBlock(items, TFBlocks.BOLD_CASTLE_BRICK_TILE, TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value());
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, 4)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value(), 4)
 			.pattern("##")
 			.pattern("##")
-			.define('#', Ingredient.of(TFBlocks.BOLD_CASTLE_BRICK_TILE))
-			.unlockedBy("has_castle_brick", has(TFBlocks.CASTLE_BRICK))
+			.define('#', Ingredient.of(TFBlocks.BOLD_CASTLE_BRICK_TILE.value()))
+			.unlockedBy("has_castle_brick", has(TFBlocks.CASTLE_BRICK.value()))
 			.save(this.output, locCastle("bold_castle_pillar_from_tile"));
 
-		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR, 6)
+		ShapedRecipeBuilder.shaped(items, RecipeCategory.BUILDING_BLOCKS, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR.value(), 6)
 			.pattern("#H#")
 			.pattern("#H#")
-			.define('#', Ingredient.of(TFBlocks.CASTLE_BRICK, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.MOSSY_CASTLE_BRICK, TFBlocks.THICK_CASTLE_BRICK))
-			.define('H', Ingredient.of(TFBlocks.ENCASED_CASTLE_BRICK_PILLAR, TFBlocks.ENCASED_CASTLE_BRICK_TILE, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, TFBlocks.BOLD_CASTLE_BRICK_TILE))
-			.unlockedBy("has_castle_brick", has(TFBlocks.CASTLE_BRICK))
+			.define('#', Ingredient.of(TFBlocks.CASTLE_BRICK.value(), TFBlocks.WORN_CASTLE_BRICK.value(), TFBlocks.CRACKED_CASTLE_BRICK.value(), TFBlocks.MOSSY_CASTLE_BRICK.value(), TFBlocks.THICK_CASTLE_BRICK.value()))
+			.define('H', Ingredient.of(TFBlocks.ENCASED_CASTLE_BRICK_PILLAR.value(), TFBlocks.ENCASED_CASTLE_BRICK_TILE.value(), TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value(), TFBlocks.BOLD_CASTLE_BRICK_TILE.value()))
+			.unlockedBy("has_castle_brick", has(TFBlocks.CASTLE_BRICK.value()))
 			.save(this.output, locCastle("encased_castle_pillar"));
 
-		stairsBlock(items, locCastle("bold_castle_brick_stairs"), TFBlocks.BOLD_CASTLE_BRICK_STAIRS, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, TFBlocks.BOLD_CASTLE_BRICK_TILE);
-		stairsBlock(items, locCastle("castle_brick_stairs"), TFBlocks.CASTLE_BRICK_STAIRS, TFBlocks.CASTLE_BRICK, TFBlocks.CASTLE_BRICK);
-		stairsBlock(items, locCastle("cracked_castle_brick_stairs"), TFBlocks.CRACKED_CASTLE_BRICK_STAIRS, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.CRACKED_CASTLE_BRICK);
-		stairsBlock(items, locCastle("encased_castle_brick_stairs"), TFBlocks.ENCASED_CASTLE_BRICK_STAIRS, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR, TFBlocks.ENCASED_CASTLE_BRICK_TILE);
-		stairsBlock(items, locCastle("mossy_castle_brick_stairs"), TFBlocks.MOSSY_CASTLE_BRICK_STAIRS, TFBlocks.MOSSY_CASTLE_BRICK, TFBlocks.MOSSY_CASTLE_BRICK);
-		stairsBlock(items, locCastle("worn_castle_brick_stairs"), TFBlocks.WORN_CASTLE_BRICK_STAIRS, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.WORN_CASTLE_BRICK);
+		stairsBlock(items, locCastle("bold_castle_brick_stairs"), TFBlocks.BOLD_CASTLE_BRICK_STAIRS, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value(), TFBlocks.BOLD_CASTLE_BRICK_TILE.value());
+		stairsBlock(items, locCastle("castle_brick_stairs"), TFBlocks.CASTLE_BRICK_STAIRS, TFBlocks.CASTLE_BRICK, TFBlocks.CASTLE_BRICK.value());
+		stairsBlock(items, locCastle("cracked_castle_brick_stairs"), TFBlocks.CRACKED_CASTLE_BRICK_STAIRS, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.CRACKED_CASTLE_BRICK.value());
+		stairsBlock(items, locCastle("encased_castle_brick_stairs"), TFBlocks.ENCASED_CASTLE_BRICK_STAIRS, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR.value(), TFBlocks.ENCASED_CASTLE_BRICK_TILE.value());
+		stairsBlock(items, locCastle("mossy_castle_brick_stairs"), TFBlocks.MOSSY_CASTLE_BRICK_STAIRS, TFBlocks.MOSSY_CASTLE_BRICK, TFBlocks.MOSSY_CASTLE_BRICK.value());
+		stairsBlock(items, locCastle("worn_castle_brick_stairs"), TFBlocks.WORN_CASTLE_BRICK_STAIRS, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.WORN_CASTLE_BRICK.value());
 	}
 
 	private void fieryConversions(HolderGetter<Item> items) {
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.FIERY_INGOT)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.MISC, TFItems.FIERY_INGOT.value())
 			.requires(Ingredient.of(items.getOrThrow(TFItemTags.FIERY_VIAL)))
-			.requires(Ingredient.of(items.getOrThrow(Tags.Items.INGOTS_IRON)))
+			.requires(Ingredient.of(items.getOrThrow(ConventionalItemTags.IRON_INGOTS)))
 			.unlockedBy("has_item", has(TFItemTags.FIERY_VIAL))
 			.group("fiery_ingot")
 			.save(this.output, locEquip("fiery_ingot_crafting"));
@@ -1405,49 +1404,49 @@ public class TFRecipeProvider extends CraftingDataHelper {
 		fieryConversion(items, TFItems.FIERY_LEGGINGS, Items.IRON_LEGGINGS, 7);
 		fieryConversion(items, TFItems.FIERY_BOOTS, Items.IRON_BOOTS, 4);
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.COMBAT, TFItems.FIERY_SWORD)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.COMBAT, TFItems.FIERY_SWORD.value())
 			.requires(Items.IRON_SWORD)
 			.requires(Ingredient.of(items.getOrThrow(TFItemTags.FIERY_VIAL)), 2)
-			.requires(Ingredient.of(items.getOrThrow(Tags.Items.RODS_BLAZE)))
+			.requires(Ingredient.of(items.getOrThrow(ConventionalItemTags.BLAZE_RODS)))
 			.unlockedBy("has_item", has(TFItemTags.FIERY_VIAL))
 			.group("fiery_sword")
 			.save(this.output, locEquip("fiery_" + BuiltInRegistries.ITEM.getKey(Items.IRON_SWORD).getPath()));
 
-		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.TOOLS, TFItems.FIERY_PICKAXE)
+		ShapelessRecipeBuilder.shapeless(items, RecipeCategory.TOOLS, TFItems.FIERY_PICKAXE.value())
 			.requires(Items.IRON_PICKAXE)
 			.requires(Ingredient.of(items.getOrThrow(TFItemTags.FIERY_VIAL)), 3)
-			.requires(Ingredient.of(items.getOrThrow(Tags.Items.RODS_BLAZE)), 2)
+			.requires(Ingredient.of(items.getOrThrow(ConventionalItemTags.BLAZE_RODS)), 2)
 			.unlockedBy("has_item", has(TFItemTags.FIERY_VIAL))
 			.group("fiery_pickaxe")
 			.save(this.output, locEquip("fiery_" + BuiltInRegistries.ITEM.getKey(Items.IRON_PICKAXE).getPath()));
 	}
 
 	private <T extends AbstractCookingRecipe> void cookingRecipes(String processName, AbstractCookingRecipe.Factory<T> factory, int smeltingTime) {
-		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.RAW_MEEF), RecipeCategory.FOOD, CookingBookCategory.FOOD, TFItems.COOKED_MEEF, 0.35F, smeltingTime, factory).unlockedBy("has_food", has(TFItems.RAW_MEEF)).save(this.output, this.createKey("food/" + processName + "_meef"));
-		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.RAW_VENISON), RecipeCategory.FOOD, CookingBookCategory.FOOD, TFItems.COOKED_VENISON, 0.35F, smeltingTime, factory).unlockedBy("has_food", has(TFItems.RAW_VENISON)).save(this.output, this.createKey("food/" + processName + "_venison"));
+		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.RAW_MEEF.value()), RecipeCategory.FOOD, CookingBookCategory.FOOD, TFItems.COOKED_MEEF.value(), 0.35F, smeltingTime, factory).unlockedBy("has_food", has(TFItems.RAW_MEEF.value())).save(this.output, this.createKey("food/" + processName + "_meef"));
+		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.RAW_VENISON.value()), RecipeCategory.FOOD, CookingBookCategory.FOOD, TFItems.COOKED_VENISON.value(), 0.35F, smeltingTime, factory).unlockedBy("has_food", has(TFItems.RAW_VENISON.value())).save(this.output, this.createKey("food/" + processName + "_venison"));
 	}
 
 	private <T extends AbstractCookingRecipe> void ingotRecipes(String processName, AbstractCookingRecipe.Factory<T> factory, int smeltingTime) {
-		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.ARMOR_SHARD_CLUSTER), RecipeCategory.MISC, CookingBookCategory.MISC, TFItems.KNIGHTMETAL_INGOT, 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.ARMOR_SHARD_CLUSTER)).group("knightmetal_ingot").save(this.output, this.createKey("material/" + processName + "_knightmetal_ingot"));
-		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.RAW_IRONWOOD), RecipeCategory.MISC, CookingBookCategory.MISC, TFItems.IRONWOOD_INGOT, 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.RAW_IRONWOOD)).group("ironwood_ingot").save(this.output, this.createKey("material/" + processName + "_ironwood_ingot"));
+		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.ARMOR_SHARD_CLUSTER.value()), RecipeCategory.MISC, CookingBookCategory.MISC, TFItems.KNIGHTMETAL_INGOT.value(), 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.ARMOR_SHARD_CLUSTER.value())).group("knightmetal_ingot").save(this.output, this.createKey("material/" + processName + "_knightmetal_ingot"));
+		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.RAW_IRONWOOD.value()), RecipeCategory.MISC, CookingBookCategory.MISC, TFItems.IRONWOOD_INGOT.value(), 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.RAW_IRONWOOD.value())).group("ironwood_ingot").save(this.output, this.createKey("material/" + processName + "_ironwood_ingot"));
 	}
 
 	private <T extends AbstractCookingRecipe> void oreberryRecipes(String processName, AbstractCookingRecipe.Factory<T> factory, int smeltingTime) {
-		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.IRON_BERRY.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.IRON_NUGGET, 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.IRON_BERRY.get())).group("iron_nugget").save(this.output, this.createKey("material/" + processName + "_iron_nugget"));
-		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.GOLD_BERRY.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.GOLD_NUGGET, 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.GOLD_BERRY.get())).group("gold_nugget").save(this.output, this.createKey("material/" + processName + "_gold_nugget"));
-		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.COPPER_BERRY.get()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.COPPER_NUGGET, 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.COPPER_BERRY.get())).group("copper_nugget").save(this.output, this.createKey("material/" + processName + "_copper_nugget"));
+		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.IRON_BERRY.value()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.IRON_NUGGET, 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.IRON_BERRY.value())).group("iron_nugget").save(this.output, this.createKey("material/" + processName + "_iron_nugget"));
+		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.GOLD_BERRY.value()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.GOLD_NUGGET, 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.GOLD_BERRY.value())).group("gold_nugget").save(this.output, this.createKey("material/" + processName + "_gold_nugget"));
+		SimpleCookingRecipeBuilder.generic(Ingredient.of(TFItems.COPPER_BERRY.value()), RecipeCategory.MISC, CookingBookCategory.MISC, Items.COPPER_NUGGET, 1.0F, smeltingTime, factory).unlockedBy("has_item", has(TFItems.COPPER_BERRY.value())).group("copper_nugget").save(this.output, this.createKey("material/" + processName + "_copper_nugget"));
 	}
 
 	private void crackedWoodRecipes() {
-		SimpleCookingRecipeBuilder.smoking(Ingredient.of(TFBlocks.TOWERWOOD), RecipeCategory.BUILDING_BLOCKS, TFBlocks.CRACKED_TOWERWOOD, 0.1F, 100).unlockedBy("has_item", has(TFBlocks.TOWERWOOD)).save(this.output, this.createKey("wood/" + "smoked" + "_cracked_towerwood"));
+		SimpleCookingRecipeBuilder.smoking(Ingredient.of(TFBlocks.TOWERWOOD.value()), RecipeCategory.BUILDING_BLOCKS, TFBlocks.CRACKED_TOWERWOOD.value(), 0.1F, 100).unlockedBy("has_item", has(TFBlocks.TOWERWOOD.value())).save(this.output, this.createKey("wood/" + "smoked" + "_cracked_towerwood"));
 	}
 
 	private void crackedStoneRecipes() {
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.NAGASTONE_PILLAR), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_NAGASTONE_PILLAR, 0.1F, 200).unlockedBy("has_item", has(TFBlocks.NAGASTONE_PILLAR)).save(this.output, this.createKey("nagastone/" + "smelted" + "_cracked_nagastone_pillar"));
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.ETCHED_NAGASTONE), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_ETCHED_NAGASTONE, 0.1F, 200).unlockedBy("has_item", has(TFBlocks.ETCHED_NAGASTONE)).save(this.output, this.createKey("nagastone/" + "smelted" + "_cracked_etched_nagastone"));
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.MAZESTONE_BRICK), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_MAZESTONE, 0.1F, 200).unlockedBy("has_item", has(TFBlocks.MAZESTONE_BRICK)).save(this.output, this.createKey("maze_stone/" + "smelted" + "_maze_stone_cracked"));
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.CASTLE_BRICK), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_CASTLE_BRICK, 0.1F, 200).unlockedBy("has_item", has(TFBlocks.CASTLE_BRICK)).save(this.output, this.createKey("castleblock/" + "smelted" + "_cracked_castle_brick"));
-		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.UNDERBRICK), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_UNDERBRICK, 0.1F, 200).unlockedBy("has_item", has(TFBlocks.UNDERBRICK)).save(this.output, this.createKey("smelted" + "_cracked_underbrick"));
+		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.NAGASTONE_PILLAR.value()), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_NAGASTONE_PILLAR.value(), 0.1F, 200).unlockedBy("has_item", has(TFBlocks.NAGASTONE_PILLAR.value())).save(this.output, this.createKey("nagastone/" + "smelted" + "_cracked_nagastone_pillar"));
+		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.ETCHED_NAGASTONE.value()), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_ETCHED_NAGASTONE.value(), 0.1F, 200).unlockedBy("has_item", has(TFBlocks.ETCHED_NAGASTONE.value())).save(this.output, this.createKey("nagastone/" + "smelted" + "_cracked_etched_nagastone"));
+		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.MAZESTONE_BRICK.value()), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_MAZESTONE.value(), 0.1F, 200).unlockedBy("has_item", has(TFBlocks.MAZESTONE_BRICK.value())).save(this.output, this.createKey("maze_stone/" + "smelted" + "_maze_stone_cracked"));
+		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.CASTLE_BRICK.value()), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_CASTLE_BRICK.value(), 0.1F, 200).unlockedBy("has_item", has(TFBlocks.CASTLE_BRICK.value())).save(this.output, this.createKey("castleblock/" + "smelted" + "_cracked_castle_brick"));
+		SimpleCookingRecipeBuilder.smelting(Ingredient.of(TFBlocks.UNDERBRICK.value()), RecipeCategory.BUILDING_BLOCKS, CookingBookCategory.BLOCKS, TFBlocks.CRACKED_UNDERBRICK.value(), 0.1F, 200).unlockedBy("has_item", has(TFBlocks.UNDERBRICK.value())).save(this.output, this.createKey("smelted" + "_cracked_underbrick"));
 	}
 
 	private void dyedRecipes() {
@@ -1458,137 +1457,137 @@ public class TFRecipeProvider extends CraftingDataHelper {
 	}
 
 	private void stonecuttingRecipes(HolderGetter<Item> items) {
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.THICK_CASTLE_BRICK);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.WORN_CASTLE_BRICK);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.WORN_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_TILE);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_PILLAR);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.ENCASED_CASTLE_BRICK_TILE);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.ENCASED_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.CASTLE_BRICK, TFBlocks.CASTLE_ROOF_TILE);
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.THICK_CASTLE_BRICK.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.WORN_CASTLE_BRICK.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.WORN_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_TILE.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.ENCASED_CASTLE_BRICK_PILLAR.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.ENCASED_CASTLE_BRICK_TILE.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.ENCASED_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.CASTLE_BRICK.value(), TFBlocks.CASTLE_ROOF_TILE.value());
 
-		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.THICK_CASTLE_BRICK);
-		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.CRACKED_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_TILE);
-		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_PILLAR);
-		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_STAIRS);
+		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK.value(), TFBlocks.THICK_CASTLE_BRICK.value());
+		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK.value(), TFBlocks.CRACKED_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_TILE.value());
+		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value());
+		stonecutting(items, output, TFBlocks.CRACKED_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_STAIRS.value());
 
-		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.THICK_CASTLE_BRICK);
-		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.WORN_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_TILE);
-		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_PILLAR);
-		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_STAIRS);
+		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK.value(), TFBlocks.THICK_CASTLE_BRICK.value());
+		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK.value(), TFBlocks.WORN_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_TILE.value());
+		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value());
+		stonecutting(items, output, TFBlocks.WORN_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_STAIRS.value());
 
-		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK, TFBlocks.THICK_CASTLE_BRICK);
-		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK, TFBlocks.MOSSY_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_TILE);
-		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_PILLAR);
-		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_STAIRS);
+		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK.value(), TFBlocks.THICK_CASTLE_BRICK.value());
+		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK.value(), TFBlocks.MOSSY_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_TILE.value());
+		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value());
+		stonecutting(items, output, TFBlocks.MOSSY_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_STAIRS.value());
 
-		stonecutting(items, output, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, TFBlocks.BOLD_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.BOLD_CASTLE_BRICK_PILLAR, TFBlocks.BOLD_CASTLE_BRICK_TILE);
-		stonecutting(items, output, TFBlocks.BOLD_CASTLE_BRICK_TILE, TFBlocks.BOLD_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.BOLD_CASTLE_BRICK_TILE, TFBlocks.BOLD_CASTLE_BRICK_PILLAR);
+		stonecutting(items, output, TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value(), TFBlocks.BOLD_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value(), TFBlocks.BOLD_CASTLE_BRICK_TILE.value());
+		stonecutting(items, output, TFBlocks.BOLD_CASTLE_BRICK_TILE.value(), TFBlocks.BOLD_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.BOLD_CASTLE_BRICK_TILE.value(), TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value());
 
-		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR, TFBlocks.ENCASED_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR, TFBlocks.ENCASED_CASTLE_BRICK_TILE);
-		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR, TFBlocks.CASTLE_ROOF_TILE);
+		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR.value(), TFBlocks.ENCASED_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR.value(), TFBlocks.ENCASED_CASTLE_BRICK_TILE.value());
+		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR.value(), TFBlocks.CASTLE_ROOF_TILE.value());
 
-		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_TILE, TFBlocks.ENCASED_CASTLE_BRICK_STAIRS);
-		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_TILE, TFBlocks.ENCASED_CASTLE_BRICK_PILLAR);
-		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_TILE, TFBlocks.CASTLE_ROOF_TILE);
+		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_TILE.value(), TFBlocks.ENCASED_CASTLE_BRICK_STAIRS.value());
+		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_TILE.value(), TFBlocks.ENCASED_CASTLE_BRICK_PILLAR.value());
+		stonecutting(items, output, TFBlocks.ENCASED_CASTLE_BRICK_TILE.value(), TFBlocks.CASTLE_ROOF_TILE.value());
 
-		stonecutting(items, output, TFBlocks.THICK_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_PILLAR);
-		stonecutting(items, output, TFBlocks.THICK_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_TILE);
-		stonecutting(items, output, TFBlocks.THICK_CASTLE_BRICK, TFBlocks.BOLD_CASTLE_BRICK_STAIRS);
+		stonecutting(items, output, TFBlocks.THICK_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_PILLAR.value());
+		stonecutting(items, output, TFBlocks.THICK_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_TILE.value());
+		stonecutting(items, output, TFBlocks.THICK_CASTLE_BRICK.value(), TFBlocks.BOLD_CASTLE_BRICK_STAIRS.value());
 
-		stonecutting(items, output, TFBlocks.ETCHED_NAGASTONE, TFBlocks.NAGASTONE_STAIRS_LEFT);
-		stonecutting(items, output, TFBlocks.ETCHED_NAGASTONE, TFBlocks.NAGASTONE_STAIRS_RIGHT);
-		stonecutting(items, output, TFBlocks.MOSSY_ETCHED_NAGASTONE, TFBlocks.MOSSY_NAGASTONE_STAIRS_LEFT);
-		stonecutting(items, output, TFBlocks.MOSSY_ETCHED_NAGASTONE, TFBlocks.MOSSY_NAGASTONE_STAIRS_RIGHT);
-		stonecutting(items, output, TFBlocks.CRACKED_ETCHED_NAGASTONE, TFBlocks.CRACKED_NAGASTONE_STAIRS_LEFT);
-		stonecutting(items, output, TFBlocks.CRACKED_ETCHED_NAGASTONE, TFBlocks.CRACKED_NAGASTONE_STAIRS_RIGHT);
+		stonecutting(items, output, TFBlocks.ETCHED_NAGASTONE.value(), TFBlocks.NAGASTONE_STAIRS_LEFT.value());
+		stonecutting(items, output, TFBlocks.ETCHED_NAGASTONE.value(), TFBlocks.NAGASTONE_STAIRS_RIGHT.value());
+		stonecutting(items, output, TFBlocks.MOSSY_ETCHED_NAGASTONE.value(), TFBlocks.MOSSY_NAGASTONE_STAIRS_LEFT.value());
+		stonecutting(items, output, TFBlocks.MOSSY_ETCHED_NAGASTONE.value(), TFBlocks.MOSSY_NAGASTONE_STAIRS_RIGHT.value());
+		stonecutting(items, output, TFBlocks.CRACKED_ETCHED_NAGASTONE.value(), TFBlocks.CRACKED_NAGASTONE_STAIRS_LEFT.value());
+		stonecutting(items, output, TFBlocks.CRACKED_ETCHED_NAGASTONE.value(), TFBlocks.CRACKED_NAGASTONE_STAIRS_RIGHT.value());
 
-		stonecutting(items, output, TFBlocks.NAGASTONE_STAIRS_RIGHT, TFBlocks.NAGASTONE_STAIRS_LEFT);
-		stonecutting(items, output, TFBlocks.NAGASTONE_STAIRS_LEFT, TFBlocks.NAGASTONE_STAIRS_RIGHT);
-		stonecutting(items, output, TFBlocks.MOSSY_NAGASTONE_STAIRS_RIGHT, TFBlocks.MOSSY_NAGASTONE_STAIRS_LEFT);
-		stonecutting(items, output, TFBlocks.MOSSY_NAGASTONE_STAIRS_LEFT, TFBlocks.MOSSY_NAGASTONE_STAIRS_RIGHT);
-		stonecutting(items, output, TFBlocks.CRACKED_NAGASTONE_STAIRS_RIGHT, TFBlocks.CRACKED_NAGASTONE_STAIRS_LEFT);
-		stonecutting(items, output, TFBlocks.CRACKED_NAGASTONE_STAIRS_LEFT, TFBlocks.CRACKED_NAGASTONE_STAIRS_RIGHT);
+		stonecutting(items, output, TFBlocks.NAGASTONE_STAIRS_RIGHT.value(), TFBlocks.NAGASTONE_STAIRS_LEFT.value());
+		stonecutting(items, output, TFBlocks.NAGASTONE_STAIRS_LEFT.value(), TFBlocks.NAGASTONE_STAIRS_RIGHT.value());
+		stonecutting(items, output, TFBlocks.MOSSY_NAGASTONE_STAIRS_RIGHT.value(), TFBlocks.MOSSY_NAGASTONE_STAIRS_LEFT.value());
+		stonecutting(items, output, TFBlocks.MOSSY_NAGASTONE_STAIRS_LEFT.value(), TFBlocks.MOSSY_NAGASTONE_STAIRS_RIGHT.value());
+		stonecutting(items, output, TFBlocks.CRACKED_NAGASTONE_STAIRS_RIGHT.value(), TFBlocks.CRACKED_NAGASTONE_STAIRS_LEFT.value());
+		stonecutting(items, output, TFBlocks.CRACKED_NAGASTONE_STAIRS_LEFT.value(), TFBlocks.CRACKED_NAGASTONE_STAIRS_RIGHT.value());
 
-		stonecutting(items, output, TFBlocks.DARK_LOG, TFBlocks.TOWERWOOD);
-		stonecutting(items, output, TFBlocks.DARK_WOOD, TFBlocks.TOWERWOOD);
-		stonecutting(items, output, TFBlocks.DARK_LOG, TFBlocks.ENCASED_TOWERWOOD);
-		stonecutting(items, output, TFBlocks.DARK_WOOD, TFBlocks.ENCASED_TOWERWOOD);
+		stonecutting(items, output, TFBlocks.DARK_LOG.value(), TFBlocks.TOWERWOOD.value());
+		stonecutting(items, output, TFBlocks.DARK_WOOD.value(), TFBlocks.TOWERWOOD.value());
+		stonecutting(items, output, TFBlocks.DARK_LOG.value(), TFBlocks.ENCASED_TOWERWOOD.value());
+		stonecutting(items, output, TFBlocks.DARK_WOOD.value(), TFBlocks.ENCASED_TOWERWOOD.value());
 
-		stonecutting(items, output, TFBlocks.MAZESTONE, TFBlocks.MAZESTONE_BORDER);
-		stonecutting(items, output, TFBlocks.MAZESTONE, TFBlocks.MAZESTONE_BRICK);
-		stonecutting(items, output, TFBlocks.MAZESTONE, TFBlocks.CUT_MAZESTONE);
-		stonecutting(items, output, TFBlocks.MAZESTONE, TFBlocks.DECORATIVE_MAZESTONE);
-		stonecutting(items, output, TFBlocks.MAZESTONE, TFBlocks.MAZESTONE_MOSAIC);
+		stonecutting(items, output, TFBlocks.MAZESTONE.value(), TFBlocks.MAZESTONE_BORDER.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE.value(), TFBlocks.MAZESTONE_BRICK.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE.value(), TFBlocks.CUT_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE.value(), TFBlocks.DECORATIVE_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE.value(), TFBlocks.MAZESTONE_MOSAIC.value());
 
-		stonecutting(items, output, TFBlocks.MAZESTONE_BRICK, TFBlocks.MAZESTONE_BORDER);
-		stonecutting(items, output, TFBlocks.MAZESTONE_BRICK, TFBlocks.CUT_MAZESTONE);
-		stonecutting(items, output, TFBlocks.MAZESTONE_BRICK, TFBlocks.DECORATIVE_MAZESTONE);
-		stonecutting(items, output, TFBlocks.MAZESTONE_BRICK, TFBlocks.MAZESTONE_MOSAIC);
+		stonecutting(items, output, TFBlocks.MAZESTONE_BRICK.value(), TFBlocks.MAZESTONE_BORDER.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_BRICK.value(), TFBlocks.CUT_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_BRICK.value(), TFBlocks.DECORATIVE_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_BRICK.value(), TFBlocks.MAZESTONE_MOSAIC.value());
 
-		stonecutting(items, output, TFBlocks.MAZESTONE_BORDER, TFBlocks.MAZESTONE_BRICK);
-		stonecutting(items, output, TFBlocks.MAZESTONE_BORDER, TFBlocks.CUT_MAZESTONE);
-		stonecutting(items, output, TFBlocks.MAZESTONE_BORDER, TFBlocks.DECORATIVE_MAZESTONE);
-		stonecutting(items, output, TFBlocks.MAZESTONE_BORDER, TFBlocks.MAZESTONE_MOSAIC);
+		stonecutting(items, output, TFBlocks.MAZESTONE_BORDER.value(), TFBlocks.MAZESTONE_BRICK.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_BORDER.value(), TFBlocks.CUT_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_BORDER.value(), TFBlocks.DECORATIVE_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_BORDER.value(), TFBlocks.MAZESTONE_MOSAIC.value());
 
-		stonecutting(items, output, TFBlocks.CUT_MAZESTONE, TFBlocks.MAZESTONE_BORDER);
-		stonecutting(items, output, TFBlocks.CUT_MAZESTONE, TFBlocks.MAZESTONE_BRICK);
-		stonecutting(items, output, TFBlocks.CUT_MAZESTONE, TFBlocks.DECORATIVE_MAZESTONE);
-		stonecutting(items, output, TFBlocks.CUT_MAZESTONE, TFBlocks.MAZESTONE_MOSAIC);
+		stonecutting(items, output, TFBlocks.CUT_MAZESTONE.value(), TFBlocks.MAZESTONE_BORDER.value());
+		stonecutting(items, output, TFBlocks.CUT_MAZESTONE.value(), TFBlocks.MAZESTONE_BRICK.value());
+		stonecutting(items, output, TFBlocks.CUT_MAZESTONE.value(), TFBlocks.DECORATIVE_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.CUT_MAZESTONE.value(), TFBlocks.MAZESTONE_MOSAIC.value());
 
-		stonecutting(items, output, TFBlocks.DECORATIVE_MAZESTONE, TFBlocks.MAZESTONE_BORDER);
-		stonecutting(items, output, TFBlocks.DECORATIVE_MAZESTONE, TFBlocks.CUT_MAZESTONE);
-		stonecutting(items, output, TFBlocks.DECORATIVE_MAZESTONE, TFBlocks.MAZESTONE_BRICK);
-		stonecutting(items, output, TFBlocks.DECORATIVE_MAZESTONE, TFBlocks.MAZESTONE_MOSAIC);
+		stonecutting(items, output, TFBlocks.DECORATIVE_MAZESTONE.value(), TFBlocks.MAZESTONE_BORDER.value());
+		stonecutting(items, output, TFBlocks.DECORATIVE_MAZESTONE.value(), TFBlocks.CUT_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.DECORATIVE_MAZESTONE.value(), TFBlocks.MAZESTONE_BRICK.value());
+		stonecutting(items, output, TFBlocks.DECORATIVE_MAZESTONE.value(), TFBlocks.MAZESTONE_MOSAIC.value());
 
-		stonecutting(items, output, TFBlocks.MAZESTONE_MOSAIC, TFBlocks.MAZESTONE_BORDER);
-		stonecutting(items, output, TFBlocks.MAZESTONE_MOSAIC, TFBlocks.CUT_MAZESTONE);
-		stonecutting(items, output, TFBlocks.MAZESTONE_MOSAIC, TFBlocks.DECORATIVE_MAZESTONE);
-		stonecutting(items, output, TFBlocks.MAZESTONE_MOSAIC, TFBlocks.MAZESTONE_BRICK);
+		stonecutting(items, output, TFBlocks.MAZESTONE_MOSAIC.value(), TFBlocks.MAZESTONE_BORDER.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_MOSAIC.value(), TFBlocks.CUT_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_MOSAIC.value(), TFBlocks.DECORATIVE_MAZESTONE.value());
+		stonecutting(items, output, TFBlocks.MAZESTONE_MOSAIC.value(), TFBlocks.MAZESTONE_BRICK.value());
 
-		stonecutting(items, output, TFBlocks.TWILIGHT_OAK_LOG, TFItems.HOLLOW_TWILIGHT_OAK_LOG);
-		stonecutting(items, output, TFBlocks.CANOPY_LOG, TFItems.HOLLOW_CANOPY_LOG);
-		stonecutting(items, output, TFBlocks.MANGROVE_LOG, TFItems.HOLLOW_MANGROVE_LOG);
-		stonecutting(items, output, TFBlocks.DARK_LOG, TFItems.HOLLOW_DARK_LOG);
-		stonecutting(items, output, TFBlocks.TIME_LOG, TFItems.HOLLOW_TIME_LOG);
-		stonecutting(items, output, TFBlocks.TRANSFORMATION_LOG, TFItems.HOLLOW_TRANSFORMATION_LOG);
-		stonecutting(items, output, TFBlocks.MINING_LOG, TFItems.HOLLOW_MINING_LOG);
-		stonecutting(items, output, TFBlocks.SORTING_LOG, TFItems.HOLLOW_SORTING_LOG);
+		stonecutting(items, output, TFBlocks.TWILIGHT_OAK_LOG.value(), TFItems.HOLLOW_TWILIGHT_OAK_LOG.value());
+		stonecutting(items, output, TFBlocks.CANOPY_LOG.value(), TFItems.HOLLOW_CANOPY_LOG.value());
+		stonecutting(items, output, TFBlocks.MANGROVE_LOG.value(), TFItems.HOLLOW_MANGROVE_LOG.value());
+		stonecutting(items, output, TFBlocks.DARK_LOG.value(), TFItems.HOLLOW_DARK_LOG.value());
+		stonecutting(items, output, TFBlocks.TIME_LOG.value(), TFItems.HOLLOW_TIME_LOG.value());
+		stonecutting(items, output, TFBlocks.TRANSFORMATION_LOG.value(), TFItems.HOLLOW_TRANSFORMATION_LOG.value());
+		stonecutting(items, output, TFBlocks.MINING_LOG.value(), TFItems.HOLLOW_MINING_LOG.value());
+		stonecutting(items, output, TFBlocks.SORTING_LOG.value(), TFItems.HOLLOW_SORTING_LOG.value());
 
-		stonecutting(items, output, Blocks.OAK_LOG, TFItems.HOLLOW_OAK_LOG);
-		stonecutting(items, output, Blocks.SPRUCE_LOG, TFItems.HOLLOW_SPRUCE_LOG);
-		stonecutting(items, output, Blocks.BIRCH_LOG, TFItems.HOLLOW_BIRCH_LOG);
-		stonecutting(items, output, Blocks.JUNGLE_LOG, TFItems.HOLLOW_JUNGLE_LOG);
-		stonecutting(items, output, Blocks.ACACIA_LOG, TFItems.HOLLOW_ACACIA_LOG);
-		stonecutting(items, output, Blocks.DARK_OAK_LOG, TFItems.HOLLOW_DARK_OAK_LOG);
-		stonecutting(items, output, Blocks.CRIMSON_STEM, TFItems.HOLLOW_CRIMSON_STEM);
-		stonecutting(items, output, Blocks.WARPED_STEM, TFItems.HOLLOW_WARPED_STEM);
-		stonecutting(items, output, Blocks.MANGROVE_LOG, TFItems.HOLLOW_VANGROVE_LOG);
-		stonecutting(items, output, Blocks.CHERRY_LOG, TFItems.HOLLOW_CHERRY_LOG);
-		stonecutting(items, output, Blocks.PALE_OAK_LOG, TFItems.HOLLOW_PALE_OAK_LOG);
-		stonecutting(items, output, Blocks.STONE, TFBlocks.TWISTED_STONE);
-		stonecutting(items, output, Blocks.STONE, TFBlocks.BOLD_STONE_PILLAR);
-		stonecutting(items, output, Blocks.STONE, TFBlocks.TWISTED_STONE_PILLAR);
-		stonecutting(items, output, Blocks.STONE, TFBlocks.SPIRAL_BRICKS);
-		stonecutting(items, output, TFBlocks.TWISTED_STONE, TFBlocks.TWISTED_STONE_PILLAR);
-		stonecutting(items, output, Blocks.STONE, TFBlocks.TERRORCOTTA_ARCS);
-		stonecutting(items, output, Blocks.STONE, TFBlocks.TERRORCOTTA_CURVES);
-		stonecutting(items, output, Blocks.STONE, TFBlocks.TERRORCOTTA_LINES);
-		stonecutting(items, output, TFBlocks.TERRORCOTTA_ARCS, TFBlocks.TERRORCOTTA_CURVES);
-		stonecutting(items, output, TFBlocks.TERRORCOTTA_ARCS, TFBlocks.TERRORCOTTA_LINES);
-		stonecutting(items, output, TFBlocks.TERRORCOTTA_CURVES, TFBlocks.TERRORCOTTA_ARCS);
-		stonecutting(items, output, TFBlocks.TERRORCOTTA_CURVES, TFBlocks.TERRORCOTTA_LINES);
-		stonecutting(items, output, TFBlocks.TERRORCOTTA_LINES, TFBlocks.TERRORCOTTA_ARCS);
-		stonecutting(items, output, TFBlocks.TERRORCOTTA_LINES, TFBlocks.TERRORCOTTA_CURVES);
-		stonecutting(items, output, TFBlocks.UNDERBRICK, TFBlocks.UNDERBRICK_FLOOR);
+		stonecutting(items, output, Blocks.OAK_LOG, TFItems.HOLLOW_OAK_LOG.value());
+		stonecutting(items, output, Blocks.SPRUCE_LOG, TFItems.HOLLOW_SPRUCE_LOG.value());
+		stonecutting(items, output, Blocks.BIRCH_LOG, TFItems.HOLLOW_BIRCH_LOG.value());
+		stonecutting(items, output, Blocks.JUNGLE_LOG, TFItems.HOLLOW_JUNGLE_LOG.value());
+		stonecutting(items, output, Blocks.ACACIA_LOG, TFItems.HOLLOW_ACACIA_LOG.value());
+		stonecutting(items, output, Blocks.DARK_OAK_LOG, TFItems.HOLLOW_DARK_OAK_LOG.value());
+		stonecutting(items, output, Blocks.CRIMSON_STEM, TFItems.HOLLOW_CRIMSON_STEM.value());
+		stonecutting(items, output, Blocks.WARPED_STEM, TFItems.HOLLOW_WARPED_STEM.value());
+		stonecutting(items, output, Blocks.MANGROVE_LOG, TFItems.HOLLOW_VANGROVE_LOG.value());
+		stonecutting(items, output, Blocks.CHERRY_LOG, TFItems.HOLLOW_CHERRY_LOG.value());
+		stonecutting(items, output, Blocks.PALE_OAK_LOG, TFItems.HOLLOW_PALE_OAK_LOG.value());
+		stonecutting(items, output, Blocks.STONE, TFBlocks.TWISTED_STONE.value());
+		stonecutting(items, output, Blocks.STONE, TFBlocks.BOLD_STONE_PILLAR.value());
+		stonecutting(items, output, Blocks.STONE, TFBlocks.TWISTED_STONE_PILLAR.value());
+		stonecutting(items, output, Blocks.STONE, TFBlocks.SPIRAL_BRICKS.value());
+		stonecutting(items, output, TFBlocks.TWISTED_STONE.value(), TFBlocks.TWISTED_STONE_PILLAR.value());
+		stonecutting(items, output, Blocks.STONE, TFBlocks.TERRORCOTTA_ARCS.value());
+		stonecutting(items, output, Blocks.STONE, TFBlocks.TERRORCOTTA_CURVES.value());
+		stonecutting(items, output, Blocks.STONE, TFBlocks.TERRORCOTTA_LINES.value());
+		stonecutting(items, output, TFBlocks.TERRORCOTTA_ARCS.value(), TFBlocks.TERRORCOTTA_CURVES.value());
+		stonecutting(items, output, TFBlocks.TERRORCOTTA_ARCS.value(), TFBlocks.TERRORCOTTA_LINES.value());
+		stonecutting(items, output, TFBlocks.TERRORCOTTA_CURVES.value(), TFBlocks.TERRORCOTTA_ARCS.value());
+		stonecutting(items, output, TFBlocks.TERRORCOTTA_CURVES.value(), TFBlocks.TERRORCOTTA_LINES.value());
+		stonecutting(items, output, TFBlocks.TERRORCOTTA_LINES.value(), TFBlocks.TERRORCOTTA_ARCS.value());
+		stonecutting(items, output, TFBlocks.TERRORCOTTA_LINES.value(), TFBlocks.TERRORCOTTA_CURVES.value());
+		stonecutting(items, output, TFBlocks.UNDERBRICK.value(), TFBlocks.UNDERBRICK_FLOOR.value());
 	}
 }
