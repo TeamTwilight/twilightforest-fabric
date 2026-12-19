@@ -43,10 +43,9 @@ abstract class LevelRendererMixin {
 		CallbackInfo ci,
 		@Local(name = "cameraState") CameraRenderState cameraState
 	) {
-		if (Minecraft.getInstance().level.dimensionTypeRegistration().is(TFDimension.TWILIGHT_DIM_TYPE)) {
+		if (Minecraft.getInstance().level.dimensionTypeRegistration().is(TFDimension.TWILIGHT_DIM_TYPE))
 			TwilightForestRenderInfo.prepare(this.levelRenderState, cameraState.pos);
-			ClientBeanAccess.cloudEvents.prepareTextures();
-		}
+		ClientBeanAccess.cloudEvents.prepareTextures();
 	}
 
 	@WrapOperation(

@@ -3,7 +3,6 @@ package twilightforest.client.event;
 import it.unimi.dsi.fastutil.ints.Int2IntFunction;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockColorRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockColors;
 import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.color.block.BlockTintSources;
 import net.minecraft.client.color.item.ItemTintSources;
@@ -30,8 +29,6 @@ public class ColorHandler {
 	public static final Int2IntFunction MANGROVE_COLORIZER = color -> 0xFF000000 | (((color & 0xFEFEFE) + 0xC0E694) / 2);
 
 	public static void registerBlockColors() {
-		BlockColors blockColors = Minecraft.getInstance().getBlockColors();
-
 		BlockColorRegistry.register(List.of(new BlockTintSource() {
 			@Override
 			public int color(BlockState state) {
@@ -45,7 +42,7 @@ public class ColorHandler {
 		}), TFBlocks.AURORA_BLOCK.value());
 		BlockColorRegistry.register(List.of(_ -> {
 			//TODO: Verify this. It's kind of how you get the color
-			int normalColor = blockColors.getTintSource(TFBlocks.AURORA_BLOCK.value().defaultBlockState(), 0).color(TFBlocks.AURORA_BLOCK.value().defaultBlockState());
+			int normalColor = Minecraft.getInstance().getBlockColors().getTintSource(TFBlocks.AURORA_BLOCK.value().defaultBlockState(), 0).color(TFBlocks.AURORA_BLOCK.value().defaultBlockState());
 
 			int red = (normalColor >> 16) & 255;
 			int blue = normalColor & 255;
