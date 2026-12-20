@@ -55,7 +55,6 @@ import twilightforest.client.renderer.AuroraRenderer;
 import twilightforest.client.renderer.TFSkyRenderer;
 import twilightforest.client.renderer.TFWeatherRenderer;
 import twilightforest.client.renderer.entity.MagicPaintingRenderer;
-import twilightforest.fabric.TFClientEvents;
 import twilightforest.item.mapdata.MapDataManager;
 import twilightforest.tags.TFItemTags;
 import twilightforest.events.HostileMountEvents;
@@ -82,7 +81,7 @@ public class ClientGameEvents {
 
 	private int aurora = 0;
 	private int lastAurora = 0;
-	private final AuroraRenderer auroraRenderer = new AuroraRenderer();
+	public final AuroraRenderer auroraRenderer = new AuroraRenderer();
 
 	@Autowired
 	@RequiresEnv(EnvType.CLIENT)
@@ -95,8 +94,6 @@ public class ClientGameEvents {
 		ClientTickEvents.END_CLIENT_TICK.register(this::clientTick);
 		ScreenEvents.AFTER_INIT.register(this::customizeSplashes);
 		ScreenEvents.AFTER_INIT.register((_, screen, _, _) -> ScreenEvents.remove(screen).register(this::clearEntityRenderUtilMap));
-		TFClientEvents.RENDER_FRAME_POST.register(this::endAuroraFrame);
-		TFClientEvents.RENDER_FRAME_PRE.register(this::killVignette);
 		HudElementRegistry.replaceElement(VanillaHudElements.MOUNT_HEALTH, hudElement -> (graphics, deltaTracker) -> this.removeHostileMountHealth(hudElement, graphics, deltaTracker));
 		LevelRenderEvents.BEFORE_BLOCK_OUTLINE.register(this::renderGiantBlockOutlines);
 		ItemTooltipCallback.EVENT.register(this::translateBookAuthor);
@@ -164,22 +161,6 @@ public class ClientGameEvents {
 					(float) pos.z()
 				);
 			}
-		}
-	}
-
-	private void endAuroraFrame() {
-		auroraRenderer.endFrame();
-	}
-
-	private void killVignette() {
-		Minecraft minecraft = Minecraft.getInstance();
-		// only fire if we're in the twilight forest
-		if (minecraft.level != null && TFDimension.DIMENSION_KEY.equals(minecraft.level.dimension())) {
-			minecraft.gui.hud.vignetteBrightness = 0.0F;
-		}
-
-		if (minecraft.player != null && HostileMountEvents.isRidingUnfriendly(minecraft.player)) {
-			minecraft.gui.hud.setOverlayMessage(Component.empty(), false);
 		}
 	}
 

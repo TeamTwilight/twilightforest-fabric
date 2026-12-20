@@ -15,7 +15,7 @@ import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.fabric.TFClientEvents;
+import twilightforest.fabric.TFClientHooks;
 import twilightforest.fabric.interfaces.extensions.TwilightForestMinecraftExtension;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.TFItems;
@@ -60,9 +60,11 @@ abstract class MinecraftMixin implements TwilightForestMinecraftExtension {
 		GameRenderer instance,
 		Operation<Void> original
 	) {
-		TFClientEvents.RENDER_FRAME_PRE.invoker().renderFramePre();
+		TFClientHooks.killVignette();
+		TFClientHooks.handleStealth();
+		TFClientHooks.updateGradualGlideState();
 		original.call(instance);
-		TFClientEvents.RENDER_FRAME_POST.invoker().renderFramePost();
+		TFClientHooks.endAuroraFrame();
 	}
 
 	@WrapOperation(

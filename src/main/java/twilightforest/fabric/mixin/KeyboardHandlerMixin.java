@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.TFClientEvents;
+import twilightforest.fabric.TFClientHooks;
 
 @Mixin(KeyboardHandler.class)
 abstract class KeyboardHandlerMixin {
@@ -25,7 +25,11 @@ abstract class KeyboardHandlerMixin {
 		CallbackInfo ci,
 		@Local(name = "window") Window window
 	) {
-		if (handle != 0L && handle == window.handle())
-			TFClientEvents.INPUT_KEY.invoker().inputKey(event, action);
+		if (handle != 0L && handle == window.handle()) {
+			TFClientHooks.handleDoubleJump(event, action);
+			TFClientHooks.cycleItemDisplayMap(event, action);
+			TFClientHooks.swapHotbar(event, action);
+			TFClientHooks.toggleRedThreadVision(event, action);
+		}
 	}
 }

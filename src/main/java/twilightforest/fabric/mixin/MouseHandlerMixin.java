@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import twilightforest.client.event.TravellersClientEvents;
+import twilightforest.fabric.TFClientHooks;
 import twilightforest.init.TFDataComponents;
 
 @Mixin(MouseHandler.class)
@@ -33,7 +33,7 @@ abstract class MouseHandlerMixin {
 		if (!this.minecraft.options.smoothCamera && player != null) {
 			ItemStack headStack = player.getItemBySlot(EquipmentSlot.HEAD);
 			Float zoomModifier = headStack.get(TFDataComponents.ZOOM_ABILITY_MODIFIER.value());
-			if (zoomModifier == null || !TravellersClientEvents.isZoomKeyHeld(player))
+			if (zoomModifier == null || !TFClientHooks.isZoomKeyHeld(player))
 				return ss;
 			double mod = 0.5D - 1 / (6 * ss);
 			double fovMod = zoomModifier + 0.05F;

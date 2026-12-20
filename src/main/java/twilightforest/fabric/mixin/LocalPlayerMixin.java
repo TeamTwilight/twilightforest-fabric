@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.TFClientEvents;
+import twilightforest.fabric.TFClientHooks;
 import twilightforest.init.custom.TravellersModifiersManager;
 
 @Mixin(LocalPlayer.class)
@@ -29,7 +29,11 @@ abstract class LocalPlayerMixin {
 		allow = 1
 	)
 	private void tf$aiStep(CallbackInfo ci) {
-		TFClientEvents.MOVEMENT_INPUT_UPDATE.invoker().movementInputUpdate((LocalPlayer) (Object) this, this.input);
+		LocalPlayer self = (LocalPlayer) (Object) this;
+		TFClientHooks.handleAgileRanger(self, this.input);
+		TFClientHooks.handleStraightAhead(self, this.input);
+		TFClientHooks.speedUpControlledWhileSneaking(self, this.input);
+		TFClientHooks.handleSidestep(self, this.input);
 	}
 
 	@ModifyExpressionValue(

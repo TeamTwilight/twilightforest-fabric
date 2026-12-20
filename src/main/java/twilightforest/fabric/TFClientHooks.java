@@ -1,8 +1,9 @@
-package twilightforest.client.event;
+package twilightforest.fabric;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -19,6 +20,7 @@ import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.PlayerRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ServerboundCustomPayloadPacket;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -34,12 +36,12 @@ import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.component.UseEffects;
 import net.minecraft.world.phys.Vec2;
-import tamaized.beanification.Component;
-import tamaized.beanification.PostConstruct;
+import tamaized.beanification.Autowired;
 import tamaized.beanification.connector.fabric.RequiresEnv;
 import twilightforest.TFCommon;
+import twilightforest.client.event.ClientGameEvents;
 import twilightforest.client.renderer.armor.TravellersArmorRenderer;
-import twilightforest.fabric.TFClientEvents;
+import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.mixin.ClientInputAccessor;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
@@ -49,30 +51,14 @@ import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
 import twilightforest.network.*;
 import twilightforest.tags.TFItemTags;
 
-@Component
-@RequiresEnv(EnvType.CLIENT)
-public class TravellersClientEvents {
+@Environment(EnvType.CLIENT)
+public final class TFClientHooks {
 
-	public static boolean isZoomKeyHeld(Player player) {
-		return TFKeyBinds.ZOOM_KEY.isDown() && !player.isScoping();
-	}
+	@Autowired
+	@RequiresEnv(EnvType.CLIENT)
+	private static ClientGameEvents clientGameEvents;
 
-	@PostConstruct
-	private void setup() {
-		TFClientEvents.INPUT_KEY.register(this::handleDoubleJump);
-		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::handleAgileRanger);
-		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::handleStraightAhead);
-		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::speedUpControlledWhileSneaking);
-		TFClientEvents.MOVEMENT_INPUT_UPDATE.register(this::handleSidestep);
-		TFClientEvents.RENDER_FRAME_PRE.register(this::handleStealth);
-		TFClientEvents.RENDER_FRAME_PRE.register(this::updateGradualGlideState);
-		TFClientEvents.INPUT_KEY.register(this::cycleItemDisplayMap);
-		TFClientEvents.INPUT_KEY.register(this::swapHotbar);
-		TFClientEvents.INPUT_KEY.register(this::toggleRedThreadVision);
-		TFClientEvents.RENDER_ARM.register(this::renderGlovesInFirstPerson);
-	}
-
-	private void handleAgileRanger(Player player, ClientInput movementInput) {
+	public static void handleAgileRanger(Player player, ClientInput movementInput) {
 		if (!(player instanceof LocalPlayer localPlayer))
 			return;
 		ItemStack leggingsStack = localPlayer.getItemBySlot(EquipmentSlot.LEGS);
@@ -88,7 +74,7 @@ public class TravellersClientEvents {
 		}
 	}
 
-	private void handleStraightAhead(Player player, ClientInput movementInput) {
+	public static void handleStraightAhead(Player player, ClientInput movementInput) {
 		if (!(player instanceof LocalPlayer localPlayer))
 			return;
 		ItemStack bootsStack = localPlayer.getItemBySlot(EquipmentSlot.FEET);
@@ -104,13 +90,13 @@ public class TravellersClientEvents {
 		((ClientInputAccessor) movementInput).tf$setMoveVector(new Vec2((float) (input.getMoveVector().x / multiplier), input.getMoveVector().y));
 	}
 
-	private void speedUpControlledWhileSneaking(Player player, ClientInput movementInput) {
+	public static void speedUpControlledWhileSneaking(Player player, ClientInput movementInput) {
 		if (!(player instanceof LocalPlayer localPlayer) || !localPlayer.getAttachedOrCreate(TFDataAttachments.IS_GRADUALLY_GLIDING) || !localPlayer.isShiftKeyDown())
 			return;
-		((ClientInputAccessor) movementInput).tf$setMoveVector(localPlayer.input.getMoveVector().scale(5.0F)); //Effectively x/y /= 0.2F
+		((ClientInputAccessor) movementInput).tf$setMoveVector(localPlayer.input.getMoveVector().scale(5.0F));
 	}
 
-	private void handleSidestep(Player player, ClientInput movementInput) {
+	public static void handleSidestep(Player player, ClientInput movementInput) {
 		if (!(player instanceof LocalPlayer localPlayer) || !localPlayer.onGround())
 			return;
 
@@ -135,17 +121,7 @@ public class TravellersClientEvents {
 		}
 	}
 
-	private void handleStealth() {
-		if (Minecraft.getInstance().level == null)
-			return;
-		for (Entity entity : Minecraft.getInstance().level.entitiesForRendering()) {
-			if (!(entity instanceof Player player))
-				continue;
-			TravellersGearLogic.travellersStealth(player, player1 -> player1.setInvisible(true));  // call it on client to make player invisible instantly
-		}
-	}
-
-	private void handleDoubleJump(KeyEvent keyEvent, int action) {
+	public static void handleDoubleJump(KeyEvent keyEvent, int action) {
 		if (!(Minecraft.getInstance().player instanceof LocalPlayer localPlayer) || ignoreKeyEvent(keyEvent, action, Minecraft.getInstance().options.keyJump))
 			return;
 		int lastJumpKeyPressTime = localPlayer.getAttachedOrCreate(TFDataAttachments.LAST_JUMP_KEY_PRESS_TIME);
@@ -160,27 +136,17 @@ public class TravellersClientEvents {
 		}
 	}
 
-	private void updateGradualGlideState() {
-		LocalPlayer player = Minecraft.getInstance().player;
-		if (player == null)
-			return;
-		boolean wasGraduallyGliding = player.getAttachedOrCreate(TFDataAttachments.IS_GRADUALLY_GLIDING);
-		boolean shiftHeld = player.isShiftKeyDown();
-		boolean isGraduallyGliding = TFCommon.config().getManualTravellersWingsGradualGlideDefault() == shiftHeld && player.getKnownMovement().y() < 0 && !player.onGround();
-		if (isGraduallyGliding == wasGraduallyGliding)
-			return;
-
-		player.setAttached(TFDataAttachments.IS_GRADUALLY_GLIDING, isGraduallyGliding);
-		player.connection.send(new ServerboundCustomPayloadPacket(new GradualGlidePacket(isGraduallyGliding, player.getUUID())));
+	private static boolean ignoreKeyEvent(KeyEvent keyEvent, int action, KeyMapping key) {
+		return !key.matches(keyEvent) || action != InputConstants.PRESS || Minecraft.getInstance().gui.screen() != null;
 	}
 
-	private void cycleItemDisplayMap(KeyEvent keyEvent, int action) {
+	public static void cycleItemDisplayMap(KeyEvent keyEvent, int action) {
 		if (!(Minecraft.getInstance().player instanceof LocalPlayer localPlayer) || !TFKeyBinds.ITEM_DISPLAY_MAP_CYCLE_KEY.consumeClick())
 			return;
 		localPlayer.connection.send(new ServerboundCustomPayloadPacket(CycleMapSlotPacket.INSTANCE));
 	}
 
-	private void swapHotbar(KeyEvent keyEvent, int action) {
+	public static void swapHotbar(KeyEvent keyEvent, int action) {
 		if (!TFKeyBinds.SWAP_HOTBAR_KEY.consumeClick())
 			return;
 		Player player = Minecraft.getInstance().player;
@@ -193,11 +159,11 @@ public class TravellersClientEvents {
 		localPlayer.connection.send(new ServerboundCustomPayloadPacket(SwapHotbarPacket.INSTANCE));
 	}
 
-	private void toggleRedThreadVision(KeyEvent keyEvent, int action) {
-		this.toggleBooleanDataAttachment(TFKeyBinds.RED_THREAD_VISION_KEY.consumeClick(), TravellersModifiersManager.RED_THREAD_VISION_MODIFIER, TFDataAttachments.TRAVELLERS_GOGGLES_RED_THREAD_VISION);
+	public static void toggleRedThreadVision(KeyEvent keyEvent, int action) {
+		toggleBooleanDataAttachment(TFKeyBinds.RED_THREAD_VISION_KEY.consumeClick(), TravellersModifiersManager.RED_THREAD_VISION_MODIFIER, TFDataAttachments.TRAVELLERS_GOGGLES_RED_THREAD_VISION);
 	}
 
-	private void toggleBooleanDataAttachment(boolean pressed, ResourceKey<TravellersModifier> modifier, AttachmentType<Boolean> attachment) {
+	private static void toggleBooleanDataAttachment(boolean pressed, ResourceKey<TravellersModifier> modifier, AttachmentType<Boolean> attachment) {
 		if (!pressed)
 			return;
 
@@ -209,11 +175,7 @@ public class TravellersClientEvents {
 		player.setAttached(attachment, !current);
 	}
 
-	private boolean ignoreKeyEvent(KeyEvent keyEvent, int action, KeyMapping key) {
-		return !key.matches(keyEvent) || action != InputConstants.PRESS || Minecraft.getInstance().gui.screen() != null;
-	}
-
-	private void renderGlovesInFirstPerson(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, PlayerRenderState renderState, HumanoidArm arm) {
+	public static void renderGlovesInFirstPerson(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, PlayerRenderState renderState, HumanoidArm arm) {
 		if (!TFCommon.config().getFirstPersonGloveOverlay())
 			return;
 
@@ -239,6 +201,49 @@ public class TravellersClientEvents {
 		armPart.zRot = rightArm ? 0.1F : -0.1F;
 
 		Identifier gloveLocation = TFCommon.prefix("textures/entity/equipment/humanoid/travellers.png");
-		submitNodeCollector.submitModelPart(armPart, poseStack, RenderTypes.armorCutoutNoCull(gloveLocation), lightCoords,OverlayTexture.NO_OVERLAY, null);
+		submitNodeCollector.submitModelPart(armPart, poseStack, RenderTypes.armorCutoutNoCull(gloveLocation), lightCoords, OverlayTexture.NO_OVERLAY, null);
+	}
+
+	public static void killVignette() {
+		Minecraft minecraft = Minecraft.getInstance();
+		if (minecraft.level != null && TFDimension.DIMENSION_KEY.equals(minecraft.level.dimension())) {
+			minecraft.gui.hud.vignetteBrightness = 0.0F;
+		}
+
+		if (minecraft.player != null && HostileMountEvents.isRidingUnfriendly(minecraft.player)) {
+			minecraft.gui.hud.setOverlayMessage(Component.empty(), false);
+		}
+	}
+
+	public static void handleStealth() {
+		if (Minecraft.getInstance().level == null)
+			return;
+		for (Entity entity : Minecraft.getInstance().level.entitiesForRendering()) {
+			if (!(entity instanceof Player player))
+				continue;
+			TravellersGearLogic.travellersStealth(player, player1 -> player1.setInvisible(true));
+		}
+	}
+
+	public static void updateGradualGlideState() {
+		LocalPlayer player = Minecraft.getInstance().player;
+		if (player == null)
+			return;
+		boolean wasGraduallyGliding = player.getAttachedOrCreate(TFDataAttachments.IS_GRADUALLY_GLIDING);
+		boolean shiftHeld = player.isShiftKeyDown();
+		boolean isGraduallyGliding = TFCommon.config().getManualTravellersWingsGradualGlideDefault() == shiftHeld && player.getKnownMovement().y() < 0 && !player.onGround();
+		if (isGraduallyGliding == wasGraduallyGliding)
+			return;
+
+		player.setAttached(TFDataAttachments.IS_GRADUALLY_GLIDING, isGraduallyGliding);
+		player.connection.send(new ServerboundCustomPayloadPacket(new GradualGlidePacket(isGraduallyGliding, player.getUUID())));
+	}
+
+	public static boolean isZoomKeyHeld(Player player) {
+		return TFKeyBinds.ZOOM_KEY.isDown() && !player.isScoping();
+	}
+
+	public static void endAuroraFrame() {
+		clientGameEvents.auroraRenderer.endFrame();
 	}
 }

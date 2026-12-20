@@ -12,7 +12,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.fabric.TFClientEvents;
+import twilightforest.fabric.TFClientHooks;
 
 @Mixin(FirstPersonHandsAndItemsRenderer.class)
 abstract class FirstPersonHandsAndItemsRendererMixin {
@@ -36,7 +36,7 @@ abstract class FirstPersonHandsAndItemsRendererMixin {
 		@Local(argsOnly = true, name = "arm") HumanoidArm arm,
 		@Local(argsOnly = true, name = "playerState") PlayerRenderState playerState
 	) {
-		TFClientEvents.RENDER_ARM.invoker().renderArm(poseStack, submitNodeCollector, lightCoords, playerState, arm);
+		TFClientHooks.renderGlovesInFirstPerson(poseStack, submitNodeCollector, lightCoords, playerState, arm);
 		original.call(instance, poseStack, submitNodeCollector, lightCoords, skinTexture, hasSleeve);
 	}
 
@@ -59,7 +59,7 @@ abstract class FirstPersonHandsAndItemsRendererMixin {
 		@Local(argsOnly = true, name = "arm") HumanoidArm arm,
 		@Local(argsOnly = true, name = "playerState") PlayerRenderState playerState
 	) {
-		TFClientEvents.RENDER_ARM.invoker().renderArm(poseStack, submitNodeCollector, lightCoords, playerState, arm);
+		TFClientHooks.renderGlovesInFirstPerson(poseStack, submitNodeCollector, lightCoords, playerState, arm);
 		original.call(instance, poseStack, submitNodeCollector, lightCoords, skinTexture, hasSleeve);
 	}
 }
