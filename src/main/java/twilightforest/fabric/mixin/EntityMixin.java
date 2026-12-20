@@ -13,6 +13,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,6 +25,7 @@ import twilightforest.block.CloudBlock;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.TFCommonEvents;
 import twilightforest.init.custom.TravellersModifiersManager;
+import twilightforest.tags.TFBlockTags;
 
 @Mixin(Entity.class)
 abstract class EntityMixin {
@@ -40,9 +42,10 @@ abstract class EntityMixin {
 	)
 	private boolean tf$spawnSprintParticle(
 		boolean original,
-		@Local(name = "pos") BlockPos pos
+		@Local(name = "pos") BlockPos pos,
+		@Local(name = "blockState") BlockState blockState
 	) {
-		if (level.isClientSide() && original) {
+		if (blockState.is(TFBlockTags.CLOUDS) && level.isClientSide() && original) {
 			CloudBlock.addEntityMovementParticles(this.level, pos, (Entity) (Object) this, false);
 			return false;
 		}
