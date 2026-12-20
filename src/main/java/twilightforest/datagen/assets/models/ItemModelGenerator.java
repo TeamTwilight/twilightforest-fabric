@@ -461,7 +461,7 @@ public class ItemModelGenerator extends ItemModelBuilders {
 	public void generateDyedTrimmableItem(Item armor, Identifier slotTrimPrefix, Map<TrimMaterials.Palette, TrimMaterials.Palette> trimPaletteReplacements, Dye defaultColor) {
 		Identifier modelLocation = ModelLocationUtils.getModelLocation(armor);
 		Material itemTexture = TextureMapping.getItemTexture(armor);
-		Material overlayTexture = TextureMapping.getItemTexture(armor, "_overlay");
+		Material overlayTexture = TextureMapping.getItemTexture(armor, "_0");
 		List<SelectItemModel.SwitchCase<ResourceKey<TrimMaterial>>> cases = new ArrayList<>(TRIM_MATERIAL_MODELS.size());
 		for(TrimMaterialData material : TRIM_MATERIAL_MODELS) {
 			Identifier trimModelLocation = modelLocation.withSuffix("_" + material.palette().suffix() + "_trim");
