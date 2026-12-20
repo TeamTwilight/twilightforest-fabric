@@ -41,6 +41,7 @@ import org.slf4j.LoggerFactory;
 import tamaized.beanification.connector.fabric.FabricBeanContextConnector;
 import twilightforest.block.ChiseledCanopyShelfBlock;
 import twilightforest.block.FireJetBlock;
+import twilightforest.block.OminousCandleBlock;
 import twilightforest.block.SortLogCoreBlock;
 import twilightforest.block.entity.JarBlockEntity;
 import twilightforest.block.entity.TFChestBlockEntity;
@@ -716,6 +717,24 @@ public final class TFCommon implements ModInitializer {
 		Parrot.MOB_SOUND_MAP.put(TFEntities.WINTER_WOLF.value(), TFSounds.HOSTILE_WOLF_PARROT.value());
 		Parrot.MOB_SOUND_MAP.put(TFEntities.WRAITH.value(), TFSounds.WRAITH_PARROT.value());
 		Parrot.MOB_SOUND_MAP.put(TFEntities.YETI.value(), TFSounds.ALPHA_YETI_PARROT.value());
+
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.CANDLE, TFBlocks.OMINOUS_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.white(), TFBlocks.OMINOUS_WHITE_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.orange(), TFBlocks.OMINOUS_ORANGE_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.magenta(), TFBlocks.OMINOUS_MAGENTA_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.lightBlue(), TFBlocks.OMINOUS_LIGHT_BLUE_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.yellow(), TFBlocks.OMINOUS_YELLOW_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.lime(), TFBlocks.OMINOUS_LIME_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.pink(), TFBlocks.OMINOUS_PINK_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.gray(), TFBlocks.OMINOUS_GRAY_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.lightGray(), TFBlocks.OMINOUS_LIGHT_GRAY_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.cyan(), TFBlocks.OMINOUS_CYAN_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.purple(), TFBlocks.OMINOUS_PURPLE_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.blue(), TFBlocks.OMINOUS_BLUE_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.brown(), TFBlocks.OMINOUS_BROWN_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.green(), TFBlocks.OMINOUS_GREEN_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.red(), TFBlocks.OMINOUS_RED_CANDLE);
+		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.black(), TFBlocks.OMINOUS_BLACK_CANDLE);
 
 		ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
 			if (entity.twilightforest$isMultipartEntity()) {

@@ -92,7 +92,7 @@ public class MasonJarBlock extends JarBlock implements SimpleWaterloggedBlock {
 	}
 
 	private static void handleInsert(ServerLevel server, BlockPos pos, Player player, InteractionHand hand, MasonJarBlockEntity jar, MasonJarBlockEntity.MasonJarItemStorage handler, ItemStack stack) {
-		ItemVariant resource = handler.getResource();
+		ItemVariant resource = ItemVariant.of(stack);
 		int amountToInsert = stack.getCount();
 
 		int oldRotation = jar.getItemRotation();
