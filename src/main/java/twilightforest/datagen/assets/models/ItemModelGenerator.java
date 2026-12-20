@@ -1,22 +1,28 @@
 package twilightforest.datagen.assets.models;
 
+import net.minecraft.client.color.item.Dye;
 import net.minecraft.client.data.models.ItemModelOutput;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.RangeSelectItemModel;
+import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.Broken;
 import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperty;
 import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
 import net.minecraft.client.renderer.item.properties.numeric.Count;
 import net.minecraft.client.renderer.item.properties.numeric.UseDuration;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
+import net.minecraft.client.renderer.item.properties.select.TrimMaterialProperty;
 import net.minecraft.client.renderer.special.ShieldSpecialRenderer;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.equipment.trim.TrimMaterial;
+import net.minecraft.world.item.equipment.trim.TrimMaterials;
 import twilightforest.TFCommon;
 import twilightforest.client.model.item.EmissiveItemModel;
 import twilightforest.client.model.item.TravellersGearItemModel;
@@ -24,6 +30,7 @@ import twilightforest.client.properties.*;
 import twilightforest.client.renderer.special.*;
 import twilightforest.datagen.helpers.ItemModelBuilders;
 import twilightforest.init.*;
+import twilightforest.item.ArcticArmorItem;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -152,8 +159,18 @@ public class ItemModelGenerator extends ItemModelBuilders {
 			ItemModelUtils.plainModel(this.createFlatItemModel(TFItems.BLOCK_AND_CHAIN.value(), "_thrown", ModelTemplates.FLAT_HANDHELD_ITEM)),
 			ItemModelUtils.plainModel(this.createFlatItemModel(TFItems.BLOCK_AND_CHAIN.value(), ModelTemplates.FLAT_HANDHELD_ITEM))));
 		this.generateKnightmetalShield(TFItems.KNIGHTMETAL_SHIELD.value());
+
+		this.generateFullbrightTrimmableItem(TFItems.FIERY_HELMET.value(), TRIM_PREFIX_HELMET, Map.of());
+		this.generateFullbrightTrimmableItem(TFItems.FIERY_CHESTPLATE.value(), TRIM_PREFIX_CHESTPLATE, Map.of());
+		this.generateFullbrightTrimmableItem(TFItems.FIERY_LEGGINGS.value(), TRIM_PREFIX_LEGGINGS, Map.of());
+		this.generateFullbrightTrimmableItem(TFItems.FIERY_BOOTS.value(), TRIM_PREFIX_BOOTS, Map.of());
 		this.generateEmissiveFlatHandheldItem(TFItems.FIERY_SWORD.value(), 15);
 		this.generateEmissiveFlatHandheldItem(TFItems.FIERY_PICKAXE.value(), 15);
+
+		this.generateDyedTrimmableItem(TFItems.ARCTIC_HELMET.value(), TRIM_PREFIX_HELMET, Map.of(), new Dye(ArcticArmorItem.DEFAULT_COLOR));
+		this.generateDyedTrimmableItem(TFItems.ARCTIC_CHESTPLATE.value(), TRIM_PREFIX_CHESTPLATE, Map.of(), new Dye(ArcticArmorItem.DEFAULT_COLOR));
+		this.generateDyedTrimmableItem(TFItems.ARCTIC_LEGGINGS.value(), TRIM_PREFIX_LEGGINGS, Map.of(), new Dye(ArcticArmorItem.DEFAULT_COLOR));
+		this.generateDyedTrimmableItem(TFItems.ARCTIC_BOOTS.value(), TRIM_PREFIX_BOOTS, Map.of(), new Dye(ArcticArmorItem.DEFAULT_COLOR));
 
 		this.generateTrimmableArmorSet(TFItems.YETI_HELMET.value(), TFItems.YETI_CHESTPLATE.value(), TFItems.YETI_LEGGINGS.value(), TFItems.YETI_BOOTS.value(), false, Map.of());
 
@@ -439,5 +456,40 @@ public class ItemModelGenerator extends ItemModelBuilders {
 				lightEmission
 			)
 		);
+	}
+
+	public void generateDyedTrimmableItem(Item armor, Identifier slotTrimPrefix, Map<TrimMaterials.Palette, TrimMaterials.Palette> trimPaletteReplacements, Dye defaultColor) {
+		Identifier modelLocation = ModelLocationUtils.getModelLocation(armor);
+		Material itemTexture = TextureMapping.getItemTexture(armor);
+		Material overlayTexture = TextureMapping.getItemTexture(armor, "_overlay");
+		List<SelectItemModel.SwitchCase<ResourceKey<TrimMaterial>>> cases = new ArrayList<>(TRIM_MATERIAL_MODELS.size());
+		for(TrimMaterialData material : TRIM_MATERIAL_MODELS) {
+			Identifier trimModelLocation = modelLocation.withSuffix("_" + material.palette().suffix() + "_trim");
+			TrimMaterials.Palette palette = trimPaletteReplacements.getOrDefault(material.palette(), material.palette());
+			Material trimOverlayTexture = new Material(slotTrimPrefix.withSuffix("_" + palette.suffix()));
+			this.generateLayeredItem(trimModelLocation, itemTexture, overlayTexture, trimOverlayTexture);
+			ItemModel.Unbaked trimModel = ItemModelUtils.tintedModel(trimModelLocation, defaultColor);
+			cases.add(ItemModelUtils.when(material.materialKey(), trimModel));
+		}
+		ModelTemplates.TWO_LAYERED_ITEM.create(modelLocation, TextureMapping.layered(itemTexture, overlayTexture), this.modelOutput);
+		ItemModel.Unbaked untrimmedModel = ItemModelUtils.tintedModel(modelLocation, defaultColor);
+		this.itemModelOutput.accept(armor, ItemModelUtils.select(new TrimMaterialProperty(), untrimmedModel, cases));
+	}
+
+	public void generateFullbrightTrimmableItem(Item armor, Identifier slotTrimPrefix, final Map<TrimMaterials.Palette, TrimMaterials.Palette> trimPaletteReplacements) {
+		Identifier modelLocation = ModelLocationUtils.getModelLocation(armor);
+		Material itemTexture = TextureMapping.getItemTexture(armor);
+		List<SelectItemModel.SwitchCase<ResourceKey<TrimMaterial>>> cases = new ArrayList<>(TRIM_MATERIAL_MODELS.size());
+		for(TrimMaterialData material : TRIM_MATERIAL_MODELS) {
+			Identifier trimModelLocation = modelLocation.withSuffix("_" + material.palette().suffix() + "_trim");
+			TrimMaterials.Palette palette = trimPaletteReplacements.getOrDefault(material.palette(), material.palette());
+			Material trimOverlayTexture = new Material(slotTrimPrefix.withSuffix("_" + palette.suffix()));
+			this.generateLayeredItem(trimModelLocation, itemTexture, trimOverlayTexture);
+			ItemModel.Unbaked trimModel = new EmissiveItemModel.Unbaked(ItemModelUtils.plainModel(trimModelLocation), 15);
+			cases.add(ItemModelUtils.when(material.materialKey(), trimModel));
+		}
+		ModelTemplates.FLAT_ITEM.create(modelLocation, TextureMapping.layer0(itemTexture), this.modelOutput);
+		ItemModel.Unbaked untrimmedModel = new EmissiveItemModel.Unbaked(ItemModelUtils.plainModel(modelLocation), 15);
+		this.itemModelOutput.accept(armor, ItemModelUtils.select(new TrimMaterialProperty(), untrimmedModel, cases));
 	}
 }
