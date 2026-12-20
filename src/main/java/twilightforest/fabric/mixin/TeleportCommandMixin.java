@@ -21,8 +21,7 @@ abstract class TeleportCommandMixin {
 	@Inject(
 		method = "performTeleport(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/world/entity/Entity;Lnet/minecraft/server/level/ServerLevel;DDDLjava/util/Set;FFLnet/minecraft/server/commands/LookAt;)V",
 		at = @At("HEAD"),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private static void tfperformTeleport(
 		CommandSourceStack source,

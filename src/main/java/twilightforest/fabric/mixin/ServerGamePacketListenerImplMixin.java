@@ -23,8 +23,7 @@ abstract class ServerGamePacketListenerImplMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/block/state/BlockState;getCloneItemStack(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Z)Lnet/minecraft/world/item/ItemStack;"
-		),
-		allow = 1
+		)
 	)
 	private ItemStack tf$handlePickItemFromBlock(
 		ItemStack original,
@@ -33,11 +32,6 @@ abstract class ServerGamePacketListenerImplMixin {
 		@Local(name = "blockState") BlockState blockState,
 		@Local(name = "includeData") boolean includeData
 	) {
-		return blockState.twilightforest$getCloneItemStack(
-			pos,
-			level,
-			includeData,
-			this.player
-		);
+		return blockState.twilightforest$getCloneItemStack(pos, level, includeData, this.player);
 	}
 }

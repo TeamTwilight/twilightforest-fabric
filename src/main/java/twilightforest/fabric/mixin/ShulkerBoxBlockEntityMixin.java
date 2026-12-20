@@ -12,8 +12,7 @@ abstract class ShulkerBoxBlockEntityMixin {
 
 	@ModifyReturnValue(
 		method = "canPlaceItemThroughFace(ILnet/minecraft/world/item/ItemStack;Lnet/minecraft/core/Direction;)Z",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private boolean tf$canPlaceItemThroughFace(
 		boolean original,

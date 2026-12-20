@@ -16,12 +16,9 @@ abstract class ShulkerMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/monster/Shulker;findAttachableSurface(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/core/Direction;"
-		),
-		allow = 1
+		)
 	)
-	private @Nullable Direction tf$teleportSomewhere(
-		@Nullable Direction original
-	) {
+	private @Nullable Direction tf$teleportSomewhere(@Nullable Direction original) {
 		if (original != null)
 			if (!HostileMountEvents.preventTeleportingOffHostileMounts((Shulker) (Object) this))
 				return null;

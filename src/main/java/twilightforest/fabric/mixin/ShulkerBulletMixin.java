@@ -18,8 +18,7 @@ abstract class ShulkerBulletMixin {
 	@Expression("?.getType() != MISS")
 	@ModifyExpressionValue(
 		method = "tick()V",
-		at = @At("MIXINEXTRAS:EXPRESSION"),
-		allow = 1
+		at = @At("MIXINEXTRAS:EXPRESSION")
 	)
 	private boolean tf$tick(
 		boolean original,

@@ -21,8 +21,7 @@ abstract class ThrowableProjectileMixin {
 		at = @At(
 			value = "MIXINEXTRAS:EXPRESSION",
 			ordinal = 0
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$tick(
 		boolean original,

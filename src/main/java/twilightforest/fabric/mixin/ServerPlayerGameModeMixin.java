@@ -27,21 +27,13 @@ abstract class ServerPlayerGameModeMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/server/level/ServerLevel;removeBlock(Lnet/minecraft/core/BlockPos;Z)Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$destroyBlock(
 		boolean original,
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(name = "adjustedState") BlockState adjustedState
 	) {
-		return adjustedState.twilightforest$onDestroyedByPlayer(
-			this.level,
-			pos,
-			this.player,
-			this.player.getMainHandItem().copy(),
-			this.player.hasCorrectToolForDrops(adjustedState),
-			this.level.getFluidState(pos)
-		);
+		return adjustedState.twilightforest$onDestroyedByPlayer(this.level, pos, this.player, this.player.getMainHandItem().copy(), this.player.hasCorrectToolForDrops(adjustedState), this.level.getFluidState(pos));
 	}
 }

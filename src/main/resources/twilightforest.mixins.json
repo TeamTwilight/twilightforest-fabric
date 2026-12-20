@@ -71,6 +71,7 @@
     "ServerGamePacketListenerImplMixin",
     "ServerLevelAccessor",
     "ServerLevelMixin",
+    "ServerPlayerGameModeMixin",
     "ServerPlayerMixin",
     "ShulkerBoxBlockEntityMixin",
     "ShulkerBoxSlotMixin",

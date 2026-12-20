@@ -30,8 +30,7 @@ abstract class ResultSlotMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/ItemStack;onCraftedBy(Lnet/minecraft/world/entity/player/Player;I)V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$checkTakeAchievements(
 		ItemStack instance,

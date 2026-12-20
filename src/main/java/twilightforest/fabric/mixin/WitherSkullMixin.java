@@ -17,8 +17,7 @@ abstract class WitherSkullMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/boss/wither/WitherBoss;canDestroy(Lnet/minecraft/world/level/block/state/BlockState;)Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$getBlockExplosionResistance(
 		boolean original,
@@ -26,10 +25,6 @@ abstract class WitherSkullMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "block") BlockState block
 	) {
-		return block.twilightforest$canEntityDestroy(
-			level,
-			pos,
-			(WitherSkull) (Object) this
-		);
+		return block.twilightforest$canEntityDestroy(level, pos, (WitherSkull) (Object) this);
 	}
 }

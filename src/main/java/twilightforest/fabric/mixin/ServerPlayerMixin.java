@@ -37,8 +37,7 @@ abstract class ServerPlayerMixin {
 			target = "Lnet/minecraft/server/level/ServerPlayer;camera:Lnet/minecraft/world/entity/Entity;",
 			opcode = Opcodes.PUTFIELD,
 			ordinal = 0
-		),
-		allow = 1
+		)
 	)
 	private void tf$setCamera(
 		Entity newCamera,
@@ -53,8 +52,7 @@ abstract class ServerPlayerMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/MapItem;getSavedData(Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;"
-		),
-		allow = 1
+		)
 	)
 	private @Nullable MapItemSavedData tf$synchronizeSpecialItemUpdates(
 		MapItemSavedData original,
@@ -72,7 +70,7 @@ abstract class ServerPlayerMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/server/level/ServerPlayer;causeFoodExhaustion(F)V"
 		),
-		allow = 8
+		expect = 8
 	)
 	private float tf$checkMovementStatistics$jumpFromGround(float amount) {
 		ServerPlayer self = (ServerPlayer) (Object) this;

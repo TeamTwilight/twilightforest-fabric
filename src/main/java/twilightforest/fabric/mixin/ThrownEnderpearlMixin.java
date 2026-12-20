@@ -9,15 +9,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import twilightforest.events.HostileMountEvents;
 
 @Mixin(ThrownEnderpearl.class)
-public class ThrownEnderpearlMixin {
+abstract class ThrownEnderpearlMixin {
 
 	@ModifyExpressionValue(
 		method = "onHit(Lnet/minecraft/world/phys/HitResult;)V",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/server/network/ServerGamePacketListenerImpl;isAcceptingMessages()Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$onHit(
 		boolean original,

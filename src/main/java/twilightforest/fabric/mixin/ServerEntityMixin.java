@@ -40,8 +40,7 @@ abstract class ServerEntityMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/MapItem;getSavedData(Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;"
-		),
-		allow = 1
+		)
 	)
 	private @Nullable MapItemSavedData tf$sendChanges(
 		MapItemSavedData original,
@@ -57,8 +56,7 @@ abstract class ServerEntityMixin {
 			target = "Ljava/util/function/Consumer;accept(Ljava/lang/Object;)V",
 			shift = At.Shift.AFTER,
 			ordinal = 0
-		),
-		allow = 1
+		)
 	)
 	private void tf$sendPairingData(
 		ServerPlayer player,
@@ -75,8 +73,7 @@ abstract class ServerEntityMixin {
 			target = "Lnet/minecraft/server/level/ServerEntity;entity:Lnet/minecraft/world/entity/Entity;",
 			opcode = Opcodes.GETFIELD,
 			ordinal = 0
-		),
-		allow = 1
+		)
 	)
 	private Entity tf$sendDirtyEntityData(Entity original) {
 		return BeanAccess.multipartEntityUtil.sendDirtyMultipartEntityData(entity);

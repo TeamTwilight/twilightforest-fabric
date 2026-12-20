@@ -22,8 +22,6 @@ abstract class SlimeBlockMixin {
 		boolean original,
 		@Local(argsOnly = true, name = "entity") Entity entity
 	) {
-		if (TravellersModifiersManager.isModifierActive(entity, TravellersModifiersManager.UNRESTRAINED_MODIFIER))
-			return true;
-		return original;
+		return TravellersModifiersManager.isModifierActive(entity, TravellersModifiersManager.UNRESTRAINED_MODIFIER) || original;
 	}
 }

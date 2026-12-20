@@ -17,16 +17,15 @@ abstract class StructureStartMixin {
 		at = @At(
 			value = "RETURN",
 			ordinal = 2
-		),
-		allow = 1
+		)
 	)
 	private static StructureStart tf$loadStaticStart(
 		StructureStart original,
 		@Local(argsOnly = true, name = "tag") CompoundTag tag,
 		@Local(name = "pieces") PiecesContainer pieces
 	) {
-		if (original.getStructure() instanceof CustomStructureData s)
-			return s.forDeserialization(original.getStructure(), original.getChunkPos(), original.getReferences(), pieces, tag);
-		return original;
+		return (original.getStructure() instanceof CustomStructureData s)
+			? s.forDeserialization(original.getStructure(), original.getChunkPos(), original.getReferences(), pieces, tag)
+			: original;
 	}
 }

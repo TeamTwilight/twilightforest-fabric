@@ -20,8 +20,7 @@ abstract class ServerLevelMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/server/level/ServerLevel;guardEntityTick(Ljava/util/function/Consumer;Lnet/minecraft/world/entity/Entity;)V"
-		),
-		allow = 1
+		)
 	)
 	private <T extends Entity> boolean tf$tick(
 		ServerLevel instance,
@@ -36,8 +35,7 @@ abstract class ServerLevelMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/Entity;tick()V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$tickNonPassenger(
 		Entity instance,

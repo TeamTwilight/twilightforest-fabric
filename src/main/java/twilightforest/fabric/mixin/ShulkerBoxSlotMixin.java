@@ -15,8 +15,7 @@ abstract class ShulkerBoxSlotMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/Item;canFitInsideContainerItems()Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$mayPlace(
 		boolean original,
