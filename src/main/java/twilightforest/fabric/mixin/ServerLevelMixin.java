@@ -7,7 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 import twilightforest.fabric.util.PartEntity;
 
 import java.util.function.Consumer;
@@ -42,6 +42,8 @@ abstract class ServerLevelMixin {
 		Operation<Void> original
 	) {
 		original.call(instance);
-		TFCommonEvents.ENTITY_TICK_POST.invoker().entityTickPost(instance);
+		TFCommonHooks.updateShields(instance);
+		TFCommonHooks.preventHostileMountCrouching(instance);
+		TFCommonHooks.updateOtherModifiers(instance);
 	}
 }

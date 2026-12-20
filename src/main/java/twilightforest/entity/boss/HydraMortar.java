@@ -23,7 +23,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 import twilightforest.tags.TFBlockTags;
 import twilightforest.init.TFDamageTypes;
 import twilightforest.init.TFEntities;
@@ -89,7 +89,7 @@ public class HydraMortar extends ThrowableProjectile {
 		}
 		for (Entity entity : level().getEntities(this, getBoundingBox(), this::canHitEntity)) {
 			EntityHitResult result = new EntityHitResult(entity);
-			if (TFCommonEvents.PROJECTILE_IMPACT.invoker().projectileImpact(this, result))
+			if (TFCommonHooks.onProjectileImpact(this, result))
 				hitTargetOrDeflectSelf(result);
 			if (!isAlive())
 				return;

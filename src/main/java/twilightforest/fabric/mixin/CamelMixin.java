@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 
 @Mixin(Camel.class)
 abstract class CamelMixin {
@@ -21,6 +21,8 @@ abstract class CamelMixin {
 		Vec3 input,
 		CallbackInfo ci
 	) {
-		TFCommonEvents.LIVING_JUMP.invoker().livingJump((Camel) (Object) this);
+		Camel self = (Camel) (Object) this;
+		TFCommonHooks.addCloudJumpParticles(self);
+		TFCommonHooks.cancelSlimySolesJump(self);
 	}
 }

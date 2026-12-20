@@ -8,7 +8,7 @@ import net.minecraft.world.entity.projectile.ShulkerBullet;
 import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 
 @Mixin(ShulkerBullet.class)
 abstract class ShulkerBulletMixin {
@@ -25,6 +25,6 @@ abstract class ShulkerBulletMixin {
 		@Local(name = "hitResult") HitResult result
 	) {
 		ShulkerBullet self = (ShulkerBullet) (Object) this;
-		return original && TFCommonEvents.PROJECTILE_IMPACT.invoker().projectileImpact(self, result);
+		return original && TFCommonHooks.onProjectileImpact(self, result);
 	}
 }

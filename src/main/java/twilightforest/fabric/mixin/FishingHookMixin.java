@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 
 @Mixin(FishingHook.class)
 abstract class FishingHookMixin {
@@ -26,7 +26,7 @@ abstract class FishingHookMixin {
 		@Local(name = "hitResult") HitResult hitResult
 	) {
 		FishingHook self = (FishingHook) (Object) this;
-		if (hitResult.getType() != HitResult.Type.MISS && !TFCommonEvents.PROJECTILE_IMPACT.invoker().projectileImpact(self, hitResult))
+		if (hitResult.getType() != HitResult.Type.MISS && !TFCommonHooks.onProjectileImpact(self, hitResult))
 			ci.cancel();
 	}
 }

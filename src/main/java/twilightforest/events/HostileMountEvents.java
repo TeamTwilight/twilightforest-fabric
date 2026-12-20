@@ -11,7 +11,6 @@ import net.minecraft.world.entity.player.Player;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import twilightforest.entity.IHostileMount;
-import twilightforest.fabric.TFCommonEvents;
 import twilightforest.init.TFDamageTypes;
 import twilightforest.init.TFDataAttachments;
 
@@ -23,7 +22,6 @@ public class HostileMountEvents {
 	@PostConstruct
 	private void setup() {
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::handleMountDamage);
-		TFCommonEvents.ENTITY_TICK_POST.register(this::preventHostilMountCrouching);
 		ServerPlayerEvents.LEAVE.register(this::playerLogOut);
 	}
 
@@ -54,11 +52,6 @@ public class HostileMountEvents {
 		HostileMountEvents.allowDismount = true;
 		rider.stopRiding();
 		HostileMountEvents.allowDismount = false;
-	}
-
-	private void preventHostilMountCrouching(Entity entity) {
-		if (entity instanceof IHostileMount)
-			entity.getPassengers().forEach(e -> e.setShiftKeyDown(false));
 	}
 
 	public static boolean isRidingUnfriendly(LivingEntity entity) {

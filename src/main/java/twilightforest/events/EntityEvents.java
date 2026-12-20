@@ -24,8 +24,6 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.monster.Enderman;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.LeadItem;
@@ -46,7 +44,6 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.PostConstruct;
 import tamaized.beanification.Autowired;
@@ -56,11 +53,9 @@ import twilightforest.block.entity.SkullCandleBlockEntity;
 import twilightforest.block.entity.SkullChestBlockEntity;
 import twilightforest.components.entity.MultiplayerInclusivityAttachment;
 import twilightforest.components.item.SkullCandles;
-import twilightforest.fabric.TFCommonEvents;
 import twilightforest.tags.TFEntityTypeTags;
 import twilightforest.enchantment.ApplyFrostedEffect;
 import twilightforest.entity.passive.quest.ram.QuestingRamCurrentContext;
-import twilightforest.entity.projectile.ITFProjectile;
 import twilightforest.init.*;
 import twilightforest.item.FieryArmorItem;
 import twilightforest.item.YetiArmorItem;
@@ -91,9 +86,7 @@ public class EntityEvents {
 		BlockEvents.USE_ITEM_ON.register(this::attachLeadToWroughtFence);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(this::entityHurts);
 		PlayerBlockBreakEvents.BEFORE.register(this::onCasketBreak);
-		TFCommonEvents.PROJECTILE_IMPACT.register(this::onParryProjectile);
 		BlockEvents.USE_ITEM_ON.register(this::createSkullCandle);
-		TFCommonEvents.LIVING_JUMP.register(this::addCloudJumpParticles);
 		AttackEntityCallback.EVENT.register(this::removeCastleTextIfAttacked);
 		ServerLivingEntityEvents.AFTER_DAMAGE.register(this::addQualifiedGroupPlayerIfNeeded);
 		ServerLivingEntityEvents.AFTER_DEATH.register(this::grantGroupAdvancementIfNeeded);
@@ -177,23 +170,6 @@ public class EntityEvents {
 				ResolvableProfile checker = casket.owner;
 				if (checker != null && !casket.isEmpty()) {
 					return Commands.LEVEL_ADMINS.check(player.permissions()) && player.getUUID().equals(checker.partialProfile().id());
-				}
-			}
-		}
-		return true;
-	}
-
-	// Parrying
-	private boolean onParryProjectile(Projectile projectile, HitResult ray) {
-		if (!projectile.level().isClientSide() && !SHIELD_PARRY_MOD_LOADED && (TFCommon.config().getParryNonTwilightAttacks() || projectile instanceof ITFProjectile)) {
-			if (ray instanceof EntityHitResult result) {
-				Entity entity = result.getEntity();
-
-				if (entity instanceof LivingEntity entityBlocking) {
-					if (entityBlocking.isBlocking() && entityBlocking.getUseItem().getUseDuration(entityBlocking) - entityBlocking.getUseItemRemainingTicks() <= TFCommon.config().getShieldParryTicks()) {
-						projectile.deflect(ProjectileDeflection.AIM_DEFLECT, entityBlocking, EntityReference.of(entityBlocking), true, 1.0F);
-						return false;
-					}
 				}
 			}
 		}
@@ -302,13 +278,6 @@ public class EntityEvents {
 		}
 
 		return amount;
-	}
-
-	private void addCloudJumpParticles(LivingEntity entity) {
-		if (entity.level().isClientSide() && !entity.isSpectator() && entity.level().getBlockState(entity.getOnPos()).getBlock() instanceof CloudBlock) {
-			for (int i = 0; i < 12; i++)
-				CloudBlock.addEntityMovementParticles(entity.level(), entity.getOnPos(), entity, true);
-		}
 	}
 
 	private static int getSpawnListIndexAt(StructureStart start, BlockPos pos) {

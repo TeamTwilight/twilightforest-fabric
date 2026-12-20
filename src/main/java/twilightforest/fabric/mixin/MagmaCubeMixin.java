@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 
 @Mixin(MagmaCube.class)
 abstract class MagmaCubeMixin {
@@ -16,6 +16,8 @@ abstract class MagmaCubeMixin {
 		allow = 1
 	)
 	private void tf$jumpFromGround(CallbackInfo ci) {
-		TFCommonEvents.LIVING_JUMP.invoker().livingJump((MagmaCube) (Object) this);
+		MagmaCube self = (MagmaCube) (Object) this;
+		TFCommonHooks.addCloudJumpParticles(self);
+		TFCommonHooks.cancelSlimySolesJump(self);
 	}
 }

@@ -5,23 +5,19 @@ import net.fabricmc.fabric.api.entity.event.v1.effect.EffectEventContext;
 import net.fabricmc.fabric.api.entity.event.v1.effect.ServerMobEffectEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
-import net.fabricmc.fabric.api.tag.convention.v2.ConventionalEntityTypeTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -32,15 +28,12 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
 import twilightforest.block.GiantBlock;
 import twilightforest.components.entity.GiantPickaxeMiningAttachment;
-import twilightforest.fabric.TFCommonEvents;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.TFItems;
 import twilightforest.item.*;
@@ -56,47 +49,11 @@ public class ToolEvents {
 
 	@PostConstruct
 	private void setup() {
-		TFCommonEvents.PROJECTILE_IMPACT.register(this::onEnderBowHit);
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::fieryToolSetFire);
 		PlayerBlockBreakEvents.AFTER.register(this::damageNonMazebreakerToolsMore);
 		ServerMobEffectEvents.ALLOW_ADD.register(this::preventFatigueWithPocketWatch);
 		PlayerBlockBreakEvents.BEFORE.register(this::handleGiantPickaxeMining);
 		CommonLifecycleEvents.TAGS_LOADED.register(this::refreshOreMagnetCache);
-	}
-
-	private boolean onEnderBowHit(Projectile projectile, HitResult ray) {
-		if (projectile.getOwner() instanceof Player player
-			&& ray instanceof EntityHitResult result
-			&& result.getEntity() instanceof LivingEntity living
-			&& projectile.getOwner() != result.getEntity() && !result.getEntity().is(ConventionalEntityTypeTags.BOSSES)) {
-
-			if (projectile.getAttachedOrCreate(TFDataAttachments.FABRIC_ENDER_ARROW)) {
-				double sourceX = player.getX(), sourceY = player.getY(), sourceZ = player.getZ();
-				float sourceYaw = player.getYRot(), sourcePitch = player.getXRot();
-				Entity playerVehicle = player.getVehicle();
-
-				player.setYRot(living.getYRot());
-				player.teleportTo(living.getX(), living.getY(), living.getZ());
-				player.setInvulnerableTime(40);
-				player.level().broadcastEntityEvent(player, (byte) 46);
-				if (living.isPassenger() && living.getVehicle() != null) {
-					player.startRiding(living.getVehicle(), true, true);
-					living.stopRiding();
-				}
-				player.playSound(SoundEvents.CHORUS_FRUIT_TELEPORT, 1.0F, 1.0F);
-
-				living.setYRot(sourceYaw);
-				living.setXRot(sourcePitch);
-				living.teleportTo(sourceX, sourceY, sourceZ);
-				living.level().broadcastEntityEvent(player, (byte) 46);
-				if (playerVehicle != null) {
-					living.startRiding(playerVehicle, true, true);
-					player.stopRiding();
-				}
-				living.playSound(SoundEvents.CHORUS_FRUIT_TELEPORT, 1.0F, 1.0F);
-			}
-		}
-		return true;
 	}
 
 	private boolean fieryToolSetFire(LivingEntity entity, DamageSource source, float amount) {

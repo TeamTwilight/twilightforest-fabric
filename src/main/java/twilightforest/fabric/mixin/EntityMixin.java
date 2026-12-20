@@ -23,7 +23,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import twilightforest.block.CloudBlock;
 import twilightforest.events.HostileMountEvents;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.tags.TFBlockTags;
 
@@ -65,7 +65,9 @@ abstract class EntityMixin {
 		Operation<Void> original
 	) {
 		original.call(instance);
-		TFCommonEvents.ENTITY_TICK_POST.invoker().entityTickPost(instance);
+		TFCommonHooks.updateShields(instance);
+		TFCommonHooks.preventHostileMountCrouching(instance);
+		TFCommonHooks.updateOtherModifiers(instance);
 	}
 
 	@Inject(

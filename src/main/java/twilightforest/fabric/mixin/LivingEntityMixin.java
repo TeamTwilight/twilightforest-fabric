@@ -40,7 +40,7 @@ import twilightforest.components.entity.SlimySolesAttachment;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.events.ToolEvents;
 import twilightforest.events.TravellersGearEvents;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 import twilightforest.fabric.util.BeanAccess;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
@@ -162,7 +162,9 @@ abstract class LivingEntityMixin extends Entity {
 		allow = 1
 	)
 	private void tf$jumpFromGround(CallbackInfo ci) {
-		TFCommonEvents.LIVING_JUMP.invoker().livingJump((LivingEntity) (Object) this);
+		LivingEntity self = (LivingEntity) (Object) this;
+		TFCommonHooks.addCloudJumpParticles(self);
+		TFCommonHooks.cancelSlimySolesJump(self);
 	}
 
 	@ModifyArg(

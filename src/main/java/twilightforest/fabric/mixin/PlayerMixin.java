@@ -8,7 +8,7 @@ import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 import twilightforest.fabric.util.PartEntity;
 
 @Mixin(Player.class)
@@ -34,8 +34,11 @@ abstract class PlayerMixin {
 	@WrapMethod(method = "tick()V")
 	private void tf$tick(Operation<Void> original) {
 		Player self = (Player) (Object) this;
-		TFCommonEvents.PLAYER_TICK_PRE.invoker().playerTickPre(self);
+		TFCommonHooks.tickMovementModifiers(self);
+		TFCommonHooks.disableHighStepWhileSneaking(self);
 		original.call();
-		TFCommonEvents.PLAYER_TICK_POST.invoker().playerTickPost(self);
+		TFCommonHooks.updatePlayerCaps(self);
+		TFCommonHooks.performProtectionAndPortalChecks(self);
+		TFCommonHooks.performStealth(self);
 	}
 }

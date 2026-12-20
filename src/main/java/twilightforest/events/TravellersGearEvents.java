@@ -2,45 +2,21 @@ package twilightforest.events;
 
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
-import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Prediction;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.EntityHitResult;
-import net.minecraft.world.phys.HitResult;
-import net.minecraft.world.phys.Vec3;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
-import twilightforest.components.entity.SlimySolesAttachment;
-import twilightforest.fabric.TFCommonEvents;
-import twilightforest.fabric.util.ItemAttributeModifierContext;
-import twilightforest.fabric.util.ServerAccess;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.inventory.InventoryUtil;
-import twilightforest.item.travellers_gear.TravellersArmorItem;
-import twilightforest.item.travellers_gear.TravellersGearLogic;
 import twilightforest.item.travellers_gear.modifiers.TravellersModifier;
-import twilightforest.network.GradualGlidePacket;
-import twilightforest.network.ParticlePacket;
 
 import java.util.*;
 import java.util.function.Function;
@@ -55,73 +31,7 @@ public class TravellersGearEvents {
 
 	@PostConstruct
 	private void setup() {
-		TFCommonEvents.PROJECTILE_IMPACT.register(this::magnetizeArrows);
-		TFCommonEvents.PROJECTILE_IMPACT.register(this::performPerfectDodge);
-		TFCommonEvents.PLAYER_TICK_PRE.register(this::tickMovementModifiers);
-		TFCommonEvents.PLAYER_TICK_POST.register(this::performStealth);
-		TFCommonEvents.PLAYER_TICK_PRE.register(this::disableHighStepWhileSneaking);
-		TFCommonEvents.ENTITY_TICK_POST.register(this::updateOtherModifiers);
-		TFCommonEvents.LIVING_JUMP.register(this::cancelSlimySolesJump);
-		TFCommonEvents.ITEM_ATTRIBUTE_MODIFIERS.register(this::activateAndDeactivateTravellersModifiers);
 		ServerPlayerEvents.COPY_FROM.register(this::keepAttachmentsOnDeath);
-	}
-
-	private boolean magnetizeArrows(Projectile projectile, HitResult ray) {
-		Entity entity = projectile.getOwner();
-		if (!(entity instanceof LivingEntity livingEntity) || !ray.getType().equals(HitResult.Type.BLOCK) || projectile.tickCount >= 200)
-			return true;
-
-		if (!TravellersModifiersManager.isModifierActive(livingEntity, TravellersModifiersManager.ARROW_MAGNETISM_MODIFIER)
-			|| !(projectile instanceof AbstractArrow arrow) || projectile.level().isClientSide())
-			return true;
-
-		if (!(livingEntity instanceof Player player)) {
-			projectile.discard();
-			return true;
-		}
-		AbstractArrow.Pickup pickup = arrow.pickup;
-		if (!player.hasInfiniteMaterials() && pickup.equals(AbstractArrow.Pickup.ALLOWED)) {
-			InventoryUtil.giveItemToPlayerAndPlaySound(player, arrow.getPickupItemStackOrigin(), Prediction.SERVER_ONLY);
-			player.getInventory().setChanged();
-		}
-		if (pickup.equals(AbstractArrow.Pickup.ALLOWED) || pickup.equals(AbstractArrow.Pickup.CREATIVE_ONLY) && player.isCreative())
-			projectile.discard();
-
-		return true;
-	}
-
-	private boolean performPerfectDodge(Projectile projectile, HitResult ray) {
-		if (!(ray instanceof EntityHitResult entityHitResult) || !(entityHitResult.getEntity() instanceof LivingEntity livingEntity))
-			return true;
-		if (projectile.getOwner() == livingEntity)
-			return true;
-		ItemStack chest = livingEntity.getItemBySlot(EquipmentSlot.CHEST);
-		Float probability = chest.get(TFDataComponents.PERFECT_DODGE_PROBABILITY.value());
-		Level level = livingEntity.level();
-		if (!TravellersModifiersManager.isModifierActive(livingEntity, chest, TravellersModifiersManager.PERFECT_DODGE_MODIFIER) || probability == null)
-			return true;
-		if (level.isClientSide()) {
-			return false; // always cancel on the client side because the game sends a damage packet when it hits the player
-		}
-		if (probability <= level.getRandom().nextFloat())
-			return true;
-		Vec3 hitPosition = projectile.position();
-		level.playSound(null, hitPosition.x(), hitPosition.y(), hitPosition.z(), TFSounds.PERFECT_DODGE.value(), livingEntity.getSoundSource(), 1.5F, livingEntity.getVoicePitch());
-		ParticlePacket particlePacket = new ParticlePacket();
-		for (int particleNumber = 0; particleNumber < 20; particleNumber++) {
-			Vec3 particleVelocity = new Vec3(
-				(level.getRandom().nextDouble() - 0.5),
-				(level.getRandom().nextDouble() - 0.5),
-				(level.getRandom().nextDouble() - 0.5)
-			);
-			ParticleOptions type = TFParticleType.PERFECT_DODGE.value();
-			particlePacket.queueParticle(type, false, false, hitPosition, particleVelocity);
-		}
-		for (ServerPlayer serverPlayer : PlayerLookup.tracking(livingEntity))
-			ServerPlayNetworking.send(serverPlayer, particlePacket);
-		if (livingEntity instanceof ServerPlayer serverPlayer)
-			ServerPlayNetworking.send(serverPlayer, particlePacket);
-		return false;
 	}
 
 	// [VanillaCopy]
@@ -129,114 +39,6 @@ public class TravellersGearEvents {
 		double safeFallDistance = entity.getAttributeValue(Attributes.SAFE_FALL_DISTANCE);
 		double unsafeFallDistance = distance - safeFallDistance;
 		return Mth.ceil(unsafeFallDistance * damageMultiplier * entity.getAttributeValue(Attributes.FALL_DAMAGE_MULTIPLIER));
-	}
-
-	private void cancelSlimySolesJump(LivingEntity entity) {
-		SlimySolesAttachment slimySolesAttachment = entity.getAttachedOrCreate(TFDataAttachments.SLIMY_SOLES_BOUNCE_INFO);
-		slimySolesAttachment.bounceVelocity = 0;
-		slimySolesAttachment.forceBounce = false;
-		entity.setAttached(TFDataAttachments.SLIMY_SOLES_BOUNCE_INFO, slimySolesAttachment);
-	}
-
-	private void tickMovementModifiers(Player player) {
-		Boolean hasDoubleJump = null;
-		if (!TravellersModifiersManager.isModifierActive(player, TravellersModifiersManager.DOUBLE_JUMP_MODIFIER))
-			hasDoubleJump = false;
-		else if (player.onGround() || player.isInLiquid() || player.onClimbable())
-			hasDoubleJump = true;
-
-		if (hasDoubleJump != null && hasDoubleJump != player.getAttachedOrCreate(TFDataAttachments.HAS_DOUBLE_JUMP)) {
-			player.setAttached(TFDataAttachments.HAS_DOUBLE_JUMP, hasDoubleJump);
-			player.setAttached(TFDataAttachments.DOUBLE_JUMP_VALIDATOR, 0);
-			AttributeInstance instance = player.getAttribute(Attributes.SAFE_FALL_DISTANCE);
-			if (instance != null)
-				instance.removeModifier(TFAttributeModifiers.TRAVELLERS_DOUBLE_JUMP_SAFE_FALL_DISTANCE);
-		}
-
-		if (!player.level().isClientSide()) {
-			boolean modifierActive = TravellersModifiersManager.isModifierActive(player, TravellersModifiersManager.GRADUAL_GLIDE_MODIFIER);
-			if (!modifierActive && player.getAttachedOrCreate(TFDataAttachments.IS_GRADUALLY_GLIDING)) {
-				player.setAttached(TFDataAttachments.IS_GRADUALLY_GLIDING, false);
-				GradualGlidePacket packet = new GradualGlidePacket(false, player.getUUID());
-				for (ServerPlayer serverPlayer : PlayerLookup.tracking(player))
-					ServerPlayNetworking.send(serverPlayer, packet);
-				if (player instanceof ServerPlayer serverPlayer)
-					ServerPlayNetworking.send(serverPlayer, packet);
-			}
-		}
-
-		//reset double jump wing anim if on the ground
-		if (player.level().isClientSide()) {
-			if (player.getAttachedOrCreate(TFDataAttachments.TRAVELLERS_WINGS_ANIM).doubleJump && player.onGround()) {
-				player.getAttachedOrCreate(TFDataAttachments.TRAVELLERS_WINGS_ANIM).doubleJump = false;
-			}
-		}
-
-		TravellersGearLogic.travellersWingsSidestepCooldownSound(player);
-	}
-
-	private void performStealth(Player player) {
-		if (!player.level().isClientSide()) {
-			TravellersGearLogic.travellersStealth(player, player1 -> player1.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, 2, 0, false, false, false)));
-		}
-	}
-
-	private void disableHighStepWhileSneaking(Player player) {
-		if (!TravellersModifiersManager.isModifierActive(player, TravellersModifiersManager.STEP_UP_ABILITY))
-			return;
-		AttributeInstance attribute = player.getAttributes().getInstance(Attributes.STEP_HEIGHT);
-		if (attribute == null)
-			return;
-
-		boolean shouldHaveHighStepModifier = !player.isCrouching();
-		boolean hasHighStepModifier = attribute.hasModifier(TFAttributeModifiers.TRAVELLERS_HIGH_STEP.id());
-		if (!shouldHaveHighStepModifier && hasHighStepModifier)
-			attribute.removeModifier(TFAttributeModifiers.TRAVELLERS_HIGH_STEP);
-		if (shouldHaveHighStepModifier && !hasHighStepModifier)
-			attribute.addPermanentModifier(TFAttributeModifiers.TRAVELLERS_HIGH_STEP);
-	}
-
-	private void updateOtherModifiers(Entity entity) {
-		if (!(entity instanceof LivingEntity livingEntity))
-			return;
-		TravellersGearLogic.travellersWingsGradualGlide(livingEntity);
-		TravellersGearLogic.travellersBootsUnrestrained(livingEntity);
-		TravellersGearLogic.travellersBootsSlimySolesBounce(livingEntity);
-
-		if (livingEntity.level().isClientSide())
-			return;
-		TravellersGearLogic.travellersVestHaste(livingEntity);
-		TravellersGearLogic.travellersWingsHighJump(livingEntity);
-		TravellersGearLogic.travellersGearAutoRepair(livingEntity);
-		TravellersGearLogic.travellersBootsStraightAhead(livingEntity);
-		TravellersGearLogic.determineWingState(livingEntity);
-		TravellersGearLogic.travellersGogglesZoom(livingEntity);
-	}
-
-	private void activateAndDeactivateTravellersModifiers(ItemAttributeModifierContext context) {
-		if (ServerAccess.get() == null)
-			return;
-
-		ItemStack armor = context.getItemStack();
-		if (!armor.has(TFDataComponents.IS_TRAVELLERS_GEAR.value()) || !armor.isDamageableItem())
-			return;
-
-		if (TravellersArmorItem.isTravellersArmorAndBroken(armor)) {
-			if (armor.has(DataComponents.ATTRIBUTE_MODIFIERS)) {
-				Set<ItemAttributeModifiers.Entry> entries = new LinkedHashSet<>(armor.get(DataComponents.ATTRIBUTE_MODIFIERS).modifiers());
-				if (armor.has(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value())) {
-					entries.addAll(armor.get(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value()).modifiers());
-				}
-				armor.set(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value(), new ItemAttributeModifiers(entries.stream().toList()));
-				context.clearModifiers();
-			}
-		} else {
-			if (armor.has(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value())) {
-				armor.get(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value()).modifiers().forEach(entry -> context.replaceModifier(entry.attribute(), entry.modifier(), entry.slot()));
-				armor.remove(TFDataComponents.STORED_BROKEN_ATTRIBUTES.value());
-				armor.set(DataComponents.ATTRIBUTE_MODIFIERS, context.build());
-			}
-		}
 	}
 
 	public static <T> void returnModifierItems(Player player, ItemStack top, ItemStack bottom, ResourceKey<TravellersModifier> modifierKey, DataComponentType<T> componentType, Function<T, Stream<ItemStack>> itemStreamExtractor) {

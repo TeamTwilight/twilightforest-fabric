@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import twilightforest.client.TwilightForestRenderInfo;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 import twilightforest.init.TFDimension;
 import twilightforest.init.TFParticleType;
 import twilightforest.tags.TFBlockTags;
@@ -58,7 +58,9 @@ abstract class ClientLevelMixin  {
 		Operation<Void> original
 	) {
 		original.call(instance);
-		TFCommonEvents.ENTITY_TICK_POST.invoker().entityTickPost(instance);
+		TFCommonHooks.updateShields(instance);
+		TFCommonHooks.preventHostileMountCrouching(instance);
+		TFCommonHooks.updateOtherModifiers(instance);
 	}
 
 	@ModifyExpressionValue(

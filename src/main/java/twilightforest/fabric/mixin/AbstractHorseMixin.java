@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.TFCommonEvents;
+import twilightforest.fabric.TFCommonHooks;
 
 @Mixin(AbstractHorse.class)
 abstract class AbstractHorseMixin {
@@ -27,6 +27,8 @@ abstract class AbstractHorseMixin {
 		Vec3 input,
 		CallbackInfo ci
 	) {
-		TFCommonEvents.LIVING_JUMP.invoker().livingJump((AbstractHorse) (Object) this);
+		AbstractHorse self = (AbstractHorse) (Object) this;
+		TFCommonHooks.addCloudJumpParticles(self);
+		TFCommonHooks.cancelSlimySolesJump(self);
 	}
 }
