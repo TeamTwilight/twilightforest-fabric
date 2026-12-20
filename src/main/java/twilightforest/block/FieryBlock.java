@@ -9,7 +9,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.Shapes;
@@ -43,10 +42,5 @@ public class FieryBlock extends Block {
 			entity.hurtServer(sl, TFDamageTypes.getDamageSource(level, TFDamageTypes.FIERY), 1.0F);
 		}
 		super.stepOn(level, pos, state, entity);
-	}
-
-	@Override
-	public boolean twilightforest$isFireSource(BlockState state, LevelReader level, BlockPos pos, Direction direction) {
-		return true;
 	}
 }
