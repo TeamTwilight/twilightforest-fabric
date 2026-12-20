@@ -20,8 +20,7 @@ abstract class BossHealthOverlayMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/components/BossHealthOverlay;extractBar(Lnet/minecraft/client/gui/GuiGraphicsExtractor;IILnet/minecraft/world/BossEvent;)V"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$extractRenderState$extractBar(
 		BossHealthOverlay instance,
@@ -30,7 +29,11 @@ abstract class BossHealthOverlayMixin {
 		int y,
 		BossEvent event
 	) {
-		return !(event instanceof ClientTFBossBar);
+		if (event instanceof ClientTFBossBar bossEvent) {
+			bossEvent.renderBossBar(graphics, x, y);
+			return false;
+		}
+		return true;
 	}
 
 	@WrapWithCondition(
@@ -38,8 +41,7 @@ abstract class BossHealthOverlayMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;text(Lnet/minecraft/client/gui/Font;Lnet/minecraft/network/chat/Component;III)V"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$extractRenderState$text(
 		GuiGraphicsExtractor instance,
@@ -50,10 +52,6 @@ abstract class BossHealthOverlayMixin {
 		int color,
 		@Local(name = "event") LerpingBossEvent event
 	) {
-		if (event instanceof ClientTFBossBar bossEvent) {
-			bossEvent.renderBossBar(instance, x, y);
-			return false;
-		}
-		return true;
+		return !(event instanceof ClientTFBossBar);
 	}
 }
