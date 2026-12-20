@@ -26,8 +26,7 @@ abstract class PlayerAdvancementsMixin {
 
 	@Inject(
 		method = "lambda$award$0",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$award(
 		AdvancementHolder holder,

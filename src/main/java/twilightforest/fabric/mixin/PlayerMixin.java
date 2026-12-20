@@ -20,8 +20,7 @@ abstract class PlayerMixin {
 			value = "STORE",
 			ordinal = 0
 		),
-		name = "hurtTarget",
-		allow = 1
+		name = "hurtTarget"
 	)
 	private Entity tf$itemAttackInteraction(
 		Entity hurtTarget,
@@ -32,10 +31,7 @@ abstract class PlayerMixin {
 			: hurtTarget;
 	}
 
-	@WrapMethod(
-		method = "tick()V",
-		allow = 1
-	)
+	@WrapMethod(method = "tick()V")
 	private void tf$tick(Operation<Void> original) {
 		Player self = (Player) (Object) this;
 		TFCommonEvents.PLAYER_TICK_PRE.invoker().playerTickPre(self);

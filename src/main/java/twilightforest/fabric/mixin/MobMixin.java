@@ -31,8 +31,7 @@ abstract class MobMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"
-		),
-		allow = 1
+		)
 	)
 	private Object tf$getApproximateAttributeWith(
 		Object original,
@@ -43,8 +42,7 @@ abstract class MobMixin {
 
 	@Inject(
 		method = "finalizeSpawn(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/world/DifficultyInstance;Lnet/minecraft/world/entity/EntitySpawnReason;Lnet/minecraft/world/entity/SpawnGroupData;)Lnet/minecraft/world/entity/SpawnGroupData;",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$finalizeSpawn(
 		ServerLevelAccessor level,

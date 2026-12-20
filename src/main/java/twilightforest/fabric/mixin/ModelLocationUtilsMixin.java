@@ -16,8 +16,7 @@ abstract class ModelLocationUtilsMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/resources/Identifier;withDefaultNamespace(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;"
-		),
-		allow = 1
+		)
 	)
 	private static Identifier tf$decorateBlockModelLocation(
 		String path,
@@ -32,8 +31,7 @@ abstract class ModelLocationUtilsMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/resources/Identifier;withDefaultNamespace(Ljava/lang/String;)Lnet/minecraft/resources/Identifier;"
-		),
-		allow = 1
+		)
 	)
 	private static Identifier tf$decorateItemModelLocation(
 		String path,

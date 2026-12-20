@@ -24,8 +24,7 @@ abstract class NaturalSpawnerMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/chunk/ChunkGenerator;getMobsAt(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/entity/MobCategory;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/util/random/WeightedList;"
-		),
-		allow = 1
+		)
 	)
 	private static WeightedList<MobSpawnSettings.SpawnerData> tf$mobsAt(
 		WeightedList<MobSpawnSettings.SpawnerData> original,
@@ -34,14 +33,7 @@ abstract class NaturalSpawnerMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
 		List<Weighted<MobSpawnSettings.SpawnerData>> potentialSpawns = new ArrayList<>();
-
-		EntityEvents.gatherPotentialSpawns(
-			structureManager,
-			mobCategory,
-			pos,
-			potentialSpawns::add
-		);
-
+		EntityEvents.gatherPotentialSpawns(structureManager, mobCategory, pos, potentialSpawns::add);
 		return potentialSpawns.isEmpty()
 			? original
 			: WeightedList.of(potentialSpawns);

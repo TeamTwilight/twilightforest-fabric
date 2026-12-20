@@ -16,8 +16,7 @@ abstract class PhantomSpawnerMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/server/level/ServerPlayer;isSpectator()Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$tick(
 		boolean original,

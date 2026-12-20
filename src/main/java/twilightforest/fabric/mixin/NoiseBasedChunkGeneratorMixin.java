@@ -41,8 +41,7 @@ abstract class NoiseBasedChunkGeneratorMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/levelgen/Beardifier;forStructuresInChunk(Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/ChunkPos;)Lnet/minecraft/world/level/levelgen/Beardifier;"
-		),
-		allow = 1
+		)
 	)
 	private Beardifier tf$createNoiseChunk(
 		Beardifier original,
@@ -69,8 +68,7 @@ abstract class NoiseBasedChunkGeneratorMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/levelgen/NoiseBasedChunkGenerator;buildSurface(Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/biome/BiomeManager;Ljava/util/Set;Lnet/minecraft/world/level/levelgen/material/rule/MaterialRule;)V",
 			shift = At.Shift.AFTER
-		),
-		allow = 1
+		)
 	)
 	private void tf$buildTerrain(
 		ChunkAccess chunk,
@@ -93,8 +91,7 @@ abstract class NoiseBasedChunkGeneratorMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/levelgen/carver/WorldCarver;carve(Lnet/minecraft/world/level/levelgen/WorldGenerationContext;Lnet/minecraft/util/RandomSource;Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/world/level/chunk/CarverOutput;)Z"
-		),
-		allow = 1
+		)
 	)
 	private void tf$generateCarvers(
 		Args args,

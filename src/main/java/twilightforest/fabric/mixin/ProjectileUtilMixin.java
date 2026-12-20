@@ -16,8 +16,7 @@ abstract class ProjectileUtilMixin {
 	@Expression("?.getRootVehicle() == ?.getRootVehicle()")
 	@ModifyExpressionValue(
 		method = "getEntityHitResult(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/Vec3;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;D)Lnet/minecraft/world/phys/EntityHitResult;",
-		at = @At("MIXINEXTRAS:EXPRESSION"),
-		allow = 1
+		at = @At("MIXINEXTRAS:EXPRESSION")
 	)
 	private static boolean tf$getEntityHitResult(
 		boolean original,

@@ -25,8 +25,7 @@ abstract class ModelFeatureRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/model/Model;renderToBuffer(Lcom/mojang/blaze3d/vertex/PoseStack;Lcom/mojang/blaze3d/vertex/VertexConsumer;III)V"
-		),
-		allow = 1
+		)
 	)
 	private <S> void tf$prepareModel(
 		Model<S> instance,

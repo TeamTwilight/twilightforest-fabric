@@ -24,8 +24,7 @@ abstract class RemoveBlockGoalMixin {
 		at = @At(
 			value = "RETURN",
 			ordinal = 1
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$isValidTarget(
 		boolean original,

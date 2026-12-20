@@ -11,8 +11,7 @@ abstract class PathfinderMobMixin {
 
 	@ModifyReturnValue(
 		method = "shouldStayCloseToLeashHolder()Z",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private boolean tf$shouldStayCloseToLeashHolder(boolean original) {
 		PathfinderMob self = (PathfinderMob) (Object) this;

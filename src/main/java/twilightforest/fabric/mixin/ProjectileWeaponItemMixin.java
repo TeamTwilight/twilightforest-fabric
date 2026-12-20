@@ -14,8 +14,7 @@ abstract class ProjectileWeaponItemMixin {
 
 	@ModifyReturnValue(
 		method = "createProjectile(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/projectile/Projectile;",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private Projectile tf$createProjectile(
 		Projectile original,
@@ -23,11 +22,6 @@ abstract class ProjectileWeaponItemMixin {
 		@Local(argsOnly = true, name = "projectile") ItemStack projectile,
 		@Local(name = "arrow") AbstractArrow arrow
 	) {
-		ProjectileWeaponItem self = (ProjectileWeaponItem) (Object) this;
-		return self.twilightforest$customArrow(
-			arrow,
-			projectile,
-			weapon
-		);
+		return ((ProjectileWeaponItem) (Object) this).twilightforest$customArrow(arrow, projectile, weapon);
 	}
 }

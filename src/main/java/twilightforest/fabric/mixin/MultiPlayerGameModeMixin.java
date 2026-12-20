@@ -25,8 +25,7 @@ abstract class MultiPlayerGameModeMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$destroyBlock(
 		boolean original,
@@ -35,13 +34,6 @@ abstract class MultiPlayerGameModeMixin {
 		@Local(name = "level") Level level,
 		@Local(name = "fluidState") FluidState fluidState
 	) {
-		return oldState.twilightforest$onDestroyedByPlayer(
-			level,
-			pos,
-			this.minecraft.player,
-			this.minecraft.player.getMainHandItem().copy(),
-			false,
-			fluidState
-		);
+		return oldState.twilightforest$onDestroyedByPlayer(level, pos, this.minecraft.player, this.minecraft.player.getMainHandItem().copy(), false, fluidState);
 	}
 }

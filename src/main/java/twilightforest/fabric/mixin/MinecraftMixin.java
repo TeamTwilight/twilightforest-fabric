@@ -38,8 +38,7 @@ abstract class MinecraftMixin implements TwilightForestMinecraftExtension {
 		at = @At(
 			value = "NEW",
 			target = "Lnet/minecraft/client/renderer/block/BlockModelResolver;"
-		),
-		allow = 1
+		)
 	)
 	private BlockModelResolver tf$init(
 		ModelManager modelManager,
@@ -55,8 +54,7 @@ abstract class MinecraftMixin implements TwilightForestMinecraftExtension {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/GameRenderer;render()V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$renderFrame(
 		GameRenderer instance,
@@ -72,8 +70,7 @@ abstract class MinecraftMixin implements TwilightForestMinecraftExtension {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/player/LocalPlayer;resetAttackStrengthTicker()V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$startAttack(
 		LocalPlayer instance,

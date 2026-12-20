@@ -26,8 +26,7 @@ abstract class MouseHandlerMixin {
 			value = "STORE",
 			ordinal = 0
 		),
-		name = "ss",
-		allow = 1
+		name = "ss"
 	)
 	private double tf$turnPlayer(double ss) {
 		Player player = this.minecraft.player;
@@ -36,7 +35,6 @@ abstract class MouseHandlerMixin {
 			Float zoomModifier = headStack.get(TFDataComponents.ZOOM_ABILITY_MODIFIER.value());
 			if (zoomModifier == null || !TravellersClientEvents.isZoomKeyHeld(player))
 				return ss;
-
 			double mod = 0.5D - 1 / (6 * ss);
 			double fovMod = zoomModifier + 0.05F;
 			return mod * ss / fovMod;

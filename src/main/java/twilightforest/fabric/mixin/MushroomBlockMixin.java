@@ -17,8 +17,7 @@ abstract class MushroomBlockMixin {
 		at = @At(
 			value = "RETURN",
 			ordinal = 1
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$canSurvive(
 		boolean original,
