@@ -13,7 +13,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -21,6 +20,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import twilightforest.block.CloudBlock;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.TFCommonEvents;
 import twilightforest.init.custom.TravellersModifiersManager;
@@ -36,15 +36,17 @@ abstract class EntityMixin {
 	@Expression("?.getRenderShape() != INVISIBLE")
 	@ModifyExpressionValue(
 		method = "spawnSprintParticle()V",
-		at = @At("MIXINEXTRAS:EXPRESSION"),
-		allow = 1
+		at = @At("MIXINEXTRAS:EXPRESSION")
 	)
 	private boolean tf$spawnSprintParticle(
 		boolean original,
-		@Local(name = "pos") BlockPos pos,
-		@Local(name = "blockState") BlockState blockState
+		@Local(name = "pos") BlockPos pos
 	) {
-		return !blockState.twilightforest$addRunningEffects(this.level, pos, (Entity) (Object) this) && original;
+		if (level.isClientSide() && original) {
+			CloudBlock.addEntityMovementParticles(this.level, pos, (Entity) (Object) this, false);
+			return false;
+		}
+		return original;
 	}
 
 	@WrapOperation(

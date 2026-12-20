@@ -42,10 +42,7 @@ import twilightforest.events.ToolEvents;
 import twilightforest.events.TravellersGearEvents;
 import twilightforest.fabric.TFCommonEvents;
 import twilightforest.fabric.util.BeanAccess;
-import twilightforest.init.TFDataAttachments;
-import twilightforest.init.TFDataComponents;
-import twilightforest.init.TFItems;
-import twilightforest.init.TFMobEffects;
+import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.item.MinotaurAxeItem;
 import twilightforest.item.travellers_gear.TravellersGearLogic;
@@ -80,11 +77,10 @@ abstract class LivingEntityMixin extends Entity {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$handleOnClimbable(boolean original) {
-		return this.getInBlockState().twilightforest$isScaffolding((LivingEntity) (Object) this);
+		return this.getInBlockState().is(TFBlocks.ROPE) || original;
 	}
 
 	@Inject(

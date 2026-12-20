@@ -27,6 +27,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.gamerules.GameRules;
 import org.jspecify.annotations.Nullable;
 import twilightforest.TFCommon;
+import twilightforest.item.travellers_gear.TravellersArmorItem;
 import twilightforest.tags.TFItemTags;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFMenuTypes;
@@ -250,7 +251,7 @@ public class UncraftingMenu extends AbstractCraftingMenu {
 					});
 				}
 				//remove any incompatible enchants
-				enchants.removeIf(holder -> !result.twilightforest$supportsEnchantment(holder));
+				enchants.removeIf(holder -> !supportsEnchantment(result, holder));
 
 				//remove enchantments and replace with filtered list
 				result.remove(DataComponents.ENCHANTMENTS);
@@ -261,6 +262,10 @@ public class UncraftingMenu extends AbstractCraftingMenu {
 				this.uncraftingMatrix.recraftingCost = this.calculateRecraftingCost();
 			}
 		}
+	}
+
+	private static boolean supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
+		return !(stack.getItem() instanceof TravellersArmorItem) && stack.is(Items.ENCHANTED_BOOK) || enchantment.value().isSupportedItem(stack);
 	}
 
 	public static void markStack(ItemStack stack) {

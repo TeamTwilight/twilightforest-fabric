@@ -2,12 +2,11 @@ package twilightforest.fabric.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.functions.EnchantRandomlyFunction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import twilightforest.item.travellers_gear.TravellersArmorItem;
 
 @Mixin(EnchantRandomlyFunction.class)
 abstract class EnchantRandomlyFunctionMixin {
@@ -17,14 +16,12 @@ abstract class EnchantRandomlyFunctionMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/enchantment/Enchantment;canEnchant(Lnet/minecraft/world/item/ItemStack;)Z"
-		),
-		allow = 1
+		)
 	)
 	private static boolean tf$run(
 		boolean original,
-		@Local(argsOnly = true, name = "itemStack") ItemStack itemStack,
-		@Local(argsOnly = true, name = "candidate") Holder<Enchantment> candidate
+		@Local(argsOnly = true, name = "itemStack") ItemStack itemStack
 	) {
-		return itemStack.twilightforest$supportsEnchantment(candidate);
+		return !(itemStack.getItem() instanceof TravellersArmorItem) && original;
 	}
 }

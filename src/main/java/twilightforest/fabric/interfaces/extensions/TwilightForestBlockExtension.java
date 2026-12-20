@@ -1,7 +1,6 @@
 package twilightforest.fabric.interfaces.extensions;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.Entity;
@@ -14,10 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelReader;
-import net.minecraft.world.level.block.BeaconBeamBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.PushReaction;
@@ -36,12 +32,6 @@ public interface TwilightForestBlockExtension {
 			return level.removeBlock(pos, false);
 	}
 
-	default Integer twilightforest$getBeaconColorMultiplier(BlockState state, LevelReader level, BlockPos pos, BlockPos beaconPos) {
-		if (!(self() instanceof BeaconBeamBlock beaconBeamBlock))
-			throw new AssertionError();
-		return beaconBeamBlock.getColor().getTextureDiffuseColor();
-	}
-
 	default float twilightforest$getExplosionResistance(BlockState state, BlockGetter level, BlockPos pos, Explosion explosion) {
 		return self().getExplosionResistance();
 	}
@@ -55,39 +45,7 @@ public interface TwilightForestBlockExtension {
 		return true;
 	}
 
-	default boolean twilightforest$isStickyBlock(BlockState state) {
-		return state.getBlock() == Blocks.SLIME_BLOCK || state.getBlock() == Blocks.HONEY_BLOCK;
-	}
-
-	default boolean twilightforest$canStickTo(BlockState state, BlockState other) {
-		if (state.getBlock() == Blocks.HONEY_BLOCK && other.getBlock() == Blocks.SLIME_BLOCK)
-			return false;
-		if (state.getBlock() == Blocks.SLIME_BLOCK && other.getBlock() == Blocks.HONEY_BLOCK)
-			return false;
-		return state.twilightforest$isStickyBlock() || other.twilightforest$isStickyBlock();
-	}
-
-	default boolean twilightforest$isScaffolding(BlockState state, LevelReader level, BlockPos pos, LivingEntity entity) {
-		return state.is(Blocks.SCAFFOLDING);
-	}
-
-	default ItemStack twilightforest$getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
-		return state.getCloneItemStack(level, pos, includeData);
-	}
-
 	default boolean twilightforest$addLandingEffects(BlockState state1, ServerLevel level, BlockPos pos, BlockState state2, LivingEntity entity, int numberOfParticles) {
-		return false;
-	}
-
-	default boolean twilightforest$isFireSource(BlockState state, LevelReader level, BlockPos pos, Direction direction) {
-		return state.is(level.dimensionType().infiniburn());
-	}
-
-	default boolean twilightforest$onCaughtFire(BlockState state, Level level, BlockPos pos, @Nullable LivingEntity igniter, ItemStack ignitionItem) {
-		return true;
-	}
-
-	default boolean twilightforest$addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity) {
 		return false;
 	}
 

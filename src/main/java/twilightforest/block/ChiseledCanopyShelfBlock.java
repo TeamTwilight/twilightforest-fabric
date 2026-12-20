@@ -13,7 +13,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -55,20 +54,6 @@ public class ChiseledCanopyShelfBlock extends ChiseledBookShelfBlock {
 	@Override
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		super.createBlockStateDefinition(builder.add(SPAWNER));
-	}
-
-	@Override
-	public boolean twilightforest$onCaughtFire(BlockState state, Level level, BlockPos pos, @Nullable LivingEntity igniter, ItemStack ignitionItem) {
-		if (level.getBlockState(pos).getValue(SPAWNER) && level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof ChiseledCanopyShelfBlockEntity shelf) {
-			for (int i = 0; i < ChiseledCanopyShelfBlock.SLOT_OCCUPIED_PROPERTIES.size(); i++) {
-				BooleanProperty property = ChiseledCanopyShelfBlock.SLOT_OCCUPIED_PROPERTIES.get(i);
-				if (state.hasProperty(property) && state.getValue(property)) {
-					shelf.getSpawner().attemptSpawnTome(i, serverLevel, pos, true, igniter, 5);
-				}
-			}
-			return level.destroyBlock(pos, false);
-		}
-		return super.twilightforest$onCaughtFire(state, level, pos, igniter, ignitionItem);
 	}
 
 	@Override

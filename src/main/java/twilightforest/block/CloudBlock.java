@@ -16,7 +16,6 @@ import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.SnowLayerBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gamerules.GameRules;
@@ -182,13 +181,5 @@ public class CloudBlock extends Block {
 		if (entity.getDeltaMovement().x() == 0.0D && entity.getDeltaMovement().z() == 0.0D && random.nextInt(20) != 0)
 			return false;
 		return entity.tickCount % 2 == 0 && !entity.isSpectator();
-	}
-
-	@Override
-	public boolean twilightforest$addRunningEffects(BlockState state, Level level, BlockPos pos, Entity entity) { // Client & Server Side
-		if (level.isClientSide() && state.getRenderShape() != RenderShape.INVISIBLE) {
-			addEntityMovementParticles(level, pos, entity, false);
-		}
-		return true;
 	}
 }

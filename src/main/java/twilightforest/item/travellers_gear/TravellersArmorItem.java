@@ -18,7 +18,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.TooltipDisplay;
-import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.equipment.ArmorMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.item.equipment.Equippable;
@@ -139,21 +138,6 @@ public class TravellersArmorItem extends Item implements TravellersModifiable {
 				builder.accept(Component.translatable("travellers_gear.shift_info", Component.literal("Shift").withStyle(ChatFormatting.YELLOW)).withStyle(ChatFormatting.WHITE));
 			}
 		}
-	}
-
-	@Override
-	public boolean twilightforest$isPrimaryItemFor(ItemStack stack, Holder<Enchantment> enchantment) {
-		return false;
-	}
-
-	@Override
-	public boolean twilightforest$supportsEnchantment(ItemStack stack, Holder<Enchantment> enchantment) {
-		return false;
-	}
-
-	@Override
-	public boolean twilightforest$canWalkOnPowderedSnow(ItemStack stack, LivingEntity wearer) {
-		return stack.is(TFItems.TRAVELLERS_BOOTS);
 	}
 
 	public static boolean isTravellersArmorAndBroken(ItemStack stack) {
