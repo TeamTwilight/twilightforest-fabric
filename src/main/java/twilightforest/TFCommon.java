@@ -518,6 +518,10 @@ public final class TFCommon implements ModInitializer {
 		flammableBlockRegistry.add(TFBlocks.HOLLOW_CHERRY_LOG_CLIMBABLE, 5, 5);
 		flammableBlockRegistry.add(TFBlocks.CHERRY_BANISTER, 5, 20);
 		flammableBlockRegistry.add(TFBlocks.BAMBOO_BANISTER, 5, 20);
+		flammableBlockRegistry.add(TFBlocks.PALE_OAK_BANISTER, 5, 20);
+		flammableBlockRegistry.add(TFBlocks.HOLLOW_PALE_OAK_LOG_HORIZONTAL, 5, 5);
+		flammableBlockRegistry.add(TFBlocks.HOLLOW_PALE_OAK_LOG_VERTICAL, 5, 5);
+		flammableBlockRegistry.add(TFBlocks.HOLLOW_PALE_OAK_LOG_CLIMBABLE, 5, 5);
 	}
 
 	private static void registerCompostables() {
