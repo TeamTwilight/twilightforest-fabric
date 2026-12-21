@@ -22,7 +22,7 @@ abstract class LevelExtractorMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/blockentity/BlockEntityRenderDispatcher;tryExtractRenderState(Lnet/minecraft/world/level/block/entity/BlockEntity;FLnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;Z)Lnet/minecraft/client/renderer/blockentity/state/BlockEntityRenderState;"
 		),
-		allow = 2
+		expect = 2
 	)
 	private <E extends BlockEntity, S extends BlockEntityRenderState> @Nullable S tf$extractVisibleBlockEntities(
 		BlockEntityRenderDispatcher instance,

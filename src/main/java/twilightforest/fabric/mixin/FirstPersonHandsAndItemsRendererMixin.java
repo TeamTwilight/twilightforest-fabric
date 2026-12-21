@@ -22,8 +22,7 @@ abstract class FirstPersonHandsAndItemsRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;renderRightHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Z)V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$renderPlayerHand$right(
 		AvatarRenderer<?> instance,
@@ -45,8 +44,7 @@ abstract class FirstPersonHandsAndItemsRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/entity/player/AvatarRenderer;renderLeftHand(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;Z)V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$renderPlayerHand$left(
 		AvatarRenderer<?> instance,

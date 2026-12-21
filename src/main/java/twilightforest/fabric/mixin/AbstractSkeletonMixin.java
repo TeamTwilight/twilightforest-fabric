@@ -17,8 +17,7 @@ abstract class AbstractSkeletonMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/monster/skeleton/AbstractSkeleton;getArrow(Lnet/minecraft/world/item/ItemStack;FLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;"
-		),
-		allow = 1
+		)
 	)
 	private AbstractArrow tf$performRangedAttack(
 		AbstractArrow original,

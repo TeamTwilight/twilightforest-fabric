@@ -18,8 +18,7 @@ abstract class ChunkMapMixin {
 	@Expression("? instanceof EnderDragonPart")
 	@ModifyExpressionValue(
 		method = "addEntity(Lnet/minecraft/world/entity/Entity;)V",
-		at = @At("MIXINEXTRAS:EXPRESSION"),
-		allow = 1
+		at = @At("MIXINEXTRAS:EXPRESSION")
 	)
 	private boolean tf$addEntity(
 		boolean original,

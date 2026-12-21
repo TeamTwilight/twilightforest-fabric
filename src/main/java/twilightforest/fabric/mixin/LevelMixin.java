@@ -41,8 +41,7 @@ abstract class LevelMixin implements TwilightForestLevelExtension {
 
 	@Inject(
 		method = "getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void carminite$appendPartEntitiesFirst(
 		@Nullable Entity except,
@@ -58,8 +57,7 @@ abstract class LevelMixin implements TwilightForestLevelExtension {
 
 	@Inject(
 		method = "getEntities(Lnet/minecraft/world/level/entity/EntityTypeTest;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private <T extends Entity> void tf$appendPartEntitiesSecond(
 		EntityTypeTest<Entity, T> type,
@@ -77,8 +75,7 @@ abstract class LevelMixin implements TwilightForestLevelExtension {
 
 	@Inject(
 		method = "hasEntities(Lnet/minecraft/world/level/entity/EntityTypeTest;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Z",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private <T extends Entity> void tf$hasEntities(
 		EntityTypeTest<Entity, T> type,
@@ -99,7 +96,7 @@ abstract class LevelMixin implements TwilightForestLevelExtension {
 	@ModifyReturnValue(
 		method = "precipitationAt(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/biome/Biome$Precipitation;",
 		at = @At("RETURN"),
-		allow = 4
+		expect = 4
 	)
 	private Biome.Precipitation tf$precipitationAt(
 		Biome.Precipitation original,

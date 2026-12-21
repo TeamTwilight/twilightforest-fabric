@@ -12,8 +12,7 @@ abstract class MagmaCubeMixin {
 
 	@Inject(
 		method = "jumpFromGround()V",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$jumpFromGround(CallbackInfo ci) {
 		MagmaCube self = (MagmaCube) (Object) this;

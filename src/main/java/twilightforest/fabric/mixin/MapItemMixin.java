@@ -12,10 +12,7 @@ import org.spongepowered.asm.mixin.Mixin;
 @Mixin(MapItem.class)
 abstract class MapItemMixin {
 
-	@WrapMethod(
-		method = "getSavedData(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;",
-		allow = 1
-	)
+	@WrapMethod(method = "getSavedData(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;")
 	private static @Nullable MapItemSavedData tf$getSavedData(
 		ItemStack itemStack,
 		Level level,

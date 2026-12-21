@@ -22,8 +22,7 @@ abstract class EntityLootSubProviderMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/data/loot/LootTableSubProvider$Context;listContextElements(Lnet/minecraft/resources/ResourceKey;)Ljava/util/stream/Stream;"
-		),
-		allow = 1
+		)
 	)
 	private Stream<Holder.Reference<EntityType<?>>> tf$run(
 		LootTableSubProvider.Context instance,

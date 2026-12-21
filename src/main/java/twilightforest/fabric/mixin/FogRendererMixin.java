@@ -25,8 +25,7 @@ abstract class FogRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lorg/joml/Vector4f;set(FFFF)Lorg/joml/Vector4f;"
-		),
-		allow = 1
+		)
 	)
 	private void tf$computeFogColor(
 		Args args,

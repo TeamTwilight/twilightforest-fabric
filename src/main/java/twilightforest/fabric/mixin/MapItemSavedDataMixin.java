@@ -24,7 +24,7 @@ abstract class MapItemSavedDataMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/player/Inventory;contains(Ljava/util/function/Predicate;)Z"
 		),
-		allow = 2
+		expect = 2
 	)
 	private boolean tf$tickCarriedBy(
 		Inventory instance,

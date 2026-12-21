@@ -18,8 +18,7 @@ abstract class FishingHookMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/projectile/FishingHook;hitTargetOrDeflectSelf(Lnet/minecraft/world/phys/HitResult;)Lnet/minecraft/world/entity/projectile/ProjectileDeflection;"
 		),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private void tf$checkCollision(
 		CallbackInfo ci,

@@ -19,8 +19,7 @@ abstract class ItemFrameRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/Level;getMapData(Lnet/minecraft/world/level/saveddata/maps/MapId;)Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;"
-		),
-		allow = 1
+		)
 	)
 	private <T extends ItemFrame> @Nullable MapItemSavedData tf$extractRenderState(
 		MapItemSavedData original,

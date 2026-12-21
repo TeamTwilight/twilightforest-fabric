@@ -57,8 +57,7 @@ abstract class EntityMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/Entity;tick()V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$rideTick(
 		Entity instance,
@@ -77,8 +76,7 @@ abstract class EntityMixin {
 			target = "Lnet/minecraft/world/entity/Entity;vehicle:Lnet/minecraft/world/entity/Entity;",
 			opcode = Opcodes.PUTFIELD
 		),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private void tf$startRiding(
 		CallbackInfo ci,
@@ -97,7 +95,7 @@ abstract class EntityMixin {
 			"getBlockSpeedFactor()F"
 		},
 		at = @At("RETURN"),
-		allow = 3
+		expect = 3
 	)
 	private float tf$getBlockJumpFactor$getBlockSpeedFactor(float original) {
 		return TravellersModifiersManager.isModifierActive((Entity) (Object) this, TravellersModifiersManager.UNRESTRAINED_MODIFIER) ? 1.0F : original;
@@ -110,7 +108,7 @@ abstract class EntityMixin {
 			target = "Lnet/minecraft/world/entity/Entity;stuckSpeedMultiplier:Lnet/minecraft/world/phys/Vec3;",
 			opcode = Opcodes.GETFIELD
 		),
-		allow = 2
+		expect = 2
 	)
 	private Entity tf$move(Entity instance) {
 		if (!(instance instanceof LivingEntity living) || ((EntityAccessor) living).tf$getStuckSpeedMultiplier().lengthSqr() <= 1.0E-7 || !TravellersModifiersManager.isModifierActive(instance, TravellersModifiersManager.UNRESTRAINED_MODIFIER))

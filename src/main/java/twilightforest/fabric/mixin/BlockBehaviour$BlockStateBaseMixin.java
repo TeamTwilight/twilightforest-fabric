@@ -20,8 +20,7 @@ abstract class BlockBehaviour$BlockStateBaseMixin {
 
 	@ModifyReturnValue(
 		method = "getPistonPushReaction()Lnet/minecraft/world/level/material/PushReaction;",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private PushReaction tf$getPistonPushReaction(PushReaction original) {
 		PushReaction pushReaction = this.getBlock().twilightforest$getPistonPushReaction(this.asState());

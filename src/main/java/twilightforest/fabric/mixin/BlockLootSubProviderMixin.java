@@ -21,8 +21,7 @@ abstract class BlockLootSubProviderMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/core/DefaultedRegistry;iterator()Ljava/util/Iterator;"
-		),
-		allow = 1
+		)
 	)
 	private Iterator<Block> tf$run(
 		DefaultedRegistry<Block> instance,

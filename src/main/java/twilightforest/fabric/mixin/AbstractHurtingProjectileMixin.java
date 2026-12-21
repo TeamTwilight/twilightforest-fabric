@@ -23,8 +23,7 @@ abstract class AbstractHurtingProjectileMixin {
 		at = @At(
 			value = "MIXINEXTRAS:EXPRESSION",
 			ordinal = 0
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$tick(
 		boolean original,
@@ -44,8 +43,7 @@ abstract class AbstractHurtingProjectileMixin {
 		at = @At(
 			value = "MIXINEXTRAS:EXPRESSION",
 			ordinal = 1
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$tick$hitTargetOrDeflectSelf(
 		boolean original,

@@ -27,8 +27,7 @@ abstract class ItemTransformsMixin implements TwilightForestItemTransformsExtens
 
 	@ModifyReturnValue(
 		method = "getTransform(Lnet/minecraft/world/item/ItemDisplayContext;)Lnet/minecraft/client/resources/model/cuboid/ItemTransform;",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private ItemTransform tf$getTransform(
 		ItemTransform original,

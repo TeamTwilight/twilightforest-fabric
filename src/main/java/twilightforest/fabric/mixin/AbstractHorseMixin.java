@@ -19,8 +19,7 @@ abstract class AbstractHorseMixin {
 			target = "Lnet/minecraft/world/entity/animal/equine/AbstractHorse;needsSync:Z",
 			opcode = Opcodes.PUTFIELD,
 			shift = At.Shift.AFTER
-		),
-		allow = 1
+		)
 	)
 	private void tf$executeRidersJump(
 		float amount,

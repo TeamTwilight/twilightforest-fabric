@@ -15,8 +15,7 @@ abstract class KeyboardHandlerMixin {
 
 	@Inject(
 		method = "keyPress(JILnet/minecraft/client/input/KeyEvent;)V",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$keyPress(
 		long handle,

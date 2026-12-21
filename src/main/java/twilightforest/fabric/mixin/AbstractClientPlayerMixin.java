@@ -36,8 +36,7 @@ abstract class AbstractClientPlayerMixin {
 		at = @At(
 			value = "RETURN",
 			ordinal = 1
-		),
-		allow = 1
+		)
 	)
 	private float tf$getFieldOfViewModifier(
 		float original,

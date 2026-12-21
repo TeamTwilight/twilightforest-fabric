@@ -20,8 +20,7 @@ abstract class AbstractArrowMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;hitTargetOrDeflectSelf(Lnet/minecraft/world/phys/HitResult;)Lnet/minecraft/world/entity/projectile/ProjectileDeflection;"
 		),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private void tf$stepMoveAndHit$Block(
 		BlockHitResult blockHitResult,
@@ -38,8 +37,7 @@ abstract class AbstractArrowMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;hitTargetsOrDeflectSelf(Ljava/util/Collection;)Lnet/minecraft/world/entity/projectile/ProjectileDeflection;"
 		),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private void tf$stepMoveAndHit$Entity(
 		BlockHitResult blockHitResult,

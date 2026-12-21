@@ -13,8 +13,7 @@ abstract class CamelMixin {
 
 	@Inject(
 		method = "executeRidersJump(FLnet/minecraft/world/phys/Vec3;)V",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$executeRidersJump(
 		float amount,

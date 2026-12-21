@@ -20,8 +20,7 @@ abstract class DebugRendererMixin {
 
 	@Inject(
 		method = "refreshRendererList()V",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void twilightforest$addMultipartRenderDispatcher(CallbackInfo ci) {
 		this.renderers.add(ClientBeanAccess.multipartRenderDispatcher);

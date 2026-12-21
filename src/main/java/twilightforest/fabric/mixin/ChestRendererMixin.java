@@ -25,8 +25,7 @@ abstract class ChestRendererMixin<T extends BlockEntity & LidBlockEntity> {
 
 	@Inject(
 		method = "extractRenderState(Lnet/minecraft/world/level/block/entity/BlockEntity;Lnet/minecraft/client/renderer/blockentity/state/ChestRenderState;FLnet/minecraft/world/phys/Vec3;Lnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$extractRenderState(
 		T blockEntity,
@@ -44,8 +43,7 @@ abstract class ChestRendererMixin<T extends BlockEntity & LidBlockEntity> {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/Sheets;chooseSprite(Lnet/minecraft/client/renderer/blockentity/state/ChestRenderState$ChestMaterialType;Lnet/minecraft/world/level/block/state/properties/ChestType;)Lnet/minecraft/client/resources/model/sprite/SpriteId;"
-		),
-		allow = 1
+		)
 	)
 	private SpriteId tf$submit(
 		SpriteId original,

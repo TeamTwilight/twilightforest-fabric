@@ -16,8 +16,7 @@ abstract class EndermanMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Ljava/util/function/Predicate;test(Ljava/lang/Object;)Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$isBeingStaredBy(
 		boolean original,

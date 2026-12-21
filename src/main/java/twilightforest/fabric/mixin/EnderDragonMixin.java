@@ -18,8 +18,7 @@ abstract class EnderDragonMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/block/state/BlockState;is(Lnet/minecraft/tags/TagKey;)Z",
 			ordinal = 1
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$checkWalls(
 		boolean original,
@@ -28,6 +27,6 @@ abstract class EnderDragonMixin {
 		@Local(name = "state") BlockState state
 	) {
 		EnderDragon self = (EnderDragon) (Object) this;
-		return original && state.twilightforest$canEntityDestroy(level, blockPos, self);
+		return original || !state.twilightforest$canEntityDestroy(level, blockPos, self);
 	}
 }

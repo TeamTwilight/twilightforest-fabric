@@ -13,8 +13,7 @@ abstract class LeashFenceKnotEntityMixin {
 
 	@ModifyReturnValue(
 		method = "survives()Z",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private boolean tf$survives(boolean original) {
 		if (original)

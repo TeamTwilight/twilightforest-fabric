@@ -24,8 +24,7 @@ abstract class ItemFrameMixin extends HangingEntity {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/MapItem;getSavedData(Lnet/minecraft/world/level/saveddata/maps/MapId;Lnet/minecraft/world/level/Level;)Lnet/minecraft/world/level/saveddata/maps/MapItemSavedData;"
-		),
-		allow = 1
+		)
 	)
 	private @Nullable MapItemSavedData tf$removeFramedMap(
 		MapItemSavedData original,

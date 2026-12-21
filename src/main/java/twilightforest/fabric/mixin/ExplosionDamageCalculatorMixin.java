@@ -18,8 +18,7 @@ abstract class ExplosionDamageCalculatorMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/block/Block;getExplosionResistance()F"
-		),
-		allow = 1
+		)
 	)
 	private float tf$getBlockExplosionResistance(
 		float original,
@@ -28,10 +27,6 @@ abstract class ExplosionDamageCalculatorMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "block") BlockState block
 	) {
-		return block.twilightforest$getExplosionResistance(
-			level,
-			pos,
-			explosion
-		);
+		return block.twilightforest$getExplosionResistance(level, pos, explosion);
 	}
 }

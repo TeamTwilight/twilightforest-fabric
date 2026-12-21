@@ -40,8 +40,7 @@ abstract class MapRendererMixin {
 			value = "FIELD",
 			target = "Lnet/minecraft/client/renderer/state/MapRenderState;decorations:Ljava/util/List;",
 			opcode = Opcodes.GETFIELD
-		),
-		allow = 1
+		)
 	)
 	private List<MapRenderState.MapDecorationRenderState> tf$render$wrapDecorationList(
 		List<MapRenderState.MapDecorationRenderState> original,
@@ -64,8 +63,7 @@ abstract class MapRendererMixin {
 	@ModifyVariable(
 		method = "render(Lnet/minecraft/client/renderer/state/MapRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ZI)V",
 		at = @At("LOAD"),
-		name = "count",
-		allow = 1
+		name = "count"
 	)
 	private int tf$render$wrapCount(
 		int count,
@@ -79,8 +77,7 @@ abstract class MapRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Ljava/util/List;clear()V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$extractRenderState$map(
 		List<?> instance,
@@ -97,8 +94,7 @@ abstract class MapRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/MapRenderer;extractDecorationRenderState(Lnet/minecraft/world/level/saveddata/maps/MapDecoration;)Lnet/minecraft/client/renderer/state/MapRenderState$MapDecorationRenderState;"
-		),
-		allow = 1
+		)
 	)
 	private MapRenderState.MapDecorationRenderState tf$extractRenderState$mapDecoration(
 		MapRenderState.MapDecorationRenderState original,
@@ -111,8 +107,7 @@ abstract class MapRendererMixin {
 
 	@Inject(
 		method = "extractDecorationRenderState(Lnet/minecraft/world/level/saveddata/maps/MapDecoration;)Lnet/minecraft/client/renderer/state/MapRenderState$MapDecorationRenderState;",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$extractDecorationRenderState(
 		MapDecoration decoration,

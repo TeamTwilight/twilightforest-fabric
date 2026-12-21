@@ -2,6 +2,7 @@ package twilightforest.fabric.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -89,8 +90,7 @@ abstract class LivingEntityMixin extends Entity {
 			value = "INVOKE",
 			target = "Lnet/minecraft/server/level/ServerLevel;sendParticles(Lnet/minecraft/core/particles/ParticleOptions;DDDIDDDD)I"
 		),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private void tf$checkFallDamage(
 		double ya,
@@ -105,21 +105,32 @@ abstract class LivingEntityMixin extends Entity {
 			ci.cancel();
 	}
 
-	@WrapMethod(
+	@ModifyExpressionValue(
 		method = "updatingUsingItem()V",
-		allow = 1
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/item/ItemStack;isSameItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"
+		)
 	)
-	private void tf$updatingUsingItem(Operation<Void> original) {
-		if (this.isUsingItem()) {
-			ItemStack itemStack = this.getItemInHand(this.getUsedItemHand());
-			if (!this.useItem.isEmpty() && !itemStack.isEmpty() && this.useItem.getItem().twilightforest$canContinueUsing(this.useItem, itemStack))
-				this.useItem = itemStack;
+	private boolean tf$updatingUsingItem(boolean original) {
+		ItemStack itemStack = this.getItemInHand(this.getUsedItemHand());
+		if (!this.useItem.isEmpty() && !itemStack.isEmpty() && this.useItem.getItem().twilightforest$canContinueUsing(this.useItem, itemStack))
+			return true;
+		return original;
+	}
 
-			if (itemStack == this.useItem)
-				this.updateUsingItem(this.useItem);
-			else
-				this.stopUsingItem();
-		}
+	@WrapWithCondition(
+		method = "updatingUsingItem()V",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/entity/LivingEntity;updateUsingItem(Lnet/minecraft/world/item/ItemStack;)V"
+		)
+	)
+	private boolean tf$updatingUsingItem$updateUsingItem(
+		LivingEntity instance,
+		ItemStack useItem
+	) {
+		return this.getItemInHand(this.getUsedItemHand()) == this.useItem;
 	}
 
 	@Inject(
@@ -128,8 +139,7 @@ abstract class LivingEntityMixin extends Entity {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/Entity;causeFallDamage(DFLnet/minecraft/world/damagesource/DamageSource;)Z"
 		),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private void tf$causeFallDamage(
 		double fallDistance,
@@ -158,8 +168,7 @@ abstract class LivingEntityMixin extends Entity {
 			target = "Lnet/minecraft/world/entity/LivingEntity;needsSync:Z",
 			opcode = Opcodes.PUTFIELD,
 			shift = At.Shift.AFTER
-		),
-		allow = 1
+		)
 	)
 	private void tf$jumpFromGround(CallbackInfo ci) {
 		LivingEntity self = (LivingEntity) (Object) this;
@@ -173,8 +182,7 @@ abstract class LivingEntityMixin extends Entity {
 			value = "INVOKE",
 			target = "Lnet/minecraft/util/Mth;clamp(DDD)D"
 		),
-		index = 0,
-		allow = 1
+		index = 0
 	)
 	private double tf$getVisibilityPercent(double visibilityPercent) {
 		LivingEntity self = (LivingEntity) (Object) this;
@@ -189,8 +197,7 @@ abstract class LivingEntityMixin extends Entity {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/LivingEntity;canRandomlyTeleportTo(DDD)Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$checkPositionAndTeleport(boolean original) {
 		return HostileMountEvents.preventTeleportingOffHostileMounts((LivingEntity) (Object) this) && original;
@@ -201,8 +208,7 @@ abstract class LivingEntityMixin extends Entity {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$doHurtEquipment(
 		ItemStack instance,
@@ -230,8 +236,7 @@ abstract class LivingEntityMixin extends Entity {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/block/Block;getFriction()F"
-		),
-		allow = 1
+		)
 	)
 	private float tf$travelInAir(float original) {
 		return TravellersModifiersManager.isModifierActive((LivingEntity) (Object) this, TravellersModifiersManager.UNRESTRAINED_MODIFIER) ? 0.6F : original;
@@ -239,8 +244,7 @@ abstract class LivingEntityMixin extends Entity {
 
 	@ModifyReturnValue(
 		method = "canStandOnFluid(Lnet/minecraft/world/level/material/FluidState;)Z",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private boolean tf$canStandOnFluid(
 		boolean original,
@@ -259,8 +263,7 @@ abstract class LivingEntityMixin extends Entity {
 
 	@ModifyReturnValue(
 		method = "getLiquidCollisionShape()Lnet/minecraft/world/phys/shapes/VoxelShape;",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private VoxelShape tf$getLiquidCollisionShape(VoxelShape original) {
 		LivingEntity self = (LivingEntity) (Object) this;
@@ -269,10 +272,7 @@ abstract class LivingEntityMixin extends Entity {
 		return TravellersGearLogic.isWaterWalking(self) ? TravellersGearLogic.WATER_WALKING_COLLISION_SHAPE : original;
 	}
 
-	@WrapMethod(
-		method = "actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V",
-		allow = 1
-	)
+	@WrapMethod(method = "actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V")
 	private void tf$actuallyHurt(
 		ServerLevel level,
 		DamageSource source,

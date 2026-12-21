@@ -12,8 +12,7 @@ abstract class AbstractCubeMobMixin {
 
 	@Inject(
 		method = "jumpFromGround()V",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$jumpFromGround(CallbackInfo ci) {
 		AbstractCubeMob self = (AbstractCubeMob) (Object) this;

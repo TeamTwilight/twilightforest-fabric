@@ -13,8 +13,7 @@ abstract class BiomeColorsMixin {
 
 	@ModifyReturnValue(
 		method = "lambda$static$0",
-		at = @At("RETURN"),
-		allow = 1
+		at = @At("RETURN")
 	)
 	private static int tf$lambda$static$0(
 		int original,

@@ -36,8 +36,7 @@ abstract class LevelRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lcom/mojang/blaze3d/systems/RenderSystem;resizeAllAutoStorageIndexBuffers()V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$prepareTranslucents(
 		CallbackInfo ci,
@@ -53,8 +52,7 @@ abstract class LevelRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/SkyRenderer;render(Lcom/mojang/renderpearl/api/buffers/GpuBufferSlice;Lnet/minecraft/client/renderer/state/level/SkyRenderState;)V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$addMainPass(
 		SkyRenderer instance,
@@ -72,8 +70,7 @@ abstract class LevelRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/WeatherEffectRenderer;renderOit(Lnet/minecraft/client/renderer/oit/OitStage;Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$executeOit(
 		WeatherEffectRenderer instance,
@@ -93,8 +90,7 @@ abstract class LevelRendererMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/renderer/WeatherEffectRenderer;render(Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;)V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$executeClassicTransparency(
 		WeatherEffectRenderer instance,

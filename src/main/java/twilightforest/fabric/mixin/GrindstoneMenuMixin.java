@@ -34,8 +34,7 @@ abstract class GrindstoneMenuMixin {
 	@Inject(
 		method = "createResult()V",
 		at = @At("HEAD"),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private void tf$createResult(CallbackInfo ci) {
 		if (ServerAccess.get() == null)

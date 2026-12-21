@@ -17,8 +17,7 @@ abstract class IllusionerMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/projectile/ProjectileUtil;getMobArrow(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/item/ItemStack;FLnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/projectile/arrow/AbstractArrow;"
-		),
-		allow = 1
+		)
 	)
 	private AbstractArrow tf$performRangedAttack(
 		AbstractArrow original,

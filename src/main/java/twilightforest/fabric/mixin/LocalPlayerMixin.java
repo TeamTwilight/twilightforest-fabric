@@ -25,8 +25,7 @@ abstract class LocalPlayerMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/player/ClientInput;tick()V",
 			shift = At.Shift.AFTER
-		),
-		allow = 1
+		)
 	)
 	private void tf$aiStep(CallbackInfo ci) {
 		LocalPlayer self = (LocalPlayer) (Object) this;
@@ -41,8 +40,7 @@ abstract class LocalPlayerMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/player/LocalPlayer;isInWater()Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean twilightforest$shouldStopSwimSprinting(boolean original) {
 		return tf$unrestrainedSprintingInWater(original, (LocalPlayer) (Object) this);
@@ -53,8 +51,7 @@ abstract class LocalPlayerMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/player/LocalPlayer;isInShallowWater()Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean twilightforest$isSprintingPossible(boolean original) {
 		return tf$unrestrainedSprintingInWater(original, (LocalPlayer) (Object) this);

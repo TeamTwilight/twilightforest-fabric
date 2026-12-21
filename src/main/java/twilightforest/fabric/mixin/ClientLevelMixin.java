@@ -36,8 +36,7 @@ abstract class ClientLevelMixin  {
 	@Inject(
 		method = "tickWeatherEffects()V",
 		at = @At("HEAD"),
-		cancellable = true,
-		allow = 1
+		cancellable = true
 	)
 	private void tf$tickWeatherEffects(CallbackInfo ci) {
 		ClientLevel self = (ClientLevel) (Object) this;
@@ -50,8 +49,7 @@ abstract class ClientLevelMixin  {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/entity/Entity;tick()V"
-		),
-		allow = 1
+		)
 	)
 	private void tf$tickNonPassenger(
 		Entity instance,
@@ -68,8 +66,7 @@ abstract class ClientLevelMixin  {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/block/state/BlockState;shouldSpawnTerrainParticles()Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$addBreakingBlockEffects(
 		boolean original,
@@ -123,8 +120,7 @@ abstract class ClientLevelMixin  {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/block/state/BlockState;shouldSpawnTerrainParticles()Z"
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$addDestroyBlockEffect(
 		boolean original,

@@ -22,8 +22,7 @@ abstract class CameraMixin {
 
 	@Inject(
 		method = "alignWithEntity(F)V",
-		at = @At("HEAD"),
-		allow = 1
+		at = @At("HEAD")
 	)
 	private void tf$alignWithEntity(
 		float partialTicks,
@@ -38,8 +37,7 @@ abstract class CameraMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/Camera;setRotation(FF)V",
 			ordinal = 1
-		),
-		allow = 1
+		)
 	)
 	private void tf$alignWithEntity$setRotation(
 		Args args,
@@ -61,8 +59,7 @@ abstract class CameraMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lorg/joml/Quaternionf;rotationYXZ(FFF)Lorg/joml/Quaternionf;"
-		),
-		allow = 1
+		)
 	)
 	private void tf$setRotation(Args args) {
 		args.set(2, -tf$roll * (float) (Math.PI / 180.0));

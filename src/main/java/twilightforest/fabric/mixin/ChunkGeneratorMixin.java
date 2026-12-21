@@ -22,8 +22,7 @@ abstract class ChunkGeneratorMixin {
 		at = @At(
 			value = "RETURN",
 			ordinal = 4
-		),
-		allow = 1
+		)
 	)
 	private @Nullable Pair<BlockPos, Holder<Structure>> tf$findNearestMapStructure(
 		@Nullable Pair<BlockPos, Holder<Structure>> original,

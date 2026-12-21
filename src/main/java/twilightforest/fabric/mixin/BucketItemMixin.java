@@ -19,8 +19,7 @@ abstract class BucketItemMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/block/BucketPickup;getPickupSound()Ljava/util/Optional;"
-		),
-		allow = 1
+		)
 	)
 	private Optional<SoundEvent> tf$use(
 		Optional<SoundEvent> original,

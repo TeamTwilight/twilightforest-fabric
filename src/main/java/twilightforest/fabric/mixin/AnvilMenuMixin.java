@@ -29,10 +29,7 @@ abstract class AnvilMenuMixin extends ItemCombinerMenu {
 		super(menuType, containerId, inventory, access, itemInputSlots);
 	}
 
-	@WrapMethod(
-		method = "createResult()V",
-		allow = 1
-	)
+	@WrapMethod(method = "createResult()V")
 	private void tf$createResult(Operation<Void> original) {
 		original.call();
 		ItemStack leftInput = this.inputSlots.getItem(0);

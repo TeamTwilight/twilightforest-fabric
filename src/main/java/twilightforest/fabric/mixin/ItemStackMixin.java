@@ -28,7 +28,7 @@ abstract class ItemStackMixin implements ItemInstance {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/ItemStack;getOrDefault(Lnet/minecraft/core/component/DataComponentType;Ljava/lang/Object;)Ljava/lang/Object;"
 		),
-		allow = 2
+		expect = 2
 	)
 	private Object tf$forEachModifier$tri(
 		ItemStack instance,

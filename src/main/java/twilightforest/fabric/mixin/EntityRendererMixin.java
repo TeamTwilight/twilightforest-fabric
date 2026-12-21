@@ -14,8 +14,7 @@ abstract class EntityRendererMixin {
 
 	@Inject(
 		method = "createRenderState(Lnet/minecraft/world/entity/Entity;F)Lnet/minecraft/client/renderer/entity/state/EntityRenderState;",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	@SuppressWarnings("unchecked")
 	private <T extends Entity, S extends EntityRenderState> void tf$createRenderState(
@@ -23,6 +22,6 @@ abstract class EntityRendererMixin {
 		float partialTicks,
 		CallbackInfoReturnable<S> cir
 	) {
-		TFRenderStateExtensions.onUpdateEntityRenderState((EntityRenderer<T, S>) (Object)this, entity, cir.getReturnValue());
+		TFRenderStateExtensions.onUpdateEntityRenderState((EntityRenderer<T, S>) (Object) this, entity, cir.getReturnValue());
 	}
 }

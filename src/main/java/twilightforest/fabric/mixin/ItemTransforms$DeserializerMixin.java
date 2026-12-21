@@ -19,8 +19,7 @@ abstract class ItemTransforms$DeserializerMixin {
 
 	@Inject(
 		method = "deserialize(Lcom/google/gson/JsonElement;Ljava/lang/reflect/Type;Lcom/google/gson/JsonDeserializationContext;)Lnet/minecraft/client/resources/model/cuboid/ItemTransforms;",
-		at = @At("TAIL"),
-		allow = 1
+		at = @At("TAIL")
 	)
 	private void tf$deserialize(
 		JsonElement json,

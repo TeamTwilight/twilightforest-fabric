@@ -25,8 +25,7 @@ abstract class BeardifierMixin {
 	@Expression("? instanceof PoolElementStructurePiece")
 	@ModifyExpressionValue(
 		method = "forStructuresInChunk(Lnet/minecraft/world/level/StructureManager;Lnet/minecraft/world/level/ChunkPos;)Lnet/minecraft/world/level/levelgen/Beardifier;",
-		at = @At("MIXINEXTRAS:EXPRESSION"),
-		allow = 1
+		at = @At("MIXINEXTRAS:EXPRESSION")
 	)
 	private static boolean tf$forStructuresInChunk(
 		boolean original,
@@ -50,8 +49,7 @@ abstract class BeardifierMixin {
 			value = "INVOKE",
 			target = "Ljava/util/List;add(Ljava/lang/Object;)Z",
 			ordinal = 2
-		),
-		allow = 1
+		)
 	)
 	private static <E> boolean tf$forStructuresInChunk$add(
 		List<Beardifier.Rigid> instance,
@@ -68,8 +66,7 @@ abstract class BeardifierMixin {
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/levelgen/Beardifier;includeBoundingBox(Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;)Lnet/minecraft/world/level/levelgen/structure/BoundingBox;",
 			ordinal = 2
-		),
-		allow = 1
+		)
 	)
 	private static BoundingBox tf$forStructuresInChunk$includeBoundingBox(
 		BoundingBox encompassingBox,

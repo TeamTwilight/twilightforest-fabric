@@ -21,10 +21,7 @@ abstract class GrindStoneMenu$4Mixin {
 	@Final
 	GrindstoneMenu this$0;
 
-	@WrapMethod(
-		method = "onTake(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V",
-		allow = 1
-	)
+	@WrapMethod(method = "onTake(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/item/ItemStack;)V")
 	private void tf$onTake(
 		Player player,
 		ItemStack carried,

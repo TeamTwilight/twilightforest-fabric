@@ -19,8 +19,7 @@ abstract class BreakDoorGoalMixin extends DoorInteractGoal {
 		at = @At(
 			value = "RETURN",
 			ordinal = 2
-		),
-		allow = 1
+		)
 	)
 	private boolean tf$canUse(
 		boolean original
