@@ -46,7 +46,7 @@ abstract class LevelMixin {
 
 	@Inject(
 		method = "getEntities(Lnet/minecraft/world/level/entity/EntityTypeTest;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;Ljava/util/List;I)V",
-		at = @At(value = "TAIL")
+		at = @At("TAIL")
 	)
 	private <T extends Entity> void tf$getEntitiesSecond(
 		EntityTypeTest<Entity, T> type,
