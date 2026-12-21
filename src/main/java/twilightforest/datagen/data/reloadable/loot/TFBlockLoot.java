@@ -324,6 +324,7 @@ public class TFBlockLoot extends BlockLootSubProvider {
 		dropSelf(TFBlocks.BAMBOO_BANISTER.value());
 		dropSelf(TFBlocks.CHERRY_BANISTER.value());
 		dropSelf(TFBlocks.PALE_OAK_BANISTER.value());
+		dropSelf(TFBlocks.POPLAR_BANISTER.value());
 
 		dropSelf(TFBlocks.OAK_DRYING_RACK.value());
 		dropSelf(TFBlocks.SPRUCE_DRYING_RACK.value());
@@ -337,6 +338,7 @@ public class TFBlockLoot extends BlockLootSubProvider {
 		dropSelf(TFBlocks.BAMBOO_DRYING_RACK.value());
 		dropSelf(TFBlocks.CHERRY_DRYING_RACK.value());
 		dropSelf(TFBlocks.PALE_OAK_DRYING_RACK.value());
+		dropSelf(TFBlocks.POPLAR_DRYING_RACK.value());
 
 		add(TFBlocks.HOLLOW_OAK_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_OAK_LOG_HORIZONTAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_SPRUCE_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_SPRUCE_LOG_HORIZONTAL.value(), enchantments));
@@ -349,6 +351,7 @@ public class TFBlockLoot extends BlockLootSubProvider {
 		add(TFBlocks.HOLLOW_VANGROVE_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_VANGROVE_LOG_HORIZONTAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_CHERRY_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_CHERRY_LOG_HORIZONTAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_PALE_OAK_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_PALE_OAK_LOG_HORIZONTAL.value(), enchantments));
+		add(TFBlocks.HOLLOW_POPLAR_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_POPLAR_LOG_HORIZONTAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_TWILIGHT_OAK_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_TWILIGHT_OAK_LOG_HORIZONTAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_CANOPY_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_CANOPY_LOG_HORIZONTAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_MANGROVE_LOG_HORIZONTAL.value(), hollowLog(TFBlocks.HOLLOW_MANGROVE_LOG_HORIZONTAL.value(), enchantments));
@@ -369,6 +372,7 @@ public class TFBlockLoot extends BlockLootSubProvider {
 		add(TFBlocks.HOLLOW_VANGROVE_LOG_VERTICAL.value(), verticalHollowLog(TFBlocks.HOLLOW_VANGROVE_LOG_VERTICAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_CHERRY_LOG_VERTICAL.value(), verticalHollowLog(TFBlocks.HOLLOW_CHERRY_LOG_VERTICAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_PALE_OAK_LOG_VERTICAL.value(), verticalHollowLog(TFBlocks.HOLLOW_PALE_OAK_LOG_VERTICAL.value(), enchantments));
+		add(TFBlocks.HOLLOW_POPLAR_LOG_VERTICAL.value(), verticalHollowLog(TFBlocks.HOLLOW_POPLAR_LOG_VERTICAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_TWILIGHT_OAK_LOG_VERTICAL.value(), verticalHollowLog(TFBlocks.HOLLOW_TWILIGHT_OAK_LOG_VERTICAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_CANOPY_LOG_VERTICAL.value(), verticalHollowLog(TFBlocks.HOLLOW_CANOPY_LOG_VERTICAL.value(), enchantments));
 		add(TFBlocks.HOLLOW_MANGROVE_LOG_VERTICAL.value(), verticalHollowLog(TFBlocks.HOLLOW_MANGROVE_LOG_VERTICAL.value(), enchantments));
@@ -389,6 +393,7 @@ public class TFBlockLoot extends BlockLootSubProvider {
 		add(TFBlocks.HOLLOW_VANGROVE_LOG_CLIMBABLE.value(), hollowLog(TFBlocks.HOLLOW_VANGROVE_LOG_CLIMBABLE.value(), enchantments));
 		add(TFBlocks.HOLLOW_CHERRY_LOG_CLIMBABLE.value(), hollowLog(TFBlocks.HOLLOW_CHERRY_LOG_CLIMBABLE.value(), enchantments));
 		add(TFBlocks.HOLLOW_PALE_OAK_LOG_CLIMBABLE.value(), hollowLog(TFBlocks.HOLLOW_PALE_OAK_LOG_CLIMBABLE.value(), enchantments));
+		add(TFBlocks.HOLLOW_POPLAR_LOG_CLIMBABLE.value(), hollowLog(TFBlocks.HOLLOW_POPLAR_LOG_CLIMBABLE.value(), enchantments));
 		add(TFBlocks.HOLLOW_TWILIGHT_OAK_LOG_CLIMBABLE.value(), hollowLog(TFBlocks.HOLLOW_TWILIGHT_OAK_LOG_CLIMBABLE.value(), enchantments));
 		add(TFBlocks.HOLLOW_CANOPY_LOG_CLIMBABLE.value(), hollowLog(TFBlocks.HOLLOW_CANOPY_LOG_CLIMBABLE.value(), enchantments));
 		add(TFBlocks.HOLLOW_MANGROVE_LOG_CLIMBABLE.value(), hollowLog(TFBlocks.HOLLOW_MANGROVE_LOG_CLIMBABLE.value(), enchantments));

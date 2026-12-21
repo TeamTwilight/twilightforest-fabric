@@ -428,6 +428,7 @@ public class LangGenerator extends TFLangProvider {
 		this.addBlock(TFBlocks.BAMBOO_BANISTER.value(), "Bamboo Banister");
 		this.addBlock(TFBlocks.CHERRY_BANISTER.value(), "Cherry Banister");
 		this.addBlock(TFBlocks.PALE_OAK_BANISTER.value(), "Pale Oak Banister");
+		this.addBlock(TFBlocks.POPLAR_BANISTER.value(), "Poplar Banister");
 
 		this.addBlock(TFBlocks.OAK_DRYING_RACK.value(), "Oak Drying Rack");
 		this.addBlock(TFBlocks.SPRUCE_DRYING_RACK.value(), "Spruce Drying Rack");
@@ -441,6 +442,7 @@ public class LangGenerator extends TFLangProvider {
 		this.addBlock(TFBlocks.BAMBOO_DRYING_RACK.value(), "Bamboo Drying Rack");
 		this.addBlock(TFBlocks.CHERRY_DRYING_RACK.value(), "Cherry Drying Rack");
 		this.addBlock(TFBlocks.PALE_OAK_DRYING_RACK.value(), "Pale Oak Drying Rack");
+		this.addBlock(TFBlocks.POPLAR_DRYING_RACK.value(), "Poplar Drying Rack");
 
 		this.createHollowLogs("oak", "Oak", false);
 		this.createHollowLogs("spruce", "Spruce", false);
@@ -453,6 +455,7 @@ public class LangGenerator extends TFLangProvider {
 		this.createHollowLogs("vangrove", "Mangrove", false);
 		this.createHollowLogs("cherry", "Cherry", false);
 		this.createHollowLogs("pale_oak", "Pale Oak", false);
+		this.createHollowLogs("poplar", "Poplar", false);
 		this.add("block.twilightforest.banister.cycle", "Right-click with axe to cycle");
 
 		this.addBlock(TFBlocks.MOSS_PATCH.value(), "Moss Patch");

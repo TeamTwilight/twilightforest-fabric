@@ -497,6 +497,14 @@ public final class TFCommon implements ModInitializer {
 		fireblock.setFlammable(TFBlocks.HOLLOW_CHERRY_LOG_CLIMBABLE.value(), 5, 5);
 		fireblock.setFlammable(TFBlocks.CHERRY_BANISTER.value(), 5, 20);
 		fireblock.setFlammable(TFBlocks.BAMBOO_BANISTER.value(), 5, 20);
+		fireblock.setFlammable(TFBlocks.PALE_OAK_BANISTER.value(), 5, 20);
+		fireblock.setFlammable(TFBlocks.HOLLOW_PALE_OAK_LOG_HORIZONTAL.value(), 5, 5);
+		fireblock.setFlammable(TFBlocks.HOLLOW_PALE_OAK_LOG_VERTICAL.value(), 5, 5);
+		fireblock.setFlammable(TFBlocks.HOLLOW_PALE_OAK_LOG_CLIMBABLE.value(), 5, 5);
+		fireblock.setFlammable(TFBlocks.POPLAR_BANISTER.value(), 5, 20);
+		fireblock.setFlammable(TFBlocks.HOLLOW_POPLAR_LOG_HORIZONTAL.value(), 5, 5);
+		fireblock.setFlammable(TFBlocks.HOLLOW_POPLAR_LOG_VERTICAL.value(), 5, 5);
+		fireblock.setFlammable(TFBlocks.HOLLOW_POPLAR_LOG_CLIMBABLE.value(), 5, 5);
 
 		LootEvents.GIANT_BLOCK_CONVERSIONS.put(Blocks.COBBLESTONE, TFBlocks.GIANT_COBBLESTONE.value().asItem());
 		LootEvents.GIANT_BLOCK_CONVERSIONS.put(Blocks.OAK_LOG, TFBlocks.GIANT_LOG.value().asItem());

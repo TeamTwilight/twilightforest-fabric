@@ -311,6 +311,7 @@ public abstract class BlockItemTagGenerator {
 			TFBlocks.BAMBOO_BANISTER.unwrapKey().orElseThrow(),
 			TFBlocks.CHERRY_BANISTER.unwrapKey().orElseThrow(),
 			TFBlocks.PALE_OAK_BANISTER.unwrapKey().orElseThrow(),
+			TFBlocks.POPLAR_BANISTER.unwrapKey().orElseThrow(),
 
 			TFBlocks.TWILIGHT_OAK_BANISTER.unwrapKey().orElseThrow(),
 			TFBlocks.CANOPY_BANISTER.unwrapKey().orElseThrow(),
@@ -330,16 +331,27 @@ public abstract class BlockItemTagGenerator {
 		this.tag(TFBlockTags.STORAGE_BLOCKS_STEELEAF, TFItemTags.STORAGE_BLOCKS_STEELEAF).add(TFBlocks.STEELEAF_BLOCK.unwrapKey().orElseThrow());
 
 		this.tag(TFBlockTags.DRYING_RACKS, TFItemTags.DRYING_RACKS).twilightforest$add(
-			TFBlocks.OAK_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.SPRUCE_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.BIRCH_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.JUNGLE_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.ACACIA_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.DARK_OAK_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.CRIMSON_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.WARPED_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.VANGROVE_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.BAMBOO_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.CHERRY_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.PALE_OAK_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.TWILIGHT_OAK_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.CANOPY_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.MANGROVE_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.DARK_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.TIME_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.TRANSFORMATION_DRYING_RACK.unwrapKey().orElseThrow(),
-			TFBlocks.MINING_DRYING_RACK.unwrapKey().orElseThrow(), TFBlocks.SORTING_DRYING_RACK.unwrapKey().orElseThrow()
+			TFBlocks.OAK_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.SPRUCE_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.BIRCH_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.JUNGLE_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.ACACIA_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.DARK_OAK_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.CRIMSON_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.WARPED_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.VANGROVE_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.BAMBOO_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.CHERRY_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.PALE_OAK_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.POPLAR_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.TWILIGHT_OAK_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.CANOPY_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.MANGROVE_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.DARK_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.TIME_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.TRANSFORMATION_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.MINING_DRYING_RACK.unwrapKey().orElseThrow(),
+			TFBlocks.SORTING_DRYING_RACK.unwrapKey().orElseThrow()
 		);
 
 		this.tag(TFBlockTags.TOWERWOOD, TFItemTags.TOWERWOOD).add(

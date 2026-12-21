@@ -736,6 +736,7 @@ public class TFCreativeTabs {
 			output.insertAfter(Items.MANGROVE_WOOD, TFItems.HOLLOW_VANGROVE_LOG.value());
 			output.insertAfter(Items.CHERRY_WOOD, TFItems.HOLLOW_CHERRY_LOG.value());
 			output.insertAfter(Items.PALE_OAK_WOOD, TFItems.HOLLOW_PALE_OAK_LOG.value());
+			output.insertAfter(Items.POPLAR_WOOD, TFItems.HOLLOW_POPLAR_LOG.value());
 
 			output.insertAfter(Items.OAK_FENCE_GATE, TFBlocks.OAK_DRYING_RACK.value());
 			output.insertAfter(Items.SPRUCE_FENCE_GATE, TFBlocks.SPRUCE_DRYING_RACK.value());
@@ -749,6 +750,7 @@ public class TFCreativeTabs {
 			output.insertAfter(Items.BAMBOO_FENCE_GATE, TFBlocks.BAMBOO_DRYING_RACK.value());
 			output.insertAfter(Items.CHERRY_FENCE_GATE, TFBlocks.CHERRY_DRYING_RACK.value());
 			output.insertAfter(Items.PALE_OAK_FENCE_GATE, TFBlocks.PALE_OAK_DRYING_RACK.value());
+			output.insertAfter(Items.POPLAR_FENCE_GATE, TFBlocks.POPLAR_DRYING_RACK.value());
 
 			output.insertAfter(Items.OAK_FENCE_GATE, TFBlocks.OAK_BANISTER.value());
 			output.insertAfter(Items.SPRUCE_FENCE_GATE, TFBlocks.SPRUCE_BANISTER.value());
@@ -762,6 +764,7 @@ public class TFCreativeTabs {
 			output.insertAfter(Items.BAMBOO_FENCE_GATE, TFBlocks.BAMBOO_BANISTER.value());
 			output.insertAfter(Items.CHERRY_FENCE_GATE, TFBlocks.CHERRY_BANISTER.value());
 			output.insertAfter(Items.PALE_OAK_FENCE_GATE, TFBlocks.PALE_OAK_BANISTER.value());
+			output.insertAfter(Items.POPLAR_FENCE_GATE, TFBlocks.POPLAR_BANISTER.value());
 		});
 		CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.OP_BLOCKS).register(output -> output.getContext().holders().lookupOrThrow(TFRegistries.Keys.MAGIC_PAINTINGS)
 			.listElements().sorted(MAGIC_COMPARATOR)
