@@ -1,11 +1,11 @@
 package twilightforest.fabric.interfaces.extensions;
 
 import net.minecraft.client.resources.model.cuboid.ItemTransform;
-import twilightforest.fabric.util.MixinUtil;
+import twilightforest.fabric.util.ExtensionUtil;
 
 public interface TwilightForestItemTransformsExtension {
 
 	default void twilightforest$setJarredTransform(ItemTransform transform) {
-		throw MixinUtil.createInjectionError(this.getClass(), TwilightForestItemTransformsExtension.class);
+		throw ExtensionUtil.createInjectionError(this.getClass(), TwilightForestItemTransformsExtension.class);
 	}
 }

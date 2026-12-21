@@ -41,7 +41,6 @@ public interface TwilightForestBlockExtension {
 			return !this.self().defaultBlockState().is(BlockTags.DRAGON_IMMUNE);
 		else if ((entity instanceof WitherBoss) || (entity instanceof WitherSkull))
 			return state.isAir() || WitherBoss.canDestroy(state);
-
 		return true;
 	}
 

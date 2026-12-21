@@ -42,7 +42,9 @@ import twilightforest.events.HostileMountEvents;
 import twilightforest.events.ToolEvents;
 import twilightforest.events.TravellersGearEvents;
 import twilightforest.fabric.TFCommonHooks;
+import twilightforest.fabric.interfaces.extensions.TwilightForestBlockExtension;
 import twilightforest.fabric.util.BeanAccess;
+import twilightforest.fabric.util.ExtensionUtil;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.item.MinotaurAxeItem;
@@ -101,8 +103,10 @@ abstract class LivingEntityMixin extends Entity {
 		@Local(name = "level") ServerLevel level,
 		@Local(name = "particles") int particles
 	) {
-		if (onState.twilightforest$addLandingEffects(level, pos, onState, (LivingEntity) (Object) this, particles))
-			ci.cancel();
+		if (ExtensionUtil.overridesMethod(onState.getBlock(), TwilightForestBlockExtension.class, "twilightforest$addLandingEffects", BlockState.class, ServerLevel.class, BlockPos.class, BlockState.class, LivingEntity.class, int.class)) {
+			if (onState.twilightforest$addLandingEffects(level, pos, onState, (LivingEntity) (Object) this, particles))
+				ci.cancel();
+		}
 	}
 
 	@ModifyExpressionValue(

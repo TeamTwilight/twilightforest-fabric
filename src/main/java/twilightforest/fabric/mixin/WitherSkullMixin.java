@@ -3,11 +3,14 @@ package twilightforest.fabric.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.projectile.hurtingprojectile.WitherSkull;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import twilightforest.fabric.interfaces.extensions.TwilightForestBlockExtension;
+import twilightforest.fabric.util.ExtensionUtil;
 
 @Mixin(WitherSkull.class)
 abstract class WitherSkullMixin {
@@ -25,6 +28,8 @@ abstract class WitherSkullMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(argsOnly = true, name = "block") BlockState block
 	) {
-		return block.twilightforest$canEntityDestroy(level, pos, (WitherSkull) (Object) this);
+		return ExtensionUtil.overridesMethod(block.getBlock(), TwilightForestBlockExtension.class, "twilightforest$canEntityDestroy", BlockState.class, BlockGetter.class, BlockPos.class, Entity.class)
+			? block.twilightforest$canEntityDestroy(level, pos, (WitherSkull) (Object) this)
+			: original;
 	}
 }

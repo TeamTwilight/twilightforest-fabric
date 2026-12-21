@@ -8,6 +8,8 @@ import net.minecraft.world.level.material.PushReaction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import twilightforest.fabric.interfaces.extensions.TwilightForestBlockExtension;
+import twilightforest.fabric.util.ExtensionUtil;
 
 @Mixin(BlockBehaviour.BlockStateBase.class)
 abstract class BlockBehaviour$BlockStateBaseMixin {
@@ -23,9 +25,12 @@ abstract class BlockBehaviour$BlockStateBaseMixin {
 		at = @At("RETURN")
 	)
 	private PushReaction tf$getPistonPushReaction(PushReaction original) {
-		PushReaction pushReaction = this.getBlock().twilightforest$getPistonPushReaction(this.asState());
-		return pushReaction != null
-			? pushReaction
-			: original;
+		Block block = this.getBlock();
+		if (ExtensionUtil.overridesMethod(block, TwilightForestBlockExtension.class, "twilightforest$getPistonPushReaction", BlockState.class)) {
+			PushReaction pushReaction = this.getBlock().twilightforest$getPistonPushReaction(this.asState());
+			if (pushReaction != null)
+				return pushReaction;
+		}
+		return original;
 	}
 }

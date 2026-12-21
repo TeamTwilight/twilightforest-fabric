@@ -6,11 +6,17 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.ServerPlayerGameMode;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import twilightforest.fabric.interfaces.extensions.TwilightForestBlockExtension;
+import twilightforest.fabric.util.ExtensionUtil;
 
 @Mixin(ServerPlayerGameMode.class)
 abstract class ServerPlayerGameModeMixin {
@@ -34,6 +40,8 @@ abstract class ServerPlayerGameModeMixin {
 		@Local(argsOnly = true, name = "pos") BlockPos pos,
 		@Local(name = "adjustedState") BlockState adjustedState
 	) {
-		return adjustedState.twilightforest$onDestroyedByPlayer(this.level, pos, this.player, this.player.getMainHandItem().copy(), this.player.hasCorrectToolForDrops(adjustedState), this.level.getFluidState(pos));
+		return ExtensionUtil.overridesMethod(adjustedState.getBlock(), TwilightForestBlockExtension.class, "twilightforest$onDestroyedByPlayer", BlockState.class, Level.class, BlockPos.class, Player.class, ItemStack.class, boolean.class, FluidState.class)
+			? adjustedState.twilightforest$onDestroyedByPlayer(this.level, pos, this.player, this.player.getMainHandItem().copy(), this.player.hasCorrectToolForDrops(adjustedState), this.level.getFluidState(pos))
+			: original;
 	}
 }
