@@ -1,6 +1,8 @@
 package twilightforest.fabric;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.state.MapRenderState;
@@ -12,6 +14,7 @@ import twilightforest.fabric.interfaces.MapDecorationRenderer;
 import java.util.IdentityHashMap;
 import java.util.Map;
 
+@Environment(EnvType.CLIENT)
 public final class TFMapDecorationRendererManager {
 
 	public static final RenderStateDataKey<Holder<MapDecorationType>> DECORATION_TYPE_KEY = RenderStateDataKey.create(() -> "map_decoration_type");
