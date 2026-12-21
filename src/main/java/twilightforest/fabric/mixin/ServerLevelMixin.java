@@ -1,8 +1,10 @@
 package twilightforest.fabric.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.Holder;
@@ -13,6 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.level.storage.WritableLevelData;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -45,6 +48,19 @@ abstract class ServerLevelMixin extends Level implements TwilightForestServerLev
 	@Override
 	public void twilightforest$removeServerMultipart(int id) {
 		tf$multipartParts.remove(id);
+	}
+
+	@ModifyExpressionValue(
+		method = "getEntityOrPart(I)Lnet/minecraft/world/entity/Entity;",
+		at = @At(
+			value = "INVOKE",
+			target = "Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;get(I)Ljava/lang/Object;")
+	)
+	private Object tf$getEntityOrPart(
+		@Nullable Object original,
+		@Local(argsOnly = true, name = "id") int id
+	) {
+		return original != null ? original : tf$multipartParts.get(id);
 	}
 
 	@WrapWithCondition(
