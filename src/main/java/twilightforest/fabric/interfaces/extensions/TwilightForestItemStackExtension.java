@@ -13,13 +13,8 @@ public interface TwilightForestItemStackExtension {
 	}
 
 	default ItemAttributeModifiers twilightforest$getAttributeModifiers() {
-		ItemAttributeModifiers defaultModifiers = self().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
-		if (defaultModifiers.modifiers().isEmpty())
-			defaultModifiers = self().getItem().twilightforest$getDefaultAttributeModifiers(self());
-
-		ItemAttributeModifierContext context = new ItemAttributeModifierContext(self(), defaultModifiers);
+		ItemAttributeModifierContext context = new ItemAttributeModifierContext(self(), self().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY));
 		TFCommonHooks.activateAndDeactivateTravellersModifiers(context);
-
 		return context.build();
 	}
 

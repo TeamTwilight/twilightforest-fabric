@@ -3,7 +3,6 @@ package twilightforest.fabric.interfaces.extensions;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 public interface TwilightForestItemExtension {
 
@@ -23,10 +22,6 @@ public interface TwilightForestItemExtension {
 	}
 	default boolean twilightforest$canFitInsideContainerItems(ItemStack stack) {
 		return self().canFitInsideContainerItems();
-	}
-
-	default ItemAttributeModifiers twilightforest$getDefaultAttributeModifiers(ItemStack stack) {
-		return ItemAttributeModifiers.EMPTY;
 	}
 
 	private Item self() {

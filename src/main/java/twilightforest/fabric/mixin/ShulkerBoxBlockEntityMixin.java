@@ -6,6 +6,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.ShulkerBoxBlockEntity;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import twilightforest.fabric.interfaces.extensions.TwilightForestItemExtension;
+import twilightforest.fabric.util.ExtensionUtil;
 
 @Mixin(ShulkerBoxBlockEntity.class)
 abstract class ShulkerBoxBlockEntityMixin {
@@ -18,6 +20,8 @@ abstract class ShulkerBoxBlockEntityMixin {
 		boolean original,
 		@Local(argsOnly = true, name = "itemStack") ItemStack itemStack
 	) {
-		return original && itemStack.twilightforest$canFitInsideContainerItems();
+		return ExtensionUtil.overridesMethod(itemStack.getItem(), TwilightForestItemExtension.class, "twilightforest$canFitInsideContainerItems", ItemStack.class)
+			? original && itemStack.twilightforest$canFitInsideContainerItems()
+			: original;
 	}
 }

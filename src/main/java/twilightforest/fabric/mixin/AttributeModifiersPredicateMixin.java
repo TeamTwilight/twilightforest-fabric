@@ -12,7 +12,7 @@ abstract class AttributeModifiersPredicateMixin implements SingleComponentItemPr
 
 	@Override
 	public boolean matches(DataComponentGetter components) {
-		return (components instanceof ItemStack stack)
+		return components instanceof ItemStack stack
 			? this.matches(stack.twilightforest$getAttributeModifiers())
 			: SingleComponentItemPredicate.super.matches(components);
 	}

@@ -11,6 +11,8 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
+import twilightforest.fabric.interfaces.extensions.TwilightForestStructureProcessorExtension;
+import twilightforest.fabric.util.ExtensionUtil;
 
 @Mixin(StructureTemplate.class)
 abstract class StructureTemplateMixin {
@@ -33,6 +35,8 @@ abstract class StructureTemplateMixin {
 		Operation<StructureTemplate.StructureBlockInfo> original,
 		@Local(name = "blockInfo") StructureTemplate.StructureBlockInfo blockInfo
 	) {
-		return instance.twilightforest$processBlock(level, targetPosition, referencePos, blockInfo, processedBlockInfo, settings);
+		return ExtensionUtil.overridesMethod(instance, TwilightForestStructureProcessorExtension.class, "twilightforest$processBlock", LevelReader.class, BlockPos.class, BlockPos.class, StructureTemplate.StructureBlockInfo.class, StructureTemplate.StructureBlockInfo.class, StructurePlaceSettings.class)
+			? instance.twilightforest$processBlock(level, targetPosition, referencePos, blockInfo, processedBlockInfo, settings)
+			: original.call(instance, level, targetPosition, referencePos, templateRelativePos, processedBlockInfo, settings);
 	}
 }
