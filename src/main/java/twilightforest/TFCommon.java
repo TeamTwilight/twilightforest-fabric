@@ -2,7 +2,6 @@ package twilightforest;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
 import net.fabricmc.fabric.api.item.v1.BlockTransformerHelper;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -59,7 +58,6 @@ import twilightforest.enums.FireJetVariant;
 import twilightforest.events.LootEvents;
 import twilightforest.fabric.util.AdvancedAddEntityPayload;
 import twilightforest.fabric.util.BeanAccess;
-import twilightforest.fabric.util.PartEntity;
 import twilightforest.fabric.interfaces.PayloadContext;
 import twilightforest.fabric.util.ServerAccess;
 import twilightforest.init.*;
@@ -747,27 +745,6 @@ public final class TFCommon implements ModInitializer {
 		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.green(), TFBlocks.OMINOUS_GREEN_CANDLE);
 		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.red(), TFBlocks.OMINOUS_RED_CANDLE);
 		OminousCandleBlock.CANDLE_MAP.put(Blocks.DYED_CANDLE.black(), TFBlocks.OMINOUS_BLACK_CANDLE);
-
-		ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> {
-			if (entity.twilightforest$isMultipartEntity()) {
-				PartEntity<?>[] parts = entity.twilightforest$getParts();
-				if (parts != null) {
-					for (PartEntity<?> part : parts) {
-						world.twilightforest$getPartEntityMap().put(part.getId(), part);
-					}
-				}
-			}
-		});
-		ServerEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
-			if (entity.twilightforest$isMultipartEntity()) {
-				PartEntity<?>[] parts = entity.twilightforest$getParts();
-				if (parts != null) {
-					for (PartEntity<?> part : parts) {
-						world.twilightforest$getPartEntityMap().remove(part.getId());
-					}
-				}
-			}
-		});
 	}
 
 	public static Identifier prefix(String name) {

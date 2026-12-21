@@ -2,8 +2,6 @@ package twilightforest.fabric.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
@@ -16,60 +14,54 @@ import net.minecraft.world.phys.AABB;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import twilightforest.TFCommon;
 import twilightforest.block.CloudBlock;
-import twilightforest.fabric.interfaces.extensions.TwilightForestLevelExtension;
 import twilightforest.fabric.util.PartEntity;
 
 import java.util.List;
 import java.util.function.Predicate;
 
 @Mixin(Level.class)
-abstract class LevelMixin implements TwilightForestLevelExtension {
+abstract class LevelMixin {
 
-	@Unique
-	private final Int2ObjectMap<PartEntity<?>> tf$multipartMap = new Int2ObjectOpenHashMap<>();
-
-	@Override
-	public Int2ObjectMap<PartEntity<?>> twilightforest$getPartEntityMap() {
-		return tf$multipartMap;
-	}
-
-	@Inject(
+	@ModifyReturnValue(
 		method = "getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;",
-		at = @At("TAIL")
+		at = @At("RETURN")
 	)
-	private void carminite$appendPartEntitiesFirst(
-		@Nullable Entity except,
-		AABB bb,
-		Predicate<? super Entity> selector,
-		CallbackInfoReturnable<List<Entity>> cir,
-		@Local(name = "output") List<Entity> output
+	private List<Entity> carminite$appendPartEntitiesFirst(
+		List<Entity> original,
+		@Local(argsOnly = true, name = "except") @Nullable Entity except,
+		@Local(argsOnly = true, name = "bb") AABB bb,
+		@Local(argsOnly = true, name = "selector") Predicate<? super Entity> selector
 	) {
-		for (PartEntity<?> partEntity : twilightforest$getPartEntityMap().values())
-			if (partEntity != except && partEntity.getBoundingBox().intersects(bb) && selector.test(partEntity))
-				output.add(partEntity);
+		for (PartEntity<?> partEntity : ((Level) (Object) this).twilightforest$parts())
+			if (partEntity != except && partEntity.getParent() != except && selector.test(partEntity) && bb.intersects(partEntity.getBoundingBox()))
+				original.add(partEntity);
+		return original;
 	}
 
 	@Inject(
-		method = "getEntities(Lnet/minecraft/world/level/entity/EntityTypeTest;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;",
-		at = @At("TAIL")
+		method = "getEntities(Lnet/minecraft/world/level/entity/EntityTypeTest;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;Ljava/util/List;I)V",
+		at = @At(value = "TAIL")
 	)
-	private <T extends Entity> void tf$appendPartEntitiesSecond(
+	private <T extends Entity> void tf$getEntitiesSecond(
 		EntityTypeTest<Entity, T> type,
 		AABB bb,
 		Predicate<? super T> selector,
-		CallbackInfoReturnable<List<T>> cir,
-		@Local(name = "output") List<Entity> output
+		List<? super T> output,
+		int maxResults, CallbackInfo ci
 	) {
-		for (PartEntity<?> partEntity : twilightforest$getPartEntityMap().values()) {
-			T t = type.tryCast(partEntity);
-			if (t != null && t.getBoundingBox().intersects(bb) && selector.test(t))
+		for (PartEntity<?> p : ((Level) (Object) this).twilightforest$parts()) {
+			T t = type.tryCast(p);
+			if (t != null && t.getBoundingBox().intersects(bb) && selector.test(t)) {
 				output.add(t);
+				if (output.size() >= maxResults)
+					break;
+			}
 		}
 	}
 
@@ -84,7 +76,7 @@ abstract class LevelMixin implements TwilightForestLevelExtension {
 		CallbackInfoReturnable<Boolean> cir,
 		@Local(name = "hasEntities") MutableBoolean hasEntities
 	) {
-		for (PartEntity<?> partEntity : twilightforest$getPartEntityMap().values()) {
+		for (PartEntity<?> partEntity : ((Level) (Object) this).twilightforest$parts()) {
 			T t = type.tryCast(partEntity);
 			if (t != null && t.getBoundingBox().intersects(bb) && selector.test(t)) {
 				hasEntities.setTrue();

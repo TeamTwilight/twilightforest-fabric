@@ -4,7 +4,6 @@ import com.google.common.reflect.TypeToken;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientEntityEvents;
 import net.fabricmc.fabric.api.client.model.loading.v1.CustomUnbakedBlockStateModel;
 import net.fabricmc.fabric.api.client.model.loading.v1.ExtraModelKey;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
@@ -91,7 +90,6 @@ import twilightforest.fabric.TFMapDecorationRendererManager;
 import twilightforest.fabric.TFRenderStateExtensions;
 import twilightforest.fabric.interfaces.PayloadContext;
 import twilightforest.fabric.util.AdvancedAddEntityPayload;
-import twilightforest.fabric.util.PartEntity;
 import twilightforest.init.*;
 import twilightforest.item.PotionFlaskItem;
 import twilightforest.item.travellers_gear.TravellersArmorBeltItem;
@@ -581,27 +579,6 @@ public final class TFClient implements ClientModInitializer {
 
 			state.setData(IceLayer.FROST_COUNT_KEY, frost.amount());
 			state.setData(IceLayer.FROST_ID_KEY, living.getId());
-		});
-
-		ClientEntityEvents.ENTITY_LOAD.register((entity, world) -> {
-			if (entity.twilightforest$isMultipartEntity()) {
-				PartEntity<?>[] parts = entity.twilightforest$getParts();
-				if (parts != null) {
-					for (PartEntity<?> part : parts) {
-						world.twilightforest$getPartEntityMap().put(part.getId(), part);
-					}
-				}
-			}
-		});
-		ClientEntityEvents.ENTITY_UNLOAD.register((entity, world) -> {
-			if (entity.twilightforest$isMultipartEntity()) {
-				PartEntity<?>[] parts = entity.twilightforest$getParts();
-				if (parts != null) {
-					for (PartEntity<?> part : parts) {
-						world.twilightforest$getPartEntityMap().remove(part.getId());
-					}
-				}
-			}
 		});
 	}
 }

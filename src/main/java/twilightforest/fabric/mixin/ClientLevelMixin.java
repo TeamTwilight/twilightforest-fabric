@@ -9,25 +9,59 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.RegistryAccess;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.dimension.DimensionType;
+import net.minecraft.world.level.storage.WritableLevelData;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import twilightforest.client.TwilightForestRenderInfo;
 import twilightforest.fabric.TFCommonHooks;
+import twilightforest.fabric.interfaces.extensions.TwilightForestClientLevelExtension;
+import twilightforest.fabric.util.PartEntity;
 import twilightforest.init.TFDimension;
 import twilightforest.init.TFParticleType;
 import twilightforest.tags.TFBlockTags;
 
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
+
 @Mixin(ClientLevel.class)
-abstract class ClientLevelMixin  {
+abstract class ClientLevelMixin extends Level implements TwilightForestClientLevelExtension {
+	protected ClientLevelMixin(WritableLevelData levelData, ResourceKey<Level> dimension, RegistryAccess registryAccess, Holder<DimensionType> dimensionTypeRegistration, boolean isClientSide, boolean isDebug, long biomeZoomSeed, int maxChainedNeighborUpdates) {
+		super(levelData, dimension, registryAccess, dimensionTypeRegistration, isClientSide, isDebug, biomeZoomSeed, maxChainedNeighborUpdates);
+	}
+
+	@Unique
+	private final List<PartEntity<?>> tf$multipartParts = new ArrayList<>();
+
+	@Override
+	public Collection<? extends PartEntity<?>> twilightforest$parts() {
+		return tf$multipartParts;
+	}
+
+	@Override
+	public void twilightforest$addClientMultipart(PartEntity<?> partEntity) {
+		tf$multipartParts.add(partEntity);
+	}
+
+	@Override
+	public void twilightforest$removeClientMultipart(PartEntity<?> partEntity) {
+		tf$multipartParts.remove(partEntity);
+	}
 
 	@Shadow
 	@Final
