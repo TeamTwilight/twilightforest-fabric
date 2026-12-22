@@ -61,15 +61,6 @@ abstract class LivingEntityMixin extends Entity {
 	@Shadow
 	protected ItemStack useItem;
 
-	@Shadow
-	public abstract boolean isUsingItem();
-
-	@Shadow
-	protected abstract void updateUsingItem(ItemStack useItem);
-
-	@Shadow
-	public abstract void stopUsingItem();
-
 	public LivingEntityMixin(EntityType<?> type, Level level) {
 		super(type, level);
 	}
