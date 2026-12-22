@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.*;
 import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.fabricmc.fabric.api.resource.v1.ResourceLoader;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.animal.pig.PigModel;
@@ -105,6 +106,9 @@ public final class TFClient implements ClientModInitializer {
 	@Override
 	@SuppressWarnings({"rawtypes", "unchecked"})
 	public void onInitializeClient() {
+		if (FabricLoader.getInstance().isModLoaded("sodium"))
+			TFCommon.LOGGER.warn("Warning! You may experience minor visual issues when Sodium is installed alongside Twilight Forest. Such issues should be reported to https://github.com/TeamTwilight/twilightforest-fabric/issues.");
+
 		TFKeyBinds.register();
 		ColorHandler.registerBlockColors();
 		ColorHandler.registerItemColors();
