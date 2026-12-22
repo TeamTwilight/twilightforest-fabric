@@ -34,8 +34,8 @@ abstract class SpreadPlayersCommandMixin {
 		boolean resetCamera,
 		Operation<Boolean> original
 	) {
-		if (HostileMountEvents.preventTeleportingOffHostileMounts(instance))
-			return original.call(instance, level, x, y, z, relatives, newYRot, newXRot, resetCamera);
-		return false;
+		if (!HostileMountEvents.preventTeleportingOffHostileMounts(instance))
+			return false;
+		return original.call(instance, level, x, y, z, relatives, newYRot, newXRot, resetCamera);
 	}
 }

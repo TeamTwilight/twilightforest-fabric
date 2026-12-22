@@ -24,7 +24,7 @@ abstract class StructureStartMixin {
 		@Local(argsOnly = true, name = "tag") CompoundTag tag,
 		@Local(name = "pieces") PiecesContainer pieces
 	) {
-		return (original.getStructure() instanceof CustomStructureData s)
+		return original.getStructure() instanceof CustomStructureData s
 			? s.forDeserialization(original.getStructure(), original.getChunkPos(), original.getReferences(), pieces, tag)
 			: original;
 	}
