@@ -2,16 +2,12 @@ package twilightforest.fabric.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.core.NonNullList;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.components.item.ItemDisplayContents;
-import twilightforest.init.TFDataComponents;
-import twilightforest.init.custom.TravellersModifiersManager;
+import twilightforest.asmhooks.MapHooks;
 
 import java.util.function.Predicate;
 
@@ -31,20 +27,6 @@ abstract class MapItemSavedDataMixin {
 		Predicate<ItemStack> predicate,
 		Operation<Boolean> original
 	) {
-		boolean o = original.call(instance, predicate);
-		if (o)
-			return true;
-		ItemStack headStack = instance.player.getItemBySlot(EquipmentSlot.HEAD);
-		if (!TravellersModifiersManager.isModifierActive(instance.player, headStack, TravellersModifiersManager.ITEM_DISPLAY_MODIFIER))
-			return false;
-		ItemDisplayContents contents = headStack.get(TFDataComponents.ITEM_DISPLAY.value());
-		if (contents == null || contents.isEmpty())
-			return false;
-		NonNullList<ItemStack> items = contents.items();
-		int activeMapSlot = contents.findActiveMapSlot();
-		if (activeMapSlot < 0)
-			return false;
-		ItemStack map = items.get(activeMapSlot);
-		return !map.isEmpty() && predicate.test(map);
+		return MapHooks.updateMapsInGoggles(instance, predicate, original.call(instance, predicate));
 	}
 }

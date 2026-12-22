@@ -6,10 +6,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.entity.EntityTypeTest;
-import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 import org.apache.commons.lang3.mutable.MutableBoolean;
 import org.jspecify.annotations.Nullable;
@@ -18,8 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import twilightforest.TFCommon;
-import twilightforest.block.CloudBlock;
+import twilightforest.asmhooks.BlockHooks;
 import twilightforest.fabric.util.PartEntity;
 
 import java.util.List;
@@ -94,22 +90,6 @@ abstract class LevelMixin {
 		Biome.Precipitation original,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		Level self = (Level) (Object) this;
-		if (original != Biome.Precipitation.RAIN && TFCommon.config().getCommonCloudBlockPrecipitationDistance() > 0) {
-			if (!self.hasChunkAt(pos))
-				return original;
-			LevelChunk chunk = self.getChunkAt(pos);
-			for (int y = pos.getY(); y < pos.getY() + TFCommon.config().getCommonCloudBlockPrecipitationDistance(); y++) {
-				BlockPos newPos = pos.atY(y);
-				BlockState state = chunk.getBlockState(newPos);
-				if (state.getBlock() instanceof CloudBlock cloudBlock) {
-					return cloudBlock.getCurrentPrecipitation(newPos, self, self.getRainLevel(1.0F)).getLeft();
-				}
-				if (Heightmap.Types.MOTION_BLOCKING.isOpaque().test(state)) {
-					return original;
-				}
-			}
-		}
-		return original;
+		return BlockHooks.precipitationAt(original, (Level) (Object) this, pos);
 	}
 }

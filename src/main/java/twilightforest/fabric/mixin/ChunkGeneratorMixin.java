@@ -12,7 +12,7 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.util.WorldUtil;
+import twilightforest.asmhooks.MapHooks;
 
 @Mixin(ChunkGenerator.class)
 abstract class ChunkGeneratorMixin {
@@ -32,6 +32,6 @@ abstract class ChunkGeneratorMixin {
 		@Local(argsOnly = true, name = "maxSearchRadius") int maxSearchRadius,
 		@Local(argsOnly = true, name = "createReference") boolean createReference
 	) {
-		return WorldUtil.findNearestMapLandmark(level, wantedStructures, pos, maxSearchRadius, createReference).orElse(original);
+		return MapHooks.resolveNearestNonRandomSpreadMapStructure(original, level, wantedStructures, pos, maxSearchRadius, createReference);
 	}
 }

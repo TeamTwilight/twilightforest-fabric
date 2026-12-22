@@ -6,7 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.block.SlimeBlock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.init.custom.TravellersModifiersManager;
+import twilightforest.asmhooks.BlockHooks;
 
 @Mixin(SlimeBlock.class)
 abstract class SlimeBlockMixin {
@@ -22,6 +22,6 @@ abstract class SlimeBlockMixin {
 		boolean original,
 		@Local(argsOnly = true, name = "entity") Entity entity
 	) {
-		return TravellersModifiersManager.isModifierActive(entity, TravellersModifiersManager.UNRESTRAINED_MODIFIER) || original;
+		return BlockHooks.resetSlimeMomentumWithUnrestrained(original, entity);
 	}
 }

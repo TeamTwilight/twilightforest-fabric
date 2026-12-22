@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.util.BeanAccess;
+import twilightforest.asmhooks.MultipartHooks;
 
 import java.util.function.Consumer;
 
@@ -76,6 +76,6 @@ abstract class ServerEntityMixin {
 		)
 	)
 	private Entity tf$sendDirtyEntityData(Entity original) {
-		return BeanAccess.multipartEntityUtil.sendDirtyMultipartEntityData(entity);
+		return MultipartHooks.sendDirtyEntityData(original);
 	}
 }

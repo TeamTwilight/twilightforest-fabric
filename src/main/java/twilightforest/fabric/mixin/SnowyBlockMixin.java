@@ -6,13 +6,13 @@ import net.minecraft.world.level.block.SnowyBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.block.SnowLoggable;
+import twilightforest.asmhooks.BlockHooks;
 
 @Mixin(SnowyBlock.class)
 abstract class SnowyBlockMixin {
 
 	@ModifyReturnValue(
-		method = "isSnowySetting",
+		method = "isSnowySetting(Lnet/minecraft/world/level/block/state/BlockState;)Z",
 		at = @At("RETURN"),
 		allow = 1
 	)
@@ -20,6 +20,6 @@ abstract class SnowyBlockMixin {
 		boolean original,
 		@Local(argsOnly = true, name = "aboveState") BlockState aboveState
 	) {
-		return original || (aboveState.getBlock() instanceof SnowLoggable && aboveState.getValue(SnowLoggable.SNOW_LAYERS) > 0);
+		return BlockHooks.keepSnowyStateForSnowloggableBlocks(original, aboveState);
 	}
 }

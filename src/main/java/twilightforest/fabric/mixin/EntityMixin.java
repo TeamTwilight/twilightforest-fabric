@@ -10,21 +10,19 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import twilightforest.asmhooks.EntityHooks;
 import twilightforest.block.CloudBlock;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.TFCommonHooks;
-import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.tags.TFBlockTags;
 
 @Mixin(Entity.class)
@@ -98,7 +96,7 @@ abstract class EntityMixin {
 		expect = 3
 	)
 	private float tf$getBlockJumpFactor$getBlockSpeedFactor(float original) {
-		return TravellersModifiersManager.isModifierActive((Entity) (Object) this, TravellersModifiersManager.UNRESTRAINED_MODIFIER) ? 1.0F : original;
+		return EntityHooks.resetFactorWithUnrestrained(original, (Entity) (Object) this);
 	}
 
 	@ModifyReceiver(
@@ -111,9 +109,6 @@ abstract class EntityMixin {
 		expect = 2
 	)
 	private Entity tf$move(Entity instance) {
-		if (!(instance instanceof LivingEntity living) || ((EntityAccessor) living).tf$getStuckSpeedMultiplier().lengthSqr() <= 1.0E-7 || !TravellersModifiersManager.isModifierActive(instance, TravellersModifiersManager.UNRESTRAINED_MODIFIER))
-			return instance;
-		((EntityAccessor) living).tf$setStuckSpeedMultiplier(Vec3.ZERO);
-		return instance;
+		return EntityHooks.resetStuckUnrestrained(instance);
 	}
 }

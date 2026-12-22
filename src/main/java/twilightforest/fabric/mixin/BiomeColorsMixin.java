@@ -6,7 +6,7 @@ import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.world.level.biome.Biome;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.fabric.util.ClientBeanAccess;
+import twilightforest.asmhooks.BlockHooks;
 
 @Mixin(BiomeColors.class)
 abstract class BiomeColorsMixin {
@@ -21,6 +21,6 @@ abstract class BiomeColorsMixin {
 		@Local(argsOnly = true, name = "x") double x,
 		@Local(argsOnly = true, name = "z") double z
 	) {
-		return ClientBeanAccess.foliageColorHandler.get(original, biome, x, z);
+		return BlockHooks.resolveFoliageColor(original, biome, x, z);
 	}
 }

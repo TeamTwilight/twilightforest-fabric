@@ -15,7 +15,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -37,6 +36,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import twilightforest.asmhooks.BlockHooks;
+import twilightforest.asmhooks.EntityHooks;
 import twilightforest.components.entity.SlimySolesAttachment;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.events.ToolEvents;
@@ -48,7 +49,6 @@ import twilightforest.fabric.util.ExtensionUtil;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.item.MinotaurAxeItem;
-import twilightforest.item.travellers_gear.TravellersGearLogic;
 
 @Mixin(LivingEntity.class)
 abstract class LivingEntityMixin extends Entity {
@@ -243,7 +243,7 @@ abstract class LivingEntityMixin extends Entity {
 		)
 	)
 	private float tf$travelInAir(float original) {
-		return TravellersModifiersManager.isModifierActive((LivingEntity) (Object) this, TravellersModifiersManager.UNRESTRAINED_MODIFIER) ? 0.6F : original;
+		return BlockHooks.resetBlockFrictionWithUnrestrained(original, (LivingEntity) (Object) this);
 	}
 
 	@ModifyReturnValue(
@@ -254,15 +254,7 @@ abstract class LivingEntityMixin extends Entity {
 		boolean original,
 		@Local(argsOnly = true, name = "fluid") FluidState fluid
 	) {
-		if (!fluid.is(FluidTags.WATER))
-			return original;
-		LivingEntity self = (LivingEntity) (Object) this;
-		if (!TravellersModifiersManager.isModifierActive(self, TravellersModifiersManager.WATER_WALK_MODIFIER))
-			return original;
-		boolean isWaterWalking = TravellersGearLogic.isWaterWalking(self);
-		if (self.getFluidHeight(FluidTags.WATER) > 0 && isWaterWalking && self.level().getGameTime() % 3 == 1)
-			TravellersGearLogic.waterWalkingSplashEffect(self);
-		return isWaterWalking;
+		return EntityHooks.processWaterWalking(original, (LivingEntity) (Object) this, fluid);
 	}
 
 	@ModifyReturnValue(
@@ -270,10 +262,7 @@ abstract class LivingEntityMixin extends Entity {
 		at = @At("RETURN")
 	)
 	private VoxelShape tf$getLiquidCollisionShape(VoxelShape original) {
-		LivingEntity self = (LivingEntity) (Object) this;
-		if (!TravellersModifiersManager.isModifierActive(self, TravellersModifiersManager.WATER_WALK_MODIFIER))
-			return original;
-		return TravellersGearLogic.isWaterWalking(self) ? TravellersGearLogic.WATER_WALKING_COLLISION_SHAPE : original;
+		return EntityHooks.processLiquidCollisionShape(original, (LivingEntity) (Object) this);
 	}
 
 	@WrapMethod(method = "actuallyHurt(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/damagesource/DamageSource;F)V")

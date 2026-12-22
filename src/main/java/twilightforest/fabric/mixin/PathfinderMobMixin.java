@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import net.minecraft.world.entity.PathfinderMob;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.init.TFDataAttachments;
+import twilightforest.asmhooks.EntityHooks;
 
 @Mixin(PathfinderMob.class)
 abstract class PathfinderMobMixin {
@@ -14,7 +14,6 @@ abstract class PathfinderMobMixin {
 		at = @At("RETURN")
 	)
 	private boolean tf$shouldStayCloseToLeashHolder(boolean original) {
-		PathfinderMob self = (PathfinderMob) (Object) this;
-		return original && !self.hasAttached(TFDataAttachments.LEASH_PATHFINDER_OVERRIDE);
+		return EntityHooks.overrideStayCloseToHolder(original, (PathfinderMob) (Object) this);
 	}
 }
