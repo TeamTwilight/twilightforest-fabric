@@ -111,7 +111,6 @@
     "ItemTransforms$DeserializerMixin",
     "ItemTransformsMixin",
     "KeyboardHandlerMixin",
-    "LevelExtractorMixin",
     "LevelRendererMixin",
     "LocalPlayerMixin",
     "MapRendererMixin",
