@@ -39,7 +39,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import twilightforest.asmhooks.BlockHooks;
 import twilightforest.asmhooks.EntityHooks;
 import twilightforest.components.entity.SlimySolesAttachment;
-import twilightforest.events.HostileMountEvents;
 import twilightforest.events.ToolEvents;
 import twilightforest.events.TravellersGearEvents;
 import twilightforest.fabric.TFCommonHooks;
@@ -204,7 +203,7 @@ abstract class LivingEntityMixin extends Entity {
 		)
 	)
 	private boolean tf$checkPositionAndTeleport(boolean original) {
-		return HostileMountEvents.preventTeleportingOffHostileMounts((LivingEntity) (Object) this) && original;
+		return EntityHooks.preventTeleportingOffHostileMounts((LivingEntity) (Object) this) && original;
 	}
 
 	@WrapOperation(

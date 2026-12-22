@@ -1,8 +1,10 @@
 package twilightforest.asmhooks;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.decoration.LeashFenceKnotEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
@@ -12,10 +14,13 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.block.CloudBlock;
+import twilightforest.block.KeepsakeCasketBlock;
 import twilightforest.block.SnowLoggable;
 import twilightforest.block.WroughtIronFenceBlock;
 import twilightforest.client.FoliageColorHandler;
 import twilightforest.init.TFBlocks;
+import twilightforest.init.TFDataComponents;
+import twilightforest.init.TFItems;
 import twilightforest.init.custom.TravellersModifiersManager;
 
 public final class BlockHooks {
@@ -85,5 +90,20 @@ public final class BlockHooks {
 			return true;
 		}
 		return o;
+	}
+
+	public static ItemStack handleCasketCloneItemStack(ItemStack o, BlockState blockState) {
+		if (blockState.is(TFBlocks.KEEPSAKE_CASKET) && blockState.getValue(KeepsakeCasketBlock.BREAKAGE) > 0) {
+			ItemStack itemstack = new ItemStack(blockState.getBlock());
+			itemstack.applyComponents(DataComponentPatch.builder().set(TFDataComponents.CASKET_DAMAGE.value(), blockState.getValue(KeepsakeCasketBlock.BREAKAGE)).build());
+			return itemstack;
+		}
+		return o;
+	}
+
+	public static boolean canWalkOnPowderSnow(boolean o, ItemStack wearing) {
+		if (o)
+			return true;
+		return wearing.is(TFItems.YETI_BOOTS) || wearing.is(TFItems.ARCTIC_BOOTS) || wearing.is(TFItems.TRAVELLERS_BOOTS);
 	}
 }

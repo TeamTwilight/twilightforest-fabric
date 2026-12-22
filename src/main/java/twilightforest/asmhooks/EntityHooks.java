@@ -4,13 +4,20 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.level.ServerExplosion;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import twilightforest.entity.IHostileMount;
+import twilightforest.entity.projectile.LichBomb;
+import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.mixin.EntityAccessor;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.custom.TravellersModifiersManager;
 import twilightforest.item.travellers_gear.TravellersGearLogic;
+
+import java.util.List;
 
 public final class EntityHooks {
 
@@ -54,5 +61,20 @@ public final class EntityHooks {
 		((EntityAccessor) living).tf$setStuckSpeedMultiplier(Vec3.ZERO);
 
 		return entity;
+	}
+
+	public static List<Entity> handleLichBombAffectedEntities(List<Entity> o, ServerExplosion explosion) {
+		if (explosion.getDirectSourceEntity() instanceof LichBomb)
+			o.removeIf(affected -> affected instanceof ItemEntity || affected instanceof LichBomb);
+		return o;
+	}
+
+	public static boolean preventTeleportingOffHostileMounts(Entity entity) {
+		return !(entity instanceof LivingEntity living) || !HostileMountEvents.isRidingUnfriendly(living);
+	}
+
+	public static void preventHostileMountCrouching(Entity entity) {
+		if (entity instanceof IHostileMount)
+			entity.getPassengers().forEach(e -> e.setShiftKeyDown(false));
 	}
 }

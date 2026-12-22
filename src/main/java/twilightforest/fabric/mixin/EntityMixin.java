@@ -63,7 +63,7 @@ abstract class EntityMixin {
 	) {
 		original.call(instance);
 		TFCommonHooks.updateShields(instance);
-		TFCommonHooks.preventHostileMountCrouching(instance);
+		EntityHooks.preventHostileMountCrouching(instance);
 		TFCommonHooks.updateOtherModifiers(instance);
 	}
 

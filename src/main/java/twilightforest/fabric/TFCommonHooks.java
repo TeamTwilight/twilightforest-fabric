@@ -41,7 +41,6 @@ import twilightforest.TFCommon;
 import twilightforest.block.CloudBlock;
 import twilightforest.block.TFPortalBlock;
 import twilightforest.components.entity.SlimySolesAttachment;
-import twilightforest.entity.IHostileMount;
 import twilightforest.entity.projectile.ITFProjectile;
 import twilightforest.events.ProgressionEvents;
 import twilightforest.fabric.util.ItemAttributeModifierContext;
@@ -68,11 +67,6 @@ public final class TFCommonHooks {
 		if (entity instanceof LivingEntity living && !living.level().isClientSide() && living.hasAttached(TFDataAttachments.FORTIFICATION_SHIELDS)) {
 			entity.getAttachedOrCreate(TFDataAttachments.FORTIFICATION_SHIELDS).tick(living);
 		}
-	}
-
-	public static void preventHostileMountCrouching(Entity entity) {
-		if (entity instanceof IHostileMount)
-			entity.getPassengers().forEach(e -> e.setShiftKeyDown(false));
 	}
 
 	public static void updateOtherModifiers(Entity entity) {

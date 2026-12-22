@@ -43,11 +43,6 @@ public class HostileMountEvents {
 			hostileDismount(player);
 	}
 
-	public static boolean preventTeleportingOffHostileMounts(Entity entity) {
-		// if our grabbed target tries to teleport dont let them
-		return !(entity instanceof LivingEntity living) || !isRidingUnfriendly(living);
-	}
-
 	public static void hostileDismount(Entity rider) {
 		HostileMountEvents.allowDismount = true;
 		rider.stopRiding();

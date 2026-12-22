@@ -8,7 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Relative;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.events.HostileMountEvents;
+import twilightforest.asmhooks.EntityHooks;
 
 import java.util.Set;
 
@@ -34,7 +34,7 @@ abstract class SpreadPlayersCommandMixin {
 		boolean resetCamera,
 		Operation<Boolean> original
 	) {
-		if (!HostileMountEvents.preventTeleportingOffHostileMounts(instance))
+		if (!EntityHooks.preventTeleportingOffHostileMounts(instance))
 			return false;
 		return original.call(instance, level, x, y, z, relatives, newYRot, newXRot, resetCamera);
 	}

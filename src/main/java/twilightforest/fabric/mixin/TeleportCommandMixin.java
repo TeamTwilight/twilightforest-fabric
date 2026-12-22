@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.events.HostileMountEvents;
+import twilightforest.asmhooks.EntityHooks;
 
 import java.util.Set;
 
@@ -36,7 +36,7 @@ abstract class TeleportCommandMixin {
 		@Nullable LookAt lookAt,
 		CallbackInfo ci
 	) {
-		if (!HostileMountEvents.preventTeleportingOffHostileMounts(victim))
+		if (!EntityHooks.preventTeleportingOffHostileMounts(victim))
 			ci.cancel();
 	}
 }

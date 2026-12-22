@@ -1,37 +1,25 @@
 package twilightforest.fabric.mixin;
 
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.minecraft.server.level.ServerLevel;
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.ServerExplosion;
-import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.entity.projectile.LichBomb;
+import twilightforest.asmhooks.EntityHooks;
 
 import java.util.List;
 
 @Mixin(ServerExplosion.class)
 abstract class ServerExplosionMixin {
 
-	@WrapOperation(
+	@ModifyExpressionValue(
 		method = "hurtEntities()V",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/server/level/ServerLevel;getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;)Ljava/util/List;"
 		)
 	)
-	private List<Entity> tf$hurtEntities(
-		ServerLevel instance,
-		Entity entity,
-		AABB aabb,
-		Operation<List<Entity>> original
-	) {
-		List<Entity> affectedEntities = original.call(instance, entity, aabb);
-		if (((ServerExplosion)(Object)this).getDirectSourceEntity() instanceof LichBomb)
-			affectedEntities.removeIf(affected -> affected instanceof ItemEntity || affected instanceof LichBomb);
-		return affectedEntities;
+	private List<Entity> tf$hurtEntities(List<Entity> original) {
+		return EntityHooks.handleLichBombAffectedEntities(original, (ServerExplosion) (Object)this);
 	}
 }

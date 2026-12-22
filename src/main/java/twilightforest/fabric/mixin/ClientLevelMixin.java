@@ -27,6 +27,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import twilightforest.asmhooks.EntityHooks;
 import twilightforest.client.TwilightForestRenderInfo;
 import twilightforest.fabric.TFCommonHooks;
 import twilightforest.fabric.interfaces.extensions.TwilightForestClientLevelExtension;
@@ -91,7 +92,7 @@ abstract class ClientLevelMixin extends Level implements TwilightForestClientLev
 	) {
 		original.call(instance);
 		TFCommonHooks.updateShields(instance);
-		TFCommonHooks.preventHostileMountCrouching(instance);
+		EntityHooks.preventHostileMountCrouching(instance);
 		TFCommonHooks.updateOtherModifiers(instance);
 	}
 

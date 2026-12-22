@@ -6,7 +6,7 @@ import net.minecraft.world.entity.monster.Shulker;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.events.HostileMountEvents;
+import twilightforest.asmhooks.EntityHooks;
 
 @Mixin(Shulker.class)
 abstract class ShulkerMixin {
@@ -20,7 +20,7 @@ abstract class ShulkerMixin {
 	)
 	private @Nullable Direction tf$teleportSomewhere(@Nullable Direction original) {
 		if (original != null)
-			if (!HostileMountEvents.preventTeleportingOffHostileMounts((Shulker) (Object) this))
+			if (!EntityHooks.preventTeleportingOffHostileMounts((Shulker) (Object) this))
 				return null;
 		return original;
 	}

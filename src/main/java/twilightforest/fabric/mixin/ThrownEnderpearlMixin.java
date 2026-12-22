@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownEnderpearl;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.events.HostileMountEvents;
+import twilightforest.asmhooks.EntityHooks;
 
 @Mixin(ThrownEnderpearl.class)
 abstract class ThrownEnderpearlMixin {
@@ -22,6 +22,6 @@ abstract class ThrownEnderpearlMixin {
 		boolean original,
 		@Local(name = "player") ServerPlayer player
 	) {
-		return HostileMountEvents.preventTeleportingOffHostileMounts(player) && original;
+		return EntityHooks.preventTeleportingOffHostileMounts(player) && original;
 	}
 }

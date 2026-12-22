@@ -3,7 +3,6 @@ package twilightforest.fabric.mixin;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.NaturalSpawner;
@@ -11,10 +10,7 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.events.EntityEvents;
-
-import java.util.ArrayList;
-import java.util.List;
+import twilightforest.asmhooks.WorldgenHooks;
 
 @Mixin(NaturalSpawner.class)
 abstract class NaturalSpawnerMixin {
@@ -32,10 +28,6 @@ abstract class NaturalSpawnerMixin {
 		@Local(argsOnly = true, name = "mobCategory") MobCategory mobCategory,
 		@Local(argsOnly = true, name = "pos") BlockPos pos
 	) {
-		List<Weighted<MobSpawnSettings.SpawnerData>> potentialSpawns = new ArrayList<>();
-		EntityEvents.gatherPotentialSpawns(structureManager, mobCategory, pos, potentialSpawns::add);
-		return potentialSpawns.isEmpty()
-			? original
-			: WeightedList.of(potentialSpawns);
+		return WorldgenHooks.handleStructureSpawns(original, structureManager, mobCategory, pos);
 	}
 }
