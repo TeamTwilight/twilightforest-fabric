@@ -4,6 +4,8 @@ import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
@@ -58,6 +60,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec2;
 import tamaized.beanification.Autowired;
+import tamaized.beanification.connector.fabric.RequiresEnv;
 import twilightforest.TFCommon;
 import twilightforest.client.TwilightForestRenderInfo;
 import twilightforest.client.event.ClientGameEvents;
@@ -78,12 +81,15 @@ import twilightforest.network.*;
 import twilightforest.tags.TFBlockTags;
 import twilightforest.tags.TFItemTags;
 
+@Environment(EnvType.CLIENT)
 public final class ClientHooks {
 
 	@Autowired
+	@RequiresEnv(EnvType.CLIENT)
 	private static CloudEvents cloudEvents;
 
 	@Autowired
+	@RequiresEnv(EnvType.CLIENT)
 	private static ClientGameEvents clientGameEvents;
 
 	public static final RenderStateDataKey<Boolean> HIDE_HEAD_KEY = RenderStateDataKey.create(() -> "hide_head");

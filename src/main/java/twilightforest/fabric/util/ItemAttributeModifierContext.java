@@ -12,7 +12,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
-public class ItemAttributeModifierContext {
+public final class ItemAttributeModifierContext {
 
 	private final ItemStack stack;
 	private final ItemAttributeModifiers defaultModifiers;
