@@ -23,8 +23,8 @@ abstract class AbstractClientPlayerMixin {
 		@Local(name = "modifier") float modifier
 	) {
 		AbstractClientPlayer player = (AbstractClientPlayer) (Object) this;
-		float newFovModifier;
-		newFovModifier = ClientHooks.updateBowFOV(original, player, modifier);
+		float newFovModifier = original;
+		newFovModifier = ClientHooks.updateBowFOV(newFovModifier, player, modifier);
 		newFovModifier = ClientHooks.excludeStraightAheadFromFov(newFovModifier, player, modifier, effectScale);
 		newFovModifier = ClientHooks.updateZoomState(newFovModifier, player);
 		return newFovModifier;

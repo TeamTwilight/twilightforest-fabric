@@ -361,7 +361,7 @@ public final class ClientHooks {
 		if (isUsingZoom)
 			newModifier = newModifier * zoomModifier;
 		if (isUsingZoom == wasUsingZoom)
-			return o;
+			return newModifier;
 
 		localPlayer.setAttached(TFDataAttachments.IS_USING_GOGGLES_ZOOM_MODIFIER, isUsingZoom);
 		localPlayer.playSound(isUsingZoom ? TFSounds.GOGGLES_ZOOM_IN.value() : TFSounds.GOGGLES_ZOOM_OUT.value());
