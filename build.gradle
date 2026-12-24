@@ -108,8 +108,6 @@ base {
 
 loom {
 	def mod_id = project.mod_id
-	version = project.mod_version
-
 	accessWidenerPath = file("src/main/resources/twilightforest.ct")
 
 	mods {
