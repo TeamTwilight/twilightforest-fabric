@@ -20,7 +20,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import twilightforest.asmhooks.EntityHooks;
-import twilightforest.fabric.TFCommonHooks;
 import twilightforest.fabric.interfaces.extensions.TwilightForestServerLevelExtension;
 import twilightforest.fabric.util.PartEntity;
 
@@ -91,8 +90,8 @@ abstract class ServerLevelMixin extends Level implements TwilightForestServerLev
 		Operation<Void> original
 	) {
 		original.call(instance);
-		TFCommonHooks.updateShields(instance);
+		EntityHooks.updateShields(instance);
 		EntityHooks.preventHostileMountCrouching(instance);
-		TFCommonHooks.updateOtherModifiers(instance);
+		EntityHooks.updateOtherModifiers(instance);
 	}
 }

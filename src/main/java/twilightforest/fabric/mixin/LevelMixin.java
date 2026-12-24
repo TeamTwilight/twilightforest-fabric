@@ -16,7 +16,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import twilightforest.asmhooks.BlockHooks;
-import twilightforest.fabric.util.PartEntity;
+import twilightforest.asmhooks.MultipartHooks;
 
 import java.util.List;
 import java.util.function.Predicate;
@@ -28,37 +28,28 @@ abstract class LevelMixin {
 		method = "getEntities(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;)Ljava/util/List;",
 		at = @At("RETURN")
 	)
-	private List<Entity> carminite$appendPartEntitiesFirst(
+	private List<Entity> tf$getEntities(
 		List<Entity> original,
 		@Local(argsOnly = true, name = "except") @Nullable Entity except,
 		@Local(argsOnly = true, name = "bb") AABB bb,
 		@Local(argsOnly = true, name = "selector") Predicate<? super Entity> selector
 	) {
-		for (PartEntity<?> partEntity : ((Level) (Object) this).twilightforest$parts())
-			if (partEntity != except && partEntity.getParent() != except && selector.test(partEntity) && bb.intersects(partEntity.getBoundingBox()))
-				original.add(partEntity);
-		return original;
+		return MultipartHooks.getMultipartEntities(original, (Level) (Object) this, except, bb, selector);
 	}
 
 	@Inject(
 		method = "getEntities(Lnet/minecraft/world/level/entity/EntityTypeTest;Lnet/minecraft/world/phys/AABB;Ljava/util/function/Predicate;Ljava/util/List;I)V",
 		at = @At("TAIL")
 	)
-	private <T extends Entity> void tf$getEntitiesSecond(
+	private <T extends Entity> void tf$getEntities$typeTest(
 		EntityTypeTest<Entity, T> type,
 		AABB bb,
 		Predicate<? super T> selector,
 		List<? super T> output,
-		int maxResults, CallbackInfo ci
+		int maxResults,
+		CallbackInfo ci
 	) {
-		for (PartEntity<?> p : ((Level) (Object) this).twilightforest$parts()) {
-			T t = type.tryCast(p);
-			if (t != null && t.getBoundingBox().intersects(bb) && selector.test(t)) {
-				output.add(t);
-				if (output.size() >= maxResults)
-					break;
-			}
-		}
+		MultipartHooks.getMultipartEntitiesWithTypeTest((Level) (Object) this, type, bb, selector, output, maxResults);
 	}
 
 	@Inject(
@@ -72,13 +63,7 @@ abstract class LevelMixin {
 		CallbackInfoReturnable<Boolean> cir,
 		@Local(name = "hasEntities") MutableBoolean hasEntities
 	) {
-		for (PartEntity<?> partEntity : ((Level) (Object) this).twilightforest$parts()) {
-			T t = type.tryCast(partEntity);
-			if (t != null && t.getBoundingBox().intersects(bb) && selector.test(t)) {
-				hasEntities.setTrue();
-				break;
-			}
-		}
+		MultipartHooks.hasMultipartEntities((Level) (Object) this, type, bb, selector, hasEntities);
 	}
 
 	@ModifyReturnValue(

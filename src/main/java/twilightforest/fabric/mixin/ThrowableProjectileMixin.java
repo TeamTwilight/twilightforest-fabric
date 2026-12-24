@@ -8,7 +8,7 @@ import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.fabric.TFCommonHooks;
+import twilightforest.asmhooks.EntityHooks;
 
 @Mixin(ThrowableProjectile.class)
 abstract class ThrowableProjectileMixin {
@@ -28,6 +28,6 @@ abstract class ThrowableProjectileMixin {
 		@Local(name = "result") HitResult result
 	) {
 		ThrowableProjectile self = (ThrowableProjectile) (Object) this;
-		return original && TFCommonHooks.onProjectileImpact(self, result);
+		return original && EntityHooks.onProjectileImpact(self, result);
 	}
 }

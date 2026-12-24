@@ -14,10 +14,10 @@ import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import twilightforest.asmhooks.PlayerHooks;
 
 @Mixin(FirstPersonHandsAndItems.class)
 abstract class FirstPersonHandsAndItemsMixin {
@@ -27,9 +27,6 @@ abstract class FirstPersonHandsAndItemsMixin {
 
 	@Shadow
 	private ItemStack offHandItem;
-
-	@Unique
-	private static int tf$slotMainHand = 0;
 
 	@ModifyExpressionValue(
 		method = "extractMapRenderState(Lnet/minecraft/client/player/LocalPlayer;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/renderer/state/MapRenderState;)Z",
@@ -61,8 +58,8 @@ abstract class FirstPersonHandsAndItemsMixin {
 		@Share(value = "swapAnimMain", namespace = "tf") LocalBooleanRef swapAnimMain,
 		@Share(value = "swapAnimOff", namespace = "tf") LocalBooleanRef swapAnimOff
 	) {
-		swapAnimMain.set(tf$shouldCauseReequipAnimation(this.mainHandItem, nextMainHand, player.getInventory().getSelectedSlot()));
-		swapAnimOff.set(tf$shouldCauseReequipAnimation(this.offHandItem, nextOffHand, -1));
+		swapAnimMain.set(PlayerHooks.shouldCauseReequipAnimation(this.mainHandItem, nextMainHand, player.getInventory().getSelectedSlot()));
+		swapAnimOff.set(PlayerHooks.shouldCauseReequipAnimation(this.offHandItem, nextOffHand, -1));
 
 		if (!swapAnimMain.get() && this.mainHandItem != nextMainHand)
 			this.mainHandItem = nextMainHand;
@@ -70,7 +67,6 @@ abstract class FirstPersonHandsAndItemsMixin {
 		if (!swapAnimOff.get() && this.offHandItem != nextOffHand)
 			this.offHandItem = nextOffHand;
 	}
-
 
 	@Definition(id = "mainHandItem", field = "Lnet/minecraft/client/player/FirstPersonHandsAndItems;mainHandItem:Lnet/minecraft/world/item/ItemStack;")
 	@Definition(id = "nextMainHand", local = @Local(type = ItemStack.class, ordinal = 0))
@@ -98,29 +94,5 @@ abstract class FirstPersonHandsAndItemsMixin {
 		@Share(value = "swapAnimOff", namespace = "tf") LocalBooleanRef swapAnimOff
 	) {
 		return swapAnimOff.get();
-	}
-
-	@Unique
-	private static boolean tf$shouldCauseReequipAnimation(ItemStack from, ItemStack to, int slot) {
-		boolean fromInvalid = from.isEmpty();
-		boolean toInvalid = to.isEmpty();
-
-		if (fromInvalid && toInvalid)
-			return false;
-
-		if (fromInvalid || toInvalid)
-			return true;
-
-		boolean changed = false;
-		if (slot != -1) {
-			changed = slot != tf$slotMainHand;
-			tf$slotMainHand = slot;
-		}
-
-		return from.getItem().twilightforest$shouldCauseReequipAnimation(
-			from,
-			to,
-			changed
-		);
 	}
 }

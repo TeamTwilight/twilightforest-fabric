@@ -3,7 +3,7 @@ package twilightforest.fabric.interfaces.extensions;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import twilightforest.fabric.TFCommonHooks;
+import twilightforest.asmhooks.CommonHooks;
 import twilightforest.fabric.util.ItemAttributeModifierContext;
 
 public interface TwilightForestItemStackExtension {
@@ -14,7 +14,7 @@ public interface TwilightForestItemStackExtension {
 
 	default ItemAttributeModifiers twilightforest$getAttributeModifiers() {
 		ItemAttributeModifierContext context = new ItemAttributeModifierContext(self(), self().getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY));
-		TFCommonHooks.activateAndDeactivateTravellersModifiers(context);
+		CommonHooks.activateAndDeactivateTravellersModifiers(context);
 		return context.build();
 	}
 

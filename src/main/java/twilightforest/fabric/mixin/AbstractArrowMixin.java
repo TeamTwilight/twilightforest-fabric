@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.TFCommonHooks;
+import twilightforest.asmhooks.EntityHooks;
 
 @Mixin(AbstractArrow.class)
 abstract class AbstractArrowMixin {
@@ -27,7 +27,7 @@ abstract class AbstractArrowMixin {
 		CallbackInfo ci
 	) {
 		AbstractArrow self = (AbstractArrow) (Object) this;
-		if (!TFCommonHooks.onProjectileImpact(self, blockHitResult))
+		if (!EntityHooks.onProjectileImpact(self, blockHitResult))
 			ci.cancel();
 	}
 
@@ -45,7 +45,7 @@ abstract class AbstractArrowMixin {
 		@Local(name = "firstEntityHit") EntityHitResult firstEntityHit
 	) {
 		AbstractArrow self = (AbstractArrow) (Object) this;
-		if (firstEntityHit.getType() == HitResult.Type.MISS || !TFCommonHooks.onProjectileImpact(self, firstEntityHit))
+		if (firstEntityHit.getType() == HitResult.Type.MISS || !EntityHooks.onProjectileImpact(self, firstEntityHit))
 			ci.cancel();
 	}
 }

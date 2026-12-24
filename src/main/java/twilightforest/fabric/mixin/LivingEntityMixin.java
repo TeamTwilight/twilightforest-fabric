@@ -5,23 +5,13 @@ import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
-import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -38,16 +28,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import twilightforest.asmhooks.BlockHooks;
 import twilightforest.asmhooks.EntityHooks;
-import twilightforest.components.entity.SlimySolesAttachment;
-import twilightforest.events.ToolEvents;
-import twilightforest.events.TravellersGearEvents;
-import twilightforest.fabric.TFCommonHooks;
 import twilightforest.fabric.interfaces.extensions.TwilightForestBlockExtension;
-import twilightforest.fabric.util.BeanAccess;
 import twilightforest.fabric.util.ExtensionUtil;
 import twilightforest.init.*;
-import twilightforest.init.custom.TravellersModifiersManager;
-import twilightforest.item.MinotaurAxeItem;
 
 @Mixin(LivingEntity.class)
 abstract class LivingEntityMixin extends Entity {
@@ -142,17 +125,8 @@ abstract class LivingEntityMixin extends Entity {
 		CallbackInfoReturnable<Boolean> cir,
 		@Local(name = "effectiveFallDistance") double effectiveFallDistance
 	) {
-		LivingEntity self = (LivingEntity) (Object) this;
-		ItemStack boots = self.getItemBySlot(EquipmentSlot.FEET);
-		Float coefficient = boots.get(TFDataComponents.SLIMY_SOLES_COEFFICIENT.value());
-		SlimySolesAttachment slimySolesAttachment = self.getAttachedOrCreate(TFDataAttachments.SLIMY_SOLES_BOUNCE_INFO);
-		if (!self.isShiftKeyDown() && TravellersModifiersManager.isModifierActive(self, boots, TravellersModifiersManager.SLIMY_SOLES_MODIFIER) && coefficient != null && (TravellersGearEvents.calculateFallDamage(self, effectiveFallDistance, damageModifier) > 0 || slimySolesAttachment.forceBounce)) {
-			slimySolesAttachment.bounceVelocity = -self.getDeltaMovement().y() * Math.sqrt(coefficient);
-			slimySolesAttachment.doubleJumpBoostVelocity = slimySolesAttachment.bounceVelocity;
-			slimySolesAttachment.hasBounced = false;
-			self.setAttached(TFDataAttachments.SLIMY_SOLES_BOUNCE_INFO, slimySolesAttachment);
+		if (!EntityHooks.reduceSlimySolesFallDamage((LivingEntity) (Object) this, effectiveFallDistance, damageModifier))
 			cir.setReturnValue(false);
-		}
 	}
 
 	@Inject(
@@ -166,8 +140,8 @@ abstract class LivingEntityMixin extends Entity {
 	)
 	private void tf$jumpFromGround(CallbackInfo ci) {
 		LivingEntity self = (LivingEntity) (Object) this;
-		TFCommonHooks.addCloudJumpParticles(self);
-		TFCommonHooks.cancelSlimySolesJump(self);
+		EntityHooks.addCloudJumpParticles(self);
+		EntityHooks.cancelSlimySolesJump(self);
 	}
 
 	@ModifyArg(
@@ -179,11 +153,7 @@ abstract class LivingEntityMixin extends Entity {
 		index = 0
 	)
 	private double tf$getVisibilityPercent(double visibilityPercent) {
-		LivingEntity self = (LivingEntity) (Object) this;
-		if (!self.isInvisible())
-			return visibilityPercent;
-		float cover = self.getArmorCoverPercentage();
-		return Math.max(0, visibilityPercent * Math.max(cover - BeanAccess.armorUtil.getShroudedArmorPercentage(self), 0.1F) / Math.max(cover, 0.1F));
+		return EntityHooks.modifyArmorVisibility(visibilityPercent, (LivingEntity) (Object) this);
 	}
 
 	@ModifyExpressionValue(
@@ -197,32 +167,22 @@ abstract class LivingEntityMixin extends Entity {
 		return EntityHooks.preventTeleportingOffHostileMounts((LivingEntity) (Object) this) && original;
 	}
 
-	@WrapOperation(
+	@ModifyArg(
 		method = "doHurtEquipment(Lnet/minecraft/world/damagesource/DamageSource;F[Lnet/minecraft/world/entity/EquipmentSlot;)V",
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/item/ItemStack;hurtAndBreak(ILnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/world/entity/EquipmentSlot;)V"
-		)
+		),
+		index = 0
 	)
-	private void tf$doHurtEquipment(
-		ItemStack instance,
+	private int tf$doHurtEquipment(
 		int amount,
-		LivingEntity owner,
-		EquipmentSlot slot,
-		Operation<Void> original
+		@Local(name = "itemStack") ItemStack itemStack
 	) {
-		if (instance.has(TFDataComponents.IS_TRAVELLERS_GEAR.value())) {
-			int currentDamage = instance.getDamageValue();
-			float incomingDamage = amount;
-			int maxDamage = instance.getMaxDamage();
-			if (currentDamage < maxDamage - 1 && currentDamage + incomingDamage >= maxDamage - 1 && owner instanceof ServerPlayer player)
-				player.connection.send(new ClientboundSoundPacket(SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1.0F, player.getVoicePitch(), player.getRandom().nextLong()));
-			if (currentDamage + incomingDamage >= maxDamage)
-				amount = maxDamage - currentDamage - 1;
-		}
-		if (amount > 0)
-			owner.setAttached(TFDataAttachments.LAST_DAMAGE_ARMOR_TIME, owner.level().getGameTime());
-		original.call(instance, amount, owner, slot);
+		LivingEntity self = (LivingEntity) (Object) this;
+		int newDamage = EntityHooks.modifyEquipmentDamage(amount, itemStack, self);
+		EntityHooks.trackLastArmorDamageTime(newDamage, self);
+		return newDamage;
 	}
 
 	@ModifyExpressionValue(
@@ -262,47 +222,6 @@ abstract class LivingEntityMixin extends Entity {
 		float dmg,
 		Operation<Void> original
 	) {
-		LivingEntity self = (LivingEntity) (Object) this;
-		float newDamage = dmg;
-
-		MobEffectInstance mobEffectInstance = self.getEffect(TFMobEffects.FROSTY);
-		if (mobEffectInstance != null) {
-			if (source.typeHolder().is(DamageTypes.FREEZE)) {
-				newDamage = dmg + (float) (mobEffectInstance.getAmplifier() / 2);
-			} else if (source.typeHolder().is(DamageTypeTags.IS_FIRE)) {
-				self.removeEffect(TFMobEffects.FROSTY);
-				mobEffectInstance.amplifier -= 1;
-				if (mobEffectInstance.amplifier >= 0)
-					self.addEffect(mobEffectInstance);
-			}
-		}
-
-		if (!self.level().isClientSide() && source.getDirectEntity() instanceof LivingEntity living && living.isSprinting()) {
-			ItemStack weapon = living.getMainHandItem();
-			if (!weapon.isEmpty() && weapon.getItem() instanceof MinotaurAxeItem) {
-				newDamage += ToolEvents.MINOTAUR_AXE_BONUS_DAMAGE;
-				((ServerLevel) self.level()).getChunkSource().sendToTrackingPlayersAndSelf(self, new ClientboundAnimatePacket(self, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
-			}
-		}
-
-		if (!self.level().isClientSide() && source.getDirectEntity() instanceof LivingEntity living) {
-			ItemStack weapon = living.getMainHandItem();
-			if (!weapon.isEmpty()) {
-				if (self.getArmorValue() > 0 && (weapon.is(TFItems.KNIGHTMETAL_PICKAXE.value()) || weapon.is(TFItems.KNIGHTMETAL_SWORD.value()))) {
-					if (self.getArmorCoverPercentage() > 0) {
-						int moreBonus = (int) (ToolEvents.KNIGHTMETAL_BONUS_DAMAGE * self.getArmorCoverPercentage());
-						newDamage = newDamage + moreBonus;
-					} else {
-						newDamage = newDamage + ToolEvents.KNIGHTMETAL_BONUS_DAMAGE;
-					}
-					((ServerLevel) self.level()).getChunkSource().sendToTrackingPlayersAndSelf(self, new ClientboundAnimatePacket(self, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
-				} else if (self.getArmorValue() == 0 && weapon.is(TFItems.KNIGHTMETAL_AXE.value())) {
-					newDamage = dmg + ToolEvents.KNIGHTMETAL_BONUS_DAMAGE;
-					((ServerLevel) self.level()).getChunkSource().sendToTrackingPlayersAndSelf(self, new ClientboundAnimatePacket(self, ClientboundAnimatePacket.MAGIC_CRITICAL_HIT));
-				}
-			}
-		}
-
-		original.call(level, source, newDamage);
+		original.call(level, source, EntityHooks.modifyIncomingDamage(dmg, (LivingEntity) (Object) this, source));
 	}
 }

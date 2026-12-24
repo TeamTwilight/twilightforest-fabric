@@ -5,7 +5,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import twilightforest.fabric.TFCommonHooks;
+import twilightforest.asmhooks.EntityHooks;
 
 @Mixin(MagmaCube.class)
 abstract class MagmaCubeMixin {
@@ -16,7 +16,7 @@ abstract class MagmaCubeMixin {
 	)
 	private void tf$jumpFromGround(CallbackInfo ci) {
 		MagmaCube self = (MagmaCube) (Object) this;
-		TFCommonHooks.addCloudJumpParticles(self);
-		TFCommonHooks.cancelSlimySolesJump(self);
+		EntityHooks.addCloudJumpParticles(self);
+		EntityHooks.cancelSlimySolesJump(self);
 	}
 }

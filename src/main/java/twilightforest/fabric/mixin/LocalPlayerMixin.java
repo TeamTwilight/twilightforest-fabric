@@ -8,8 +8,8 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import twilightforest.asmhooks.ClientHooks;
 import twilightforest.asmhooks.EntityHooks;
-import twilightforest.fabric.TFClientHooks;
 
 @Mixin(LocalPlayer.class)
 abstract class LocalPlayerMixin {
@@ -27,10 +27,10 @@ abstract class LocalPlayerMixin {
 	)
 	private void tf$aiStep(CallbackInfo ci) {
 		LocalPlayer self = (LocalPlayer) (Object) this;
-		TFClientHooks.handleAgileRanger(self, this.input);
-		TFClientHooks.handleStraightAhead(self, this.input);
-		TFClientHooks.speedUpControlledWhileSneaking(self, this.input);
-		TFClientHooks.handleSidestep(self, this.input);
+		ClientHooks.handleAgileRanger(self, this.input);
+		ClientHooks.handleStraightAhead(self, this.input);
+		ClientHooks.speedUpControlledWhileSneaking(self, this.input);
+		ClientHooks.handleSidestep(self, this.input);
 	}
 
 	@ModifyExpressionValue(

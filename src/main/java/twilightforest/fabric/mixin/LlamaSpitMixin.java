@@ -7,7 +7,7 @@ import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.phys.HitResult;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import twilightforest.fabric.TFCommonHooks;
+import twilightforest.asmhooks.EntityHooks;
 
 @Mixin(LlamaSpit.class)
 abstract class LlamaSpitMixin {
@@ -24,7 +24,7 @@ abstract class LlamaSpitMixin {
 		HitResult hitResult,
 		Operation<ProjectileDeflection> original
 	) {
-		return (hitResult.getType() == HitResult.Type.MISS || !TFCommonHooks.onProjectileImpact(instance, hitResult))
+		return (hitResult.getType() == HitResult.Type.MISS || !EntityHooks.onProjectileImpact(instance, hitResult))
 			? ProjectileDeflection.NONE
 			: original.call(instance, hitResult);
 	}

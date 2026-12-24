@@ -22,7 +22,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import twilightforest.asmhooks.EntityHooks;
 import twilightforest.block.CloudBlock;
 import twilightforest.events.HostileMountEvents;
-import twilightforest.fabric.TFCommonHooks;
 import twilightforest.tags.TFBlockTags;
 
 @Mixin(Entity.class)
@@ -62,9 +61,9 @@ abstract class EntityMixin {
 		Operation<Void> original
 	) {
 		original.call(instance);
-		TFCommonHooks.updateShields(instance);
+		EntityHooks.updateShields(instance);
 		EntityHooks.preventHostileMountCrouching(instance);
-		TFCommonHooks.updateOtherModifiers(instance);
+		EntityHooks.updateOtherModifiers(instance);
 	}
 
 	@Inject(

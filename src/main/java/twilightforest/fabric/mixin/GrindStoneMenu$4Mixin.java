@@ -10,7 +10,7 @@ import net.minecraft.world.item.component.ItemContainerContents;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
-import twilightforest.events.TravellersGearEvents;
+import twilightforest.asmhooks.PlayerHooks;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.custom.TravellersModifiersManager;
 
@@ -29,8 +29,8 @@ abstract class GrindStoneMenu$4Mixin {
 	) {
 		ItemStack top = this$0.repairSlots.getItem(0);
 		ItemStack bottom = this$0.repairSlots.getItem(1);
-		TravellersGearEvents.returnModifierItems(player, top, bottom, TravellersModifiersManager.SWAP_HOTBAR_MODIFIER, DataComponents.CONTAINER, ItemContainerContents::nonEmptyItemCopyStream);
-		TravellersGearEvents.returnModifierItems(player, top, bottom, TravellersModifiersManager.ITEM_DISPLAY_MODIFIER, TFDataComponents.ITEM_DISPLAY.value(), contents -> contents.items().stream());
+		PlayerHooks.returnModifierItems(player, top, bottom, TravellersModifiersManager.SWAP_HOTBAR_MODIFIER, DataComponents.CONTAINER, ItemContainerContents::nonEmptyItemCopyStream);
+		PlayerHooks.returnModifierItems(player, top, bottom, TravellersModifiersManager.ITEM_DISPLAY_MODIFIER, TFDataComponents.ITEM_DISPLAY.value(), contents -> contents.items().stream());
 		original.call(player, carried);
 	}
 }
