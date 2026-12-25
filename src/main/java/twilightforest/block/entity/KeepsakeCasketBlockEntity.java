@@ -182,7 +182,6 @@ public class KeepsakeCasketBlockEntity extends RandomizableContainerBlockEntity 
 	@Override
 	public void setRemoved() {
 		this.playeruuid = null;
-		this.invalidateCapabilities();
 		super.setRemoved();
 	}
 
