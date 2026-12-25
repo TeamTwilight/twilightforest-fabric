@@ -1,9 +1,11 @@
 package twilightforest.block;
 
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.ItemInteractionResult;
@@ -32,7 +34,6 @@ import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.common.ToolActions;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.enums.HollowLogVariants;
 import twilightforest.init.TFBlocks;
@@ -148,7 +149,7 @@ public class HollowLogHorizontal extends Block implements WaterloggedBlock {
 
 				return ItemInteractionResult.sidedSuccess(level.isClientSide());
 			}
-		} else if (stack.canPerformAction(ToolActions.SHOVEL_DIG)) {
+		} else if (stack.is(ItemTags.SHOVELS)) {
 			if (variant == HollowLogVariants.Horizontal.SNOW) {
 				level.setBlock(pos, state.setValue(VARIANT, HollowLogVariants.Horizontal.EMPTY), 3);
 				level.playSound(null, pos, SoundEvents.SNOW_BREAK, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -159,7 +160,7 @@ public class HollowLogHorizontal extends Block implements WaterloggedBlock {
 
 				return ItemInteractionResult.sidedSuccess(level.isClientSide());
 			}
-		} else if (stack.canPerformAction(ToolActions.SHEARS_HARVEST)) {
+		} else if (stack.is(ConventionalItemTags.SHEARS_TOOLS)) {
 			if (variant == HollowLogVariants.Horizontal.MOSS || variant == HollowLogVariants.Horizontal.MOSS_AND_GRASS) {
 				level.setBlock(pos, state.setValue(VARIANT, HollowLogVariants.Horizontal.EMPTY), 3);
 				level.playSound(null, pos, SoundEvents.SHEEP_SHEAR, SoundSource.BLOCKS, 1.0F, 1.0F);

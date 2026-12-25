@@ -7,7 +7,6 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
@@ -34,7 +33,7 @@ public class CinderFurnaceBlock extends BaseEntityBlock {
 
 	@SuppressWarnings("this-escape")
 	public CinderFurnaceBlock(BlockBehaviour.Properties properties) {
-		super(properties);
+		super(properties.lightLevel(state -> state.getValue(LIT) ? 15 : 0));
 		this.registerDefaultState(this.getStateDefinition().any().setValue(FACING, Direction.NORTH).setValue(LIT, false));
 	}
 
@@ -46,11 +45,6 @@ public class CinderFurnaceBlock extends BaseEntityBlock {
 	@Override
 	public RenderShape getRenderShape(BlockState state) {
 		return RenderShape.MODEL;
-	}
-
-	@Override
-	public int getLightEmission(BlockState state, BlockGetter getter, BlockPos pos) {
-		return state.getValue(LIT) ? 15 : 0;
 	}
 
 	@Override

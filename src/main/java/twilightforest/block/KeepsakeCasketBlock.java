@@ -122,7 +122,7 @@ public class KeepsakeCasketBlock extends BaseEntityBlock implements BlockLogging
 	}
 
 	@Override
-	public float getExplosionResistance(BlockState state, BlockGetter getter, BlockPos pos, Explosion explosion) {
+	public float getExplosionResistance() {
 		return Float.MAX_VALUE;
 	}
 

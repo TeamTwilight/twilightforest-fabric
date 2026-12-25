@@ -86,7 +86,7 @@ public class VanishingBlock extends Block {
 
 	@Override
 	public float getExplosionResistance(BlockState state, BlockGetter getter, BlockPos pos, Explosion explosion) {
-		return !state.getValue(ACTIVE) ? 6000F : super.getExplosionResistance(state, getter, pos, explosion);
+		return !state.getValue(ACTIVE) ? 6000F : super.getExplosionResistance();
 	}
 
 	@Override

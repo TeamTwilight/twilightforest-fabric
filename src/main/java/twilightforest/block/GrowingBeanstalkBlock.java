@@ -12,10 +12,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 import twilightforest.block.entity.GrowingBeanstalkBlockEntity;
 import twilightforest.init.TFBlockEntities;
-
-import javax.annotation.Nullable;
 
 public class GrowingBeanstalkBlock extends BaseEntityBlock {
 

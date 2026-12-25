@@ -1,5 +1,6 @@
 package twilightforest.block;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -139,7 +140,7 @@ public class SortLogCoreBlock extends SpecialMagicLogBlock {
 											double y = diff.y - 1.75D + rand.nextDouble() * 0.5D;
 											double z = diff.z - 0.25D + rand.nextDouble() * 0.5D;
 											particlePacket.queueParticle(TFParticleType.SORTING_PARTICLE.get(), false, xyz, new Vec3(x, y, z).scale(1D / diff.length()));
-											PacketDistributor.sendToPlayer(serverplayer, particlePacket);
+											ServerPlayNetworking.send(serverplayer, particlePacket);
 										}
 									}
 									break;
