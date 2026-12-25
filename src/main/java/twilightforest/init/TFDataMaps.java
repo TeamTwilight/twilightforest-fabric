@@ -3,7 +3,6 @@ package twilightforest.init;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.registries.datamaps.DataMapType;
 import twilightforest.TwilightForestMod;
 import twilightforest.util.datamaps.CrumbledBlock;
 import twilightforest.util.datamaps.EntityTransformation;

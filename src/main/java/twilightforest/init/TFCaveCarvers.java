@@ -19,19 +19,19 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStatePr
 import net.minecraft.world.level.levelgen.heightproviders.BiasedToBottomHeight;
 import net.minecraft.world.level.levelgen.heightproviders.UniformHeight;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import twilightforest.TwilightForestMod;
 import twilightforest.data.tags.BlockTagGenerator;
+import twilightforest.fabric.registry.LazyHolder;
+import twilightforest.fabric.registry.LazyRegistrar;
 import twilightforest.world.components.TFCavesCarver;
 
 import java.util.List;
 
 //this was all put into 1 class because it seems like a waste to have it in 2
 public class TFCaveCarvers {
-	public static final DeferredRegister<WorldCarver<?>> CARVER_TYPES = DeferredRegister.create(Registries.CARVER, TwilightForestMod.ID);
+	public static final LazyRegistrar<WorldCarver<?>> CARVER_TYPES = LazyRegistrar.create(Registries.CARVER, TwilightForestMod.ID);
 
-	public static final DeferredHolder<WorldCarver<?>, TFCavesCarver> TF_CAVES = CARVER_TYPES.register("tf_caves", () -> new TFCavesCarver(
+	public static final LazyHolder<WorldCarver<?>, TFCavesCarver> TF_CAVES = CARVER_TYPES.register("tf_caves", () -> new TFCavesCarver(
 		CaveCarverConfiguration.CODEC,
 		false,
 		new NoiseProvider(
@@ -50,7 +50,7 @@ public class TFCaveCarvers {
 			)
 		)
 	));
-	public static final DeferredHolder<WorldCarver<?>, TFCavesCarver> HIGHLAND_CAVES = CARVER_TYPES.register("highland_caves", () -> new TFCavesCarver(
+	public static final LazyHolder<WorldCarver<?>, TFCavesCarver> HIGHLAND_CAVES = CARVER_TYPES.register("highland_caves", () -> new TFCavesCarver(
 		CaveCarverConfiguration.CODEC,
 		true,
 		new WeightedStateProvider(
