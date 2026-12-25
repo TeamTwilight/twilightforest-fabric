@@ -1,5 +1,6 @@
 package twilightforest.init;
 
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -33,7 +34,7 @@ public class TFCreativeTabs {
 
 	public static final LazyRegistrar<CreativeModeTab> TABS = LazyRegistrar.create(Registries.CREATIVE_MODE_TAB, TwilightForestMod.ID);
 
-	public static final LazyHolder<CreativeModeTab, CreativeModeTab> BLOCKS = TABS.register("blocks", () -> CreativeModeTab.builder()
+	public static final LazyHolder<CreativeModeTab, CreativeModeTab> BLOCKS = TABS.register("blocks", () -> FabricItemGroup.builder()
 		.title(Component.translatable("itemGroup.twilightforest.blocks"))
 		.icon(() -> new ItemStack(TFBlocks.NAGA_COURTYARD_MINIATURE_STRUCTURE))
 		.displayItems((parameters, output) -> {
@@ -408,8 +409,7 @@ public class TFCreativeTabs {
 			output.accept(TFBlocks.ROPE);
 		}).build());
 
-	public static final LazyHolder<CreativeModeTab, CreativeModeTab> ITEMS = TABS.register("items", () -> CreativeModeTab.builder()
-		.withTabsBefore(BLOCKS.getKey())
+	public static final LazyHolder<CreativeModeTab, CreativeModeTab> ITEMS = TABS.register("items", () -> FabricItemGroup.builder()
 		.title(Component.translatable("itemGroup.twilightforest.items"))
 		.icon(() -> new ItemStack(TFBlocks.TWILIGHT_PORTAL_MINIATURE_STRUCTURE))
 		.displayItems((parameters, output) -> {
@@ -494,8 +494,7 @@ public class TFCreativeTabs {
 			createSpawnEggsAlphabetical(output);
 		}).build());
 
-	public static final LazyHolder<CreativeModeTab, CreativeModeTab> EQUIPMENT = TABS.register("equipment", () -> CreativeModeTab.builder()
-		.withTabsBefore(ITEMS.getKey())
+	public static final LazyHolder<CreativeModeTab, CreativeModeTab> EQUIPMENT = TABS.register("equipment", () -> FabricItemGroup.builder()
 		.title(Component.translatable("itemGroup.twilightforest.equipment"))
 		.icon(() -> new ItemStack(TFItems.KNIGHTMETAL_PICKAXE.get()))
 		.displayItems((parameters, output) -> {
@@ -604,7 +603,7 @@ public class TFCreativeTabs {
 
 	private static void makeSkullCandle(CreativeModeTab.Output output, ItemLike item) {
 		ItemStack stack = new ItemStack(item);
-		stack.set(TFDataComponents.SKULL_CANDLES, new SkullCandles(0, 1));
+		stack.set(TFDataComponents.SKULL_CANDLES.get(), new SkullCandles(0, 1));
 		output.accept(stack);
 	}
 
@@ -615,7 +614,7 @@ public class TFCreativeTabs {
 
 		loreSword.set(DataComponents.LORE, new ItemLore(List.of(Component.translatable("item.twilightforest.glass_sword.desc").withStyle(ChatFormatting.ITALIC, ChatFormatting.GRAY))));
 		loreSword.set(DataComponents.UNBREAKABLE, new Unbreakable(true));
-		loreSword.set(TFDataComponents.INFINITE_GLASS_SWORD, Unit.INSTANCE);
+		loreSword.set(TFDataComponents.INFINITE_GLASS_SWORD.get(), Unit.INSTANCE);
 
 		output.accept(loreSword);
 	}
@@ -627,7 +626,7 @@ public class TFCreativeTabs {
 		lookup.listElements().sorted(MAGIC_COMPARATOR).forEach(holder -> {
 			ItemStack itemstack = new ItemStack(TFItems.MAGIC_PAINTING.get());
 
-			itemstack.set(TFDataComponents.MAGIC_PAINTING_VARIANT, holder);
+			itemstack.set(TFDataComponents.MAGIC_PAINTING_VARIANT.get(), holder);
 
 			output.accept(itemstack);
 		});
