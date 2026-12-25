@@ -2,11 +2,12 @@ package twilightforest.components.entity;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.PacketDistributor;
 import twilightforest.init.TFSounds;
 import twilightforest.init.TFStats;
 import twilightforest.network.UpdateShieldPacket;
@@ -98,7 +99,11 @@ public class FortificationShieldAttachment {
 	}
 
 	private void sendUpdatePacket(LivingEntity entity) {
-		if (entity instanceof ServerPlayer)
-			PacketDistributor.sendToPlayersTrackingEntityAndSelf(entity, new UpdateShieldPacket(entity.getId(), this.temporaryShields, this.permanentShields));
+		if (entity instanceof ServerPlayer player) {
+			UpdateShieldPacket packet = new UpdateShieldPacket(entity.getId(), this.temporaryShields, this.permanentShields);
+			for (ServerPlayer serverPlayer : PlayerLookup.tracking(entity))
+				ServerPlayNetworking.send(serverPlayer, packet);
+			ServerPlayNetworking.send(player, packet);
+		}
 	}
 }
