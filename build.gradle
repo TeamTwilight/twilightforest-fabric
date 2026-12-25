@@ -1,3 +1,5 @@
+import net.fabricmc.loom.task.FabricModJsonV1Task
+
 plugins {
 	id 'java-library'
 	id 'eclipse'
@@ -53,7 +55,7 @@ subprojects {
 
 loom {
 	def mod_id = project.mod_id
-	//accessWidenerPath = file("src/main/resources/twilightforest.ct")
+	accessWidenerPath = file("src/main/resources/twilightforest.ct")
 
 	mods {
 		"${mod_id}" {
@@ -156,6 +158,50 @@ publishing {
 				password mavenToken
 			}
 		}
+	}
+}
+
+tasks.register('generateModJson', FabricModJsonV1Task) {
+	outputFile = file("src/main/resources/fabric.mod.json")
+	json {
+		modId = "twilightforest"
+		version = "${project.version}"
+		name = "The Twilight Forest"
+		description = "An enchanted forest dimension."
+		author("Benimatic")
+		author("AtomicBlom")
+		author("Drullkus")
+		author("Killer_Demon")
+		author("quadraxis")
+		author("Tamaized")
+		author("williewillus")
+		author("Andromander")
+		author("GizmoTheMoonPig")
+		author("jodlodi")
+		contactInformation = [
+			homepage: "https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest",
+			sources : "https://github.com/TeamTwilight/twilightforest-fabric",
+			issues  : "https://github.com/TeamTwilight/twilightforest-fabric/issues"
+		]
+		licenses = ["GNU LESSER GENERAL PUBLIC LICENSE Version 2.1"]
+		icon("twilightforest_logo.png")
+		environment = "*"
+		//entrypoint("main", "twilightforest.TFCommon")
+		//entrypoint("client", "twilightforest.TFClient")
+		//entrypoint("fabric-datagen", "twilightforest.datagen.DataGenerators")
+		//entrypoint("jei_mod_plugin", "twilightforest.compat.jei.JEICompat")
+		//entrypoint("jade", "twilightforest.compat.jade.JadeCompat")
+		//entrypoint("modmenu", "twilightforest.compat.config.screen.ModMenuCompat")
+		accessWidener = "twilightforest.ct"
+		//mixin("twilightforest.mixins.json")
+		depends("fabricloader", ">=${project.fabric_loader_version}")
+		depends("minecraft", "~${project.base_minecraft_version}")
+		depends("java", ">=${java.toolchain.languageVersion.get().asInt()}")
+		depends("fabric-api", ">=${project.fabric_api_version}")
+		suggests("forgeconfigapiport", "*")
+		suggests("modmenu", "*")
+		suggests("jei", "*")
+		suggests("jade", "*")
 	}
 }
 
