@@ -4,6 +4,7 @@ import com.google.common.collect.HashMultiset;
 import com.google.common.collect.Iterables;
 import com.google.common.collect.Multiset;
 import com.google.common.collect.Multisets;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.protocol.Packet;
@@ -23,7 +24,6 @@ import net.minecraft.world.level.saveddata.maps.MapDecoration;
 import net.minecraft.world.level.saveddata.maps.MapDecorationTypes;
 import net.minecraft.world.level.saveddata.maps.MapId;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.init.TFItems;
 import twilightforest.item.mapdata.TFMazeMapData;
@@ -181,7 +181,7 @@ public class MazeMapItem extends MapItem {
 											multiset.add(MapColor.EMERALD, 1000);
 										} else if (state.is(BlockTags.COPPER_ORES)) {
 											multiset.add(MapColor.COLOR_ORANGE, 1000);
-										} else if (state.getBlock() != Blocks.AIR && state.is(Tags.Blocks.ORES)) {
+										} else if (state.getBlock() != Blocks.AIR && state.is(ConventionalBlockTags.ORES)) {
 											multiset.add(MapColor.COLOR_PINK, 1000);
 										}
 									}

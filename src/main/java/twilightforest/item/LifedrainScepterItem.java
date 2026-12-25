@@ -1,5 +1,9 @@
 package twilightforest.item;
 
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalEntityTypeTags;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.particles.ColorParticleOption;
@@ -8,6 +12,7 @@ import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -30,8 +35,6 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.data.tags.EntityTagGenerator;
 import twilightforest.init.TFDamageTypes;
@@ -68,12 +71,7 @@ public class LifedrainScepterItem extends Item {
 	}
 
 	@Override
-	public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-		return false;
-	}
-
-	@Override
-	public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+	public boolean canBeEnchantedWith(ItemStack stack, Enchantment enchantment, EnchantingContext context) {
 		return false;
 	}
 
@@ -101,7 +99,8 @@ public class LifedrainScepterItem extends Item {
 			particlePacket.queueParticle(options, false, target.getX() + x, target.getY() + y, target.getZ() + z, x * speed, y * speed, z * speed);
 		}
 
-		PacketDistributor.sendToPlayersTrackingEntity(target, particlePacket);
+		for (ServerPlayer serverPlayer : PlayerLookup.tracking(target))
+			ServerPlayNetworking.send(serverPlayer, particlePacket);
 	}
 
 	/**
@@ -157,7 +156,11 @@ public class LifedrainScepterItem extends Item {
 
 			if (pointedEntity instanceof LivingEntity target && !(target instanceof ArmorStand)) {
                 if (!level.isClientSide() && !target.isDeadOrDying()) {
-					PacketDistributor.sendToPlayersTrackingEntityAndSelf(living, new LifedrainParticlePacket(living.getId(), target.getEyePosition()));
+					LifedrainParticlePacket packet = new LifedrainParticlePacket(living.getId(), target.getEyePosition());
+					for (ServerPlayer serverPlayer : PlayerLookup.tracking(living))
+						ServerPlayNetworking.send(serverPlayer, packet);
+					if (living instanceof ServerPlayer serverPlayer)
+						ServerPlayNetworking.send(serverPlayer, packet);
 					level.playSound(null, living.blockPosition(), TFSounds.LIFE_SCEPTER_DRAIN.get(), SoundSource.PLAYERS);
 				}
 
@@ -165,7 +168,7 @@ public class LifedrainScepterItem extends Item {
                 if (target.hurt(damageSource, 1)) {
 					// make it explode
 					if (!level.isClientSide()) {
-						if (target.getHealth() <= 1 && !target.getType().is(Tags.EntityTypes.BOSSES)) {
+						if (target.getHealth() <= 1 && !target.getType().is(ConventionalEntityTypeTags.BOSSES)) {
 							if (!target.getType().is(EntityTagGenerator.LIFEDRAIN_DROPS_NO_FLESH) && level instanceof ServerLevel serverLevel && living instanceof Player player) {
 								LootParams ctx = new LootParams.Builder(serverLevel)
 									.withParameter(LootContextParams.THIS_ENTITY, target)
@@ -204,7 +207,7 @@ public class LifedrainScepterItem extends Item {
 							}
 						}
 
-						if (living instanceof Player player && !player.getAbilities().instabuild) {
+						if (living instanceof ServerPlayer player && !player.getAbilities().instabuild) {
 							stack.hurtAndBreak(1, level.getRandom(), player, () -> {
 							});
 						}

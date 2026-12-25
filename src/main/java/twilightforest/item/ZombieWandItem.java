@@ -1,7 +1,9 @@
 package twilightforest.item;
 
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -54,8 +56,8 @@ public class ZombieWandItem extends Item {
 				level.addFreshEntity(zombie);
 				level.gameEvent(player, GameEvent.ENTITY_PLACE, result.getBlockPos());
 
-				if (!player.getAbilities().instabuild) {
-					stack.hurtAndBreak(1, level.getRandom(), player, () -> {
+				if (!player.getAbilities().instabuild && player instanceof ServerPlayer serverPlayer) {
+					stack.hurtAndBreak(1, level.getRandom(), serverPlayer, () -> {
 					});
 				}
 				zombie.playSound(TFSounds.ZOMBIE_SCEPTER_USE.get(), 1.0F, 1.0F);
@@ -71,12 +73,7 @@ public class ZombieWandItem extends Item {
 	}
 
 	@Override
-	public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-		return false;
-	}
-
-	@Override
-	public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+	public boolean canBeEnchantedWith(ItemStack stack, Enchantment enchantment, EnchantingContext context) {
 		return false;
 	}
 

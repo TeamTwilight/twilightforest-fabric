@@ -1,5 +1,6 @@
 package twilightforest.item;
 
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -24,13 +25,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.entity.projectile.MoonwormShot;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFEntities;
 import twilightforest.init.TFSounds;
 
-import javax.annotation.Nonnull;
 import java.util.Objects;
 
 public class MoonwormQueenItem extends Item {
@@ -47,12 +48,7 @@ public class MoonwormQueenItem extends Item {
 	}
 
 	@Override
-	public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-		return false;
-	}
-
-	@Override
-	public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+	public boolean canBeEnchantedWith(ItemStack stack, Enchantment enchantment, EnchantingContext context) {
 		return false;
 	}
 
@@ -116,7 +112,7 @@ public class MoonwormQueenItem extends Item {
 
 	}
 
-	@Nonnull
+	@NotNull
 	@Override
 	public UseAnim getUseAnimation(ItemStack stack) {
 		return UseAnim.BOW;
@@ -157,11 +153,12 @@ public class MoonwormQueenItem extends Item {
 						}
 					}
 
-					SoundType soundtype = blockstate1.getSoundType(world, blockpos, context.getPlayer());
+					SoundType soundtype = blockstate1.getSoundType();
 					world.playSound(playerentity, blockpos, this.getPlaceSound(blockstate1, world, blockpos, Objects.requireNonNull(context.getPlayer())), SoundSource.BLOCKS, (soundtype.getVolume() + 1.0F) / 2.0F, soundtype.getPitch() * 0.8F);
 					if (playerentity == null || !playerentity.getAbilities().instabuild) {
-						itemstack.hurtAndBreak(1, world.getRandom(), playerentity, () -> {
-						});
+						if (playerentity instanceof ServerPlayer serverPlayer)
+							itemstack.hurtAndBreak(1, world.getRandom(), serverPlayer, () -> {
+							});
 					}
 
 					return InteractionResult.SUCCESS;
@@ -171,7 +168,7 @@ public class MoonwormQueenItem extends Item {
 	}
 
 	protected SoundEvent getPlaceSound(BlockState state, Level level, BlockPos pos, Player entity) {
-		return state.getSoundType(level, pos, entity).getPlaceSound();
+		return state.getSoundType().getPlaceSound();
 	}
 
 	@Nullable

@@ -1,7 +1,9 @@
 package twilightforest.item;
 
+import net.fabricmc.fabric.api.item.v1.EnchantingContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -10,10 +12,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
+import org.jetbrains.annotations.NotNull;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.TFSounds;
 
-import javax.annotation.Nonnull;
 import java.util.List;
 
 public class FortificationWandItem extends Item {
@@ -22,9 +24,9 @@ public class FortificationWandItem extends Item {
 		super(properties);
 	}
 
-	@Nonnull
+	@NotNull
 	@Override
-	public InteractionResultHolder<ItemStack> use(Level level, Player player, @Nonnull InteractionHand hand) {
+	public InteractionResultHolder<ItemStack> use(Level level, Player player, @NotNull InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 
 		if (stack.getDamageValue() == stack.getMaxDamage() && !player.getAbilities().instabuild) {
@@ -32,9 +34,9 @@ public class FortificationWandItem extends Item {
 		}
 
 		if (!level.isClientSide()) {
-			player.getData(TFDataAttachments.FORTIFICATION_SHIELDS).setShields(player, 5, true);
-			if(!player.getAbilities().instabuild) {
-				stack.hurtAndBreak(1, level.getRandom(), player, () -> {
+			player.getAttachedOrCreate(TFDataAttachments.FORTIFICATION_SHIELDS).setShields(player, 5, true);
+			if(!player.getAbilities().instabuild && player instanceof ServerPlayer serverPlayer) {
+				stack.hurtAndBreak(1, level.getRandom(), serverPlayer, () -> {
 				});
 			}
 		}
@@ -52,12 +54,7 @@ public class FortificationWandItem extends Item {
 	}
 
 	@Override
-	public boolean isBookEnchantable(ItemStack stack, ItemStack book) {
-		return false;
-	}
-
-	@Override
-	public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+	public boolean canBeEnchantedWith(ItemStack stack, Enchantment enchantment, EnchantingContext context) {
 		return false;
 	}
 

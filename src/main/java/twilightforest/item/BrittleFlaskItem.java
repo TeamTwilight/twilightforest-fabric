@@ -35,23 +35,23 @@ public class BrittleFlaskItem extends Item {
 	@Override
 	public ItemStack getDefaultInstance() {
 		ItemStack itemstack = super.getDefaultInstance();
-		itemstack.set(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY);
+		itemstack.set(TFDataComponents.POTION_FLASK_CONTENTS.get(), PotionFlaskComponent.EMPTY);
 		return itemstack;
 	}
 
 	@Override
 	public boolean isBarVisible(ItemStack stack) {
-		return stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY).potion() != PotionContents.EMPTY;
+		return stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS.get(), PotionFlaskComponent.EMPTY).potion() != PotionContents.EMPTY;
 	}
 
 	@Override
 	public int getBarColor(ItemStack stack) {
-		return FastColor.ARGB32.opaque(stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY).potion().getColor());
+		return FastColor.ARGB32.opaque(stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS.get(), PotionFlaskComponent.EMPTY).potion().getColor());
 	}
 
 	@Override
 	public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action, Player player, SlotAccess access) {
-		PotionFlaskComponent flaskContents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY);
+		PotionFlaskComponent flaskContents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS.get(), PotionFlaskComponent.EMPTY);
 		PotionContents potionContents = other.get(DataComponents.POTION_CONTENTS);
 
 		if (potionContents != null) {
@@ -62,7 +62,7 @@ public class BrittleFlaskItem extends Item {
 							other.shrink(1);
 							player.getInventory().add(new ItemStack(Items.GLASS_BOTTLE));
 						}
-						stack.update(TFDataComponents.POTION_FLASK_CONTENTS, flaskContents, component -> component.tryAddDose(potionContents));
+						stack.update(TFDataComponents.POTION_FLASK_CONTENTS.get(), flaskContents, component -> component.tryAddDose(potionContents));
 						player.playSound(TFSounds.FLASK_FILL.get(), (flaskContents.doses() + 1) * 0.25F, player.level().getRandom().nextFloat() * 0.1F + 0.9F);
 						return true;
 					}
@@ -75,7 +75,7 @@ public class BrittleFlaskItem extends Item {
 	@Override
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
-		PotionFlaskComponent flaskContents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY);
+		PotionFlaskComponent flaskContents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS.get(), PotionFlaskComponent.EMPTY);
 
 		if (flaskContents.potion() == PotionContents.EMPTY) {
 			return InteractionResultHolder.fail(player.getItemInHand(hand));
@@ -98,12 +98,12 @@ public class BrittleFlaskItem extends Item {
 
 	@Override
 	public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-		PotionFlaskComponent flaskContents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY);
+		PotionFlaskComponent flaskContents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS.get(), PotionFlaskComponent.EMPTY);
 		if (flaskContents.potion() != PotionContents.EMPTY) {
 			if (entity instanceof Player player) {
 				if (!level.isClientSide()) {
 					if (!player.isCreative() && !player.isSpectator()) {
-						player.getData(TFDataAttachments.FLASK_DOSES).incrementDoses(flaskContents.potion().potion(), (ServerPlayer) player);
+						player.getAttachedOrCreate(TFDataAttachments.FLASK_DOSES).incrementDoses(flaskContents.potion().potion(), (ServerPlayer) player);
 					}
 					for (MobEffectInstance mobeffectinstance : flaskContents.potion().getAllEffects()) {
 						if (mobeffectinstance.getEffect().value().isInstantenous()) {
@@ -115,7 +115,7 @@ public class BrittleFlaskItem extends Item {
 				}
 				player.awardStat(Stats.ITEM_USED.get(this));
 				if (!player.getAbilities().instabuild) {
-					stack.update(TFDataComponents.POTION_FLASK_CONTENTS, flaskContents, component -> {
+					stack.update(TFDataComponents.POTION_FLASK_CONTENTS.get(), flaskContents, component -> {
 						if (component.breakable() && !player.getAbilities().instabuild) {
 							if (component.doses() <= 0) {
 								stack.shrink(1);
@@ -134,7 +134,7 @@ public class BrittleFlaskItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		PotionFlaskComponent flaskContents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY);
+		PotionFlaskComponent flaskContents = stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS.get(), PotionFlaskComponent.EMPTY);
 		if (flaskContents.potion() != PotionContents.EMPTY) {
 			flaskContents.potion().addPotionTooltip(tooltip::add, 1.0F, context.tickRate());
 		}
@@ -146,6 +146,6 @@ public class BrittleFlaskItem extends Item {
 	//copied from Item.getBarWidth, but reversed the "durability" check so it increments up, not down
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		return Math.round(13.0F - Math.abs(stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS, PotionFlaskComponent.EMPTY).doses() - DOSES) * 13.0F / DOSES);
+		return Math.round(13.0F - Math.abs(stack.getOrDefault(TFDataComponents.POTION_FLASK_CONTENTS.get(), PotionFlaskComponent.EMPTY).doses() - DOSES) * 13.0F / DOSES);
 	}
 }

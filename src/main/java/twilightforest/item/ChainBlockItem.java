@@ -30,8 +30,8 @@ public class ChainBlockItem extends Item {
 
 	@Override
 	public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean isSelected) {
-		if (!level.isClientSide() && stack.get(TFDataComponents.THROWN_PROJECTILE) != null && this.getThrownEntity(level, stack) == null) {
-			stack.remove(TFDataComponents.THROWN_PROJECTILE);
+		if (!level.isClientSide() && stack.get(TFDataComponents.THROWN_PROJECTILE.get()) != null && this.getThrownEntity(level, stack) == null) {
+			stack.remove(TFDataComponents.THROWN_PROJECTILE.get());
 		}
 	}
 
@@ -39,7 +39,7 @@ public class ChainBlockItem extends Item {
 	public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
 		ItemStack stack = player.getItemInHand(hand);
 
-		if (stack.get(TFDataComponents.THROWN_PROJECTILE) != null || !level.getWorldBorder().isWithinBounds(player.blockPosition()))
+		if (stack.get(TFDataComponents.THROWN_PROJECTILE.get()) != null || !level.getWorldBorder().isWithinBounds(player.blockPosition()))
 			return new InteractionResultHolder<>(InteractionResult.PASS, stack);
 
 		player.playSound(TFSounds.BLOCK_AND_CHAIN_FIRED.get(), 0.5F, 1.0F / (level.getRandom().nextFloat() * 0.4F + 1.2F));
@@ -47,7 +47,7 @@ public class ChainBlockItem extends Item {
 		if (!level.isClientSide()) {
 			ChainBlock launchedBlock = new ChainBlock(TFEntities.CHAIN_BLOCK.get(), level, player, hand, stack);
 			level.addFreshEntity(launchedBlock);
-			stack.set(TFDataComponents.THROWN_PROJECTILE, launchedBlock.getUUID());
+			stack.set(TFDataComponents.THROWN_PROJECTILE.get(), launchedBlock.getUUID());
 		}
 
 		player.startUsingItem(hand);
@@ -57,7 +57,7 @@ public class ChainBlockItem extends Item {
 	@Nullable
 	private ChainBlock getThrownEntity(Level level, ItemStack stack) {
 		if (level instanceof ServerLevel server) {
-			UUID id = stack.get(TFDataComponents.THROWN_PROJECTILE);
+			UUID id = stack.get(TFDataComponents.THROWN_PROJECTILE.get());
 			if (id != null) {
 				Entity e = server.getEntity(id);
 				if (e instanceof ChainBlock) {
@@ -87,15 +87,15 @@ public class ChainBlockItem extends Item {
 	@Override
 	public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
 		//dont try to check harvest level if we arent thrown
-		if (stack.get(TFDataComponents.THROWN_PROJECTILE) == null) return false;
-		if (stack.getEnchantmentLevel(TFEnchantments.DESTRUCTION.get()) > 0) {
+		if (stack.get(TFDataComponents.THROWN_PROJECTILE.get()) == null) return false;
+		if (stack.getEnchantments().getLevel(TFEnchantments.DESTRUCTION.get()) > 0) {
             return state.is(BlockTagGenerator.MINEABLE_WITH_BLOCK_AND_CHAIN) && this.getHarvestLevel(stack).createToolProperties(BlockTagGenerator.MINEABLE_WITH_BLOCK_AND_CHAIN).isCorrectForDrops(state);
 		}
 		return false;
 	}
 
 	public Tier getHarvestLevel(ItemStack stack) {
-        return switch (stack.getEnchantmentLevel(TFEnchantments.DESTRUCTION.get())) {
+        return switch (stack.getEnchantments().getLevel(TFEnchantments.DESTRUCTION.get())) {
             case 1 -> Tiers.WOOD;
             case 2 -> Tiers.STONE;
 			case 3 -> Tiers.IRON;

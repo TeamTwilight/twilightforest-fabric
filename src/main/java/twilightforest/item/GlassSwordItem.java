@@ -1,5 +1,7 @@
 package twilightforest.item;
 
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,7 +18,6 @@ import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.enchantment.DigDurabilityEnchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.TFSounds;
@@ -42,7 +43,8 @@ public class GlassSwordItem extends SwordItem {
 				target.getZ() + target.getRandom().nextFloat() * target.getBbWidth() * 2.0F - target.getBbWidth(),
 				0, 0, 0);
 			}
-			PacketDistributor.sendToPlayersTrackingEntity(target, particlePacket);
+			for (ServerPlayer serverPlayer : PlayerLookup.tracking(target))
+				ServerPlayNetworking.send(serverPlayer, particlePacket);
 		}
 
 		this.hurtAndBreak(stack, attacker, (user) -> {
@@ -65,7 +67,7 @@ public class GlassSwordItem extends SwordItem {
 	}
 
 	private boolean hurt(ItemStack stack, RandomSource random, @Nullable ServerPlayer player) {
-		if (stack.get(TFDataComponents.INFINITE_GLASS_SWORD) != null) {
+		if (stack.get(TFDataComponents.INFINITE_GLASS_SWORD.get()) != null) {
 			return false;
 		} else {
 			if (DigDurabilityEnchantment.shouldIgnoreDurabilityDrop(stack, Math.min(3, stack.getEnchantmentLevel(Enchantments.UNBREAKING)), random)) {
