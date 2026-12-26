@@ -12,7 +12,6 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.DyeColor;
@@ -20,10 +19,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.RecordItem;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.neoforged.neoforge.common.data.LanguageProvider;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import org.apache.commons.lang3.text.WordUtils;
 import twilightforest.TwilightForestMod;
+import twilightforest.fabric.datagen.LanguageProvider;
+import twilightforest.fabric.registry.LazyHolder;
 
 import java.util.HashMap;
 import java.util.List;
@@ -122,7 +121,7 @@ public abstract class TFLangProvider extends LanguageProvider {
 		this.add("item.twilightforest." + itemKey + "_hoe", item + " Hoe");
 	}
 
-	public void addMusicDisc(DeferredHolder<Item, RecordItem> disc, String description) {
+	public void addMusicDisc(LazyHolder<Item, RecordItem> disc, String description) {
 		this.addItem(disc, "Music Disc");
 		this.add(disc.get().getDescriptionId() + ".desc", description);
 	}
@@ -141,7 +140,7 @@ public abstract class TFLangProvider extends LanguageProvider {
 		this.add("enchantment.twilightforest." + key + ".desc", desc);
 	}
 
-	public void addEntityAndEgg(DeferredHolder<EntityType<?>, ? extends EntityType<?>> entity, String name) {
+	public void addEntityAndEgg(LazyHolder<EntityType<?>, ? extends EntityType<?>> entity, String name) {
 		this.addEntityType(entity, name);
 		this.add("item.twilightforest." + entity.getId().getPath() + "_spawn_egg", name + " Spawn Egg");
 	}
