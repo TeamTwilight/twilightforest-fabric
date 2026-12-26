@@ -24,15 +24,15 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.entity.PartEntity;
-import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.entity.TFPart;
+import twilightforest.fabric.common.PartEntity;
 import twilightforest.init.*;
 import twilightforest.util.EntityUtil;
 import twilightforest.util.WorldUtil;
@@ -56,7 +56,7 @@ public class Hydra extends BaseTFBoss {
 	private static final int SECONDARY_FLAME_CHANCE = 10;
 	private static final int SECONDARY_MORTAR_CHANCE = 16;
 
-	private static final EntityDataAccessor<List<String>> HEAD_NAMES = SynchedEntityData.defineId(Hydra.class, TFDataSerializers.STRING_LIST.get());
+	private static final EntityDataAccessor<List<String>> HEAD_NAMES = SynchedEntityData.defineId(Hydra.class, TFDataSerializers.STRING_LIST);
 	public final HydraHeadContainer[] hc = new HydraHeadContainer[MAX_HEADS];
 
 	private final HydraPart[] partArray;
@@ -528,7 +528,7 @@ public class Hydra extends BaseTFBoss {
 	}
 
 	private void destroyBlocksInAABB(AABB box) {
-		if (this.deathTime <= 0 && EventHooks.canEntityGrief(this.level(), this)) {
+		if (this.deathTime <= 0 && this.level().getGameRules().getRule(GameRules.RULE_MOBGRIEFING).get()) {
 			for (BlockPos pos : WorldUtil.getAllInBB(box)) {
 				if (EntityUtil.canDestroyBlock(this.level(), pos, this)) {
 					this.level().destroyBlock(pos, false);
@@ -550,8 +550,8 @@ public class Hydra extends BaseTFBoss {
 
 		if (source.getEntity() == this || source.getDirectEntity() == this)
 			return false;
-		if (this.getParts() != null)
-			for (PartEntity<?> partEntity : this.getParts())
+		if (this.twilightforest$getParts() != null)
+			for (PartEntity<?> partEntity : this.twilightforest$getParts())
 				if (partEntity == source.getEntity() || partEntity == source.getDirectEntity())
 					return false;
 
@@ -611,7 +611,7 @@ public class Hydra extends BaseTFBoss {
 	}
 
 	@Override
-	public boolean isMultipartEntity() {
+	public boolean twilightforest$isMultipartEntity() {
 		return true;
 	}
 
@@ -620,7 +620,7 @@ public class Hydra extends BaseTFBoss {
 	 */
 	@Nullable
 	@Override
-	public PartEntity<?>[] getParts() {
+	public PartEntity<?>[] twilightforest$getParts() {
 		return this.partArray;
 	}
 

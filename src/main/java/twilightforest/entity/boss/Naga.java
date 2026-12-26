@@ -1,5 +1,6 @@
 package twilightforest.entity.boss;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
@@ -32,6 +33,7 @@ import net.minecraft.world.entity.ai.util.DefaultRandomPos;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.Block;
@@ -41,9 +43,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.neoforged.neoforge.entity.PartEntity;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.entity.TFPart;
 import twilightforest.entity.ai.control.NagaMoveControl;
@@ -51,6 +50,7 @@ import twilightforest.entity.ai.goal.AttemptToGoHomeGoal;
 import twilightforest.entity.ai.goal.NagaMovementPattern;
 import twilightforest.entity.ai.goal.NagaSmashGoal;
 import twilightforest.entity.ai.goal.SimplifiedAttackGoal;
+import twilightforest.fabric.common.PartEntity;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFSounds;
 import twilightforest.init.TFStructures;
@@ -262,7 +262,7 @@ public class Naga extends BaseTFBoss {
 			this.setTarget(null);
 		}
 
-		if (EventHooks.canEntityGrief(this.level(), this)) {
+		if (this.level().getGameRules().getRule(GameRules.RULE_MOBGRIEFING).get()) {
 			AABB bb = this.getBoundingBox();
 
 			int minx = Mth.floor(bb.minX - 0.75D);
@@ -371,7 +371,7 @@ public class Naga extends BaseTFBoss {
 				this.push(motion.x() * -1.25D, 0.5D, motion.z() * -1.25D);
 				if (toAttack instanceof ServerPlayer player) {
 					player.getUseItem().hurtAndBreak(5, player, LivingEntity.getSlotForHand(player.getUsedItemHand()));
-					PacketDistributor.sendToPlayer(player, new MovePlayerPacket(motion.x() * 3.0D, motion.y() + 0.75D, motion.z() * 3.0D));
+					ServerPlayNetworking.send(player, new MovePlayerPacket(motion.x() * 3.0D, motion.y() + 0.75D, motion.z() * 3.0D));
 				}
 				this.hurt(this.damageSources().generic(), 2.0F);
 				this.level().playSound(null, toAttack.blockPosition(), SoundEvents.SHIELD_BLOCK, SoundSource.PLAYERS, 1.0F, 0.8F + this.level().getRandom().nextFloat() * 0.4F);
@@ -507,7 +507,7 @@ public class Naga extends BaseTFBoss {
 	}
 
 	@Override
-	public boolean isMultipartEntity() {
+	public boolean twilightforest$isMultipartEntity() {
 		return true;
 	}
 
@@ -519,7 +519,7 @@ public class Naga extends BaseTFBoss {
 
 	@Nullable
 	@Override
-	public PartEntity<?>[] getParts() {
+	public PartEntity<?>[] twilightforest$getParts() {
 		return this.bodySegments;
 	}
 

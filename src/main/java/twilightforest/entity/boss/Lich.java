@@ -1,5 +1,7 @@
 package twilightforest.entity.boss;
 
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ColorParticleOption;
 import net.minecraft.core.particles.ItemParticleOption;
@@ -48,7 +50,6 @@ import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.block.LightableBlock;
 import twilightforest.data.tags.DamageTypeTagGenerator;
@@ -512,7 +513,8 @@ public class Lich extends BaseTFBoss {
 						packet.queueParticle(ColorParticleOption.create(ParticleTypes.ENTITY_EFFECT, red, green, blue), false, tx, ty, tz, 0.0D, 0.0D, 0.0D);
 					}
 
-					PacketDistributor.sendToPlayersTrackingEntity(this, packet);
+					for (ServerPlayer serverPlayer : PlayerLookup.tracking(this))
+						ServerPlayNetworking.send(serverPlayer, packet);
 				}
 			}
 		}

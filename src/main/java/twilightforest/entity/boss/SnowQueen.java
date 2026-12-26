@@ -24,6 +24,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,8 +32,6 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.entity.PartEntity;
-import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.entity.IBreathAttacker;
 import twilightforest.entity.TFPart;
@@ -40,6 +39,7 @@ import twilightforest.entity.ai.goal.HoverBeamGoal;
 import twilightforest.entity.ai.goal.HoverSummonGoal;
 import twilightforest.entity.ai.goal.HoverThenDropGoal;
 import twilightforest.entity.monster.IceCrystal;
+import twilightforest.fabric.common.PartEntity;
 import twilightforest.init.*;
 import twilightforest.util.EntityUtil;
 import twilightforest.util.WorldUtil;
@@ -302,7 +302,7 @@ public class SnowQueen extends BaseTFBoss implements IBreathAttacker {
 	}
 
 	public void destroyBlocksInAABB(AABB box) {
-		if (EventHooks.canEntityGrief(this.level(), this)) {
+		if (this.level().getGameRules().getRule(GameRules.RULE_MOBGRIEFING).get()) {
 			for (BlockPos pos : WorldUtil.getAllInBB(box)) {
 				BlockState state = this.level().getBlockState(pos);
 				if (state.is(BlockTags.ICE)) {
@@ -398,7 +398,7 @@ public class SnowQueen extends BaseTFBoss implements IBreathAttacker {
 	}
 
 	@Override
-	public boolean isMultipartEntity() {
+	public boolean twilightforest$isMultipartEntity() {
 		return true;
 	}
 
@@ -413,7 +413,7 @@ public class SnowQueen extends BaseTFBoss implements IBreathAttacker {
 	 */
 	@Nullable
 	@Override
-	public PartEntity<?>[] getParts() {
+	public PartEntity<?>[] twilightforest$getParts() {
 		return this.iceArray;
 	}
 

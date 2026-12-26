@@ -3,6 +3,8 @@ package twilightforest.entity.boss;
 import com.google.common.collect.Lists;
 import com.google.common.primitives.Ints;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.GlobalPos;
@@ -46,7 +48,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.entity.ai.control.NoClipMoveControl;
 import twilightforest.entity.ai.goal.PhantomAttackStartGoal;
@@ -116,8 +117,11 @@ public class KnightPhantom extends BaseTFBoss {
 
 	@Override
 	public void startSeenByPlayer(ServerPlayer player) {
-		if (this.isDeadOrDying()) PacketDistributor.sendToPlayersTrackingEntity(this, new UpdateDeathTimePacket(this.getId(), this.deathTime));
-		else if (this.getNumber() == 0) this.getBossBar().addPlayer(player);
+		if (this.isDeadOrDying()) {
+			UpdateDeathTimePacket packet = new UpdateDeathTimePacket(this.getId(), this.deathTime);
+			for (ServerPlayer serverPlayer : PlayerLookup.tracking(this))
+				ServerPlayNetworking.send(serverPlayer, packet);
+		} else if (this.getNumber() == 0) this.getBossBar().addPlayer(player);
 	}
 
 	@Override
@@ -254,7 +258,9 @@ public class KnightPhantom extends BaseTFBoss {
 			// tell the other knights to reset their animation
 			for (KnightPhantom phantom : this.level().getEntitiesOfClass(KnightPhantom.class, this.getBoundingBox().inflate(64.0D), LivingEntity::isDeadOrDying)) {
 				phantom.deathTime = 1;
-				PacketDistributor.sendToPlayersTrackingEntity(phantom, new UpdateDeathTimePacket(phantom.getId(), 1));
+				UpdateDeathTimePacket packet = new UpdateDeathTimePacket(phantom.getId(), 1);
+				for (ServerPlayer serverPlayer : PlayerLookup.tracking(phantom))
+					ServerPlayNetworking.send(serverPlayer, packet);
 			}
 			this.getEntityData().set(IT_IS_OVER, true);
 		}
@@ -341,13 +347,13 @@ public class KnightPhantom extends BaseTFBoss {
 				BlockPos ground = getBlockPosBelowThatAffectsMyMovement();
 				float f = 0.91F;
 				if (this.onGround()) {
-					f = this.level().getBlockState(ground).getFriction(this.level(), ground, this) * 0.91F;
+					f = this.level().getBlockState(ground).getBlock().getFriction() * 0.91F;
 				}
 
 				float f1 = 0.16277137F / (f * f * f);
 				f = 0.91F;
 				if (this.onGround()) {
-					f = this.level().getBlockState(ground).getFriction(this.level(), ground, this) * 0.91F;
+					f = this.level().getBlockState(ground).getBlock().getFriction() * 0.91F;
 				}
 
 				this.moveRelative(this.onGround() ? 0.1F * f1 : 0.02F, vec3);
