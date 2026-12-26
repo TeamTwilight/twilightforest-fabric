@@ -193,7 +193,7 @@ tasks.register('generateModJson', FabricModJsonV1Task) {
 		//entrypoint("jade", "twilightforest.compat.jade.JadeCompat")
 		//entrypoint("modmenu", "twilightforest.compat.config.screen.ModMenuCompat")
 		accessWidener = "twilightforest.ct"
-		//mixin("twilightforest.mixins.json")
+		mixin("twilightforest.mixins.json")
 		depends("fabricloader", ">=${project.fabric_loader_version}")
 		depends("minecraft", "~${project.base_minecraft_version}")
 		depends("java", ">=${java.toolchain.languageVersion.get().asInt()}")

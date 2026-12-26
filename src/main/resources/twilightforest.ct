@@ -3,3 +3,7 @@ classTweaker v2 named
 # Interface Injections
 
 inject-interface net/minecraft/core/Holder twilightforest/fabric/injections/TFHolderExtension<TT;>
+
+inject-interface net/minecraft/world/entity/Entity twilightforest/fabric/injections/TFEntityExtension
+
+inject-interface net/minecraft/world/level/Level twilightforest/fabric/injections/TFLevelExtension

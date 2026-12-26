@@ -1,0 +1,23 @@
+{
+  "package": "twilightforest.fabric.asm.mixin",
+  "mixins": [
+    "LevelMixin",
+    "ServerLevelMixin"
+  ],
+  "client": [
+    "EntityRenderDispatcherMixin"
+  ],
+  "required": true,
+  "verbose": true,
+  "compatibilityLevel": "JAVA_21",
+  "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.5"
+  },
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

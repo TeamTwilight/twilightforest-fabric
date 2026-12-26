@@ -3,6 +3,9 @@
   "id": "twilightforest",
   "version": "4.5",
   "environment": "*",
+  "mixins": [
+    "twilightforest.mixins.json"
+  ],
   "accessWidener": "twilightforest.ct",
   "depends": {
     "fabricloader": "\u003e\u003d0.20.1",
