@@ -4,9 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.event.EventHooks;
 import twilightforest.entity.boss.Naga;
 import twilightforest.util.EntityUtil;
 
@@ -20,7 +20,7 @@ public class NagaSmashGoal extends Goal {
 
 	@Override
 	public boolean canUse() {
-		return this.naga.horizontalCollision && EventHooks.canEntityGrief(this.naga.level(), this.naga);
+		return this.naga.horizontalCollision && this.naga.level().getGameRules().getRule(GameRules.RULE_MOBGRIEFING).get();
 	}
 
 	@Override
