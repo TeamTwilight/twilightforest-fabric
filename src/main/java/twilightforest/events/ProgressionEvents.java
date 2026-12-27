@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.event.player.BlockEvents;
 import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.gamerule.v1.GameRuleEvents;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
@@ -53,7 +54,7 @@ public class ProgressionEvents {
 	private void setup() {
 		GameRuleEvents.changeCallback(TFGameRules.ENFORCED_PROGRESSION_RULE.value()).register(this::gameRuleChanged);
 		PlayerBlockBreakEvents.BEFORE.register(this::preventLockedAreaBlockBreaking);
-		BlockEvents.USE_ITEM_ON.register(this::preventLockedAreaBlockPlacing);
+		UseBlockCallback.EVENT.register(this::preventLockedAreaBlockPlacing);
 		BlockEvents.USE_ITEM_ON.register(this::preventLockedAreaBlockInteracting);
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register(this::preventLockedAreaEntityDamage);
 		ServerPlayerEvents.JOIN.register(this::syncProgressionGameRuleStatus);
@@ -80,16 +81,16 @@ public class ProgressionEvents {
 	/**
 	 * Check if the player is trying to place a block in a structure that's considered inaccessible for progression reasons
 	 */
-	private @Nullable InteractionResult preventLockedAreaBlockPlacing(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
-		if (!(level instanceof ServerLevel serverLevel))
-			return null;
-
-		if (isAreaProtected(serverLevel, player, blockPos)) {
-			player.inventoryMenu.sendAllDataToRemote();
+	private InteractionResult preventLockedAreaBlockPlacing(Player player, Level level, InteractionHand hand, BlockHitResult hitResult) {
+		if (player.isSpectator() || !(level instanceof ServerLevel serverLevel))
 			return InteractionResult.PASS;
+
+		if (isAreaProtected(serverLevel, player, hitResult.getBlockPos())) {
+			player.inventoryMenu.sendAllDataToRemote();
+			return InteractionResult.FAIL;
 		}
 
-		return null;
+		return InteractionResult.PASS;
 	}
 
 	/**
@@ -97,7 +98,7 @@ public class ProgressionEvents {
 	 */
 	private @Nullable InteractionResult preventLockedAreaBlockInteracting(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
 		if (!level.isClientSide() && level instanceof ServerLevel serverLevel && isBlockProtectedFromInteraction(level, blockPos) && isAreaProtected(serverLevel, player, blockPos)) {
-			return InteractionResult.PASS;
+			return InteractionResult.FAIL;
 		}
 		return null;
 	}
