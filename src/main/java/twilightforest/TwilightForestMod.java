@@ -4,6 +4,8 @@ import com.google.common.collect.Maps;
 import com.google.common.reflect.Reflection;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
+import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -11,7 +13,9 @@ import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageEffects;
+import net.minecraft.world.entity.animal.Parrot;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.GameRules;
@@ -41,6 +45,7 @@ import twilightforest.client.TFClientSetup;
 import twilightforest.command.TFCommand;
 import twilightforest.config.ConfigSetup;
 import twilightforest.data.custom.stalactites.entry.Stalactite;
+import twilightforest.data.tags.ItemTagGenerator;
 import twilightforest.dispenser.TFDispenserBehaviors;
 import twilightforest.entity.MagicPaintingVariant;
 import twilightforest.entity.passive.DwarfRabbitVariant;
@@ -141,6 +146,100 @@ public final class TwilightForestMod {
 		NeoForge.EVENT_BUS.addListener(ConfigSetup::syncUncraftingConfig);
 
 		BiomeGrassColors.init();
+	}
+
+	private void registerCompostables() {
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.FALLEN_LEAVES.asItem(), 0.0F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.CANOPY_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.CLOVER_PATCH.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.DARK_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.FIDDLEHEAD.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.HEDGE.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.MANGROVE_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.MAYAPPLE.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.MINING_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TWILIGHT_OAK_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.RAINBOW_OAK_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.ROOT_STRAND.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.SORTING_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.THORN_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TIME_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TRANSFORMATION_LEAVES.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TWILIGHT_OAK_SAPLING.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.CANOPY_SAPLING.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.MANGROVE_SAPLING.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.DARKWOOD_SAPLING.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.RAINBOW_OAK_SAPLING.asItem(), 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFItems.TORCHBERRIES, 0.3F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.BEANSTALK_LEAVES.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.MOSS_PATCH.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.ROOT_BLOCK.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.THORN_ROSE.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TROLLVIDR.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.HOLLOW_OAK_SAPLING.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TIME_SAPLING.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TRANSFORMATION_SAPLING.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.MINING_SAPLING.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.SORTING_SAPLING.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TORCHBERRY_PLANT.asItem(), 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFItems.LIVEROOT, 0.5F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.HUGE_MUSHGLOOM_STEM.asItem(), 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.HUGE_WATER_LILY.asItem(), 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.LIVEROOT_BLOCK.asItem(), 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.MUSHGLOOM.asItem(), 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.UBEROUS_SOIL.asItem(), 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.HUGE_STALK.asItem(), 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.UNRIPE_TROLLBER.asItem(), 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.TROLLBER.asItem(), 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFItems.MAZE_WAFER, 0.65F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.HUGE_LILY_PAD.asItem(), 0.85F);
+		CompostingChanceRegistry.INSTANCE.add(TFBlocks.HUGE_MUSHGLOOM.asItem(), 0.85F);
+		CompostingChanceRegistry.INSTANCE.add(TFItems.EXPERIMENT_115, 0.85F);
+		CompostingChanceRegistry.INSTANCE.add(TFItems.MAGIC_BEANS, 0.85F);
+	}
+
+	private void registerFuels() {
+		FuelRegistry.INSTANCE.add(ItemTagGenerator.BANISTERS, 300);
+	}
+
+	private void registerParrotImitations() {
+		Parrot.MOB_SOUND_MAP.put(TFEntities.ALPHA_YETI.get(), TFSounds.ALPHA_YETI_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.BLOCKCHAIN_GOBLIN.get(), TFSounds.REDCAP_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.CARMINITE_BROODLING.get(), SoundEvents.PARROT_IMITATE_SPIDER);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.CARMINITE_GOLEM.get(), TFSounds.CARMINITE_GOLEM_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.FIRE_BEETLE.get(), SoundEvents.PARROT_IMITATE_SPIDER);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.CARMINITE_GHASTLING.get(), SoundEvents.PARROT_IMITATE_GHAST);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.CARMINITE_GHASTGUARD.get(), SoundEvents.PARROT_IMITATE_GHAST);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.HEDGE_SPIDER.get(), SoundEvents.PARROT_IMITATE_SPIDER);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.HELMET_CRAB.get(), SoundEvents.PARROT_IMITATE_SPIDER);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.HOSTILE_WOLF.get(), TFSounds.HOSTILE_WOLF_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.HYDRA.get(), TFSounds.HYDRA_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.STABLE_ICE_CORE.get(), TFSounds.ICE_CORE_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.KING_SPIDER.get(), SoundEvents.PARROT_IMITATE_SPIDER);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.KOBOLD.get(), TFSounds.KOBOLD_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.LICH.get(), SoundEvents.PARROT_IMITATE_BLAZE);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.MAZE_SLIME.get(), SoundEvents.PARROT_IMITATE_SLIME);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.LICH_MINION.get(), SoundEvents.PARROT_IMITATE_ZOMBIE);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.MINOSHROOM.get(), TFSounds.MINOTAUR_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.MINOTAUR.get(), TFSounds.MINOTAUR_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.MIST_WOLF.get(), TFSounds.HOSTILE_WOLF_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.MOSQUITO_SWARM.get(), TFSounds.MOSQUITO_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.NAGA.get(), TFSounds.NAGA_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.KNIGHT_PHANTOM.get(), TFSounds.WRAITH_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.PINCH_BEETLE.get(), SoundEvents.PARROT_IMITATE_SPIDER);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.REDCAP.get(), TFSounds.REDCAP_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.REDCAP_SAPPER.get(), TFSounds.REDCAP_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.SKELETON_DRUID.get(), SoundEvents.PARROT_IMITATE_SKELETON);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.SLIME_BEETLE.get(), SoundEvents.PARROT_IMITATE_SLIME);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.SNOW_GUARDIAN.get(), TFSounds.ICE_CORE_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.SNOW_QUEEN.get(), TFSounds.ICE_CORE_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.SWARM_SPIDER.get(), SoundEvents.PARROT_IMITATE_SPIDER);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.TOWERWOOD_BORER.get(), SoundEvents.PARROT_IMITATE_SILVERFISH);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.DEATH_TOME.get(), TFSounds.DEATH_TOME_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.UR_GHAST.get(), SoundEvents.PARROT_IMITATE_GHAST);
+		Parrot.MOB_SOUND_MAP.put(TFEntities.WINTER_WOLF.get(), TFSounds.HOSTILE_WOLF_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.WRAITH.get(), TFSounds.WRAITH_PARROT.get());
+		Parrot.MOB_SOUND_MAP.put(TFEntities.YETI.get(), TFSounds.ALPHA_YETI_PARROT.get());
 	}
 
 	private void registerGenericItemHandlers(RegisterCapabilitiesEvent event) {
