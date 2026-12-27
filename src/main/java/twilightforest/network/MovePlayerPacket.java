@@ -4,8 +4,8 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
+import twilightforest.fabric.common.PayloadContext;
 
 public record MovePlayerPacket(double motionX, double motionY, double motionZ) implements CustomPacketPayload {
 
@@ -27,7 +27,7 @@ public record MovePlayerPacket(double motionX, double motionY, double motionZ) i
 		return TYPE;
 	}
 
-	public static void handle(MovePlayerPacket message, IPayloadContext ctx) {
+	public static void handle(MovePlayerPacket message, PayloadContext ctx) {
 		ctx.enqueueWork(() -> ctx.player().push(message.motionX(), message.motionY(), message.motionZ()));
 	}
 }

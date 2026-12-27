@@ -8,8 +8,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.game.ClientboundMapItemDataPacket;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
+import twilightforest.fabric.common.PayloadContext;
 import twilightforest.item.MagicMapItem;
 import twilightforest.item.mapdata.TFMagicMapData;
 
@@ -43,7 +43,7 @@ public class MagicMapPacket implements CustomPacketPayload {
 	}
 
 	@SuppressWarnings("Convert2Lambda")
-	public static void handle(MagicMapPacket message, IPayloadContext ctx) {
+	public static void handle(MagicMapPacket message, PayloadContext ctx) {
 		//ensure this is only done on clients as this uses client only code
 		//the level is not yet set in the payload context when a player logs in, so we need to fall back to the clientlevel instead
 		if (ctx.flow().isClientbound()) {

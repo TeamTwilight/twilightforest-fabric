@@ -38,3 +38,7 @@ accessible method net/minecraft/world/level/storage/loot/LootTable shuffleAndSpl
 
 accessible field net/minecraft/client/model/geom/LayerDefinitions INNER_ARMOR_DEFORMATION Lnet/minecraft/client/model/geom/builders/CubeDeformation;
 accessible field net/minecraft/client/model/geom/LayerDefinitions OUTER_ARMOR_DEFORMATION Lnet/minecraft/client/model/geom/builders/CubeDeformation;
+
+accessible method net/minecraft/network/protocol/game/ClientboundBossEventPacket encodeProperties (ZZZ)I
+
+accessible field net/minecraft/client/gui/components/BossHealthOverlay events Ljava/util/Map;

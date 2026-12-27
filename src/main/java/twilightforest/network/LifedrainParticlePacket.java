@@ -6,8 +6,8 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
+import twilightforest.fabric.common.PayloadContext;
 import twilightforest.item.LifedrainScepterItem;
 
 public record LifedrainParticlePacket(int entityID, Vec3 victimPos) implements CustomPacketPayload {
@@ -32,7 +32,7 @@ public record LifedrainParticlePacket(int entityID, Vec3 victimPos) implements C
 	}
 
 	@SuppressWarnings("Convert2Lambda")
-	public static void handle(LifedrainParticlePacket packet, IPayloadContext ctx) {
+	public static void handle(LifedrainParticlePacket packet, PayloadContext ctx) {
 		if (ctx.flow().isClientbound()) {
 			ctx.enqueueWork(new Runnable() {
 				@Override

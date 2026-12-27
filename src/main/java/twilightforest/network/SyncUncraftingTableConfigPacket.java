@@ -4,12 +4,9 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
-import twilightforest.config.ConfigSetup;
-import twilightforest.config.TFCommonConfig;
 import twilightforest.config.TFConfig;
 import twilightforest.TwilightForestMod;
+import twilightforest.fabric.common.PayloadContext;
 
 import java.util.List;
 
@@ -47,7 +44,7 @@ public record SyncUncraftingTableConfigPacket(
 		return TYPE;
 	}
 
-	public static void handle(SyncUncraftingTableConfigPacket message, IPayloadContext ctx) {
+	public static void handle(SyncUncraftingTableConfigPacket message, PayloadContext ctx) {
 		ctx.enqueueWork(() -> {
 			TFConfig.uncraftingXpCostMultiplier = message.uncraftingMultiplier();
 			TFConfig.repairingXpCostMultiplier = message.repairingMultiplier();

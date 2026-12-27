@@ -5,9 +5,9 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
 import twilightforest.config.TFConfig;
+import twilightforest.fabric.common.PayloadContext;
 import twilightforest.inventory.UncraftingMenu;
 
 public record UncraftingGuiPacket(int operationType) implements CustomPacketPayload {
@@ -28,7 +28,7 @@ public record UncraftingGuiPacket(int operationType) implements CustomPacketPayl
 		return TYPE;
 	}
 
-	public static void handle(UncraftingGuiPacket message, IPayloadContext ctx) {
+	public static void handle(UncraftingGuiPacket message, PayloadContext ctx) {
 		if (ctx.flow().isServerbound()) {
 			ctx.enqueueWork(() -> {
 				AbstractContainerMenu container = ctx.player().containerMenu;

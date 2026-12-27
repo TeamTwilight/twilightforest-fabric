@@ -14,10 +14,10 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
 import twilightforest.config.TFConfig;
 import twilightforest.entity.CharmEffect;
+import twilightforest.fabric.common.PayloadContext;
 import twilightforest.init.TFEntities;
 
 public record SpawnCharmPacket(ItemStack charm, ResourceKey<SoundEvent> event) implements CustomPacketPayload {
@@ -40,7 +40,7 @@ public record SpawnCharmPacket(ItemStack charm, ResourceKey<SoundEvent> event) i
 	}
 
 	@SuppressWarnings("Convert2Lambda")
-	public static void handle(SpawnCharmPacket packet, IPayloadContext ctx) {
+	public static void handle(SpawnCharmPacket packet, PayloadContext ctx) {
 		if (ctx.flow().isClientbound()) {
 			ctx.enqueueWork(new Runnable() {
 				@Override

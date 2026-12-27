@@ -8,10 +8,10 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.protocol.game.ClientboundBossEventPacket;
 import net.minecraft.world.BossEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
 import twilightforest.entity.boss.bar.ClientTFBossBar;
 import twilightforest.entity.boss.bar.ServerTFBossBar;
+import twilightforest.fabric.common.PayloadContext;
 
 import java.util.UUID;
 
@@ -81,7 +81,7 @@ public abstract class TFBossBarPacket implements CustomPacketPayload {
 		}
 
 		@SuppressWarnings("Convert2Lambda")
-		public static void handle(AddTFBossBarPacket packet, IPayloadContext ctx) {
+		public static void handle(AddTFBossBarPacket packet, PayloadContext ctx) {
 			if (ctx.flow().isClientbound()) {
 				ctx.enqueueWork(new Runnable() {
 					@Override
@@ -130,7 +130,7 @@ public abstract class TFBossBarPacket implements CustomPacketPayload {
 		}
 
 		@SuppressWarnings("Convert2Lambda")
-		public static void handle(UpdateTFBossBarStylePacket packet, IPayloadContext ctx) {
+		public static void handle(UpdateTFBossBarStylePacket packet, PayloadContext ctx) {
 			if (ctx.flow().isClientbound()) {
 				ctx.enqueueWork(new Runnable() {
 					@Override

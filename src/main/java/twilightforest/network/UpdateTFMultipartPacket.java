@@ -5,11 +5,11 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.Entity;
-import net.neoforged.neoforge.entity.PartEntity;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.TwilightForestMod;
 import twilightforest.entity.TFPart;
+import twilightforest.fabric.common.PartEntity;
+import twilightforest.fabric.common.PayloadContext;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -28,7 +28,7 @@ public record UpdateTFMultipartPacket(int entityId, @Nullable Entity entity, @Nu
 	}
 
 	public UpdateTFMultipartPacket(Entity entity) {
-		this(-1, entity, Arrays.stream(entity.getParts()).filter(part -> part instanceof TFPart<?>).map(part -> (TFPart<?>) part).collect(Collectors.toMap(TFPart::getId, TFPart::writeData)));
+		this(-1, entity, Arrays.stream(entity.twilightforest$getParts()).filter(part -> part instanceof TFPart<?>).map(part -> (TFPart<?>) part).collect(Collectors.toMap(TFPart::getId, TFPart::writeData)));
 	}
 
 	public void write(RegistryFriendlyByteBuf buf) {
@@ -49,18 +49,18 @@ public record UpdateTFMultipartPacket(int entityId, @Nullable Entity entity, @Nu
 		return TYPE;
 	}
 
-	public static void handle(UpdateTFMultipartPacket message, IPayloadContext ctx) {
+	public static void handle(UpdateTFMultipartPacket message, PayloadContext ctx) {
 		ctx.enqueueWork(() -> {
 			int eId = message.entity != null && message.entityId <= 0 ? message.entity.getId() : message.entityId; // Account for Singleplayer
 			Entity ent = ctx.player().level().getEntity(eId);
-			if (ent != null && ent.isMultipartEntity()) {
-				PartEntity<?>[] parts = ent.getParts();
+			if (ent != null && ent.twilightforest$isMultipartEntity()) {
+				PartEntity<?>[] parts = ent.twilightforest$getParts();
 				if (parts == null)
 					return;
 				for (PartEntity<?> part : parts) {
 					if (part instanceof TFPart<?> tfPart) {
 						if (message.data == null && message.entity != null) // Account for Singleplayer
-							Arrays.stream(message.entity.getParts())
+							Arrays.stream(message.entity.twilightforest$getParts())
 								.filter(p -> p instanceof TFPart<?> && p.getId() == part.getId())
 								.map(p -> (TFPart<?>) p)
 								.findFirst().ifPresent(p -> tfPart.readData(p.writeData()));

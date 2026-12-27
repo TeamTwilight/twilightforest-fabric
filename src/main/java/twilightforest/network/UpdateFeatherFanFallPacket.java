@@ -6,8 +6,8 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
+import twilightforest.fabric.common.PayloadContext;
 import twilightforest.init.TFDataAttachments;
 
 public record UpdateFeatherFanFallPacket(int entityID, boolean falling) implements CustomPacketPayload {
@@ -29,11 +29,11 @@ public record UpdateFeatherFanFallPacket(int entityID, boolean falling) implemen
 		return TYPE;
 	}
 
-	public static void handle(UpdateFeatherFanFallPacket message, IPayloadContext ctx) {
+	public static void handle(UpdateFeatherFanFallPacket message, PayloadContext ctx) {
 		ctx.enqueueWork(() -> {
 			Entity entity = ctx.player().level().getEntity(message.entityID());
 			if (entity instanceof Player) {
-				entity.setData(TFDataAttachments.FEATHER_FAN, message.falling());
+				entity.setAttached(TFDataAttachments.FEATHER_FAN, message.falling());
 			}
 		});
 	}

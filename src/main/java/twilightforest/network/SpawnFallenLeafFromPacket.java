@@ -10,9 +10,9 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
 import twilightforest.client.particle.data.LeafParticleData;
+import twilightforest.fabric.common.PayloadContext;
 
 import java.util.Random;
 
@@ -37,7 +37,7 @@ public record SpawnFallenLeafFromPacket(BlockPos pos, Vec3 motion) implements Cu
 		return TYPE;
 	}
 
-	public static void handle(SpawnFallenLeafFromPacket message, IPayloadContext ctx) {
+	public static void handle(SpawnFallenLeafFromPacket message, PayloadContext ctx) {
 		ctx.enqueueWork(() -> {
 			Level level = ctx.player().level();
 			Random rand = new Random();

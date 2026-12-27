@@ -1,18 +1,15 @@
 package twilightforest.network;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
 import twilightforest.TwilightForestMod;
 import twilightforest.client.MissingAdvancementToast;
+import twilightforest.fabric.common.PayloadContext;
 
 public record MissingAdvancementToastPacket(Component title, ItemStack icon) implements CustomPacketPayload {
 
@@ -28,7 +25,7 @@ public record MissingAdvancementToastPacket(Component title, ItemStack icon) imp
 	}
 
 	@SuppressWarnings("Convert2Lambda")
-	public static void handle(MissingAdvancementToastPacket packet, IPayloadContext ctx) {
+	public static void handle(MissingAdvancementToastPacket packet, PayloadContext ctx) {
 		//ensure this is only done on clients as this uses client only code
 		if (ctx.flow().isClientbound()) {
 			ctx.enqueueWork(new Runnable() {

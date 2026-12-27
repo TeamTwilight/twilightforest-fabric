@@ -1,6 +1,7 @@
 package twilightforest.client;
 
 import com.ibm.icu.text.RuleBasedNumberFormat;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.SplashRenderer;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -42,10 +43,12 @@ import twilightforest.entity.boss.HydraHead;
 import twilightforest.entity.boss.HydraNeck;
 import twilightforest.entity.boss.NagaSegment;
 import twilightforest.entity.boss.SnowQueenIceShield;
+import twilightforest.fabric.common.PayloadContext;
 import twilightforest.init.TFBlockEntities;
 import twilightforest.init.TFEntities;
 import twilightforest.init.TFMenuTypes;
 import twilightforest.init.TFParticleType;
+import twilightforest.network.*;
 import twilightforest.util.TFWoodTypes;
 
 import java.time.LocalDate;
@@ -63,6 +66,29 @@ public class TFClientSetup {
 
 	public static void init(IEventBus bus) {
 		TFShaders.init(bus);
+	}
+
+	public void setupPackets() {
+		ClientPlayNetworking.registerGlobalReceiver(AreaProtectionPacket.TYPE, (payload, context) -> AreaProtectionPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(CreateMovingCicadaSoundPacket.TYPE, (payload, context) -> CreateMovingCicadaSoundPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(EnforceProgressionStatusPacket.TYPE, (payload, context) -> EnforceProgressionStatusPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(MagicMapPacket.TYPE, (payload, context) -> MagicMapPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(MazeMapPacket.TYPE, (payload, context) -> MazeMapPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(MissingAdvancementToastPacket.TYPE, (payload, context) -> MissingAdvancementToastPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(MovePlayerPacket.TYPE, (payload, context) -> MovePlayerPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(ParticlePacket.TYPE, (payload, context) -> ParticlePacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(SpawnCharmPacket.TYPE, (payload, context) -> SpawnCharmPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(SpawnFallenLeafFromPacket.TYPE, (payload, context) -> SpawnFallenLeafFromPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(StructureProtectionPacket.TYPE, (payload, context) -> StructureProtectionPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(SyncUncraftingTableConfigPacket.TYPE, (payload, context) -> SyncUncraftingTableConfigPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(UpdateFeatherFanFallPacket.TYPE, (payload, context) -> UpdateFeatherFanFallPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(UpdateShieldPacket.TYPE, (payload, context) -> UpdateShieldPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(UpdateTFMultipartPacket.TYPE, (payload, context) -> UpdateTFMultipartPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(UpdateThrownPacket.TYPE, (payload, context) -> UpdateThrownPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(LifedrainParticlePacket.TYPE, (payload, context) -> LifedrainParticlePacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(UpdateDeathTimePacket.TYPE, (payload, context) -> UpdateDeathTimePacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(TFBossBarPacket.AddTFBossBarPacket.TYPE, (payload, context) -> TFBossBarPacket.AddTFBossBarPacket.handle(payload, PayloadContext.ofClient(context)));
+		ClientPlayNetworking.registerGlobalReceiver(TFBossBarPacket.UpdateTFBossBarStylePacket.TYPE, (payload, context) -> TFBossBarPacket.UpdateTFBossBarStylePacket.handle(payload, PayloadContext.ofClient(context)));
 	}
 
 	@EventBusSubscriber(value = Dist.CLIENT, bus = EventBusSubscriber.Bus.GAME, modid = TwilightForestMod.ID)
