@@ -44,3 +44,5 @@ accessible method net/minecraft/network/protocol/game/ClientboundBossEventPacket
 accessible field net/minecraft/client/gui/components/BossHealthOverlay events Ljava/util/Map;
 
 accessible field net/minecraft/client/gui/screens/TitleScreen splash Lnet/minecraft/client/gui/components/SplashRenderer;
+
+accessible field net/minecraft/world/level/levelgen/structure/templatesystem/BlockRotProcessor integrity F
