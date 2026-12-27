@@ -10,8 +10,6 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import twilightforest.block.TFPortalBlock;
 import twilightforest.config.TFConfig;
 import twilightforest.init.TFDataAttachments;
@@ -21,23 +19,23 @@ public class CapabilityEvents {
 
 	private static final String NBT_TAG_TWILIGHT = "twilightforest_banished";
 
-	public static void updateShields(EntityTickEvent.Post event) {
-		if (event.getEntity() instanceof LivingEntity living && living.hasAttached(TFDataAttachments.FORTIFICATION_SHIELDS)) {
-			event.getEntity().getData(TFDataAttachments.FORTIFICATION_SHIELDS).tick(living);
+	public static void updateShields(Entity entity) {
+		if (entity instanceof LivingEntity living && living.hasAttached(TFDataAttachments.FORTIFICATION_SHIELDS)) {
+			entity.getAttachedOrCreate(TFDataAttachments.FORTIFICATION_SHIELDS).tick(living);
 		}
 	}
 
-	public static void updatePlayerCaps(PlayerTickEvent.Post event) {
-		if (event.getEntity().getData(TFDataAttachments.FEATHER_FAN)) {
-			event.getEntity().ignoreFallDamageFromCurrentImpulse = true;
-			event.getEntity().currentImpulseImpactPos = event.getEntity().position();
+	public static void updatePlayerCaps(Player player) {
+		if (player.getAttachedOrCreate(TFDataAttachments.FEATHER_FAN)) {
+			player.ignoreFallDamageFromCurrentImpulse = true;
+			player.currentImpulseImpactPos = player.position();
 
-			if (event.getEntity().onGround() || event.getEntity().isSwimming() || event.getEntity().isInWater()) {
-				event.getEntity().setData(TFDataAttachments.FEATHER_FAN, false);
+			if (player.onGround() || player.isSwimming() || player.isInWater()) {
+				player.setAttached(TFDataAttachments.FEATHER_FAN, false);
 			}
 		}
-		event.getEntity().getData(TFDataAttachments.YETI_THROWING).tick(event.getEntity());
-		event.getEntity().getData(TFDataAttachments.TF_PORTAL_COOLDOWN).tick(event.getEntity());
+		player.getAttachedOrCreate(TFDataAttachments.YETI_THROWING).tick(player);
+		player.getAttachedOrCreate(TFDataAttachments.TF_PORTAL_COOLDOWN).tick(player);
 	}
 
 	public static void livingAttack() {

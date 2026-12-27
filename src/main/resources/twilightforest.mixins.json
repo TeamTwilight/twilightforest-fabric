@@ -1,11 +1,13 @@
 {
   "package": "twilightforest.fabric.asm.mixin",
   "mixins": [
+    "EntityMixin",
     "LevelMixin",
     "PlayerMixin",
     "ServerLevelMixin"
   ],
   "client": [
+    "ClientLevelMixin",
     "EntityRenderDispatcherMixin"
   ],
   "required": true,

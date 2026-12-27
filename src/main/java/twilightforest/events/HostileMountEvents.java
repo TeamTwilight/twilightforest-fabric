@@ -10,7 +10,6 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityMountEvent;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.LivingAttackEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
 import twilightforest.TwilightForestMod;
 import twilightforest.entity.IHostileMount;
 import twilightforest.init.TFDamageTypes;
@@ -60,10 +59,9 @@ public class HostileMountEvents {
 			event.setCanceled(true);
 	}
 
-	@SubscribeEvent
-	public static void livingUpdate(EntityTickEvent.Post event) {
-		if (event.getEntity() instanceof IHostileMount)
-			event.getEntity().getPassengers().forEach(e -> e.setShiftKeyDown(false));
+	public static void livingUpdate(Entity entity) {
+		if (entity instanceof IHostileMount)
+			entity.getPassengers().forEach(e -> e.setShiftKeyDown(false));
 	}
 
 	public static boolean isRidingUnfriendly(LivingEntity entity) {
