@@ -1,5 +1,7 @@
 package twilightforest.events;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.minecraft.network.protocol.game.ClientboundAnimatePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -17,16 +19,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.neoforged.bus.api.ICancellableEvent;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
-import net.neoforged.neoforge.event.entity.living.LivingAttackEvent;
 import net.neoforged.neoforge.event.entity.living.LivingHurtEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import org.jetbrains.annotations.Nullable;
-import twilightforest.TwilightForestMod;
 import twilightforest.data.tags.BlockTagGenerator;
 import twilightforest.init.TFItems;
 import twilightforest.item.EnderBowItem;
@@ -36,7 +33,6 @@ import twilightforest.item.MinotaurAxeItem;
 
 import java.util.UUID;
 
-@EventBusSubscriber(modid = TwilightForestMod.ID)
 public class ToolEvents {
 
 	private static final int KNIGHTMETAL_BONUS_DAMAGE = 2;
@@ -44,7 +40,6 @@ public class ToolEvents {
 
 	public static InteractionHand INTERACTION_HAND;
 
-	@SubscribeEvent
 	public static void onEnderBowHit(ProjectileImpactEvent evt) {
 		Projectile arrow = evt.getProjectile();
 		if (arrow.getOwner() instanceof Player player
@@ -80,14 +75,15 @@ public class ToolEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public static void fieryToolSetFire(LivingAttackEvent event) {
-		if (event.getSource().getEntity() instanceof LivingEntity living && (living.getMainHandItem().is(TFItems.FIERY_SWORD.get()) || living.getMainHandItem().is(TFItems.FIERY_PICKAXE.get())) && !event.getEntity().fireImmune()) {
-			event.getEntity().igniteForSeconds(1);
-		}
+	public static void fieryToolSetFire() {
+		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
+			if (source.getEntity() instanceof LivingEntity living && (living.getMainHandItem().is(TFItems.FIERY_SWORD.get()) || living.getMainHandItem().is(TFItems.FIERY_PICKAXE.get())) && !entity.fireImmune()) {
+				entity.igniteForSeconds(1);
+			}
+			return true;
+		});
 	}
 
-	@SubscribeEvent
 	public static void onKnightmetalToolDamage(LivingHurtEvent event) {
 		LivingEntity target = event.getEntity();
 
@@ -113,7 +109,6 @@ public class ToolEvents {
 		}
 	}
 
-	@SubscribeEvent
 	public static void onMinotaurAxeCharge(LivingHurtEvent event) {
 		LivingEntity target = event.getEntity();
 		Entity source = event.getSource().getDirectEntity();
@@ -127,39 +122,35 @@ public class ToolEvents {
 		}
 	}
 
-	@SubscribeEvent
-	public static void damageToolsExtra(BlockEvent.BreakEvent event) {
-		ItemStack stack = event.getPlayer().getMainHandItem();
-		if (event.getState().is(BlockTagGenerator.MAZESTONE) || event.getState().is(BlockTagGenerator.CASTLE_BLOCKS)) {
-			if (stack.isDamageableItem() && !(stack.getItem() instanceof MazebreakerPickItem)) {
-				stack.hurtAndBreak(16, event.getPlayer(), EquipmentSlot.MAINHAND);
+	public static void damageToolsExtra() {
+		PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
+			ItemStack stack = player.getMainHandItem();
+			if (state.is(BlockTagGenerator.MAZESTONE) || state.is(BlockTagGenerator.CASTLE_BLOCKS)) {
+				if (stack.isDamageableItem() && !(stack.getItem() instanceof MazebreakerPickItem)) {
+					stack.hurtAndBreak(16, player, EquipmentSlot.MAINHAND);
+				}
 			}
-		}
+		});
 	}
 
-	@SubscribeEvent
 	public static void onMobEffectApplicableEvent(MobEffectEvent.Applicable event) {
 		if (event.getEffectInstance() != null && event.getEffectInstance().is(MobEffects.DIG_SLOWDOWN) && event.getEntity().isHolding(TFItems.POCKET_WATCH.get())) {
 			event.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
 		} else event.setResult(MobEffectEvent.Applicable.Result.DEFAULT);
 	}
 
-	@SubscribeEvent
 	public static void giantToolEntityInteractSpecific(PlayerInteractEvent.EntityInteractSpecific event) {
 		checkEntityTooFar(event, event.getTarget(), event.getEntity(), event.getHand());
 	}
 
-	@SubscribeEvent
 	public static void giantToolEntityInteract(PlayerInteractEvent.EntityInteract event) {
 		checkEntityTooFar(event, event.getTarget(), event.getEntity(), event.getHand());
 	}
 
-	@SubscribeEvent
 	public static void giantToolBlockInteract(PlayerInteractEvent.RightClickBlock event) {
 		checkBlockTooFar(event, event.getEntity(), event.getHand());
 	}
 
-	@SubscribeEvent
 	public static void giantToolItemInteract(PlayerInteractEvent.RightClickItem event) {
 		INTERACTION_HAND = event.getHand();
 	}

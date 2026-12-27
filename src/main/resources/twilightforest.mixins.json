@@ -2,6 +2,7 @@
   "package": "twilightforest.fabric.asm.mixin",
   "mixins": [
     "LevelMixin",
+    "PlayerMixin",
     "ServerLevelMixin"
   ],
   "client": [

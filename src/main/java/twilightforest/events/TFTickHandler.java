@@ -1,5 +1,6 @@
 package twilightforest.events;
 
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.commands.Commands;
@@ -15,11 +16,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
-import twilightforest.TwilightForestMod;
 import twilightforest.block.TFPortalBlock;
 import twilightforest.config.TFConfig;
 import twilightforest.data.tags.ItemTagGenerator;
@@ -40,49 +36,45 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Random;
 
-@EventBusSubscriber(modid = TwilightForestMod.ID)
 public class TFTickHandler {
 
-	@SubscribeEvent
-	public static void playerTick(PlayerTickEvent.Post event) {
-		Player eventPlayer = event.getEntity();
-
-		if (!(eventPlayer instanceof ServerPlayer player)) return;
-		if (!(player.level() instanceof ServerLevel world)) return;
+	public static void playerTick(Player player) {
+		if (!(player instanceof ServerPlayer serverPlayer)) return;
+		if (!(serverPlayer.level() instanceof ServerLevel world)) return;
 
 		// check for portal creation, at least if it's not disabled
-		if (!TFConfig.disablePortalCreation && player.tickCount % (!TFConfig.checkPortalPlacement ? 100 : 20) == 0) {
+		if (!TFConfig.disablePortalCreation && serverPlayer.tickCount % (!TFConfig.checkPortalPlacement ? 100 : 20) == 0) {
 			// skip non admin players when the option is on
-			if (world.getServer().getProfilePermissions(player.getGameProfile()) >= TFConfig.portalCreationPermission) {
+			if (world.getServer().getProfilePermissions(serverPlayer.getGameProfile()) >= TFConfig.portalCreationPermission) {
 				// reduce range to 4.0 if config is set to admins/owners only
-				checkForPortalCreation(player, world, TFConfig.portalCreationPermission >= Commands.LEVEL_ADMINS ? 4.0F : 32.0F);
+				checkForPortalCreation(serverPlayer, world, TFConfig.portalCreationPermission >= Commands.LEVEL_ADMINS ? 4.0F : 32.0F);
 			}
 		}
 
 		// check the player for being in a forbidden progression area, only every 20 ticks
-		if (player.tickCount % 20 == 0 && LandmarkUtil.isProgressionEnforced(world) && !player.isCreative() && !player.isSpectator()) {
-			Enforcement.enforceBiomeProgression(player, world);
+		if (serverPlayer.tickCount % 20 == 0 && LandmarkUtil.isProgressionEnforced(world) && !serverPlayer.isCreative() && !serverPlayer.isSpectator()) {
+			Enforcement.enforceBiomeProgression(serverPlayer, world);
 		}
 
 		// check and send nearby forbidden structures, every 100 ticks or so
-		if (player.tickCount % 100 == 0 && LandmarkUtil.isProgressionEnforced(world)) {
-			if (player.isCreative() || player.isSpectator()) {
-				sendAllClearPacket(player);
+		if (serverPlayer.tickCount % 100 == 0 && LandmarkUtil.isProgressionEnforced(world)) {
+			if (serverPlayer.isCreative() || serverPlayer.isSpectator()) {
+				sendAllClearPacket(serverPlayer);
 			} else {
-				checkForLockedStructuresSendPacket(player, world);
+				checkForLockedStructuresSendPacket(serverPlayer, world);
 			}
 		}
 	}
 
 	private static void sendStructureProtectionPacket(Player player, BoundingBox sbb) {
 		if (player instanceof ServerPlayer sp) {
-			PacketDistributor.sendToPlayer(sp, new StructureProtectionPacket(Optional.of(sbb)));
+			ServerPlayNetworking.send(sp, new StructureProtectionPacket(Optional.of(sbb)));
 		}
 	}
 
 	private static void sendAllClearPacket(Player player) {
 		if (player instanceof ServerPlayer sp) {
-			PacketDistributor.sendToPlayer(sp, new StructureProtectionPacket(Optional.empty()));
+			ServerPlayNetworking.send(sp, new StructureProtectionPacket(Optional.empty()));
 		}
 	}
 
@@ -133,7 +125,7 @@ public class TFTickHandler {
 					if (!TFPortalBlock.isPlayerNotifiedOfRequirement(player)) {
 						// .doesPlayerHaveRequiredAdvancement null-checks already, so we can skip null-checking the `requirement`
 						DisplayInfo info = requirement.value().display().orElse(null);
-						PacketDistributor.sendToPlayer(player, info == null ? new MissingAdvancementToastPacket(Component.translatable("twilightforest.ui.advancement.no_title"), new ItemStack(TFBlocks.TWILIGHT_PORTAL_MINIATURE_STRUCTURE.get())) : new MissingAdvancementToastPacket(info.getTitle(), info.getIcon()));
+						ServerPlayNetworking.send(player, info == null ? new MissingAdvancementToastPacket(Component.translatable("twilightforest.ui.advancement.no_title"), new ItemStack(TFBlocks.TWILIGHT_PORTAL_MINIATURE_STRUCTURE.get())) : new MissingAdvancementToastPacket(info.getTitle(), info.getIcon()));
 
 						TFPortalBlock.playerNotifiedOfRequirement(player);
 					}
