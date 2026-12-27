@@ -1,5 +1,6 @@
 package twilightforest.block.entity;
 
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
@@ -19,7 +20,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.entity.FurnaceBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.common.Tags;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.block.CinderFurnaceBlock;
 import twilightforest.init.TFBlocks;
@@ -237,7 +237,7 @@ public class CinderFurnaceBlockEntity extends FurnaceBlockEntity {
 	}
 
 	private boolean canMultiply(ItemStack input, ItemStack output) {
-		return input.is(ItemTags.LOGS) || input.is(Tags.Items.ORES);
+		return input.is(ItemTags.LOGS) || input.is(ConventionalItemTags.ORES);
 	}
 
 	/**

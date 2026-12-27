@@ -1,6 +1,8 @@
 package twilightforest.inventory;
 
 import it.unimi.dsi.fastutil.objects.Object2IntMap;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
@@ -20,9 +22,6 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
-import net.neoforged.fml.loading.FMLLoader;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.crafting.IShapedRecipe;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.TwilightForestMod;
@@ -109,7 +108,7 @@ public class UncraftingMenu extends RecipeBookMenu<CraftingContainer> {
 
 		this.slotsChanged(this.assemblyMatrix);
 
-		if (!FMLLoader.isProduction()) {
+		if (FabricLoader.getInstance().isDevelopmentEnvironment()) {
 			// Debug slot listing
 			NonNullList<Slot> slots = this.slots;
 
@@ -358,13 +357,13 @@ public class UncraftingMenu extends RecipeBookMenu<CraftingContainer> {
 		if (inputStack.is(ItemTags.SWORDS) && resultStack.is(ItemTags.SWORDS)) {
 			return true;
 		}
-		if (inputStack.is(Tags.Items.TOOLS_BOWS) && resultStack.is(Tags.Items.TOOLS_BOWS)) {
+		if (inputStack.is(ConventionalItemTags.BOWS_TOOLS) && resultStack.is(ConventionalItemTags.BOWS_TOOLS)) {
 			return true;
 		}
-		if (inputStack.is(Tags.Items.TOOLS_CROSSBOWS) && resultStack.is(Tags.Items.TOOLS_CROSSBOWS)) {
+		if (inputStack.is(ConventionalItemTags.CROSSBOWS_TOOLS) && resultStack.is(ConventionalItemTags.CROSSBOWS_TOOLS)) {
 			return true;
 		}
-		if (inputStack.is(Tags.Items.TOOLS_FISHING_RODS) && resultStack.is(Tags.Items.TOOLS_FISHING_RODS)) {
+		if (inputStack.is(ConventionalItemTags.FISHING_RODS_TOOLS) && resultStack.is(ConventionalItemTags.FISHING_RODS_TOOLS)) {
 			return true;
 		}
 

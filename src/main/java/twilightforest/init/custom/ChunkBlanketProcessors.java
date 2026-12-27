@@ -82,7 +82,7 @@ public final class ChunkBlanketProcessors {
 	@NotNull
 	private static ChunkStatus registerInjectChunkStatus(ResourceLocation name, ChunkStatus injectBefore, boolean hasLoadDependencies, EnumSet<Heightmap.Types> oceanFloor, ChunkType chunkType, ChunkStatus.GenerationTask simpleGenerationTask, ChunkStatus.LoadingTask loadingTask) {
 		// Given the ASM works, this should execute while the registries are still unfrozen - to allow registration here
-		final ChunkStatus forInjection = Registry.register(BuiltInRegistries.CHUNK_STATUS, name, new ChunkStatus(injectBefore.getParent(), injectBefore.getParent().range, hasLoadDependencies, oceanFloor, chunkType, simpleGenerationTask, loadingTask));
+		final ChunkStatus forInjection = Registry.register(BuiltInRegistries.CHUNK_STATUS, name, new ChunkStatus(injectBefore.getParent(), injectBefore.getParent().getRange(), hasLoadDependencies, oceanFloor, chunkType, simpleGenerationTask, loadingTask));
 
 		injectBefore.parent = forInjection;
 

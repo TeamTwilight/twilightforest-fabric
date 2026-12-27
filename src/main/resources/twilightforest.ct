@@ -74,3 +74,18 @@ accessible method net/minecraft/client/particle/SuspendedTownParticle <init> (Ln
 accessible method net/minecraft/world/level/block/state/properties/BlockSetType register (Lnet/minecraft/world/level/block/state/properties/BlockSetType;)Lnet/minecraft/world/level/block/state/properties/BlockSetType;
 
 accessible method net/minecraft/world/level/block/state/properties/WoodType register (Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/world/level/block/state/properties/WoodType;
+
+extendable class net/minecraft/world/level/levelgen/structure/StructureStart
+
+accessible field net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity litTime I
+accessible field net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity litDuration I
+accessible field net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity cookingProgress I
+accessible field net/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity cookingTotalTime I
+
+accessible field net/minecraft/world/level/chunk/status/ChunkStatus parent Lnet/minecraft/world/level/chunk/status/ChunkStatus;
+mutable field net/minecraft/world/level/chunk/status/ChunkStatus parent Lnet/minecraft/world/level/chunk/status/ChunkStatus;
+accessible field net/minecraft/world/level/chunk/status/ChunkStatus index I
+mutable field net/minecraft/world/level/chunk/status/ChunkStatus index I
+accessible method net/minecraft/world/level/chunk/status/ChunkStatus <init> (Lnet/minecraft/world/level/chunk/status/ChunkStatus;IZLjava/util/EnumSet;Lnet/minecraft/world/level/chunk/status/ChunkType;Lnet/minecraft/world/level/chunk/status/ChunkStatus$GenerationTask;Lnet/minecraft/world/level/chunk/status/ChunkStatus$LoadingTask;)V
+accessible class net/minecraft/world/level/chunk/status/ChunkStatus$GenerationTask
+accessible class net/minecraft/world/level/chunk/status/ChunkStatus$LoadingTask

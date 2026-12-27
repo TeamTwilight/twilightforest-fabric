@@ -1,6 +1,6 @@
 package twilightforest.init;
 
-import com.mojang.serialization.MapCodec;
+import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.storage.loot.functions.LootItemFunctionType;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
@@ -22,7 +22,6 @@ public class TFLoot {
 	public static final LazyRegistrar<LootItemConditionType> CONDITIONS = LazyRegistrar.create(Registries.LOOT_CONDITION_TYPE, TwilightForestMod.ID);
 	public static final LazyRegistrar<LootItemFunctionType<?>> FUNCTIONS = LazyRegistrar.create(Registries.LOOT_FUNCTION_TYPE, TwilightForestMod.ID);
 	public static final LazyRegistrar<LootNumberProviderType> NUMBERS = LazyRegistrar.create(Registries.LOOT_NUMBER_PROVIDER_TYPE, TwilightForestMod.ID);
-	public static final DeferredRegister<MapCodec<? extends ICondition>> CONDITIONALS = DeferredRegister.create(NeoForgeRegistries.Keys.CONDITION_CODECS, TwilightForestMod.ID);
 
 	public static final LazyHolder<LootItemConditionType, LootItemConditionType> IS_MINION = CONDITIONS.register("is_minion", () -> new LootItemConditionType(IsMinionCondition.CODEC));
 	public static final LazyHolder<LootItemConditionType, LootItemConditionType> MOD_EXISTS = CONDITIONS.register("mod_exists", () -> new LootItemConditionType(ModExistsCondition.CODEC));
@@ -32,6 +31,9 @@ public class TFLoot {
 	public static final LazyHolder<LootNumberProviderType, LootNumberProviderType> MULTIPLAYER_ROLLS = NUMBERS.register("multiplayer_rolls", () -> new LootNumberProviderType(MultiplayerBasedNumberProvider.CODEC));
 	public static final LazyHolder<LootNumberProviderType, LootNumberProviderType> LOOTING_ROLLS = NUMBERS.register("looting_rolls", () -> new LootNumberProviderType(LootingEnchantNumberProvider.CODEC));
 
-	public static final LazyHolder<MapCodec<? extends ICondition>, MapCodec<UncraftingTableCondition>> UNCRAFTING_TABLE_CONDITION = CONDITIONALS.register("uncrafting_table_enabled", () -> UncraftingTableCondition.CODEC);
+	public static final ResourceConditionType<UncraftingTableCondition> UNCRAFTING_TABLE_CONDITION = ResourceConditionType.create(TwilightForestMod.prefix("uncrafting_table_enabled"), UncraftingTableCondition.CODEC);
 
+	public static void register() {
+		TwilightForestMod.LOGGER.info("Registering ResourceConditionType(s)");
+	}
 }

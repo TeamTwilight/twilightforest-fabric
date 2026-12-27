@@ -102,7 +102,7 @@ public final class TwilightForestMod {
 		TFEntities.ENTITIES.register();
 		TFFeatures.FEATURES.register();
 		TFCreativeTabs.TABS.register();
-		TFLoot.CONDITIONALS.register(bus);
+		TFLoot.register();
 		TFEntities.SPAWN_EGGS.register();
 		TFMenuTypes.CONTAINERS.register();
 		TFRecipes.RECIPE_TYPES.register();
