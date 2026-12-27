@@ -42,3 +42,5 @@ accessible field net/minecraft/client/model/geom/LayerDefinitions OUTER_ARMOR_DE
 accessible method net/minecraft/network/protocol/game/ClientboundBossEventPacket encodeProperties (ZZZ)I
 
 accessible field net/minecraft/client/gui/components/BossHealthOverlay events Ljava/util/Map;
+
+accessible field net/minecraft/client/gui/screens/TitleScreen splash Lnet/minecraft/client/gui/components/SplashRenderer;
