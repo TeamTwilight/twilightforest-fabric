@@ -1,7 +1,10 @@
 package twilightforest.data;
 
 import com.mojang.datafixers.util.Pair;
+import net.fabricmc.fabric.api.recipe.v1.ingredient.DefaultCustomIngredients;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
@@ -14,9 +17,6 @@ import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.crafting.CompoundIngredient;
-import net.neoforged.neoforge.common.crafting.DataComponentIngredient;
 import twilightforest.TwilightForestMod;
 import twilightforest.data.custom.NoSmithingTemplateRecipeBuilder;
 import twilightforest.data.custom.UncraftingGenerator;
@@ -100,7 +100,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("-#-")
 			.pattern("-#-")
 			.define('#', Ingredient.of(Blocks.IRON_BARS))
-			.define('-', Tags.Items.NUGGETS_IRON)
+			.define('-', ConventionalItemTags.NUGGETS_IRON)
 			.unlockedBy("has_iron_bars", has(Blocks.IRON_BARS))
 			.save(output);
 
@@ -116,7 +116,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("GPG")
 			.pattern("PPP")
 			.pattern("GPG")
-			.define('G', Ingredient.of(Tags.Items.GLASS_BLOCKS))
+			.define('G', Ingredient.of(ConventionalItemTags.GLASS_BLOCKS))
 			.define('P', Ingredient.of(TFBlocks.CANOPY_PLANKS.value()))
 			.unlockedBy("has_planks", has(TFBlocks.CANOPY_PLANKS.value()))
 			.save(output);
@@ -167,7 +167,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("∴")
 			.pattern("|")
 			.define('∴', Ingredient.of(TFItems.TORCHBERRIES.get()))
-			.define('|', Tags.Items.RODS_WOODEN)
+			.define('|', ConventionalItemTags.WOODEN_RODS)
 			.unlockedBy("has_item", has(TFItems.TORCHBERRIES.get()))
 			.save(output, TwilightForestMod.prefix("berry_torch"));
 
@@ -211,7 +211,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("III")
 			.pattern(" W ")
 			.define('W', TFBlocks.WROUGHT_IRON_FENCE.get())
-			.define('I', Tags.Items.INGOTS_IRON)
+			.define('I', ConventionalItemTags.IRON_INGOTS)
 			.unlockedBy("has_item", has(TFBlocks.WROUGHT_IRON_FENCE.get()))
 			.save(output);
 
@@ -234,13 +234,13 @@ public class CraftingGenerator extends CraftingDataHelper {
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TFItems.CARMINITE.get())
 			.requires(Ingredient.of(TFItems.BORER_ESSENCE.get()))
-			.requires(Tags.Items.DUSTS_REDSTONE)
+			.requires(ConventionalItemTags.REDSTONE_DUSTS)
 			.requires(Ingredient.of(TFItems.BORER_ESSENCE.get()))
-			.requires(Tags.Items.DUSTS_REDSTONE)
+			.requires(ConventionalItemTags.REDSTONE_DUSTS)
 			.requires(Ingredient.of(Items.GHAST_TEAR))
-			.requires(Tags.Items.DUSTS_REDSTONE)
+			.requires(ConventionalItemTags.REDSTONE_DUSTS)
 			.requires(Ingredient.of(TFItems.BORER_ESSENCE.get()))
-			.requires(Tags.Items.DUSTS_REDSTONE)
+			.requires(ConventionalItemTags.REDSTONE_DUSTS)
 			.requires(Ingredient.of(TFItems.BORER_ESSENCE.get()))
 			.unlockedBy("has_item", has(TFItems.BORER_ESSENCE.get()))
 			.save(output, TwilightForestMod.prefix("material/" + TFItems.CARMINITE.getId().getPath()));
@@ -248,7 +248,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TFItems.RAW_IRONWOOD.get(), 2)
 			.requires(Ingredient.of(TFItems.LIVEROOT.get()))
 			.requires(Ingredient.of(Items.RAW_IRON))
-			.requires(Tags.Items.NUGGETS_GOLD)
+			.requires(ConventionalItemTags.NUGGETS_GOLD)
 			.unlockedBy("has_item", has(TFItems.LIVEROOT.get()))
 			.save(output, TwilightForestMod.prefix("material/" + TFItems.RAW_IRONWOOD.getId().getPath()));
 
@@ -276,7 +276,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("#∴#")
 			.pattern("∴^∴")
 			.pattern("uuu")
-			.define('∴', Tags.Items.DUSTS_REDSTONE)
+			.define('∴', ConventionalItemTags.REDSTONE_DUSTS)
 			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.get()))
 			.define('^', Ingredient.of(TFBlocks.FIRE_JET.get()))
 			.define('u', Ingredient.of(Items.LAVA_BUCKET))
@@ -287,7 +287,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("#∴#")
 			.pattern("∴^∴")
 			.pattern("#∴#")
-			.define('∴', Tags.Items.DUSTS_REDSTONE)
+			.define('∴', ConventionalItemTags.REDSTONE_DUSTS)
 			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.get()))
 			.define('^', Ingredient.of(TFBlocks.SMOKER.get()))
 			.unlockedBy("has_item", has(TFBlocks.SMOKER.get()))
@@ -309,7 +309,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("#6#")
 			.define('6', ItemTagGenerator.CARMINITE_GEMS)
 			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.get()))
-			.define('%', Tags.Items.ORES_REDSTONE)
+			.define('%', ConventionalItemTags.ORES_REDSTONE)
 			.unlockedBy("has_item", has(ItemTagGenerator.CARMINITE_GEMS))
 			.save(output);
 
@@ -317,7 +317,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("#∴#")
 			.pattern("∴6∴")
 			.pattern("#∴#")
-			.define('∴', Tags.Items.DUSTS_REDSTONE)
+			.define('∴', ConventionalItemTags.REDSTONE_DUSTS)
 			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.get()))
 			.define('6', ItemTagGenerator.CARMINITE_GEMS)
 			.unlockedBy("has_item", has(TFBlocks.REAPPEARING_BLOCK.get()))
@@ -346,21 +346,21 @@ public class CraftingGenerator extends CraftingDataHelper {
 		leggingsItem(output, TFItems.IRONWOOD_LEGGINGS, ItemTagGenerator.IRONWOOD_INGOTS, this.buildEnchants(Pair.of(Enchantments.PROTECTION, 1)));
 		chestplateItem(output, TFItems.IRONWOOD_CHESTPLATE, ItemTagGenerator.IRONWOOD_INGOTS, this.buildEnchants(Pair.of(Enchantments.PROTECTION, 1)));
 		helmetItem(output, TFItems.IRONWOOD_HELMET, ItemTagGenerator.IRONWOOD_INGOTS, this.buildEnchants(Pair.of(Enchantments.AQUA_AFFINITY, 1)));
-		swordItem(output, TFItems.IRONWOOD_SWORD, ItemTagGenerator.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.KNOCKBACK, 1)));
-		pickaxeItem(output, TFItems.IRONWOOD_PICKAXE, ItemTagGenerator.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.EFFICIENCY, 1)));
-		axeItem(output, TFItems.IRONWOOD_AXE, ItemTagGenerator.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.FORTUNE, 1)));
-		shovelItem(output, TFItems.IRONWOOD_SHOVEL, ItemTagGenerator.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.UNBREAKING, 1)));
-		hoeItem(output, TFItems.IRONWOOD_HOE, ItemTagGenerator.IRONWOOD_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.EFFICIENCY, 1)));
+		swordItem(output, TFItems.IRONWOOD_SWORD, ItemTagGenerator.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.KNOCKBACK, 1)));
+		pickaxeItem(output, TFItems.IRONWOOD_PICKAXE, ItemTagGenerator.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.EFFICIENCY, 1)));
+		axeItem(output, TFItems.IRONWOOD_AXE, ItemTagGenerator.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.FORTUNE, 1)));
+		shovelItem(output, TFItems.IRONWOOD_SHOVEL, ItemTagGenerator.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.UNBREAKING, 1)));
+		hoeItem(output, TFItems.IRONWOOD_HOE, ItemTagGenerator.IRONWOOD_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.EFFICIENCY, 1)));
 
 		bootsItem(output, TFItems.STEELEAF_BOOTS, ItemTagGenerator.STEELEAF_INGOTS, this.buildEnchants(Pair.of(Enchantments.FEATHER_FALLING, 2)));
 		leggingsItem(output, TFItems.STEELEAF_LEGGINGS, ItemTagGenerator.STEELEAF_INGOTS, this.buildEnchants(Pair.of(Enchantments.FIRE_PROTECTION, 2)));
 		chestplateItem(output, TFItems.STEELEAF_CHESTPLATE, ItemTagGenerator.STEELEAF_INGOTS, this.buildEnchants(Pair.of(Enchantments.BLAST_PROTECTION, 2)));
 		helmetItem(output, TFItems.STEELEAF_HELMET, ItemTagGenerator.STEELEAF_INGOTS, this.buildEnchants(Pair.of(Enchantments.PROJECTILE_PROTECTION, 2)));
-		swordItem(output, TFItems.STEELEAF_SWORD, ItemTagGenerator.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.LOOTING, 2)));
-		pickaxeItem(output, TFItems.STEELEAF_PICKAXE, ItemTagGenerator.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.FORTUNE, 2)));
-		axeItem(output, TFItems.STEELEAF_AXE, ItemTagGenerator.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.EFFICIENCY, 2)));
-		shovelItem(output, TFItems.STEELEAF_SHOVEL, ItemTagGenerator.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.EFFICIENCY, 2)));
-		hoeItem(output, TFItems.STEELEAF_HOE, ItemTagGenerator.STEELEAF_INGOTS, Tags.Items.RODS_WOODEN, this.buildEnchants(Pair.of(Enchantments.FORTUNE, 2)));
+		swordItem(output, TFItems.STEELEAF_SWORD, ItemTagGenerator.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.LOOTING, 2)));
+		pickaxeItem(output, TFItems.STEELEAF_PICKAXE, ItemTagGenerator.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.FORTUNE, 2)));
+		axeItem(output, TFItems.STEELEAF_AXE, ItemTagGenerator.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.EFFICIENCY, 2)));
+		shovelItem(output, TFItems.STEELEAF_SHOVEL, ItemTagGenerator.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.EFFICIENCY, 2)));
+		hoeItem(output, TFItems.STEELEAF_HOE, ItemTagGenerator.STEELEAF_INGOTS, ConventionalItemTags.WOODEN_RODS, this.buildEnchants(Pair.of(Enchantments.FORTUNE, 2)));
 
 		bootsItem(output, TFItems.ARCTIC_BOOTS, ItemTagGenerator.ARCTIC_FUR);
 		chestplateItem(output, TFItems.ARCTIC_CHESTPLATE, ItemTagGenerator.ARCTIC_FUR);
@@ -371,9 +371,9 @@ public class CraftingGenerator extends CraftingDataHelper {
 		chestplateItem(output, TFItems.KNIGHTMETAL_CHESTPLATE, ItemTagGenerator.KNIGHTMETAL_INGOTS);
 		helmetItem(output, TFItems.KNIGHTMETAL_HELMET, ItemTagGenerator.KNIGHTMETAL_INGOTS);
 		leggingsItem(output, TFItems.KNIGHTMETAL_LEGGINGS, ItemTagGenerator.KNIGHTMETAL_INGOTS);
-		pickaxeItem(output, TFItems.KNIGHTMETAL_PICKAXE, ItemTagGenerator.KNIGHTMETAL_INGOTS, Tags.Items.RODS_WOODEN);
-		swordItem(output, TFItems.KNIGHTMETAL_SWORD, ItemTagGenerator.KNIGHTMETAL_INGOTS, Tags.Items.RODS_WOODEN);
-		axeItem(output, TFItems.KNIGHTMETAL_AXE, ItemTagGenerator.KNIGHTMETAL_INGOTS, Tags.Items.RODS_WOODEN);
+		pickaxeItem(output, TFItems.KNIGHTMETAL_PICKAXE, ItemTagGenerator.KNIGHTMETAL_INGOTS, ConventionalItemTags.WOODEN_RODS);
+		swordItem(output, TFItems.KNIGHTMETAL_SWORD, ItemTagGenerator.KNIGHTMETAL_INGOTS, ConventionalItemTags.WOODEN_RODS);
+		axeItem(output, TFItems.KNIGHTMETAL_AXE, ItemTagGenerator.KNIGHTMETAL_INGOTS, ConventionalItemTags.WOODEN_RODS);
 
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, TFItems.FIERY_BOOTS)
 			.pattern("# #")
@@ -414,7 +414,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern(" X ")
 			.pattern(" X ")
 			.define('#', ItemTagGenerator.FIERY_INGOTS)
-			.define('X', Tags.Items.RODS_BLAZE)
+			.define('X', ConventionalItemTags.BLAZE_RODS)
 			.unlockedBy("has_item", has(ItemTagGenerator.FIERY_INGOTS))
 			.group("fiery_pickaxe")
 			.save(output, locEquip(TFItems.FIERY_PICKAXE.getKey().location().getPath()));
@@ -424,7 +424,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("#")
 			.pattern("X")
 			.define('#', ItemTagGenerator.FIERY_INGOTS)
-			.define('X', Tags.Items.RODS_BLAZE)
+			.define('X', ConventionalItemTags.BLAZE_RODS)
 			.unlockedBy("has_item", has(ItemTagGenerator.FIERY_INGOTS))
 			.group("fiery_sword")
 			.save(output, locEquip(TFItems.FIERY_SWORD.getKey().location().getPath()));
@@ -503,7 +503,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 		SpecialRecipeBuilder.special(EmperorsClothRecipe::new).save(output, TwilightForestMod.prefix("emperors_cloth_recipe").toString());
 
 		NoSmithingTemplateRecipeBuilder
-			.noTemplate(Ingredient.of(Tags.Items.ARMORS), Ingredient.of(TFItems.EMPERORS_CLOTH.get()), RecipeCategory.MISC)
+			.noTemplate(Ingredient.of(ConventionalItemTags.ARMORS), Ingredient.of(TFItems.EMPERORS_CLOTH.get()), RecipeCategory.MISC)
 			.attachData(TFDataComponents.EMPERORS_CLOTH::value, Unit.INSTANCE)
 			.unlocks("has_cloth", has(TFItems.EMPERORS_CLOTH))
 			.save(output, TwilightForestMod.prefix("emperors_cloth_smithing"));
@@ -557,30 +557,30 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.save(output, locEquip(TFItems.KNIGHTMETAL_SHIELD.getId().getPath()));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, TFItems.LIFEDRAIN_SCEPTER.get())
-			.requires(DataComponentIngredient.of(false, DataComponents.DAMAGE, 99, TFItems.LIFEDRAIN_SCEPTER))
+			.requires(DefaultCustomIngredients.components(Ingredient.of(TFItems.LIFEDRAIN_SCEPTER), DataComponentPatch.builder().set(DataComponents.DAMAGE, 99).build()))
 			.requires(Ingredient.of(Items.FERMENTED_SPIDER_EYE))
 			.unlockedBy("has_item", has(TFItems.LIFEDRAIN_SCEPTER.get()))
 			.save(output, locEquip(TFItems.LIFEDRAIN_SCEPTER.getId().getPath()));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, TFItems.FORTIFICATION_SCEPTER.get())
-			.requires(DataComponentIngredient.of(false, DataComponents.DAMAGE, 9, TFItems.FORTIFICATION_SCEPTER))
+			.requires(DefaultCustomIngredients.components(Ingredient.of(TFItems.FORTIFICATION_SCEPTER), DataComponentPatch.builder().set(DataComponents.DAMAGE, 9).build()))
 			.requires(Ingredient.of(Items.GOLDEN_APPLE))
 			.unlockedBy("has_item", has(TFItems.FORTIFICATION_SCEPTER.get()))
 			.save(output, locEquip(TFItems.FORTIFICATION_SCEPTER.getId().getPath()));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, TFItems.TWILIGHT_SCEPTER.get())
-			.requires(DataComponentIngredient.of(false, DataComponents.DAMAGE, 99, TFItems.TWILIGHT_SCEPTER))
-			.requires(Tags.Items.ENDER_PEARLS)
+			.requires(DefaultCustomIngredients.components(Ingredient.of(TFItems.TWILIGHT_SCEPTER), DataComponentPatch.builder().set(DataComponents.DAMAGE, 99).build()))
+			.requires(ConventionalItemTags.ENDER_PEARLS)
 			.unlockedBy("has_item", has(TFItems.TWILIGHT_SCEPTER.get()))
 			.save(output, locEquip(TFItems.TWILIGHT_SCEPTER.getId().getPath()));
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, TFItems.ZOMBIE_SCEPTER.get())
-			.requires(CompoundIngredient.of(
-				DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRENGTH), Items.POTION),
-				DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.LONG_STRENGTH), Items.POTION),
-				DataComponentIngredient.of(false, DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRONG_STRENGTH), Items.POTION)
+			.requires(DefaultCustomIngredients.any(
+				DefaultCustomIngredients.components(Ingredient.of(Items.POTION), DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRENGTH)).build()),
+				DefaultCustomIngredients.components(Ingredient.of(Items.POTION), DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.LONG_STRENGTH)).build()),
+				DefaultCustomIngredients.components(Ingredient.of(Items.POTION), DataComponentPatch.builder().set(DataComponents.POTION_CONTENTS, new PotionContents(Potions.STRONG_STRENGTH)).build())
 			))
-			.requires(DataComponentIngredient.of(false, DataComponents.DAMAGE, 9, TFItems.ZOMBIE_SCEPTER))
+			.requires(DefaultCustomIngredients.components(Ingredient.of(TFItems.ZOMBIE_SCEPTER), DataComponentPatch.builder().set(DataComponents.DAMAGE, 9).build()))
 			.requires(Ingredient.of(Items.ROTTEN_FLESH))
 			.unlockedBy("has_item", has(TFItems.ZOMBIE_SCEPTER.get()))
 			.save(output, locEquip(TFItems.ZOMBIE_SCEPTER.getId().getPath()));
@@ -611,7 +611,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TFItems.MAGIC_MAP_FOCUS.get())
 			.requires(TFItems.RAVEN_FEATHER.get())
 			.requires(TFItems.TORCHBERRIES.get())
-			.requires(Tags.Items.DUSTS_GLOWSTONE)
+			.requires(ConventionalItemTags.GLOWSTONE_DUSTS)
 			.unlockedBy("has_berries", has(TFItems.TORCHBERRIES.get()))
 			.unlockedBy("has_feather", has(TFItems.RAVEN_FEATHER.get()))
 			.save(output);
@@ -636,9 +636,9 @@ public class CraftingGenerator extends CraftingDataHelper {
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TFItems.ORE_MAP.get())
 			.requires(TFItems.MAZE_MAP.get())
-			.requires(Tags.Items.STORAGE_BLOCKS_DIAMOND)
-			.requires(Tags.Items.STORAGE_BLOCKS_GOLD)
-			.requires(Tags.Items.STORAGE_BLOCKS_IRON)
+			.requires(ConventionalItemTags.STORAGE_BLOCKS_DIAMOND)
+			.requires(ConventionalItemTags.STORAGE_BLOCKS_GOLD)
+			.requires(ConventionalItemTags.STORAGE_BLOCKS_IRON)
 			.unlockedBy("has_item", has(TFItems.MAZE_MAP.get()))
 			.save(output);
 	}
@@ -806,7 +806,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("BSS")
 			.pattern("BSS")
 			.pattern("BBB")
-			.define('B', Ingredient.of(Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS))//Ingredient.merge(ImmutableList.of(Ingredient.fromTag(Tags.Items.STONE), Ingredient.fromItems(Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS))))
+			.define('B', Ingredient.of(Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS))//Ingredient.merge(ImmutableList.of(Ingredient.fromTag(ConventionalItemTags.STONE), Ingredient.fromItems(Blocks.STONE_BRICKS, Blocks.MOSSY_STONE_BRICKS, Blocks.CRACKED_STONE_BRICKS, Blocks.CHISELED_STONE_BRICKS))))
 			.define('S', Ingredient.of(Blocks.STONE_SLAB, Blocks.STONE_BRICK_SLAB))
 			.unlockedBy("has_item", has(TFBlocks.SPIRAL_BRICKS.get()))
 			.save(output, locNaga("nagastone_spiral"));
@@ -870,7 +870,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 	private void fieryConversions(RecipeOutput output) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TFItems.FIERY_INGOT.get())
 			.requires(Ingredient.of(ItemTagGenerator.FIERY_VIAL))
-			.requires(Ingredient.of(Tags.Items.INGOTS_IRON))
+			.requires(Ingredient.of(ConventionalItemTags.IRON_INGOTS))
 			.unlockedBy("has_item", has(ItemTagGenerator.FIERY_VIAL))
 			.group("fiery_ingot")
 			.save(output, locEquip("fiery_ingot_crafting"));
@@ -883,7 +883,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, TFItems.FIERY_SWORD.get())
 			.requires(Items.IRON_SWORD)
 			.requires(Ingredient.of(ItemTagGenerator.FIERY_VIAL), 2)
-			.requires(Ingredient.of(Tags.Items.RODS_BLAZE))
+			.requires(Ingredient.of(ConventionalItemTags.BLAZE_RODS))
 			.unlockedBy("has_item", has(ItemTagGenerator.FIERY_VIAL))
 			.group("fiery_sword")
 			.save(output, locEquip("fiery_" + BuiltInRegistries.ITEM.getKey(Items.IRON_SWORD).getPath()));
@@ -891,7 +891,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, TFItems.FIERY_PICKAXE.get())
 			.requires(Items.IRON_PICKAXE)
 			.requires(Ingredient.of(ItemTagGenerator.FIERY_VIAL), 3)
-			.requires(Ingredient.of(Tags.Items.RODS_BLAZE), 2)
+			.requires(Ingredient.of(ConventionalItemTags.BLAZE_RODS), 2)
 			.unlockedBy("has_item", has(ItemTagGenerator.FIERY_VIAL))
 			.group("fiery_pickaxe")
 			.save(output, locEquip("fiery_" + BuiltInRegistries.ITEM.getKey(Items.IRON_PICKAXE).getPath()));

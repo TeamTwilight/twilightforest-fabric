@@ -1,6 +1,7 @@
 package twilightforest.data.helpers;
 
 import com.mojang.datafixers.util.Pair;
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.advancements.Criterion;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
@@ -22,12 +23,11 @@ import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import twilightforest.TwilightForestMod;
 import twilightforest.block.TFChestBlock;
 import twilightforest.block.TFTrappedChestBlock;
 import twilightforest.data.tags.ItemTagGenerator;
+import twilightforest.fabric.registry.LazyHolder;
 import twilightforest.init.TFBlocks;
 
 import java.util.concurrent.CompletableFuture;
@@ -37,14 +37,14 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 		super(output, provider);
 	}
 
-	protected final void charmRecipe(RecipeOutput output, String name, DeferredHolder<Item, ? extends Item> result, DeferredHolder<Item, ? extends Item> item) {
+	protected final void charmRecipe(RecipeOutput output, String name, LazyHolder<Item, ? extends Item> result, LazyHolder<Item, ? extends Item> item) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, result.get())
 			.requires(item.get(), 4)
 			.unlockedBy("has_item", has(item.get()))
 			.save(output, TwilightForestMod.prefix(name));
 	}
 
-	protected final void castleBlock(RecipeOutput output, DeferredHolder<Block, ? extends Block> result, ItemLike... ingredients) {
+	protected final void castleBlock(RecipeOutput output, LazyHolder<Block, ? extends Block> result, ItemLike... ingredients) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get(), 4)
 			.pattern("##")
 			.pattern("##")
@@ -53,7 +53,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locCastle(BuiltInRegistries.BLOCK.getKey(result.get()).getPath()));
 	}
 
-	protected final void woodenStairsBlock(RecipeOutput output, ResourceLocation loc, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> criteria, ItemLike... ingredients) {
+	protected final void woodenStairsBlock(RecipeOutput output, ResourceLocation loc, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> criteria, ItemLike... ingredients) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get(), 8)
 			.pattern("#  ")
 			.pattern("## ")
@@ -64,7 +64,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, loc);
 	}
 
-	protected final void stairsBlock(RecipeOutput output, ResourceLocation loc, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> criteria, ItemLike... ingredients) {
+	protected final void stairsBlock(RecipeOutput output, ResourceLocation loc, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> criteria, ItemLike... ingredients) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get(), 8)
 			.pattern("#  ")
 			.pattern("## ")
@@ -74,7 +74,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, loc);
 	}
 
-	protected final void stairsRightBlock(RecipeOutput output, ResourceLocation loc, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> criteria, ItemLike... ingredients) {
+	protected final void stairsRightBlock(RecipeOutput output, ResourceLocation loc, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> criteria, ItemLike... ingredients) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get(), 8)
 			.pattern("###")
 			.pattern(" ##")
@@ -84,7 +84,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, loc);
 	}
 
-	protected final void compressedBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, TagKey<Item> ingredient) {
+	protected final void compressedBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, TagKey<Item> ingredient) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get())
 			.pattern("###")
 			.pattern("###")
@@ -94,18 +94,18 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, TwilightForestMod.prefix("compressed_blocks/" + name));
 	}
 
-	protected final void reverseCompressBlock(RecipeOutput output, String name, DeferredHolder<Item, ? extends Item> result, TagKey<Item> ingredient) {
+	protected final void reverseCompressBlock(RecipeOutput output, String name, LazyHolder<Item, ? extends Item> result, TagKey<Item> ingredient) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result.get(), 9)
 			.requires(ingredient)
 			.unlockedBy("has_item", has(ingredient))
 			.save(output, TwilightForestMod.prefix("compressed_blocks/reversed/" + name));
 	}
 
-	protected final void helmetItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material) {
+	protected final void helmetItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material) {
 		this.helmetItem(output, result, material, DataComponentPatch.builder());
 	}
 
-	protected final void helmetItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, DataComponentPatch.Builder component) {
+	protected final void helmetItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, new ItemStack(result, 1, component.build()))
 			.pattern("###")
 			.pattern("# #")
@@ -114,11 +114,11 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip(result.getKey().location().getPath()));
 	}
 
-	protected final void chestplateItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material) {
+	protected final void chestplateItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material) {
 		this.chestplateItem(output, result, material, DataComponentPatch.builder());
 	}
 
-	protected final void chestplateItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, DataComponentPatch.Builder component) {
+	protected final void chestplateItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, new ItemStack(result, 1, component.build()))
 			.pattern("# #")
 			.pattern("###")
@@ -128,11 +128,11 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip(result.getKey().location().getPath()));
 	}
 
-	protected final void leggingsItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material) {
+	protected final void leggingsItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material) {
 		this.leggingsItem(output, result, material, DataComponentPatch.builder());
 	}
 
-	protected final void leggingsItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, DataComponentPatch.Builder component) {
+	protected final void leggingsItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, new ItemStack(result, 1, component.build()))
 			.pattern("###")
 			.pattern("# #")
@@ -142,11 +142,11 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip(result.getKey().location().getPath()));
 	}
 
-	protected final void bootsItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material) {
+	protected final void bootsItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material) {
 		this.bootsItem(output, result, material, DataComponentPatch.builder());
 	}
 
-	protected final void bootsItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, DataComponentPatch.Builder component) {
+	protected final void bootsItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, new ItemStack(result, 1, component.build()))
 			.pattern("# #")
 			.pattern("# #")
@@ -155,11 +155,11 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip(result.getKey().location().getPath()));
 	}
 
-	protected final void pickaxeItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle) {
+	protected final void pickaxeItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle) {
 		this.pickaxeItem(output, result, material, handle, DataComponentPatch.builder());
 	}
 
-	protected final void pickaxeItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
+	protected final void pickaxeItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, new ItemStack(result, 1, component.build()))
 			.pattern("###")
 			.pattern(" X ")
@@ -170,11 +170,11 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip(result.getKey().location().getPath()));
 	}
 
-	protected final void swordItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle) {
+	protected final void swordItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle) {
 		this.swordItem(output, result, material, handle, DataComponentPatch.builder());
 	}
 
-	protected final void swordItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
+	protected final void swordItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, new ItemStack(result, 1, component.build()))
 			.pattern("#")
 			.pattern("#")
@@ -185,11 +185,11 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip(result.getKey().location().getPath()));
 	}
 
-	protected final void axeItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle) {
+	protected final void axeItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle) {
 		this.axeItem(output, result, material, handle, DataComponentPatch.builder());
 	}
 
-	protected final void axeItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
+	protected final void axeItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, new ItemStack(result, 1, component.build()))
 			.pattern("##")
 			.pattern("#X")
@@ -200,7 +200,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip(result.getKey().location().getPath()));
 	}
 
-	protected final void shovelItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
+	protected final void shovelItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, new ItemStack(result, 1, component.build()))
 			.pattern("#")
 			.pattern("X")
@@ -211,7 +211,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip(result.getKey().location().getPath()));
 	}
 
-	protected final void hoeItem(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
+	protected final void hoeItem(RecipeOutput output, LazyHolder<Item, ? extends Item> result, TagKey<Item> material, TagKey<Item> handle, DataComponentPatch.Builder component) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, new ItemStack(result, 1, component.build()))
 			.pattern("##")
 			.pattern(" X")
@@ -231,7 +231,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 		return DataComponentPatch.builder().set(DataComponents.ENCHANTMENTS, itemEnchants.toImmutable());
 	}
 
-	protected final void buttonBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void buttonBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.REDSTONE, result.get())
 			.requires(material.get())
 			.unlockedBy("has_item", has(material.get()))
@@ -239,7 +239,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_button"));
 	}
 
-	protected final void doorBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void doorBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, result.get(), 3)
 			.pattern("##")
 			.pattern("##")
@@ -250,7 +250,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_door"));
 	}
 
-	protected final void fenceBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void fenceBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, result.get(), 3)
 			.pattern("#S#")
 			.pattern("#S#")
@@ -261,18 +261,18 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_fence"));
 	}
 
-	protected final void gateBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void gateBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, result.get())
 			.pattern("S#S")
 			.pattern("S#S")
 			.define('#', material.get())
-			.define('S', Tags.Items.RODS_WOODEN)
+			.define('S', ConventionalItemTags.WOODEN_RODS)
 			.unlockedBy("has_item", has(material.get()))
 			.group("wooden_fence_gate")
 			.save(output, locWood(name + "_gate"));
 	}
 
-	protected final void planksBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, TagKey<Item> material) {
+	protected final void planksBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, TagKey<Item> material) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.BUILDING_BLOCKS, result.get(), 4)
 			.requires(material)
 			.unlockedBy("has_item", has(material))
@@ -280,7 +280,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_planks"));
 	}
 
-	protected final void plateBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void plateBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, result.get())
 			.pattern("##")
 			.define('#', material.get())
@@ -289,7 +289,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_plate"));
 	}
 
-	protected final void woodenSlabBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void woodenSlabBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get(), 6)
 			.pattern("###")
 			.define('#', material.get())
@@ -298,7 +298,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_slab"));
 	}
 
-	protected final void slabBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void slabBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get(), 6)
 			.pattern("###")
 			.define('#', material.get())
@@ -306,7 +306,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_slab"));
 	}
 
-	protected final void bannerPattern(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> trophy, DeferredHolder<Item, ? extends Item> result) {
+	protected final void bannerPattern(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> trophy, LazyHolder<Item, ? extends Item> result) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, result.get())
 			.requires(Ingredient.of(ItemTagGenerator.PAPER))
 			.requires(Ingredient.of(trophy.get().asItem()))
@@ -314,7 +314,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output);
 	}
 
-	protected final void trapdoorBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void trapdoorBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, result.get(), 2)
 			.pattern("###")
 			.pattern("###")
@@ -324,7 +324,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_trapdoor"));
 	}
 
-	protected final void woodBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void woodBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get(), 3)
 			.pattern("##")
 			.pattern("##")
@@ -334,7 +334,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_wood"));
 	}
 
-	protected final void strippedWoodBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void strippedWoodBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, result.get(), 3)
 			.pattern("##")
 			.pattern("##")
@@ -343,19 +343,19 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_stripped_wood"));
 	}
 
-	protected final void signBlock(RecipeOutput output, String name, DeferredHolder<Item, ? extends Item> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void signBlock(RecipeOutput output, String name, LazyHolder<Item, ? extends Item> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, result.get(), 3)
 			.pattern("###")
 			.pattern("###")
 			.pattern(" - ")
 			.define('#', material.get())
-			.define('-', Tags.Items.RODS_WOODEN)
+			.define('-', ConventionalItemTags.WOODEN_RODS)
 			.unlockedBy("has_item", has(material.get()))
 			.group("wooden_sign")
 			.save(output, locWood(name + "_sign"));
 	}
 
-	protected final void hangingSignBlock(RecipeOutput output, String name, DeferredHolder<Item, ? extends Item> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void hangingSignBlock(RecipeOutput output, String name, LazyHolder<Item, ? extends Item> result, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, result.get(), 6)
 			.pattern("| |")
 			.pattern("###")
@@ -367,22 +367,22 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_hanging_sign"));
 	}
 
-	protected final void banisterBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, DeferredHolder<Block, ? extends Block> material) {
+	protected final void banisterBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, LazyHolder<Block, ? extends Block> material) {
 		this.banisterBlock(output, name, result, material.get());
 	}
 
-	protected final void banisterBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends Block> result, Block material) {
+	protected final void banisterBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends Block> result, Block material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, result.get(), 3)
 			.pattern("---")
 			.pattern("| |")
 			.define('-', material)
-			.define('|', Tags.Items.RODS_WOODEN)
+			.define('|', ConventionalItemTags.WOODEN_RODS)
 			.unlockedBy("has_item", has(material))
 			.group("wooden_banister")
 			.save(output, locWood(name + "_banister"));
 	}
 
-	protected final void chestBlock(RecipeOutput output, String name, DeferredHolder<Block, ? extends TFChestBlock> chest, DeferredHolder<Block, ? extends TFTrappedChestBlock> trapped, DeferredHolder<Block, ? extends Block> material) {
+	protected final void chestBlock(RecipeOutput output, String name, LazyHolder<Block, ? extends TFChestBlock> chest, LazyHolder<Block, ? extends TFTrappedChestBlock> trapped, LazyHolder<Block, ? extends Block> material) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, chest.get(), 2)
 			.pattern("###")
 			.pattern("#C#")
@@ -404,7 +404,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locWood(name + "_trapped_chest"));
 	}
 
-	protected final void fieryConversion(RecipeOutput output, DeferredHolder<Item, ? extends Item> result, Item armor, int vials) {
+	protected final void fieryConversion(RecipeOutput output, LazyHolder<Item, ? extends Item> result, Item armor, int vials) {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, result.get())
 			.requires(armor)
 			.requires(Ingredient.of(ItemTagGenerator.FIERY_VIAL), vials)
@@ -413,7 +413,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 			.save(output, locEquip("fiery_" + BuiltInRegistries.ITEM.getKey(armor).getPath()));
 	}
 
-	protected final void buildBoats(RecipeOutput output, DeferredHolder<Item, ? extends Item> boat, DeferredHolder<Item, ? extends Item> chestBoat, DeferredHolder<Block, ? extends Block> planks) {
+	protected final void buildBoats(RecipeOutput output, LazyHolder<Item, ? extends Item> boat, LazyHolder<Item, ? extends Item> chestBoat, LazyHolder<Block, ? extends Block> planks) {
 		ShapedRecipeBuilder.shaped(RecipeCategory.TRANSPORTATION, boat.get())
 			.pattern("P P")
 			.pattern("PPP")
@@ -424,7 +424,7 @@ public abstract class CraftingDataHelper extends RecipeProvider {
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.TRANSPORTATION, chestBoat.get())
 			.requires(boat.get())
-			.requires(Tags.Items.CHESTS_WOODEN)
+			.requires(ConventionalItemTags.WOODEN_CHESTS)
 			.group("chest_boat")
 			.unlockedBy("has_boat", has(ItemTags.BOATS))
 			.save(output);
