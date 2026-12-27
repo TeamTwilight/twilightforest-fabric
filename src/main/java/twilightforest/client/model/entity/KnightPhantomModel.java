@@ -7,9 +7,8 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.util.Mth;
+import org.jetbrains.annotations.Nullable;
 import twilightforest.entity.boss.KnightPhantom;
-
-import javax.annotation.Nullable;
 
 public class KnightPhantomModel extends HumanoidModel<KnightPhantom> {
 

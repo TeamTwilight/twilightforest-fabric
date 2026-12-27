@@ -7,10 +7,9 @@ import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemConditionType;
+import org.jetbrains.annotations.NotNull;
 import twilightforest.entity.monster.CarminiteGhastling;
 import twilightforest.init.TFLoot;
-
-import javax.annotation.Nonnull;
 
 public record IsMinionCondition(boolean inverse) implements LootItemCondition {
 
@@ -22,7 +21,7 @@ public record IsMinionCondition(boolean inverse) implements LootItemCondition {
 	}
 
 	@Override
-	public boolean test(@Nonnull LootContext context) {
+	public boolean test(@NotNull LootContext context) {
 		return context.getParamOrNull(LootContextParams.THIS_ENTITY) instanceof CarminiteGhastling ghastling && ghastling.isMinion() == !inverse;
 	}
 

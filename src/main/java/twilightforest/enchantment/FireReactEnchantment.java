@@ -10,10 +10,9 @@ import net.minecraft.world.item.ArmorMaterial;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
+import org.jetbrains.annotations.Nullable;
 import twilightforest.init.TFArmorMaterials;
 import twilightforest.init.TFEnchantments;
-
-import javax.annotation.Nullable;
 
 public class FireReactEnchantment extends LootOnlyEnchantment {
 	public FireReactEnchantment(int weight) {

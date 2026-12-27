@@ -10,6 +10,7 @@ import net.minecraft.util.random.WeightedEntry;
 import net.minecraft.util.random.WeightedRandomList;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import twilightforest.TwilightForestMod;
 import twilightforest.data.custom.stalactites.entry.SpeleothemVarietyConfig;
 import twilightforest.data.custom.stalactites.entry.Stalactite;
@@ -17,7 +18,6 @@ import twilightforest.data.custom.stalactites.entry.StalactiteReloadListener;
 import twilightforest.util.RectangleLatticeIterator;
 import twilightforest.world.components.feature.BlockSpikeFeature;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.StringJoiner;

@@ -10,9 +10,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 import twilightforest.block.TrollsteinnBlock;
-
-import javax.annotation.Nullable;
 
 public class TrollsteinnModel extends BakedModelWrapper<BakedModel> {
 	private static BakedModel litTrollsteinnModel;

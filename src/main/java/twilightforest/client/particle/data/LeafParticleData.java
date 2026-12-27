@@ -8,9 +8,8 @@ import net.minecraft.core.particles.ParticleType;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import org.jetbrains.annotations.NotNull;
 import twilightforest.init.TFParticleType;
-
-import javax.annotation.Nonnull;
 
 public class LeafParticleData implements ParticleOptions {
 	public static MapCodec<LeafParticleData> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
@@ -36,7 +35,7 @@ public class LeafParticleData implements ParticleOptions {
 		this.b = b;
 	}
 
-	@Nonnull
+	@NotNull
 	@Override
 	public ParticleType<?> getType() {
 		return TFParticleType.FALLEN_LEAF.get();

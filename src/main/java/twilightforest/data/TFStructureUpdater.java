@@ -17,9 +17,9 @@ import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.util.datafix.DataFixers;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import org.jetbrains.annotations.NotNull;
 import twilightforest.TwilightForestMod;
 
-import javax.annotation.Nonnull;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.lang.reflect.Field;
@@ -48,7 +48,7 @@ public class TFStructureUpdater implements DataProvider {
 	}
 
 	@Override
-	public CompletableFuture<?> run(@Nonnull CachedOutput cache) {
+	public CompletableFuture<?> run(@NotNull CachedOutput cache) {
 		try {
 			for (var entry : this.resources.listResources(this.basePath, $ -> true).entrySet())
 				if (entry.getKey().getNamespace().equals(TwilightForestMod.ID))
@@ -87,7 +87,7 @@ public class TFStructureUpdater implements DataProvider {
 		return template.save(new CompoundTag());
 	}
 
-	@Nonnull
+	@NotNull
 	@Override
 	public String getName() {
 		return "Update structure files in " + this.basePath;
