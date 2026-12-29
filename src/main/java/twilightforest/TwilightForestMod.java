@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
+import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
@@ -41,6 +43,7 @@ import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jetbrains.annotations.Nullable;
+import twilightforest.block.FireJetBlock;
 import twilightforest.block.entity.TFChestBlockEntity;
 import twilightforest.client.TFClientSetup;
 import twilightforest.command.TFCommand;
@@ -51,6 +54,7 @@ import twilightforest.dispenser.TFDispenserBehaviors;
 import twilightforest.entity.MagicPaintingVariant;
 import twilightforest.entity.passive.DwarfRabbitVariant;
 import twilightforest.entity.passive.TinyBirdVariant;
+import twilightforest.enums.FireJetVariant;
 import twilightforest.fabric.common.PayloadContext;
 import twilightforest.init.*;
 import twilightforest.init.custom.*;
@@ -147,6 +151,16 @@ public final class TwilightForestMod {
 		NeoForge.EVENT_BUS.addListener(ConfigSetup::syncUncraftingConfig);
 
 		BiomeGrassColors.init();
+	}
+
+	private void registerLandPathNodeTypes() {
+		LandPathNodeTypesRegistry.register(TFBlocks.BROWN_THORNS.get(), (state, neighbor) -> PathType.DAMAGE_OTHER);
+		LandPathNodeTypesRegistry.register(TFBlocks.GREEN_THORNS.get(), (state, neighbor) -> PathType.DAMAGE_OTHER);
+		LandPathNodeTypesRegistry.register(TFBlocks.BURNT_THORNS.get(), (state, neighbor) -> null);
+		LandPathNodeTypesRegistry.register(TFBlocks.HEDGE.get(), (state, neighbor) -> null);
+		LandPathNodeTypesRegistry.register(TFBlocks.KNIGHTMETAL_BLOCK.get(), (state, neighbor) -> PathType.DAMAGE_OTHER);
+		LandPathNodeTypesRegistry.register(TFBlocks.FIRE_JET.get(), (state, neighbor) -> state.getValue(FireJetBlock.STATE) == FireJetVariant.IDLE ? null : PathType.DAMAGE_FIRE);
+		LandPathNodeTypesRegistry.register(TFBlocks.ENCASED_FIRE_JET.get(), (state, neighbor) -> state.getValue(FireJetBlock.STATE) == FireJetVariant.IDLE ? null : PathType.DAMAGE_FIRE);
 	}
 
 	private void registerFlammableBlocks() {
