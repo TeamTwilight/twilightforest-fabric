@@ -51,6 +51,7 @@ accessible field net/minecraft/world/level/levelgen/structure/pieces/StructurePi
 
 accessible field net/minecraft/world/level/levelgen/structure/StructurePiece mirror Lnet/minecraft/world/level/block/Mirror;
 accessible field net/minecraft/world/level/levelgen/structure/StructurePiece rotation Lnet/minecraft/world/level/block/Rotation;
+accessible field net/minecraft/world/level/levelgen/structure/StructurePiece orientation Lnet/minecraft/core/Direction;
 
 accessible field net/minecraft/world/item/AxeItem STRIPPABLES Ljava/util/Map;
 mutable field net/minecraft/world/item/AxeItem STRIPPABLES Ljava/util/Map;
@@ -89,3 +90,17 @@ mutable field net/minecraft/world/level/chunk/status/ChunkStatus index I
 accessible method net/minecraft/world/level/chunk/status/ChunkStatus <init> (Lnet/minecraft/world/level/chunk/status/ChunkStatus;IZLjava/util/EnumSet;Lnet/minecraft/world/level/chunk/status/ChunkType;Lnet/minecraft/world/level/chunk/status/ChunkStatus$GenerationTask;Lnet/minecraft/world/level/chunk/status/ChunkStatus$LoadingTask;)V
 accessible class net/minecraft/world/level/chunk/status/ChunkStatus$GenerationTask
 accessible class net/minecraft/world/level/chunk/status/ChunkStatus$LoadingTask
+
+accessible method net/minecraft/client/model/HumanoidModel poseRightArm (Lnet/minecraft/world/entity/LivingEntity;)V
+accessible method net/minecraft/client/model/HumanoidModel poseLeftArm (Lnet/minecraft/world/entity/LivingEntity;)V
+
+accessible field net/minecraft/world/level/biome/Biome TEMPERATURE_NOISE Lnet/minecraft/world/level/levelgen/synth/PerlinSimplexNoise;
+
+extendable class net/minecraft/world/level/block/grower/TreeGrower
+
+accessible field net/minecraft/world/level/block/entity/BaseContainerBlockEntity name Lnet/minecraft/network/chat/Component;
+
+accessible field net/minecraft/client/gui/components/SplashRenderer splash Ljava/lang/String;
+mutable field net/minecraft/client/gui/components/SplashRenderer splash Ljava/lang/String;
+
+accessible field net/minecraft/world/level/biome/BiomeManager biomeZoomSeed J
