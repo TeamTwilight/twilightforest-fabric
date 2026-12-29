@@ -4,6 +4,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantment;
+import org.jetbrains.annotations.Nullable;
 import twilightforest.data.tags.ItemTagGenerator;
 import twilightforest.item.ChainBlockItem;
 
@@ -18,7 +19,7 @@ public class DestructionEnchantment extends LootOnlyEnchantment {
 	}
 
 	@Override
-	public float getDamageBonus(int level, EntityType<?> entityType, ItemStack enchantedItem) {
+	public float getDamageBonus(int level, @Nullable EntityType<?> creatureType) {
 		return -level * 1.5F;
 	}
 }

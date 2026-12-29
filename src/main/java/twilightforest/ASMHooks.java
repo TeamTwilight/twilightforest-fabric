@@ -4,6 +4,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.datafixers.util.Pair;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import it.unimi.dsi.fastutil.objects.ObjectListIterator;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
@@ -19,6 +23,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.Musics;
@@ -44,10 +49,6 @@ import net.minecraft.world.level.levelgen.structure.StructureStart;
 import net.minecraft.world.level.levelgen.structure.pieces.PiecesContainer;
 import net.minecraft.world.level.levelgen.structure.pieces.StructurePieceSerializationContext;
 import net.minecraft.world.level.saveddata.maps.MapItemSavedData;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.entity.PartEntity;
-import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import twilightforest.block.CloudBlock;
@@ -56,6 +57,7 @@ import twilightforest.client.FoliageColorHandler;
 import twilightforest.client.TFClientSetup;
 import twilightforest.config.TFConfig;
 import twilightforest.entity.TFPart;
+import twilightforest.fabric.common.PartEntity;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.TFDimension;
@@ -141,7 +143,7 @@ public class ASMHooks {
 	 * {@link net.minecraft.client.sounds.MusicManager#tick()}<br>
 	 * [AFTER FIRST INVOKEVIRTUAL]
 	 */
-	@OnlyIn(Dist.CLIENT)
+	@Environment(EnvType.CLIENT)
 	public static Music music(Music music) {
 		if (Minecraft.getInstance().level != null && Minecraft.getInstance().player != null && (music == Musics.CREATIVE || music == Musics.UNDER_WATER) && TFDimension.isTwilightWorldOnClient(Minecraft.getInstance().level))
 			return Minecraft.getInstance().level.getBiomeManager().getNoiseBiomeAtPosition(Minecraft.getInstance().player.blockPosition()).value().getBackgroundMusic().orElse(Musics.GAME);
@@ -155,8 +157,11 @@ public class ASMHooks {
 	 * [AFTER GETFIELD]
 	 */
 	public static Entity updateMultiparts(Entity entity) {
-		if (entity.isMultipartEntity())
-			PacketDistributor.sendToPlayersTrackingEntity(entity, new UpdateTFMultipartPacket(entity));
+		if (entity.twilightforest$isMultipartEntity()) {
+			UpdateTFMultipartPacket packet = new UpdateTFMultipartPacket(entity);
+			for (ServerPlayer serverPlayer : PlayerLookup.tracking(entity))
+				ServerPlayNetworking.send(serverPlayer, packet);
+		}
 		return entity;
 	}
 
@@ -191,8 +196,8 @@ public class ASMHooks {
 		List<Entity> list = new ArrayList<>();
 		iter.forEach(entity -> {
 			list.add(entity);
-			if (entity.isMultipartEntity() && entity.getParts() != null) {
-				for (PartEntity<?> part : entity.getParts()) {
+			if (entity.twilightforest$isMultipartEntity() && entity.twilightforest$getParts() != null) {
+				for (PartEntity<?> part : entity.twilightforest$getParts()) {
 					if (part instanceof TFPart)
 						list.add(part);
 				}
@@ -239,7 +244,7 @@ public class ASMHooks {
 	 * {@link net.minecraft.world.item.WrittenBookItem#getName(net.minecraft.world.item.ItemStack)}
 	 */
 	public static Component modifyWrittenBookName(Component component, ItemStack stack) {
-		if (stack.has(TFDataComponents.TRANSLATABLE_BOOK)) {
+		if (stack.has(TFDataComponents.TRANSLATABLE_BOOK.get())) {
 			return Component.translatable(component.getString());
 		} else return component;
 	}
@@ -356,7 +361,7 @@ public class ASMHooks {
 	 * {@link net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer#renderArmorPiece(PoseStack, MultiBufferSource, LivingEntity, EquipmentSlot, int, HumanoidModel)}
 	 */
 	public static boolean cancelArmorRendering(boolean o, ItemStack stack) {
-		if (o && stack.get(TFDataComponents.EMPERORS_CLOTH) != null) {
+		if (o && stack.get(TFDataComponents.EMPERORS_CLOTH.get()) != null) {
 			return false;
 		}
 		return o;
@@ -378,7 +383,7 @@ public class ASMHooks {
 		int nonShroudedArmor = 0;
 
 		for (ItemStack stack : iterable) {
-			if (!stack.isEmpty() && stack.get(TFDataComponents.EMPERORS_CLOTH) != null) {
+			if (!stack.isEmpty() && stack.get(TFDataComponents.EMPERORS_CLOTH.get()) != null) {
 				shroudedArmor++;
 			}
 

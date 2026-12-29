@@ -103,7 +103,7 @@ public class MoonwormQueenItem extends Item {
 		if (!level.isClientSide() && useTime > FIRING_TIME && (stack.getDamageValue() + 1) < stack.getMaxDamage()) {
 
 			if (level.addFreshEntity(new MoonwormShot(TFEntities.MOONWORM_SHOT.get(), level, living))) {
-				if (living instanceof Player player && !player.getAbilities().instabuild) stack.hurtAndBreak(2, level.getRandom(), player, () -> {
+				if (living instanceof ServerPlayer player && !player.getAbilities().instabuild) stack.hurtAndBreak(2, level.getRandom(), player, () -> {
 				});
 
 				level.playSound(null, living.getX(), living.getY(), living.getZ(), TFSounds.MOONWORM_SQUISH.get(), living instanceof Player ? SoundSource.PLAYERS : SoundSource.NEUTRAL, 1.0F, 1.0F);

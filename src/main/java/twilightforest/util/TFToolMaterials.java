@@ -2,12 +2,9 @@ package twilightforest.util;
 
 import net.minecraft.world.item.Tier;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.SimpleTier;
 import twilightforest.data.tags.BlockTagGenerator;
 import twilightforest.data.tags.ItemTagGenerator;
-import twilightforest.init.TFBlocks;
-import twilightforest.init.TFItems;
 
 public class TFToolMaterials {
 	public static final Tier IRONWOOD = new SimpleTier(BlockTagGenerator.INCORRECT_FOR_IRONWOOD_TOOL, 512, 6.5F, 2, 25, () -> Ingredient.of(ItemTagGenerator.REPAIRS_IRONWOOD_TOOLS));
