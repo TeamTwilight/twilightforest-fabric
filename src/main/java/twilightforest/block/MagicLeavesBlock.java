@@ -4,12 +4,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFParticleType;
 
-public class MagicLeavesBlock extends TFLeavesBlock {
+public class MagicLeavesBlock extends LeavesBlock {
 
 	public MagicLeavesBlock(BlockBehaviour.Properties properties) {
 		super(properties);

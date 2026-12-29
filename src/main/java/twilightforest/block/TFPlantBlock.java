@@ -1,10 +1,8 @@
 package twilightforest.block;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BonemealableBlock;
@@ -35,15 +33,5 @@ public abstract class TFPlantBlock extends BushBlock implements BonemealableBloc
 
 	@Override
 	public void performBonemeal(ServerLevel level, RandomSource randomSource, BlockPos pos, BlockState state) {
-	}
-
-	@Override
-	public int getFlammability(BlockState state, BlockGetter getter, BlockPos pos, Direction face) {
-		return 100;
-	}
-
-	@Override
-	public int getFireSpreadSpeed(BlockState state, BlockGetter getter, BlockPos pos, Direction face) {
-		return 60;
 	}
 }

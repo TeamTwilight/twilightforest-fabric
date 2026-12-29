@@ -5,6 +5,7 @@ import com.google.common.reflect.Reflection;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
+import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Direction;
@@ -146,6 +147,69 @@ public final class TwilightForestMod {
 		NeoForge.EVENT_BUS.addListener(ConfigSetup::syncUncraftingConfig);
 
 		BiomeGrassColors.init();
+	}
+
+	private void registerFlammableBlocks() {
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TOWERWOOD.get(), 0, 1);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.ENCASED_TOWERWOOD.get(), 0, 1);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.CRACKED_TOWERWOOD.get(), 0, 1);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MOSSY_TOWERWOOD.get(), 0, 1);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.INFESTED_TOWERWOOD.get(), 0, 1);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TWILIGHT_OAK_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.CANOPY_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MANGROVE_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.RAINBOW_OAK_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TIME_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TRANSFORMATION_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MINING_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.SORTING_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.THORN_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.BEANSTALK_LEAVES.get(), 30, 60);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.FALLEN_LEAVES.get(), 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.FIDDLEHEAD.get(), 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MAYAPPLE.get(), 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MOSS_PATCH.get(), 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.CLOVER_PATCH.get(), 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.ROOT_STRAND.get(), 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TORCHBERRY_PLANT.get(), 60, 100);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.HEDGE.get(), 0, 0);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.HARDENED_DARK_LEAVES.get(), 0, 1);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.DARK_LEAVES.get(), 0, 1);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.CHISELED_CANOPY_BOOKSHELF.get(), 30, 20);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.CANOPY_BOOKSHELF.get(), 30, 20);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.CINDER_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TWILIGHT_OAK_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.CANOPY_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MANGROVE_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.DARK_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TIME_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TRANSFORMATION_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MINING_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.SORTING_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_TWILIGHT_OAK_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_CANOPY_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_MANGROVE_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_DARK_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_TIME_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_TRANSFORMATION_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_MINING_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_SORTING_LOG.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TWILIGHT_OAK_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.CANOPY_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MANGROVE_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.DARK_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TIME_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.TRANSFORMATION_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.MINING_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.SORTING_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_TWILIGHT_OAK_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_CANOPY_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_MANGROVE_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_DARK_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_TIME_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_TRANSFORMATION_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_MINING_WOOD.get(), 5, 5);
+		FlammableBlockRegistry.getDefaultInstance().add(TFBlocks.STRIPPED_SORTING_WOOD.get(), 5, 5);
 	}
 
 	private void registerCompostables() {
