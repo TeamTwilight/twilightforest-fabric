@@ -4,16 +4,18 @@ import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.minecraft.MinecraftSessionService;
 import com.mojang.authlib.yggdrasil.ProfileResult;
 import com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.TwilightForestMod;
+import twilightforest.fabric.FabricCommonSetup;
 import twilightforest.network.SyncUncraftingTableConfigPacket;
 import twilightforest.util.PlayerHelper;
 
@@ -178,14 +180,16 @@ public class TFConfig {
 		shieldParryTicks = config.SHIELD_INTERACTIONS.shieldParryTicks.get();
 
 		//resends uncrafting settings to all players when the config is reloaded. This ensures all players have matching configs so things don't desync.
-		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
+		MinecraftServer server = FabricCommonSetup.getCurrentServer();
 		if (server != null && server.isDedicatedServer()) {
-			PacketDistributor.sendToAllPlayers(new SyncUncraftingTableConfigPacket(
+			SyncUncraftingTableConfigPacket packet = new SyncUncraftingTableConfigPacket(
 				uncraftingXpCostMultiplier, repairingXpCostMultiplier,
 				allowShapelessUncrafting, disableIngredientSwitching,
 				disableUncraftingOnly, disableEntireTable,
 				disableUncraftingRecipes, reverseRecipeBlacklist,
-				blacklistedUncraftingModIds, flipUncraftingModIdList));
+				blacklistedUncraftingModIds, flipUncraftingModIdList);
+			for (ServerPlayer serverPlayer : PlayerLookup.all(server))
+				ServerPlayNetworking.send(serverPlayer, packet);
 		}
 		//sets cached portal locking advancement to null just in case it changed
 		portalLockingAdvancement = null;
