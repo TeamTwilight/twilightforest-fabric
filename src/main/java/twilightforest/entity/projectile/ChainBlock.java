@@ -1,5 +1,6 @@
 package twilightforest.entity.projectile;
 
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -26,10 +27,7 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
-import net.neoforged.neoforge.event.EventHooks;
-import net.neoforged.neoforge.event.level.BlockEvent;
 import twilightforest.data.tags.BlockTagGenerator;
 import twilightforest.fabric.common.PartEntity;
 import twilightforest.init.TFDamageTypes;
@@ -226,8 +224,8 @@ public class ChainBlock extends ThrowableProjectile implements IEntityWithComple
 				Block block = state.getBlock();
 
 				if (!state.isAir() && this.canBreakBlockAt(pos, state, player.gameMode.getGameModeForPlayer().isBlockPlacingRestricted()) && block.canEntityDestroy(state, this.level(), pos, this)) {
-					if (!NeoForge.EVENT_BUS.post(new BlockEvent.BreakEvent(this.level(), pos, state, player)).isCanceled()) {
-						if (EventHooks.doPlayerHarvestCheck(player, state, this.level(), pos)) {
+					if (PlayerBlockBreakEvents.BEFORE.invoker().beforeBlockBreak(this.level(), player, pos, state, null)) {
+						if (player.hasCorrectToolForDrops(state)) {
 							this.level().destroyBlock(pos, false);
 							if (!creative) block.playerDestroy(this.level(), player, pos, state, this.level().getBlockEntity(pos), player.getItemInHand(this.getHand()));
 							this.blocksSmashed++;

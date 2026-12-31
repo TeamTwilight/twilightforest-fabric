@@ -1,5 +1,6 @@
 package twilightforest.item;
 
+import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,7 +26,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import org.jetbrains.annotations.NotNull;
 import twilightforest.data.tags.BlockTagGenerator;
 import twilightforest.init.TFParticleType;
@@ -255,33 +255,35 @@ public class OreMagnetItem extends Item {
 	// Switch over to ConcurrentHashMap if we run into any concurrency problems
 	public static final HashMap<Block, Block> ORE_TO_BLOCK_REPLACEMENTS = new HashMap<>();
 
-	public static void onTagsUpdatedEvent(TagsUpdatedEvent event) {
-		ORE_TO_BLOCK_REPLACEMENTS.clear();
+	public static void onTagsUpdatedEvent() {
+		CommonLifecycleEvents.TAGS_LOADED.register((registries, client) -> {
+			ORE_TO_BLOCK_REPLACEMENTS.clear();
 
-		//collect all tags
-		for (TagKey<Block> tag : BuiltInRegistries.BLOCK.getTagNames().filter(location -> location.location().getNamespace().equals("c")).toList()) {
-			//check if the tag is a valid ore tag
-			if (tag.location().getPath().contains("ores_in_ground/")) {
-				//grab the part after the slash for use later
-				String oreground = tag.location().getPath().substring(15);
-				//check if a tag for ore grounds matches up with our ores in ground tag
-				if (BuiltInRegistries.BLOCK.getTagNames().filter(location -> location.location().getNamespace().equals("c")).anyMatch(blockTagKey -> blockTagKey.location().getPath().equals("ore_bearing_ground/" + oreground))) {
-					//add each ground type to each ore
-					BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, new ResourceLocation("c", "ore_bearing_ground/" + oreground))).get().forEach(ground ->
-						BuiltInRegistries.BLOCK.getTag(tag).get().forEach(ore -> {
-							//exclude ignored ores
-							if (!ore.value().defaultBlockState().is(BlockTagGenerator.ORE_MAGNET_IGNORE)) {
-								ORE_TO_BLOCK_REPLACEMENTS.put(ore.value(), ground.value());
-							}
-						}));
+			//collect all tags
+			for (TagKey<Block> tag : BuiltInRegistries.BLOCK.getTagNames().filter(location -> location.location().getNamespace().equals("c")).toList()) {
+				//check if the tag is a valid ore tag
+				if (tag.location().getPath().contains("ores_in_ground/")) {
+					//grab the part after the slash for use later
+					String oreground = tag.location().getPath().substring(15);
+					//check if a tag for ore grounds matches up with our ores in ground tag
+					if (BuiltInRegistries.BLOCK.getTagNames().filter(location -> location.location().getNamespace().equals("c")).anyMatch(blockTagKey -> blockTagKey.location().getPath().equals("ore_bearing_ground/" + oreground))) {
+						//add each ground type to each ore
+						BuiltInRegistries.BLOCK.getTag(TagKey.create(Registries.BLOCK, new ResourceLocation("c", "ore_bearing_ground/" + oreground))).get().forEach(ground ->
+							BuiltInRegistries.BLOCK.getTag(tag).get().forEach(ore -> {
+								//exclude ignored ores
+								if (!ore.value().defaultBlockState().is(BlockTagGenerator.ORE_MAGNET_IGNORE)) {
+									ORE_TO_BLOCK_REPLACEMENTS.put(ore.value(), ground.value());
+								}
+							}));
+					}
 				}
 			}
-		}
 
-		//Gonna need to special case this one as it isn't covered by tags.
-		//Ancient debris isn't exactly an ore, so it makes sense that the tag doesn't include it
-		if (!Blocks.ANCIENT_DEBRIS.defaultBlockState().is(BlockTagGenerator.ORE_MAGNET_IGNORE) && !ORE_TO_BLOCK_REPLACEMENTS.containsKey(Blocks.ANCIENT_DEBRIS)) {
-			ORE_TO_BLOCK_REPLACEMENTS.put(Blocks.ANCIENT_DEBRIS, Blocks.NETHERRACK);
-		}
+			//Gonna need to special case this one as it isn't covered by tags.
+			//Ancient debris isn't exactly an ore, so it makes sense that the tag doesn't include it
+			if (!Blocks.ANCIENT_DEBRIS.defaultBlockState().is(BlockTagGenerator.ORE_MAGNET_IGNORE) && !ORE_TO_BLOCK_REPLACEMENTS.containsKey(Blocks.ANCIENT_DEBRIS)) {
+				ORE_TO_BLOCK_REPLACEMENTS.put(Blocks.ANCIENT_DEBRIS, Blocks.NETHERRACK);
+			}
+		});
 	}
 }

@@ -56,7 +56,7 @@ public class EmperorsClothRecipe extends CustomRecipe {
 		}
 
 		ItemStack copy = item.copy();
-		copy.set(TFDataComponents.EMPERORS_CLOTH, Unit.INSTANCE);
+		copy.set(TFDataComponents.EMPERORS_CLOTH.get(), Unit.INSTANCE);
 		return copy;
 	}
 

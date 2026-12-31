@@ -49,4 +49,8 @@ public class TFRegistries {
 			return new ResourceLocation(REGISTRY_NAMESPACE, name.toLowerCase(Locale.ROOT));
 		}
 	}
+
+	public static void init() {
+		TwilightForestMod.LOGGER.info("Initializing TF registries...");
+	}
 }

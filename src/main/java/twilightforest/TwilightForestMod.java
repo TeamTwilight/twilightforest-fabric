@@ -2,19 +2,25 @@ package twilightforest;
 
 import com.google.common.collect.Maps;
 import com.google.common.reflect.Reflection;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.event.registry.DynamicRegistries;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleFactory;
+import net.fabricmc.fabric.api.gamerule.v1.GameRuleRegistry;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.registry.CompostingChanceRegistry;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.fabricmc.fabric.api.registry.FuelRegistry;
 import net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry;
+import net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage;
+import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.Direction;
 import net.minecraft.core.Registry;
 import net.minecraft.core.cauldron.CauldronInteraction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.damagesource.DamageEffects;
 import net.minecraft.world.entity.animal.Parrot;
@@ -25,27 +31,11 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FireBlock;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.pathfinder.PathType;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.capabilities.IBlockCapabilityProvider;
-import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.RegisterCommandsEvent;
-import net.neoforged.neoforge.items.IItemHandler;
-import net.neoforged.neoforge.items.wrapper.InvWrapper;
-import net.neoforged.neoforge.network.PacketDistributor;
-import net.neoforged.neoforge.registries.DataPackRegistryEvent;
-import net.neoforged.neoforge.registries.NewRegistryEvent;
-import net.neoforged.neoforge.registries.RegisterEvent;
-import net.neoforged.neoforge.registries.datamaps.RegisterDataMapTypesEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.jetbrains.annotations.Nullable;
 import twilightforest.block.FireJetBlock;
 import twilightforest.block.entity.TFChestBlockEntity;
-import twilightforest.client.TFClientSetup;
 import twilightforest.command.TFCommand;
 import twilightforest.config.ConfigSetup;
 import twilightforest.data.custom.stalactites.entry.Stalactite;
@@ -61,7 +51,6 @@ import twilightforest.init.custom.*;
 import twilightforest.loot.modifiers.GiantToolGroupingModifier;
 import twilightforest.network.*;
 import twilightforest.util.Restriction;
-import twilightforest.util.TFRemapper;
 import twilightforest.util.WoodPalette;
 import twilightforest.world.components.BiomeGrassColors;
 import twilightforest.world.components.biomesources.TFBiomeProvider;
@@ -78,23 +67,28 @@ public final class TwilightForestMod {
 	private static final String GUI_DIR = "textures/gui/";
 	private static final String ENVIRO_DIR = "textures/environment/";
 
-	public static final GameRules.Key<GameRules.BooleanValue> ENFORCED_PROGRESSION_RULE = GameRules.register("tfEnforcedProgression",
-		GameRules.Category.UPDATES,  //Putting it in UPDATES since other world stuff is here
-		GameRules.BooleanValue.create(true, (server, enforced) ->
-			PacketDistributor.sendToAllPlayers(new EnforceProgressionStatusPacket(enforced.get())))); //sends a packet to every player online when this changes so weather effects update accordingly
+	public static final GameRules.Key<GameRules.BooleanValue> ENFORCED_PROGRESSION_RULE = GameRuleRegistry.register(
+		"tfEnforcedProgression",
+		GameRules.Category.UPDATES, // Putting it in UPDATES since other world stuff is here
+		GameRuleFactory.createBooleanRule(
+			true,
+			(server, enforced) -> {
+				EnforceProgressionStatusPacket packet = new EnforceProgressionStatusPacket(enforced.get());
+				for (ServerPlayer serverPlayer : PlayerLookup.all(server))
+					ServerPlayNetworking.send(serverPlayer, packet); //sends a packet to every player online when this changes so weather effects update accordingly
+			})
+	);
 
 	public static final Logger LOGGER = LogManager.getLogger(ID);
 
 	private static final Rarity rarity = Rarity.create("TWILIGHT", prefix("twilight"), ChatFormatting.DARK_GREEN);
 	public static final DamageEffects PINCH = DamageEffects.create("TWILIGHTFOREST_PINCH", "pinch", TFSounds.PINCH_BEETLE_ATTACK);
 
-	public TwilightForestMod(IEventBus bus, Dist dist) {
+	public TwilightForestMod() {
 		Reflection.initialize(ConfigSetup.class);
-		if (dist.isClient()) {
-			TFClientSetup.init(bus);
-		}
-		NeoForge.EVENT_BUS.addListener(this::registerCommands);
-		NeoForge.EVENT_BUS.addListener(Stalactite::reloadStalactites);
+
+		registerCommands();
+		Stalactite.reloadStalactites();
 
 		TFItems.ITEMS.register();
 		TFStats.STATS.register();
@@ -136,18 +130,13 @@ public final class TwilightForestMod {
 		ChunkBlanketProcessors.CHUNK_BLANKETING_TYPES.register();
 		TFStructurePlacementTypes.STRUCTURE_PLACEMENT_TYPES.register();
 
-		TFRemapper.addRegistryAliases();
+		init();
+		setupPackets();
+		Registry.register(BuiltInRegistries.BIOME_SOURCE, TwilightForestMod.prefix("twilight_biomes"), TFBiomeProvider.TF_CODEC);
+		TFRegistries.init();
+		setRegistriesForDatapack();
+		registerGenericItemHandlers();
 
-		bus.addListener(this::init);
-		bus.addListener(this::setupPackets);
-		bus.addListener(this::createDataMaps);
-		bus.addListener(this::registerExtraStuff);
-		bus.addListener(this::createNewRegistries);
-		bus.addListener(this::setRegistriesForDatapack);
-		bus.addListener(this::registerGenericItemHandlers);
-
-		bus.addListener(ConfigSetup::loadConfigs);
-		bus.addListener(ConfigSetup::reloadConfigs);
 		NeoForge.EVENT_BUS.addListener(ConfigSetup::syncUncraftingConfig);
 
 		BiomeGrassColors.init();
@@ -320,11 +309,9 @@ public final class TwilightForestMod {
 		Parrot.MOB_SOUND_MAP.put(TFEntities.YETI.get(), TFSounds.ALPHA_YETI_PARROT.get());
 	}
 
-	private void registerGenericItemHandlers(RegisterCapabilitiesEvent event) {
-		IBlockCapabilityProvider<IItemHandler, @Nullable Direction> itemHandlerProvider = (level, pos, state, blockEntity, side) -> level.getBlockEntity(pos) instanceof TFChestBlockEntity tfChestBlock ? new InvWrapper(tfChestBlock) : null;
-		event.registerBlock(
-			Capabilities.ItemHandler.BLOCK,
-			itemHandlerProvider,
+	private void registerGenericItemHandlers() {
+		ItemStorage.SIDED.registerForBlocks(
+			(world, pos, state, blockEntity, context) -> world.getBlockEntity(pos) instanceof TFChestBlockEntity tfChestBlock ? InventoryStorage.of(tfChestBlock, null) : null,
 			TFBlocks.TWILIGHT_OAK_CHEST.get(),
 			TFBlocks.TWILIGHT_OAK_TRAPPED_CHEST.get(),
 			TFBlocks.CANOPY_CHEST.get(),
@@ -344,33 +331,16 @@ public final class TwilightForestMod {
 		);
 	}
 
-	public void createNewRegistries(NewRegistryEvent event) {
-		event.register(TFRegistries.BIOME_LAYER_TYPE);
-		event.register(TFRegistries.ENFORCEMENT);
-		event.register(TFRegistries.CHUNK_BLANKET_TYPES);
-	}
-
-	public void setRegistriesForDatapack(DataPackRegistryEvent.NewRegistry event) {
-		event.dataPackRegistry(TFRegistries.Keys.WOOD_PALETTES, WoodPalette.CODEC);
-		event.dataPackRegistry(TFRegistries.Keys.BIOME_STACK, BiomeLayerStack.DISPATCH_CODEC);
-		event.dataPackRegistry(TFRegistries.Keys.BIOME_TERRAIN_DATA, BiomeDensitySource.CODEC);
-		event.dataPackRegistry(TFRegistries.Keys.RESTRICTIONS, Restriction.CODEC, Restriction.CODEC);
-		event.dataPackRegistry(TFRegistries.Keys.MAGIC_PAINTINGS, MagicPaintingVariant.CODEC, MagicPaintingVariant.CODEC);
-		event.dataPackRegistry(TFRegistries.Keys.STRUCTURE_SPELEOTHEM_SETTINGS, StructureSpeleothemConfig.CODEC);
-		event.dataPackRegistry(TFRegistries.Keys.CHUNK_BLANKET_PROCESSORS, ChunkBlanketProcessors.DISPATCH_CODEC);
-		event.dataPackRegistry(TFRegistries.Keys.DWARF_RABBIT_VARIANT, DwarfRabbitVariant.DIRECT_CODEC, DwarfRabbitVariant.DIRECT_CODEC);
-		event.dataPackRegistry(TFRegistries.Keys.TINY_BIRD_VARIANT, TinyBirdVariant.DIRECT_CODEC, TinyBirdVariant.DIRECT_CODEC);
-	}
-
-	public void registerExtraStuff(RegisterEvent evt) {
-		if (evt.getRegistryKey().equals(Registries.BIOME_SOURCE)) {
-			Registry.register(BuiltInRegistries.BIOME_SOURCE, TwilightForestMod.prefix("twilight_biomes"), TFBiomeProvider.TF_CODEC);
-		}
-	}
-
-	public void createDataMaps(RegisterDataMapTypesEvent event) {
-		event.register(TFDataMaps.CRUMBLE_HORN);
-		event.register(TFDataMaps.TRANSFORMATION_POWDER);
+	public void setRegistriesForDatapack() {
+		DynamicRegistries.register(TFRegistries.Keys.WOOD_PALETTES, WoodPalette.CODEC);
+		DynamicRegistries.register(TFRegistries.Keys.BIOME_STACK, BiomeLayerStack.DISPATCH_CODEC);
+		DynamicRegistries.register(TFRegistries.Keys.BIOME_TERRAIN_DATA, BiomeDensitySource.CODEC);
+		DynamicRegistries.registerSynced(TFRegistries.Keys.RESTRICTIONS, Restriction.CODEC, Restriction.CODEC);
+		DynamicRegistries.registerSynced(TFRegistries.Keys.MAGIC_PAINTINGS, MagicPaintingVariant.CODEC, MagicPaintingVariant.CODEC);
+		DynamicRegistries.register(TFRegistries.Keys.STRUCTURE_SPELEOTHEM_SETTINGS, StructureSpeleothemConfig.CODEC);
+		DynamicRegistries.register(TFRegistries.Keys.CHUNK_BLANKET_PROCESSORS, ChunkBlanketProcessors.DISPATCH_CODEC);
+		DynamicRegistries.registerSynced(TFRegistries.Keys.DWARF_RABBIT_VARIANT, DwarfRabbitVariant.DIRECT_CODEC, DwarfRabbitVariant.DIRECT_CODEC);
+		DynamicRegistries.registerSynced(TFRegistries.Keys.TINY_BIRD_VARIANT, TinyBirdVariant.DIRECT_CODEC, TinyBirdVariant.DIRECT_CODEC);
 	}
 
 	public void setupPackets() {
@@ -400,119 +370,117 @@ public final class TwilightForestMod {
 		ServerPlayNetworking.registerGlobalReceiver(WipeOreMeterPacket.TYPE, (payload, context) -> WipeOreMeterPacket.handle(payload, PayloadContext.ofServer(context)));
 	}
 
-	public void init(FMLCommonSetupEvent evt) {
-		evt.enqueueWork(() -> {
-			TFDispenserBehaviors.init();
-			TFStats.init();
+	public void init() {
+		TFDispenserBehaviors.init();
+		TFStats.init();
 
-			CauldronInteraction.WATER.map().put(TFItems.ARCTIC_HELMET.get(), CauldronInteraction.DYED_ITEM);
-			CauldronInteraction.WATER.map().put(TFItems.ARCTIC_CHESTPLATE.get(), CauldronInteraction.DYED_ITEM);
-			CauldronInteraction.WATER.map().put(TFItems.ARCTIC_LEGGINGS.get(), CauldronInteraction.DYED_ITEM);
-			CauldronInteraction.WATER.map().put(TFItems.ARCTIC_BOOTS.get(), CauldronInteraction.DYED_ITEM);
+		CauldronInteraction.WATER.map().put(TFItems.ARCTIC_HELMET.get(), CauldronInteraction.DYED_ITEM);
+		CauldronInteraction.WATER.map().put(TFItems.ARCTIC_CHESTPLATE.get(), CauldronInteraction.DYED_ITEM);
+		CauldronInteraction.WATER.map().put(TFItems.ARCTIC_LEGGINGS.get(), CauldronInteraction.DYED_ITEM);
+		CauldronInteraction.WATER.map().put(TFItems.ARCTIC_BOOTS.get(), CauldronInteraction.DYED_ITEM);
 
-			AxeItem.STRIPPABLES = Maps.newHashMap(AxeItem.STRIPPABLES);
-			AxeItem.STRIPPABLES.put(TFBlocks.TWILIGHT_OAK_LOG.get(), TFBlocks.STRIPPED_TWILIGHT_OAK_LOG.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.CANOPY_LOG.get(), TFBlocks.STRIPPED_CANOPY_LOG.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.MANGROVE_LOG.get(), TFBlocks.STRIPPED_MANGROVE_LOG.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.DARK_LOG.get(), TFBlocks.STRIPPED_DARK_LOG.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.TIME_LOG.get(), TFBlocks.STRIPPED_TIME_LOG.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.TRANSFORMATION_LOG.get(), TFBlocks.STRIPPED_TRANSFORMATION_LOG.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.MINING_LOG.get(), TFBlocks.STRIPPED_MINING_LOG.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.SORTING_LOG.get(), TFBlocks.STRIPPED_SORTING_LOG.get());
+		AxeItem.STRIPPABLES = Maps.newHashMap(AxeItem.STRIPPABLES);
+		AxeItem.STRIPPABLES.put(TFBlocks.TWILIGHT_OAK_LOG.get(), TFBlocks.STRIPPED_TWILIGHT_OAK_LOG.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.CANOPY_LOG.get(), TFBlocks.STRIPPED_CANOPY_LOG.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.MANGROVE_LOG.get(), TFBlocks.STRIPPED_MANGROVE_LOG.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.DARK_LOG.get(), TFBlocks.STRIPPED_DARK_LOG.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.TIME_LOG.get(), TFBlocks.STRIPPED_TIME_LOG.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.TRANSFORMATION_LOG.get(), TFBlocks.STRIPPED_TRANSFORMATION_LOG.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.MINING_LOG.get(), TFBlocks.STRIPPED_MINING_LOG.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.SORTING_LOG.get(), TFBlocks.STRIPPED_SORTING_LOG.get());
 
-			AxeItem.STRIPPABLES.put(TFBlocks.TWILIGHT_OAK_WOOD.get(), TFBlocks.STRIPPED_TWILIGHT_OAK_WOOD.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.CANOPY_WOOD.get(), TFBlocks.STRIPPED_CANOPY_WOOD.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.MANGROVE_WOOD.get(), TFBlocks.STRIPPED_MANGROVE_WOOD.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.DARK_WOOD.get(), TFBlocks.STRIPPED_DARK_WOOD.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.TIME_WOOD.get(), TFBlocks.STRIPPED_TIME_WOOD.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.TRANSFORMATION_WOOD.get(), TFBlocks.STRIPPED_TRANSFORMATION_WOOD.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.MINING_WOOD.get(), TFBlocks.STRIPPED_MINING_WOOD.get());
-			AxeItem.STRIPPABLES.put(TFBlocks.SORTING_WOOD.get(), TFBlocks.STRIPPED_SORTING_WOOD.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.TWILIGHT_OAK_WOOD.get(), TFBlocks.STRIPPED_TWILIGHT_OAK_WOOD.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.CANOPY_WOOD.get(), TFBlocks.STRIPPED_CANOPY_WOOD.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.MANGROVE_WOOD.get(), TFBlocks.STRIPPED_MANGROVE_WOOD.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.DARK_WOOD.get(), TFBlocks.STRIPPED_DARK_WOOD.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.TIME_WOOD.get(), TFBlocks.STRIPPED_TIME_WOOD.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.TRANSFORMATION_WOOD.get(), TFBlocks.STRIPPED_TRANSFORMATION_WOOD.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.MINING_WOOD.get(), TFBlocks.STRIPPED_MINING_WOOD.get());
+		AxeItem.STRIPPABLES.put(TFBlocks.SORTING_WOOD.get(), TFBlocks.STRIPPED_SORTING_WOOD.get());
 
-			FlowerPotBlock pot = (FlowerPotBlock) Blocks.FLOWER_POT;
+		FlowerPotBlock pot = (FlowerPotBlock) Blocks.FLOWER_POT;
 
-			pot.addPlant(TFBlocks.TWILIGHT_OAK_SAPLING.getId(), TFBlocks.POTTED_TWILIGHT_OAK_SAPLING);
-			pot.addPlant(TFBlocks.CANOPY_SAPLING.getId(), TFBlocks.POTTED_CANOPY_SAPLING);
-			pot.addPlant(TFBlocks.MANGROVE_SAPLING.getId(), TFBlocks.POTTED_MANGROVE_SAPLING);
-			pot.addPlant(TFBlocks.DARKWOOD_SAPLING.getId(), TFBlocks.POTTED_DARKWOOD_SAPLING);
-			pot.addPlant(TFBlocks.HOLLOW_OAK_SAPLING.getId(), TFBlocks.POTTED_HOLLOW_OAK_SAPLING);
-			pot.addPlant(TFBlocks.RAINBOW_OAK_SAPLING.getId(), TFBlocks.POTTED_RAINBOW_OAK_SAPLING);
-			pot.addPlant(TFBlocks.TIME_SAPLING.getId(), TFBlocks.POTTED_TIME_SAPLING);
-			pot.addPlant(TFBlocks.TRANSFORMATION_SAPLING.getId(), TFBlocks.POTTED_TRANSFORMATION_SAPLING);
-			pot.addPlant(TFBlocks.MINING_SAPLING.getId(), TFBlocks.POTTED_MINING_SAPLING);
-			pot.addPlant(TFBlocks.SORTING_SAPLING.getId(), TFBlocks.POTTED_SORTING_SAPLING);
-			pot.addPlant(TFBlocks.MAYAPPLE.getId(), TFBlocks.POTTED_MAYAPPLE);
-			pot.addPlant(TFBlocks.FIDDLEHEAD.getId(), TFBlocks.POTTED_FIDDLEHEAD);
-			pot.addPlant(TFBlocks.MUSHGLOOM.getId(), TFBlocks.POTTED_MUSHGLOOM);
-			pot.addPlant(TFBlocks.BROWN_THORNS.getId(), TFBlocks.POTTED_THORN);
-			pot.addPlant(TFBlocks.GREEN_THORNS.getId(), TFBlocks.POTTED_GREEN_THORN);
-			pot.addPlant(TFBlocks.BURNT_THORNS.getId(), TFBlocks.POTTED_DEAD_THORN);
+		pot.addPlant(TFBlocks.TWILIGHT_OAK_SAPLING.getId(), TFBlocks.POTTED_TWILIGHT_OAK_SAPLING);
+		pot.addPlant(TFBlocks.CANOPY_SAPLING.getId(), TFBlocks.POTTED_CANOPY_SAPLING);
+		pot.addPlant(TFBlocks.MANGROVE_SAPLING.getId(), TFBlocks.POTTED_MANGROVE_SAPLING);
+		pot.addPlant(TFBlocks.DARKWOOD_SAPLING.getId(), TFBlocks.POTTED_DARKWOOD_SAPLING);
+		pot.addPlant(TFBlocks.HOLLOW_OAK_SAPLING.getId(), TFBlocks.POTTED_HOLLOW_OAK_SAPLING);
+		pot.addPlant(TFBlocks.RAINBOW_OAK_SAPLING.getId(), TFBlocks.POTTED_RAINBOW_OAK_SAPLING);
+		pot.addPlant(TFBlocks.TIME_SAPLING.getId(), TFBlocks.POTTED_TIME_SAPLING);
+		pot.addPlant(TFBlocks.TRANSFORMATION_SAPLING.getId(), TFBlocks.POTTED_TRANSFORMATION_SAPLING);
+		pot.addPlant(TFBlocks.MINING_SAPLING.getId(), TFBlocks.POTTED_MINING_SAPLING);
+		pot.addPlant(TFBlocks.SORTING_SAPLING.getId(), TFBlocks.POTTED_SORTING_SAPLING);
+		pot.addPlant(TFBlocks.MAYAPPLE.getId(), TFBlocks.POTTED_MAYAPPLE);
+		pot.addPlant(TFBlocks.FIDDLEHEAD.getId(), TFBlocks.POTTED_FIDDLEHEAD);
+		pot.addPlant(TFBlocks.MUSHGLOOM.getId(), TFBlocks.POTTED_MUSHGLOOM);
+		pot.addPlant(TFBlocks.BROWN_THORNS.getId(), TFBlocks.POTTED_THORN);
+		pot.addPlant(TFBlocks.GREEN_THORNS.getId(), TFBlocks.POTTED_GREEN_THORN);
+		pot.addPlant(TFBlocks.BURNT_THORNS.getId(), TFBlocks.POTTED_DEAD_THORN);
 
-			FireBlock fireblock = (FireBlock) Blocks.FIRE;
-			fireblock.setFlammable(TFBlocks.ROOT_BLOCK.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.ARCTIC_FUR_BLOCK.get(), 20, 20);
-			fireblock.setFlammable(TFBlocks.LIVEROOT_BLOCK.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.CHISELED_CANOPY_BOOKSHELF.get(), 30, 20);
-			fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_WOOD.get(), 5, 5);
-			fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_PLANKS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_SLAB.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_STAIRS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_FENCE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_GATE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.CANOPY_WOOD.get(), 5, 5);
-			fireblock.setFlammable(TFBlocks.CANOPY_PLANKS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.CANOPY_SLAB.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.CANOPY_STAIRS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.CANOPY_FENCE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.CANOPY_GATE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.CANOPY_BOOKSHELF.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MANGROVE_WOOD.get(), 5, 5);
-			fireblock.setFlammable(TFBlocks.MANGROVE_PLANKS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MANGROVE_SLAB.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MANGROVE_STAIRS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MANGROVE_FENCE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MANGROVE_GATE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MANGROVE_ROOT.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.DARK_WOOD.get(), 5, 5);
-			fireblock.setFlammable(TFBlocks.DARK_PLANKS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.DARK_SLAB.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.DARK_STAIRS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.DARK_FENCE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.DARK_GATE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TIME_WOOD.get(), 5, 5);
-			fireblock.setFlammable(TFBlocks.TIME_PLANKS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TIME_SLAB.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TIME_STAIRS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TIME_FENCE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TIME_GATE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TRANSFORMATION_WOOD.get(), 5, 5);
-			fireblock.setFlammable(TFBlocks.TRANSFORMATION_PLANKS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TRANSFORMATION_SLAB.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TRANSFORMATION_STAIRS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TRANSFORMATION_FENCE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.TRANSFORMATION_GATE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MINING_WOOD.get(), 5, 5);
-			fireblock.setFlammable(TFBlocks.MINING_PLANKS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MINING_SLAB.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MINING_STAIRS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MINING_FENCE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.MINING_GATE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.SORTING_WOOD.get(), 5, 5);
-			fireblock.setFlammable(TFBlocks.SORTING_PLANKS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.SORTING_SLAB.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.SORTING_STAIRS.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.SORTING_FENCE.get(), 5, 20);
-			fireblock.setFlammable(TFBlocks.SORTING_GATE.get(), 5, 20);
+		FireBlock fireblock = (FireBlock) Blocks.FIRE;
+		fireblock.setFlammable(TFBlocks.ROOT_BLOCK.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.ARCTIC_FUR_BLOCK.get(), 20, 20);
+		fireblock.setFlammable(TFBlocks.LIVEROOT_BLOCK.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.CHISELED_CANOPY_BOOKSHELF.get(), 30, 20);
+		fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_WOOD.get(), 5, 5);
+		fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_PLANKS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_SLAB.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_STAIRS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_FENCE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TWILIGHT_OAK_GATE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.CANOPY_WOOD.get(), 5, 5);
+		fireblock.setFlammable(TFBlocks.CANOPY_PLANKS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.CANOPY_SLAB.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.CANOPY_STAIRS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.CANOPY_FENCE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.CANOPY_GATE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.CANOPY_BOOKSHELF.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MANGROVE_WOOD.get(), 5, 5);
+		fireblock.setFlammable(TFBlocks.MANGROVE_PLANKS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MANGROVE_SLAB.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MANGROVE_STAIRS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MANGROVE_FENCE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MANGROVE_GATE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MANGROVE_ROOT.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.DARK_WOOD.get(), 5, 5);
+		fireblock.setFlammable(TFBlocks.DARK_PLANKS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.DARK_SLAB.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.DARK_STAIRS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.DARK_FENCE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.DARK_GATE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TIME_WOOD.get(), 5, 5);
+		fireblock.setFlammable(TFBlocks.TIME_PLANKS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TIME_SLAB.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TIME_STAIRS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TIME_FENCE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TIME_GATE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TRANSFORMATION_WOOD.get(), 5, 5);
+		fireblock.setFlammable(TFBlocks.TRANSFORMATION_PLANKS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TRANSFORMATION_SLAB.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TRANSFORMATION_STAIRS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TRANSFORMATION_FENCE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.TRANSFORMATION_GATE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MINING_WOOD.get(), 5, 5);
+		fireblock.setFlammable(TFBlocks.MINING_PLANKS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MINING_SLAB.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MINING_STAIRS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MINING_FENCE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.MINING_GATE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.SORTING_WOOD.get(), 5, 5);
+		fireblock.setFlammable(TFBlocks.SORTING_PLANKS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.SORTING_SLAB.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.SORTING_STAIRS.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.SORTING_FENCE.get(), 5, 20);
+		fireblock.setFlammable(TFBlocks.SORTING_GATE.get(), 5, 20);
 
-			GiantToolGroupingModifier.CONVERSIONS.put(Blocks.COBBLESTONE, TFBlocks.GIANT_COBBLESTONE.get().asItem());
-			GiantToolGroupingModifier.CONVERSIONS.put(Blocks.OAK_LOG, TFBlocks.GIANT_LOG.get().asItem());
-			GiantToolGroupingModifier.CONVERSIONS.put(Blocks.OAK_LEAVES, TFBlocks.GIANT_LEAVES.get().asItem());
-			GiantToolGroupingModifier.CONVERSIONS.put(Blocks.OBSIDIAN, TFBlocks.GIANT_OBSIDIAN.get().asItem());
-		});
+		GiantToolGroupingModifier.CONVERSIONS.put(Blocks.COBBLESTONE, TFBlocks.GIANT_COBBLESTONE.get().asItem());
+		GiantToolGroupingModifier.CONVERSIONS.put(Blocks.OAK_LOG, TFBlocks.GIANT_LOG.get().asItem());
+		GiantToolGroupingModifier.CONVERSIONS.put(Blocks.OAK_LEAVES, TFBlocks.GIANT_LEAVES.get().asItem());
+		GiantToolGroupingModifier.CONVERSIONS.put(Blocks.OBSIDIAN, TFBlocks.GIANT_OBSIDIAN.get().asItem());
 	}
 
-	public void registerCommands(RegisterCommandsEvent event) {
-		TFCommand.register(event.getDispatcher());
+	public void registerCommands() {
+		CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> TFCommand.register(dispatcher));
 	}
 
 	public static ResourceLocation prefix(String name) {

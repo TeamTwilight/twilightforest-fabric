@@ -70,7 +70,7 @@ public class GlassSwordItem extends SwordItem {
 		if (stack.get(TFDataComponents.INFINITE_GLASS_SWORD.get()) != null) {
 			return false;
 		} else {
-			if (DigDurabilityEnchantment.shouldIgnoreDurabilityDrop(stack, Math.min(3, stack.getEnchantmentLevel(Enchantments.UNBREAKING)), random)) {
+			if (DigDurabilityEnchantment.shouldIgnoreDurabilityDrop(stack, Math.min(3, stack.getEnchantments().getLevel(Enchantments.UNBREAKING)), random)) {
 				return false;
 			}
 

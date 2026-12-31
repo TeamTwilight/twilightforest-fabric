@@ -2,7 +2,9 @@
   "package": "twilightforest.fabric.asm.mixin",
   "mixins": [
     "EntityMixin",
+    "HangingEntityAccessor",
     "LevelMixin",
+    "LivingEntityAccessor",
     "PlayerMixin",
     "ServerLevelMixin"
   ],

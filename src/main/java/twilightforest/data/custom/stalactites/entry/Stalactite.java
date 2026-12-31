@@ -4,9 +4,10 @@ import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.packs.PackType;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
@@ -24,9 +25,9 @@ public record Stalactite(Either<List<Pair<Block, Integer>>, Block> ores, float s
 		Codec.INT.fieldOf("weight").forGetter(o -> o.weight)
 	).apply(instance, Stalactite::new));
 
-	public static void reloadStalactites(AddReloadListenerEvent event) {
+	public static void reloadStalactites() {
 		STALACTITE_CONFIG = new StalactiteReloadListener();
-		event.addListener(STALACTITE_CONFIG);
+		ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(STALACTITE_CONFIG);
 	}
 
 	public static StalactiteReloadListener getStalactiteConfig() {
