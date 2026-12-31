@@ -10,6 +10,8 @@ inject-interface net/minecraft/world/level/Level twilightforest/fabric/injection
 
 inject-interface net/minecraft/data/tags/IntrinsicHolderTagsProvider$IntrinsicTagAppender twilightforest/fabric/injections/TFIntrinsicTagAppender<TT;>
 
+inject-interface net/minecraft/client/Minecraft twilightforest/fabric/injections/TFMinecraftExtension
+
 # Access Wideners
 
 accessible field net/minecraft/world/entity/Entity dimensions Lnet/minecraft/world/entity/EntityDimensions;

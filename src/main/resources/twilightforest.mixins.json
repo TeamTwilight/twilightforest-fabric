@@ -8,7 +8,8 @@
   ],
   "client": [
     "ClientLevelMixin",
-    "EntityRenderDispatcherMixin"
+    "EntityRenderDispatcherMixin",
+    "MinecraftMixin"
   ],
   "required": true,
   "verbose": true,

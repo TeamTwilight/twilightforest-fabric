@@ -188,7 +188,7 @@ public class MagicPaintingRenderer extends EntityRenderer<MagicPainting> {
 		if (parallax != null) switch (parallax.type()) {
 			case VIEW_ANGLE -> {
 				Vec3 camPos = Minecraft.getInstance().cameraEntity != null ?
-					Minecraft.getInstance().cameraEntity.getEyePosition(Minecraft.getInstance().getPartialTick()) :
+					Minecraft.getInstance().cameraEntity.getEyePosition(Minecraft.getInstance().twilightforest$getPartialTick()) :
 					Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
 
 				Vec3 paintPos = painting.position().relative(painting.getDirection().getOpposite(), 1.0D);
@@ -199,10 +199,10 @@ public class MagicPaintingRenderer extends EntityRenderer<MagicPainting> {
 				return widthDiff + Mth.clamp(yRot * parallax.multiplier() * widthDiff, -widthDiff, widthDiff);
 			}
 			case SINE_TIME -> {
-				return widthDiff + (Math.sin((painting.tickCount + Minecraft.getInstance().getPartialTick()) * parallax.multiplier()) * widthDiff);
+				return widthDiff + (Math.sin((painting.tickCount + Minecraft.getInstance().twilightforest$getPartialTick()) * parallax.multiplier()) * widthDiff);
 			}
 			case LINEAR_TIME -> {
-				double trueTick = (painting.tickCount + Minecraft.getInstance().getPartialTick()) * parallax.multiplier();
+				double trueTick = (painting.tickCount + Minecraft.getInstance().twilightforest$getPartialTick()) * parallax.multiplier();
 				double wholeDiff = widthDiff * 2.0D;
 				return widthDiff + (parallax.multiplier() > 0.0D ? -widthDiff + (trueTick % wholeDiff) : widthDiff - (trueTick % wholeDiff));
 			}
@@ -214,7 +214,7 @@ public class MagicPaintingRenderer extends EntityRenderer<MagicPainting> {
 		if (parallax != null) switch (parallax.type()) {
 			case VIEW_ANGLE -> {
 				Vec3 camPos = Minecraft.getInstance().cameraEntity != null ?
-					Minecraft.getInstance().cameraEntity.getEyePosition(Minecraft.getInstance().getPartialTick()) :
+					Minecraft.getInstance().cameraEntity.getEyePosition(Minecraft.getInstance().twilightforest$getPartialTick()) :
 					Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
 
 				Vec3 paintPos = painting.position().relative(painting.getDirection().getOpposite(), 1.0D);
@@ -228,10 +228,10 @@ public class MagicPaintingRenderer extends EntityRenderer<MagicPainting> {
 				return heightDiff - Mth.clamp(xRot * parallax.multiplier() * heightDiff, -heightDiff, heightDiff);
 			}
 			case SINE_TIME -> {
-				return heightDiff - (Math.cos((painting.tickCount + Minecraft.getInstance().getPartialTick()) * parallax.multiplier()) * heightDiff);
+				return heightDiff - (Math.cos((painting.tickCount + Minecraft.getInstance().twilightforest$getPartialTick()) * parallax.multiplier()) * heightDiff);
 			}
 			case LINEAR_TIME -> {
-				double trueTick = (painting.tickCount + Minecraft.getInstance().getPartialTick()) * parallax.multiplier();
+				double trueTick = (painting.tickCount + Minecraft.getInstance().twilightforest$getPartialTick()) * parallax.multiplier();
 				double wholeDiff = heightDiff * 2.0D;
 				return heightDiff - (parallax.multiplier() > 0.0D ? -heightDiff + (trueTick % wholeDiff) : heightDiff - (trueTick % wholeDiff));
 			}
@@ -249,16 +249,16 @@ public class MagicPaintingRenderer extends EntityRenderer<MagicPainting> {
 					Vec3 camPos = Optional.ofNullable(Minecraft.getInstance().cameraEntity).map(Entity::getEyePosition).orElse(Minecraft.getInstance().gameRenderer.getMainCamera().getPosition());
 					a = fromTo(opacityModifier.from(), opacityModifier.to(), (float) camPos.distanceTo(painting.position()));
 				}
-				case WEATHER -> a = painting.level().getRainLevel(Minecraft.getInstance().getPartialTick());
+				case WEATHER -> a = painting.level().getRainLevel(Minecraft.getInstance().twilightforest$getPartialTick());
 				case STORM -> {
-					float partialTick = Minecraft.getInstance().getPartialTick();
+					float partialTick = Minecraft.getInstance().twilightforest$getPartialTick();
 					a = (painting.level().getRainLevel(partialTick) + painting.level().getThunderLevel(partialTick)) * 0.5F;
 				}
 				case LIGHTNING -> {
 					if (painting.level() instanceof ClientLevel clientLevel) a = clientLevel.getSkyFlashTime();
 				}
 				case DAY_TIME -> {
-					float time = painting.level().getTimeOfDay(Minecraft.getInstance().getPartialTick()) * DAY_LENGTH;
+					float time = painting.level().getTimeOfDay(Minecraft.getInstance().twilightforest$getPartialTick()) * DAY_LENGTH;
 					if (opacityModifier.from() < opacityModifier.to()) {
 						a = 1.0F - Math.abs(((time - opacityModifier.from()) / (opacityModifier.to() - opacityModifier.from())) - 0.5F) * 2.0F;
 					} else {
@@ -266,7 +266,7 @@ public class MagicPaintingRenderer extends EntityRenderer<MagicPainting> {
 						a = 1.0F - Math.abs(((time - opacityModifier.from()) / (opacityModifier.to() + DAY_LENGTH - opacityModifier.from())) - 0.5F) * 2.0F;
 					}
 				}
-				case SINE_TIME -> a = (float) (Math.sin((painting.tickCount + Minecraft.getInstance().getPartialTick()) * opacityModifier.multiplier())) * 0.5F + 0.5F;
+				case SINE_TIME -> a = (float) (Math.sin((painting.tickCount + Minecraft.getInstance().twilightforest$getPartialTick()) * opacityModifier.multiplier())) * 0.5F + 0.5F;
 				case HEALTH -> {
 					if (Minecraft.getInstance().getCameraEntity() instanceof LivingEntity living) {
 						a = fromTo(opacityModifier.from(), opacityModifier.to(), living.getHealth());

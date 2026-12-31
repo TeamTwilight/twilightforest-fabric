@@ -224,7 +224,7 @@ public class LifedrainScepterItem extends Item {
 
 	public static void makeRedMagicTrail(Level level, LivingEntity source, Vec3 target) {
 		// make particle trail
-		Vec3 handPos = getPlayerHandPos(source, Minecraft.getInstance().getPartialTick());
+		Vec3 handPos = getPlayerHandPos(source, Minecraft.getInstance().twilightforest$getPartialTick());
 		double distance = handPos.distanceTo(target);
 
 		for (double i = 0; i <= distance * 3; i++) {
