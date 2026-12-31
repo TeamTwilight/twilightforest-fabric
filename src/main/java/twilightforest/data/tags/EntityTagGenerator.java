@@ -114,8 +114,8 @@ public class EntityTagGenerator extends ModdedEntityTagGenerator {
 
 		this.tag(LICH_POPPABLES)
 			.addTag(EntityTypeTags.SKELETONS)
-			.add(EntityType.ZOMBIE, EntityType.ENDERMAN, EntityType.SPIDER, EntityType.CREEPER, TFEntities.SWARM_SPIDER.get())
-			.remove(ConventionalEntityTypeTags.BOSSES);
+			.add(EntityType.ZOMBIE, EntityType.ENDERMAN, EntityType.SPIDER, EntityType.CREEPER, TFEntities.SWARM_SPIDER.get());
+			// .remove(ConventionalEntityTypeTags.BOSSES);  FIXME: Fabric does not support tag removal on 1.20.6
 
 		this.tag(LIFEDRAIN_DROPS_NO_FLESH).addTag(EntityTypeTags.SKELETONS).addTag(EntityTypeTags.FROG_FOOD).add(
 			EntityType.BLAZE,

@@ -8,6 +8,8 @@ inject-interface net/minecraft/world/entity/Entity twilightforest/fabric/injecti
 
 inject-interface net/minecraft/world/level/Level twilightforest/fabric/injections/TFLevelExtension
 
+inject-interface net/minecraft/data/tags/IntrinsicHolderTagsProvider$IntrinsicTagAppender twilightforest/fabric/injections/TFIntrinsicTagAppender<TT;>
+
 # Access Wideners
 
 accessible field net/minecraft/world/entity/Entity dimensions Lnet/minecraft/world/entity/EntityDimensions;
@@ -142,3 +144,5 @@ accessible field net/minecraft/client/gui/components/BossHealthOverlay OVERLAY_B
 accessible field net/minecraft/client/gui/components/BossHealthOverlay OVERLAY_PROGRESS_SPRITES [Lnet/minecraft/resources/ResourceLocation;
 
 accessible field net/minecraft/client/multiplayer/ClientAdvancements progress Ljava/util/Map;
+
+accessible class net/minecraft/data/tags/IntrinsicHolderTagsProvider$IntrinsicTagAppender

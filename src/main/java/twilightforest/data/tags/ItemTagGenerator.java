@@ -221,13 +221,13 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 		);
 
 		this.tag(KOBOLD_PACIFICATION_BREADS).add(Items.BREAD);
-		this.tag(BOAR_TEMPT_ITEMS).addTag(ConventionalItemTags.CROPS_CARROT).addTag(ConventionalItemTags.CROPS_POTATO).addTag(ConventionalItemTags.CROPS_BEETROOT);
-		this.tag(DEER_TEMPT_ITEMS).addTag(ConventionalItemTags.CROPS_WHEAT);
-		this.tag(DWARF_RABBIT_TEMPT_ITEMS).addTag(ConventionalItemTags.CROPS_CARROT).add(Items.GOLDEN_CARROT).add(Items.DANDELION);
+		this.tag(BOAR_TEMPT_ITEMS).add(Items.CARROT).add(Items.POTATO).add(Items.BEETROOT);
+		this.tag(DEER_TEMPT_ITEMS).add(Items.WHEAT);
+		this.tag(DWARF_RABBIT_TEMPT_ITEMS).add(Items.CARROT).add(Items.GOLDEN_CARROT).add(Items.DANDELION);
 		this.tag(PENGUIN_TEMPT_ITEMS).addTag(ItemTags.FISHES);
-		this.tag(RAVEN_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
-		this.tag(SQUIRREL_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
-		this.tag(TINY_BIRD_TEMPT_ITEMS).addTag(ConventionalItemTags.SEEDS);
+		this.tag(RAVEN_TEMPT_ITEMS).add(Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.WHEAT_SEEDS);
+		this.tag(SQUIRREL_TEMPT_ITEMS).add(Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.WHEAT_SEEDS);
+		this.tag(TINY_BIRD_TEMPT_ITEMS).add(Items.BEETROOT_SEEDS, Items.MELON_SEEDS, Items.PUMPKIN_SEEDS, Items.WHEAT_SEEDS);
 
 		this.tag(ItemTags.MUSIC_DISCS).add(
 			TFItems.MUSIC_DISC_FINDINGS.get(),
@@ -351,9 +351,9 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 		this.tag(REPAIRS_ICE_TOOLS).add(Blocks.ICE.asItem(), Blocks.PACKED_ICE.asItem(), Blocks.BLUE_ICE.asItem());
 
 		this.tag(ItemTags.MEAT).add(TFItems.RAW_VENISON.get(), TFItems.COOKED_VENISON.get(), TFItems.RAW_MEEF.get(), TFItems.COOKED_MEEF.get(), TFItems.MEEF_STROGANOFF.get(), TFItems.EXPERIMENT_115.get(), TFItems.HYDRA_CHOP.get());
-		this.tag(ItemTags.BEACON_PAYMENT_ITEMS).addTags(IRONWOOD_INGOTS, STEELEAF_INGOTS, KNIGHTMETAL_INGOTS, FIERY_INGOTS);
+		this.tag(ItemTags.BEACON_PAYMENT_ITEMS).twilightforest$addTags(IRONWOOD_INGOTS, STEELEAF_INGOTS, KNIGHTMETAL_INGOTS, FIERY_INGOTS);
 
-		this.tag(ItemTags.TRIMMABLE_ARMOR).remove(TFItems.YETI_HELMET.get());
+		// this.tag(ItemTags.TRIMMABLE_ARMOR).remove(TFItems.YETI_HELMET.get()); FIXME: Fabric does not support tag removal on 1.20.6
 
 		this.tag(ItemTags.HEAD_ARMOR).add(
 			TFItems.IRONWOOD_HELMET.get(),
@@ -401,9 +401,9 @@ public class ItemTagGenerator extends ModdedItemTagGenerator {
 			TFItems.TRIPLE_BOW.get(), TFItems.SEEKER_BOW.get(), TFItems.ICE_BOW.get(), TFItems.ENDER_BOW.get(),
 			TFItems.BLOCK_AND_CHAIN.get(), TFItems.KNIGHTMETAL_SHIELD.get(), TFItems.ORE_MAGNET.get(),
 			TFItems.PEACOCK_FEATHER_FAN.get(), TFItems.CRUMBLE_HORN.get());
-		this.tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).remove(TFItems.FIERY_SWORD.get(), TFItems.ICE_SWORD.get());
-		this.tag(ItemTags.VANISHING_ENCHANTABLE).remove(TFItems.PHANTOM_HELMET.get(), TFItems.PHANTOM_CHESTPLATE.get());
-		this.tag(ItemTags.EQUIPPABLE_ENCHANTABLE).remove(TFItems.PHANTOM_HELMET.get(), TFItems.PHANTOM_CHESTPLATE.get());
+		// this.tag(ItemTags.FIRE_ASPECT_ENCHANTABLE).remove(TFItems.FIERY_SWORD.get(), TFItems.ICE_SWORD.get());  FIXME: Fabric does not support tag removal on 1.20.6
+		// this.tag(ItemTags.VANISHING_ENCHANTABLE).remove(TFItems.PHANTOM_HELMET.get(), TFItems.PHANTOM_CHESTPLATE.get());  FIXME: Fabric does not support tag removal on 1.20.6
+		// this.tag(ItemTags.EQUIPPABLE_ENCHANTABLE).remove(TFItems.PHANTOM_HELMET.get(), TFItems.PHANTOM_CHESTPLATE.get());  FIXME: Fabric does not support tag removal on 1.20.6
 		this.tag(ItemTags.BREAKS_DECORATED_POTS).add(TFItems.BLOCK_AND_CHAIN.get());
 
 		this.tag(ConventionalItemTags.BERRIES_FOODS).add(TFItems.TORCHBERRIES.get());
