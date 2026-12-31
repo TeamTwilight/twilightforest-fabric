@@ -25,9 +25,9 @@ import net.minecraft.world.entity.player.PlayerModelPart;
 import net.minecraft.world.entity.player.PlayerModelType;
 import net.minecraft.world.entity.player.PlayerSkin;
 import net.minecraft.world.item.ItemStack;
-import twilightforest.TFCommon;
 import twilightforest.client.model.entity.GiantModel;
 import twilightforest.client.state.entity.GiantRenderState;
+import twilightforest.config.ConfigProxy;
 import twilightforest.entity.monster.GiantMiner;
 
 public class TFGiantRenderer<T extends GiantMiner> extends HumanoidMobRenderer<T, GiantRenderState, GiantModel> {
@@ -50,7 +50,7 @@ public class TFGiantRenderer<T extends GiantMiner> extends HumanoidMobRenderer<T
 		Identifier texture = DefaultPlayerSkin.getDefaultTexture();
 		this.model = this.normalModel;
 
-		GameProfile profile = TFCommon.config().getGameProfiles().isEmpty() ? null : TFCommon.config().getGameProfiles().get(Math.abs((int) state.uuid.getMostSignificantBits()) % TFCommon.config().getGameProfiles().size());
+		GameProfile profile = ConfigProxy.CONFIG.getGameProfiles().isEmpty() ? null : ConfigProxy.CONFIG.getGameProfiles().get(Math.abs((int) state.uuid.getMostSignificantBits()) % ConfigProxy.CONFIG.getGameProfiles().size());
 
 		if (profile != null) {
 			PlayerSkin skin = mc.getSkinManager().createLookup(profile, false).get();

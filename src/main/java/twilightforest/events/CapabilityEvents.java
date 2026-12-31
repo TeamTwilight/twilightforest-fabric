@@ -13,8 +13,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.storage.LevelData;
 import tamaized.beanification.Component;
 import tamaized.beanification.PostConstruct;
-import twilightforest.TFCommon;
 import twilightforest.components.entity.FortificationShieldAttachment;
+import twilightforest.config.ConfigProxy;
 import twilightforest.init.TFDataAttachments;
 import twilightforest.init.TFDimension;
 import twilightforest.world.NoReturnTeleporter;
@@ -62,7 +62,7 @@ public class CapabilityEvents {
 	}
 
 	private static void newSpawnInTwilightForest(ServerPlayer player) {
-		if (!TFCommon.config().getNewPlayersSpawnInTF())
+		if (!ConfigProxy.CONFIG.getNewPlayersSpawnInTF())
 			return;
 		ServerLevel level = player.level().getServer().getLevel(TFDimension.DIMENSION_KEY);
 		if (level == null)
@@ -70,7 +70,7 @@ public class CapabilityEvents {
 
 		BlockPos newDefaultSpawn = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, player.blockPosition());
 
-		player.teleport(TFCommon.config().getPortalForNewPlayerSpawn() ?
+		player.teleport(ConfigProxy.CONFIG.getPortalForNewPlayerSpawn() ?
 			TFTeleporter.createTransition(player, level, newDefaultSpawn, true) :
 			NoReturnTeleporter.createNoPortalTransition(level, player, newDefaultSpawn));
 		ServerPlayer.RespawnConfig newSpawn = new ServerPlayer.RespawnConfig(

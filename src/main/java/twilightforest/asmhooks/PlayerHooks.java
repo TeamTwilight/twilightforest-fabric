@@ -32,6 +32,7 @@ import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import twilightforest.TFCommon;
 import twilightforest.advancements.DrinkFromFlaskTrigger;
 import twilightforest.block.TFPortalBlock;
+import twilightforest.config.ConfigProxy;
 import twilightforest.events.ProgressionEvents;
 import twilightforest.init.*;
 import twilightforest.init.custom.TravellersModifiersManager;
@@ -197,10 +198,10 @@ public final class PlayerHooks {
 
 		ServerLevel level = serverPlayer.level();
 
-		int portalCheckInterval = !TFCommon.config().getCheckPortalPlacement() ? 100 : 20;
-		if (!TFCommon.config().getDisablePortalCreation() && serverPlayer.tickCount % portalCheckInterval == 0) {
-			if (level.getServer().getProfilePermissions(serverPlayer.nameAndId()).level().isEqualOrHigherThan(TFCommon.config().getPortalCreationPermission())) {
-				checkForPortalCreation(serverPlayer, level, TFCommon.config().getPortalCreationPermission().isEqualOrHigherThan(PermissionLevel.ADMINS)  ? 4.0F : 32.0F, portalCheckInterval);
+		int portalCheckInterval = !ConfigProxy.CONFIG.getCheckPortalPlacement() ? 100 : 20;
+		if (!ConfigProxy.CONFIG.getDisablePortalCreation() && serverPlayer.tickCount % portalCheckInterval == 0) {
+			if (level.getServer().getProfilePermissions(serverPlayer.nameAndId()).level().isEqualOrHigherThan(ConfigProxy.CONFIG.getPortalCreationPermission())) {
+				checkForPortalCreation(serverPlayer, level, ConfigProxy.CONFIG.getPortalCreationPermission().isEqualOrHigherThan(PermissionLevel.ADMINS)  ? 4.0F : 32.0F, portalCheckInterval);
 			}
 		}
 
@@ -250,9 +251,9 @@ public final class PlayerHooks {
 	}
 
 	private static void checkForPortalCreation(ServerPlayer player, ServerLevel level, float rangeToCheck, int checkInterval) {
-		if (level.dimension().identifier().equals(Identifier.parse(TFCommon.config().getOriginDimension()))
+		if (level.dimension().identifier().equals(Identifier.parse(ConfigProxy.CONFIG.getOriginDimension()))
 			|| TFDimension.isTwilightPortalDestination(level)
-			|| TFCommon.config().getAllowPortalsInOtherDimensions()) {
+			|| ConfigProxy.CONFIG.getAllowPortalsInOtherDimensions()) {
 
 			List<ItemEntity> itemList = level.getEntitiesOfClass(ItemEntity.class, player.getBoundingBox().inflate(rangeToCheck));
 			ItemEntity qualified = null;
@@ -270,8 +271,8 @@ public final class PlayerHooks {
 			if (qualified == null)
 				return;
 
-			if (!player.isCreative() && !player.isSpectator() && TFCommon.config().getPortalLockingAdvancement(player) != null) {
-				AdvancementHolder requirement = PlayerHelper.getAdvancement(player, Objects.requireNonNull(TFCommon.config().getPortalLockingAdvancement(player)));
+			if (!player.isCreative() && !player.isSpectator() && ConfigProxy.CONFIG.getPortalLockingAdvancement(player) != null) {
+				AdvancementHolder requirement = PlayerHelper.getAdvancement(player, Objects.requireNonNull(ConfigProxy.CONFIG.getPortalLockingAdvancement(player)));
 				if (requirement != null && !PlayerHelper.doesPlayerHaveRequiredAdvancement(player, requirement)) {
 					player.sendOverlayMessage(TFPortalBlock.PORTAL_UNWORTHY);
 

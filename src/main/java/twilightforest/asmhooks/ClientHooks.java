@@ -66,6 +66,7 @@ import twilightforest.client.TwilightForestRenderInfo;
 import twilightforest.client.event.ClientGameEvents;
 import twilightforest.client.event.CloudEvents;
 import twilightforest.client.renderer.armor.TravellersArmorRenderer;
+import twilightforest.config.ConfigProxy;
 import twilightforest.events.HostileMountEvents;
 import twilightforest.fabric.mixin.ClientInputAccessor;
 import twilightforest.init.*;
@@ -141,7 +142,7 @@ public final class ClientHooks {
 	}
 
 	public static void renderGlovesInFirstPerson(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords, PlayerRenderState renderState, HumanoidArm arm) {
-		if (!TFCommon.config().getFirstPersonGloveOverlay())
+		if (!ConfigProxy.CONFIG.getFirstPersonGloveOverlay())
 			return;
 
 		AvatarRenderState avatarRenderState = renderState.avatarRenderState;
@@ -196,7 +197,7 @@ public final class ClientHooks {
 			return;
 		boolean wasGraduallyGliding = player.getAttachedOrCreate(TFDataAttachments.IS_GRADUALLY_GLIDING);
 		boolean shiftHeld = player.isShiftKeyDown();
-		boolean isGraduallyGliding = TFCommon.config().getManualTravellersWingsGradualGlideDefault() == shiftHeld && player.getKnownMovement().y() < 0 && !player.onGround();
+		boolean isGraduallyGliding = ConfigProxy.CONFIG.getManualTravellersWingsGradualGlideDefault() == shiftHeld && player.getKnownMovement().y() < 0 && !player.onGround();
 		if (isGraduallyGliding == wasGraduallyGliding)
 			return;
 

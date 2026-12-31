@@ -31,7 +31,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import org.jspecify.annotations.Nullable;
-import twilightforest.TFCommon;
+import twilightforest.config.ConfigProxy;
 import twilightforest.entity.EnforcedHomePoint;
 import twilightforest.entity.boss.bar.ServerTFBossBar;
 import twilightforest.loot.TFLootTables;
@@ -164,7 +164,7 @@ public abstract class BaseTFBoss extends Monster implements IBossLootBuffer, Enf
 
 	@Override
 	protected boolean shouldDropLoot(ServerLevel server) {
-		return !TFCommon.config().getBossDropChests();
+		return !ConfigProxy.CONFIG.getBossDropChests();
 	}
 
 	@Override

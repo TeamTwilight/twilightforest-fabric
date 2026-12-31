@@ -45,8 +45,6 @@ import twilightforest.block.SortLogCoreBlock;
 import twilightforest.block.entity.JarBlockEntity;
 import twilightforest.block.entity.TFChestBlockEntity;
 import twilightforest.compat.config.FCAPCompat;
-import twilightforest.config.DefaultConfig;
-import twilightforest.config.TFConfigAccess;
 import twilightforest.dispenser.TFDispenserBehaviors;
 import twilightforest.entity.MagicPaintingVariant;
 import twilightforest.entity.RovingCube;
@@ -81,16 +79,15 @@ public final class TFCommon implements ModInitializer {
 	private static final String ENVIRO_DIR = "textures/environment/";
 
 	public static final String ID = "twilightforest";
+	public static final String FCAP_ID = "forgeconfigapiport";
 	public static final String CONFIG_ID = "config." + ID + ".";
 	public static final Logger LOGGER = LoggerFactory.getLogger(ID);
-
-	private static TFConfigAccess config = new DefaultConfig();
 
 	@Override
 	public void onInitialize() {
 		FabricBeanContextConnector.init(TFCommon.ID, TFCommon.ID + "-data");
 
-		if (FabricLoader.getInstance().isModLoaded("forgeconfigapiport"))
+		if (FabricLoader.getInstance().isModLoaded(FCAP_ID))
 			FCAPCompat.setup();
 
 		ServerAccess.init();
@@ -759,13 +756,5 @@ public final class TFCommon implements ModInitializer {
 
 	public static Identifier getEnvTexture(String name) {
 		return Identifier.fromNamespaceAndPath(ID, ENVIRO_DIR + name);
-	}
-
-	public static TFConfigAccess config() {
-		return config;
-	}
-
-	public static void setConfig(TFConfigAccess config) {
-		TFCommon.config = config;
 	}
 }

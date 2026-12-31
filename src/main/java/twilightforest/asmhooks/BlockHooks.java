@@ -12,12 +12,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import tamaized.beanification.Autowired;
-import twilightforest.TFCommon;
 import twilightforest.block.CloudBlock;
 import twilightforest.block.KeepsakeCasketBlock;
 import twilightforest.block.SnowLoggable;
 import twilightforest.block.WroughtIronFenceBlock;
 import twilightforest.client.FoliageColorHandler;
+import twilightforest.config.ConfigProxy;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFDataComponents;
 import twilightforest.init.TFItems;
@@ -29,11 +29,11 @@ public final class BlockHooks {
 	private static FoliageColorHandler foliageColorHandler;
 
 	public static Biome.Precipitation precipitationAt(Biome.Precipitation o, Level level, BlockPos pos) {
-		if (o != Biome.Precipitation.RAIN && TFCommon.config().getCommonCloudBlockPrecipitationDistance() > 0) {
+		if (o != Biome.Precipitation.RAIN && ConfigProxy.CONFIG.getCommonCloudBlockPrecipitationDistance() > 0) {
 			if (!level.hasChunkAt(pos))
 				return o;
 			LevelChunk chunk = level.getChunkAt(pos);
-			for (int y = pos.getY(); y < pos.getY() + TFCommon.config().getCommonCloudBlockPrecipitationDistance(); y++) {
+			for (int y = pos.getY(); y < pos.getY() + ConfigProxy.CONFIG.getCommonCloudBlockPrecipitationDistance(); y++) {
 				BlockPos newPos = pos.atY(y);
 				BlockState state = chunk.getBlockState(newPos);
 				if (state.getBlock() instanceof CloudBlock cloudBlock) {

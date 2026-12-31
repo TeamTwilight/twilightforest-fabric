@@ -5,7 +5,7 @@ import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
 import net.minecraft.resources.RegistryOps;
 import org.jspecify.annotations.Nullable;
-import twilightforest.TFCommon;
+import twilightforest.config.ConfigProxy;
 import twilightforest.init.TFLoot;
 
 public class UncraftingTableCondition implements ResourceCondition {
@@ -20,7 +20,7 @@ public class UncraftingTableCondition implements ResourceCondition {
 
 	@Override
 	public boolean test(RegistryOps.@Nullable RegistryInfoLookup registryInfo) {
-		return !TFCommon.config().getDisableEntireTable();
+		return !ConfigProxy.CONFIG.getDisableEntireTable();
 	}
 
 	@Override

@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import twilightforest.TFCommon;
+import twilightforest.config.ConfigProxy;
 import twilightforest.init.TFParticleType;
 import twilightforest.init.TFSounds;
 import twilightforest.network.ParticlePacket;
@@ -29,7 +29,7 @@ public class TimeLogCoreBlock extends SpecialMagicLogBlock {
 
 	@Override
 	public boolean doesCoreFunction() {
-		return !TFCommon.config().getDisableTimeCore();
+		return !ConfigProxy.CONFIG.getDisableTimeCore();
 	}
 
 	/**
@@ -43,7 +43,7 @@ public class TimeLogCoreBlock extends SpecialMagicLogBlock {
 
 		for (int i = 0; i < numticks; i++) {
 
-			BlockPos dPos = WorldUtil.randomOffset(rand, pos, TFCommon.config().getTimeCoreRange());
+			BlockPos dPos = WorldUtil.randomOffset(rand, pos, ConfigProxy.CONFIG.getTimeCoreRange());
 
 			BlockState state = level.getBlockState(dPos);
 

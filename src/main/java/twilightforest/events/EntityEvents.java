@@ -47,12 +47,12 @@ import net.minecraft.world.phys.EntityHitResult;
 import org.jspecify.annotations.Nullable;
 import tamaized.beanification.PostConstruct;
 import tamaized.beanification.Autowired;
-import twilightforest.TFCommon;
 import twilightforest.block.*;
 import twilightforest.block.entity.SkullCandleBlockEntity;
 import twilightforest.block.entity.SkullChestBlockEntity;
 import twilightforest.components.entity.MultiplayerInclusivityAttachment;
 import twilightforest.components.item.SkullCandles;
+import twilightforest.config.ConfigProxy;
 import twilightforest.tags.TFEntityTypeTags;
 import twilightforest.enchantment.ApplyFrostedEffect;
 import twilightforest.entity.passive.quest.ram.QuestingRamCurrentContext;
@@ -183,7 +183,7 @@ public class EntityEvents {
 	// Worst case some stupid mod adds their own stuff to the minecraft namespace and breaks this, then you can disable this via config.
 	private @Nullable InteractionResult createSkullCandle(ItemStack itemStack, BlockState blockState, Level level, BlockPos blockPos, Player player, InteractionHand interactionHand, BlockHitResult blockHitResult) {
 		BlockState state = level.getBlockState(blockPos);
-		if (!TFCommon.config().getDisableSkullCandles()) {
+		if (!ConfigProxy.CONFIG.getDisableSkullCandles()) {
 			if (itemStack.is(ItemTags.CANDLES) && BuiltInRegistries.ITEM.getKey(itemStack.getItem()).getNamespace().equals("minecraft") && !player.isShiftKeyDown()) {
 				if (state.getBlock() instanceof AbstractSkullBlock skull && BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("minecraft")) {
 					SkullBlock.Types type = (SkullBlock.Types) skull.getType();

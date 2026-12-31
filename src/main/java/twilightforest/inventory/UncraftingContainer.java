@@ -6,7 +6,7 @@ import net.minecraft.world.entity.ContainerUser;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import twilightforest.TFCommon;
+import twilightforest.config.ConfigProxy;
 
 public class UncraftingContainer implements Container, ContainerData {
 
@@ -85,7 +85,7 @@ public class UncraftingContainer implements Container, ContainerData {
 
 	@Override
 	public boolean stillValid(Player player) {
-		return !TFCommon.config().getDisableEntireTable();
+		return !ConfigProxy.CONFIG.getDisableEntireTable();
 	}
 
 	@Override

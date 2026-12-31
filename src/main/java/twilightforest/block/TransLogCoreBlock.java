@@ -17,7 +17,7 @@ import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.phys.Vec3;
-import twilightforest.TFCommon;
+import twilightforest.config.ConfigProxy;
 import twilightforest.init.TFBiomes;
 import twilightforest.init.TFParticleType;
 import twilightforest.init.TFSounds;
@@ -34,7 +34,7 @@ public class TransLogCoreBlock extends SpecialMagicLogBlock {
 
 	@Override
 	public boolean doesCoreFunction() {
-		return !TFCommon.config().getDisableTransformationCore();
+		return !ConfigProxy.CONFIG.getDisableTransformationCore();
 	}
 
 	/**
@@ -44,7 +44,7 @@ public class TransLogCoreBlock extends SpecialMagicLogBlock {
 	void performTreeEffect(ServerLevel level, BlockPos pos, RandomSource rand) {
 		ResourceKey<Biome> target = TFBiomes.ENCHANTED_FOREST;
 		Holder<Biome> biome = level.registryAccess().getOrThrow(target);
-		int range = TFCommon.config().getTransformationCoreRange();
+		int range = ConfigProxy.CONFIG.getTransformationCoreRange();
 		for (int i = 0; i < 16; i++) {
 			BlockPos dPos = WorldUtil.randomOffset(rand, pos, range, 0, range);
 			if (dPos.distSqr(pos) > 256.0)

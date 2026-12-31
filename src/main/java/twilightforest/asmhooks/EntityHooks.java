@@ -41,6 +41,7 @@ import tamaized.beanification.Autowired;
 import twilightforest.TFCommon;
 import twilightforest.block.CloudBlock;
 import twilightforest.components.entity.SlimySolesAttachment;
+import twilightforest.config.ConfigProxy;
 import twilightforest.entity.IHostileMount;
 import twilightforest.entity.projectile.ITFProjectile;
 import twilightforest.entity.projectile.LichBomb;
@@ -124,7 +125,7 @@ public final class EntityHooks {
 
 	public static void adjustHealthForMultiplayer(Mob mob, ServerLevelAccessor level, DifficultyInstance difficulty) {
 		if (mob.is(TFEntityTypeTags.MULTIPLAYER_INCLUSIVE_ENTITIES)) {
-			if (TFCommon.config().getMultiplayerAdjustsHealth()) {
+			if (ConfigProxy.CONFIG.getMultiplayerAdjustsHealth()) {
 				List<ServerPlayer> nearbyPlayers = level.getEntitiesOfClass(ServerPlayer.class, mob.getBoundingBox().inflate(32, 10, 32), player -> EntitySelector.NO_CREATIVE_OR_SPECTATOR.and(EntitySelector.ENTITY_STILL_ALIVE).test(player));
 				if (nearbyPlayers.size() > 1 && mob.getAttribute(Attributes.MAX_HEALTH) != null) {
 					mob.getAttribute(Attributes.MAX_HEALTH).addPermanentModifier(new AttributeModifier(TFCommon.prefix("group_health_boost"), getHealthBasedOnDifficulty(difficulty.getDifficulty()) * (nearbyPlayers.size() - 1), AttributeModifier.Operation.ADD_VALUE));
@@ -253,12 +254,12 @@ public final class EntityHooks {
 	}
 
 	private static boolean onParryProjectile(Projectile projectile, HitResult ray) {
-		if (!projectile.level().isClientSide() && !SHIELD_PARRY_MOD_LOADED && (TFCommon.config().getParryNonTwilightAttacks() || projectile instanceof ITFProjectile)) {
+		if (!projectile.level().isClientSide() && !SHIELD_PARRY_MOD_LOADED && (ConfigProxy.CONFIG.getParryNonTwilightAttacks() || projectile instanceof ITFProjectile)) {
 			if (ray instanceof EntityHitResult result) {
 				Entity entity = result.getEntity();
 
 				if (entity instanceof LivingEntity entityBlocking) {
-					if (entityBlocking.isBlocking() && entityBlocking.getUseItem().getUseDuration(entityBlocking) - entityBlocking.getUseItemRemainingTicks() <= TFCommon.config().getShieldParryTicks()) {
+					if (entityBlocking.isBlocking() && entityBlocking.getUseItem().getUseDuration(entityBlocking) - entityBlocking.getUseItemRemainingTicks() <= ConfigProxy.CONFIG.getShieldParryTicks()) {
 						projectile.deflect(ProjectileDeflection.AIM_DEFLECT, entityBlocking, EntityReference.of(entityBlocking), true, 1.0F);
 						return false;
 					}

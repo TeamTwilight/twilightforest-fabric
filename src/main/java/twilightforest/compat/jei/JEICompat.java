@@ -29,6 +29,7 @@ import twilightforest.compat.jei.util.CrumbleRecipe;
 import twilightforest.compat.jei.util.GrindstoneTravellersRecipesGetter;
 import twilightforest.compat.jei.util.OminousFireRecipe;
 import twilightforest.compat.jei.util.TransformationRecipe;
+import twilightforest.config.ConfigProxy;
 import twilightforest.tags.TFBlockTags;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFItems;
@@ -63,7 +64,7 @@ public class JEICompat implements IModPlugin {
 	public void registerRecipeCatalysts(IRecipeCatalystRegistration registration) {
 		if (isEmiInstalled())
 			return;
-		if (!TFCommon.config().getDisableEntireTable()) {
+		if (!ConfigProxy.CONFIG.getDisableEntireTable()) {
 			registration.addCraftingStation(RecipeTypes.CRAFTING, new ItemStack(TFBlocks.UNCRAFTING_TABLE.value()));
 			registration.addCraftingStation(JEIUncraftingCategory.UNCRAFTING, new ItemStack(TFBlocks.UNCRAFTING_TABLE.value()));
 		}
@@ -129,7 +130,7 @@ public class JEICompat implements IModPlugin {
 			return;
 		RecipeAccess recipes = Minecraft.getInstance().level.recipeAccess();
 		ContextMap context = registration.getContextMap();
-		if (!TFCommon.config().getDisableEntireTable()) {
+		if (!ConfigProxy.CONFIG.getDisableEntireTable()) {
 			registration.addRecipes(JEIUncraftingCategory.UNCRAFTING, RecipeViewerConstants.getAllUncraftingRecipes(recipes, context));
 		}
 		registration.addRecipes(TransformationPowderCategory.TRANSFORMATION, RecipeViewerConstants.getTransformationPowderRecipes().stream().map(info -> new TransformationRecipe(new FakeEntityType(info.input()), new FakeEntityType(info.output()), info.reversible())).toList());

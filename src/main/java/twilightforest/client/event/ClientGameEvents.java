@@ -55,6 +55,7 @@ import twilightforest.client.renderer.AuroraRenderer;
 import twilightforest.client.renderer.TFSkyRenderer;
 import twilightforest.client.renderer.TFWeatherRenderer;
 import twilightforest.client.renderer.entity.MagicPaintingRenderer;
+import twilightforest.config.ConfigProxy;
 import twilightforest.item.mapdata.MapDataManager;
 import twilightforest.tags.TFItemTags;
 import twilightforest.events.HostileMountEvents;
@@ -169,10 +170,10 @@ public class ClientGameEvents {
 			time++;
 
 			lastAurora = aurora;
-			if (client.level != null && client.getCameraEntity() != null && !TFCommon.config().getValidAuroraBiomes(client.level.registryAccess()).isEmpty()) {
+			if (client.level != null && client.getCameraEntity() != null && !ConfigProxy.CONFIG.getValidAuroraBiomes(client.level.registryAccess()).isEmpty()) {
 				RegistryAccess access = client.level.registryAccess();
 				Holder<Biome> biome = client.level.getBiome(client.getCameraEntity().blockPosition());
-				if (TFCommon.config().getValidAuroraBiomes(access).stream().anyMatch(c -> holderMatcher.match(c, biome)))
+				if (ConfigProxy.CONFIG.getValidAuroraBiomes(access).stream().anyMatch(c -> holderMatcher.match(c, biome)))
 					aurora++;
 				else
 					aurora--;
@@ -188,7 +189,7 @@ public class ClientGameEvents {
 					MagicPaintingRenderer.lastLightning = client.level.getGameTime();
 				}
 
-				if (TFCommon.config().getFirstPersonEffects() && client.player != null) {
+				if (ConfigProxy.CONFIG.getFirstPersonEffects() && client.player != null) {
 					HashSet<ChunkPos> chunksInRange = new HashSet<>();
 					for (int x = -16; x <= 16; x += 16) {
 						for (int z = -16; z <= 16; z += 16) {

@@ -7,7 +7,7 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import twilightforest.TFCommon;
+import twilightforest.config.ConfigProxy;
 import twilightforest.init.TFAdvancements;
 import twilightforest.init.TFDataComponents;
 import twilightforest.inventory.UncraftingContainer;
@@ -55,7 +55,7 @@ public class UncraftingSlot extends Slot {
 		}
 
 		// if uncrafting is disabled, no!
-		if (TFCommon.config().getDisableUncraftingOnly() && !(this.uncraftingMatrix.menu.storedGhostRecipe instanceof UncraftingRecipe)) {
+		if (ConfigProxy.CONFIG.getDisableUncraftingOnly() && !(this.uncraftingMatrix.menu.storedGhostRecipe instanceof UncraftingRecipe)) {
 			return false;
 		}
 

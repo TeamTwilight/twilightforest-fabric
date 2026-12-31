@@ -25,7 +25,6 @@ public final class FCAPCompat {
 
 	public static void setup() {
 		TFCommon.LOGGER.info("Initializing Forge Config API Port compat!");
-		TFCommon.setConfig(new FCAPConfig());
 	}
 
 	static {

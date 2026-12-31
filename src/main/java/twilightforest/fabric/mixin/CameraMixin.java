@@ -11,8 +11,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArgs;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
-import twilightforest.TFCommon;
 import twilightforest.client.event.ClientGameEvents;
+import twilightforest.config.ConfigProxy;
 
 @Mixin(Camera.class)
 abstract class CameraMixin {
@@ -46,7 +46,7 @@ abstract class CameraMixin {
 		final float yaw = args.get(0);
 		final float pitch = args.get(1);
 		final float roll = 0.0F;
-		if (TFCommon.config().getFirstPersonEffects() && !Minecraft.getInstance().isPaused() && ClientGameEvents.shakeIntensity > 0 && Minecraft.getInstance().player != null) {
+		if (ConfigProxy.CONFIG.getFirstPersonEffects() && !Minecraft.getInstance().isPaused() && ClientGameEvents.shakeIntensity > 0 && Minecraft.getInstance().player != null) {
 			args.set(0, Mth.lerp(partialTicks, yaw, yaw + (Minecraft.getInstance().player.getRandom().nextFloat() * 2F - 1F) * ClientGameEvents.shakeIntensity));
 			args.set(1, Mth.lerp(partialTicks, pitch, pitch + (Minecraft.getInstance().player.getRandom().nextFloat() * 2F - 1F) * ClientGameEvents.shakeIntensity));
 			tf$roll = Mth.lerp(partialTicks, roll, roll + (Minecraft.getInstance().player.getRandom().nextFloat() * 2F - 1F) * ClientGameEvents.shakeIntensity);
