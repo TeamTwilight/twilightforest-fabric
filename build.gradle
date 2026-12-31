@@ -142,6 +142,8 @@ loom {
 fabricApi {
 	configureDataGeneration {
 		client = true
+		createSourceSet = true
+		modId = "twilightforest-data"
 		outputDirectory = file("src/generated/resources")
 	}
 }
@@ -270,7 +272,7 @@ publishing {
 	}
 }
 
-tasks.register('generateModJson', FabricModJsonV1Task) {
+tasks.register('generateMainModJson', FabricModJsonV1Task) {
 	outputFile = file("src/main/resources/fabric.mod.json")
 	json {
 		modId = "twilightforest"
@@ -298,7 +300,6 @@ tasks.register('generateModJson', FabricModJsonV1Task) {
 		environment = "*"
 		entrypoint("main", "twilightforest.TFCommon")
 		entrypoint("client", "twilightforest.TFClient")
-		entrypoint("fabric-datagen", "twilightforest.datagen.DataGenerators")
 		entrypoint("jei_mod_plugin", "twilightforest.compat.jei.JEICompat")
 		entrypoint("jade", "twilightforest.compat.jade.JadeCompat")
 		entrypoint("modmenu", "twilightforest.compat.config.screen.ModMenuCompat")
@@ -315,10 +316,62 @@ tasks.register('generateModJson', FabricModJsonV1Task) {
 	}
 }
 
+tasks.register('generateDataModJson', FabricModJsonV1Task) {
+	outputFile = file("src/datagen/resources/fabric.mod.json")
+	json {
+		modId = "twilightforest-data"
+		version = "${project.version}"
+		name = "The Twilight Forest"
+		description = "An enchanted forest dimension."
+		author("Benimatic")
+		author("AtomicBlom")
+		author("Drullkus")
+		author("Killer_Demon")
+		author("quadraxis")
+		author("Tamaized")
+		author("williewillus")
+		author("Andromander")
+		author("GizmoTheMoonPig")
+		author("jodlodi")
+		author("SleepyHorse")
+		contactInformation = [
+			homepage: "https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest",
+			sources : "https://github.com/TeamTwilight/twilightforest-fabric",
+			issues  : "https://github.com/TeamTwilight/twilightforest-fabric/issues"
+		]
+		licenses = ["GNU LESSER GENERAL PUBLIC LICENSE Version 2.1"]
+		environment = "*"
+		entrypoint("fabric-datagen", "twilightforest.datagen.DataGenerators")
+		mixin("twilightforest-data.mixins.json")
+		depends("fabricloader", ">=${project.fabric_loader_version}")
+		depends("minecraft", "~${project.base_minecraft_version}")
+		depends("java", ">=${java.toolchain.languageVersion.get().asInt()}")
+		depends("fabric-api", ">=${project.fabric_api_version}")
+	}
+}
+
 tasks.register('sourceJar', Jar) {
 	dependsOn 'classes'
 	from sourceSets.main.allSource
 	archiveClassifier = 'sources'
+}
+
+tasks.register('datagenClassesForPublishing', JavaCompile) {
+	dependsOn "datagenClasses"
+	source = fileTree('src/datagen/java')
+	classpath = sourceSets.named('datagen').get().compileClasspath
+	destinationDirectory = layout.buildDirectory.dir("classes/java/datagenForPublishing")
+}
+
+tasks.register('datagenJar', Jar) {
+	dependsOn 'datagenClassesForPublishing'
+	from layout.buildDirectory.dir("classes/java/datagenForPublishing")
+	archiveClassifier = 'datagen'
+}
+
+tasks.register('datagenSourceJar', Jar) {
+	from sourceSets.datagen.allSource
+	archiveClassifier = 'datagen-sources'
 }
 
 build.dependsOn shadowJar

@@ -26,9 +26,10 @@ inject-interface net/minecraft/client/resources/model/cuboid/ItemTransforms twil
 
 inject-interface net/minecraft/client/renderer/blockentity/BlockEntityRenderer twilightforest/fabric/interfaces/extensions/TwilightForestBlockEntityRendererExtension<TT;>
 
-inject-interface net/minecraft/data/tags/TagAppender twilightforest/fabric/interfaces/extensions/TwilightForestTagAppenderExtension<TT;>
-
 inject-interface net/minecraft/world/level/levelgen/structure/templatesystem/StructureProcessor twilightforest/fabric/interfaces/extensions/TwilightForestStructureProcessorExtension
+
+# This is very cursed
+inject-interface net/minecraft/data/tags/TagAppender twilightforest/datagen/fabric/interfaces/extensions/TwilightForestTagAppenderExtension<TT;>
 
 # Enum Extensions
 

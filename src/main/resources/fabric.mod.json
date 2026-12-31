@@ -7,9 +7,6 @@
     "jei_mod_plugin": [
       "twilightforest.compat.jei.JEICompat"
     ],
-    "fabric-datagen": [
-      "twilightforest.datagen.DataGenerators"
-    ],
     "modmenu": [
       "twilightforest.compat.config.screen.ModMenuCompat"
     ],

@@ -10,6 +10,8 @@ import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import org.jspecify.annotations.Nullable;
+import twilightforest.TFCommon;
 import twilightforest.TFRegistries;
 import twilightforest.datagen.assets.*;
 import twilightforest.datagen.assets.models.ModelGenerator;
@@ -141,5 +143,10 @@ public class DataGenerators implements DataGeneratorEntrypoint {
 				Registries.CONTEXT_INT_PROVIDER,
 				TFContextIntProviders::bootstrap
 			);
+	}
+
+	@Override
+	public @Nullable String getEffectiveModId() {
+		return TFCommon.ID;
 	}
 }

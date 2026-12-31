@@ -88,7 +88,7 @@ public final class TFCommon implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		FabricBeanContextConnector.init(TFCommon.ID);
+		FabricBeanContextConnector.init(TFCommon.ID, TFCommon.ID + "-data");
 
 		if (FabricLoader.getInstance().isModLoaded("forgeconfigapiport"))
 			FCAPCompat.setup();

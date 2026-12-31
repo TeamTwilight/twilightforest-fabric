@@ -1,0 +1,20 @@
+{
+  "package": "twilightforest.datagen.fabric.mixin",
+  "mixins": [
+    "BlockLootSubProviderMixin",
+    "EntityLootSubProviderMixin"
+  ],
+  "required": true,
+  "verbose": true,
+  "compatibilityLevel": "JAVA_25",
+  "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.5"
+  },
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

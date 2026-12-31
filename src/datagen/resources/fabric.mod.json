@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "twilightforest-data",
+  "version": "4.11",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "twilightforest.datagen.DataGenerators"
+    ]
+  },
+  "mixins": [
+    "twilightforest-data.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "\u003e\u003d0.20.1",
+    "minecraft": "~26.3",
+    "java": "\u003e\u003d25",
+    "fabric-api": "\u003e\u003d0.170.0+26.3"
+  },
+  "name": "The Twilight Forest",
+  "description": "An enchanted forest dimension.",
+  "authors": [
+    "Benimatic",
+    "AtomicBlom",
+    "Drullkus",
+    "Killer_Demon",
+    "quadraxis",
+    "Tamaized",
+    "williewillus",
+    "Andromander",
+    "GizmoTheMoonPig",
+    "jodlodi",
+    "SleepyHorse"
+  ],
+  "contact": {
+    "homepage": "https://www.curseforge.com/minecraft/mc-mods/the-twilight-forest",
+    "sources": "https://github.com/TeamTwilight/twilightforest-fabric",
+    "issues": "https://github.com/TeamTwilight/twilightforest-fabric/issues"
+  },
+  "license": "GNU LESSER GENERAL PUBLIC LICENSE Version 2.1"
+}

@@ -1,4 +1,4 @@
-package twilightforest.fabric.interfaces.extensions;
+package twilightforest.datagen.fabric.interfaces.extensions;
 
 import net.minecraft.data.tags.TagAppender;
 import net.minecraft.resources.ResourceKey;
