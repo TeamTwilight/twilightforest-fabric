@@ -150,8 +150,6 @@ public final class TFCommon implements ModInitializer {
 		DynamicRegistries.registerSynced(TFRegistries.Keys.TINY_BIRD_VARIANT, TinyBirdVariant.DIRECT_CODEC, TinyBirdVariant.DIRECT_CODEC);
 		DynamicRegistries.registerSynced(TFRegistries.Keys.TRAVELLERS_MODIFIERS, TravellersModifier.CODEC, TravellersModifier.CODEC);
 
-		// FIXME TFRemapper.addRegistryAliases(); This always seems to cause issues on Fabric
-
 		RecipeSynchronization.synchronizeRecipeSerializer(TFRecipes.UNCRAFTING_SERIALIZER.value());
 		RecipeSynchronization.synchronizeRecipeSerializer(TFRecipes.DRYING_SERIALIZER.value());
 
