@@ -20,6 +20,7 @@ public class StructureTagGenerator extends StructureTagsProvider {
 	}
 
 	@Override
+	@SuppressWarnings("unchecked")
 	protected void addTags(HolderLookup.Provider p_256087_) {
 		this.tag(LANDMARK).add(
 			TFStructures.HEDGE_MAZE,

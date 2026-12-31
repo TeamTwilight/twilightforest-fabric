@@ -32,6 +32,7 @@ public class CustomTagGenerator {
 		}
 
 		@Override
+		@SuppressWarnings("unchecked")
 		protected void addTags(HolderLookup.Provider provider) {
 			this.tag(RELOCATION_NOT_SUPPORTED).add(
 				TFBlockEntities.ANTIBUILDER.getKey(),
@@ -83,6 +84,7 @@ public class CustomTagGenerator {
 		}
 
 		@Override
+		@SuppressWarnings("unchecked")
 		protected void addTags(HolderLookup.Provider provider) {
 			this.tag(NAGA_BANNER_PATTERN).add(TFBannerPatterns.NAGA);
 			this.tag(LICH_BANNER_PATTERN).add(TFBannerPatterns.LICH);
@@ -118,6 +120,7 @@ public class CustomTagGenerator {
 		}
 
 		@Override
+		@SuppressWarnings("unchecked")
 		protected void addTags(HolderLookup.Provider provider) {
 			tag(WELL_SWIZZLE_MASK).add(WoodPalettes.OAK);
 			tag(DRUID_HUT_SWIZZLE_MASK).add(WoodPalettes.OAK, WoodPalettes.SPRUCE, WoodPalettes.BIRCH);
@@ -147,6 +150,7 @@ public class CustomTagGenerator {
 		}
 
 		@Override
+		@SuppressWarnings("unchecked")
 		protected void addTags(HolderLookup.Provider provider) {
 			tag(ALLOWS_MAGIC_MAP_CHARTING).add(TFDimensionData.TWILIGHT_DIM_TYPE);
 		}

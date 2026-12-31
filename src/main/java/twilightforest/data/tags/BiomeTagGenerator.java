@@ -40,6 +40,7 @@ public class BiomeTagGenerator extends BiomeTagsProvider {
 	}
 
 	@Override
+	@SuppressWarnings("unchecked")
 	protected void addTags(HolderLookup.Provider provider) {
 
 		this.tag(IS_TWILIGHT).add(
