@@ -59,7 +59,7 @@ public class CharmEvents {
 	@PostConstruct
 	private void setup() {
 		ServerLivingEntityEvents.ALLOW_DEATH.register(this::applyCharmOfLife);
-		ServerLivingEntityEvents.AFTER_DEATH.register(this::applyKeepingAndCasket);
+		ServerLivingEntityEvents.ALLOW_DEATH.register(this::applyKeepingAndCasket);
 		ServerPlayerEvents.AFTER_RESPAWN.register(this::returnItemsOnRespawn);
 	}
 
@@ -73,10 +73,10 @@ public class CharmEvents {
 	}
 
 	// Then check if the player should keep any items through death
-	private void applyKeepingAndCasket(LivingEntity entity, DamageSource damageSource) {
+	private boolean applyKeepingAndCasket(LivingEntity entity, DamageSource damageSource, float damageAmount) {
 		// Ensure our player is real and in survival before attempting anything
 		if (!(entity instanceof Player player) || entity instanceof FakePlayer || player.isCreative() || player.isSpectator())
-			return;
+			return true;
 
 		if (entity.level() instanceof ServerLevel server && !server.getGameRules().get(GameRules.KEEP_INVENTORY)) {
 			// Did the player recover? No? Let's give them their stuff based on the keeping charms
@@ -85,6 +85,8 @@ public class CharmEvents {
 			// Then let's store the rest of their stuff in the casket
 			stockKeepsakeCasket(player);
 		}
+
+		return true;
 	}
 
 	private void returnItemsOnRespawn(ServerPlayer oldPlayer, ServerPlayer newPlayer, boolean alive) {
