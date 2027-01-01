@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -48,7 +49,6 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
-import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.TwilightForestMod;
 import twilightforest.block.GiantBlock;
@@ -286,32 +286,34 @@ public class TFClientEvents {
 	/**
 	 * Render effects in first-person perspective and aurora
 	 */
-	public static void renderWorldLast(RenderLevelStageEvent event) {
-		if (Minecraft.getInstance().level == null) return;
+	public static void renderWorldLast() {
+		WorldRenderEvents.LAST.register(context -> {
+			if (Minecraft.getInstance().level == null) return;
 
-		if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_WEATHER && (aurora > 0 || lastAurora > 0) && TFShaders.AURORA != null) {
-			BufferBuilder buffer = Tesselator.getInstance().getBuilder();
-			buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+			if ((aurora > 0 || lastAurora > 0) && TFShaders.AURORA != null) {
+				BufferBuilder buffer = Tesselator.getInstance().getBuilder();
+				buffer.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
 
-			final double scale = 2048F * (Minecraft.getInstance().gameRenderer.getRenderDistance() / 32F);
-			Vec3 pos = event.getCamera().getPosition();
-			double y = 256D - pos.y();
-			buffer.vertex(-scale, y, scale).color(1F, 1F, 1F, 1F).endVertex();
-			buffer.vertex(-scale, y, -scale).color(1F, 1F, 1F, 1F).endVertex();
-			buffer.vertex(scale, y, -scale).color(1F, 1F, 1F, 1F).endVertex();
-			buffer.vertex(scale, y, scale).color(1F, 1F, 1F, 1F).endVertex();
+				final double scale = 2048F * (Minecraft.getInstance().gameRenderer.getRenderDistance() / 32F);
+				Vec3 pos = context.camera().getPosition();
+				double y = 256D - pos.y();
+				buffer.vertex(-scale, y, scale).color(1F, 1F, 1F, 1F).endVertex();
+				buffer.vertex(-scale, y, -scale).color(1F, 1F, 1F, 1F).endVertex();
+				buffer.vertex(scale, y, -scale).color(1F, 1F, 1F, 1F).endVertex();
+				buffer.vertex(scale, y, scale).color(1F, 1F, 1F, 1F).endVertex();
 
-			RenderSystem.enableBlend();
-			RenderSystem.enableDepthTest();
-			RenderSystem.setShaderColor(1F, 1F, 1F, (Mth.lerp(event.getPartialTick(), lastAurora, aurora)) / 60F * 0.5F);
-			TFShaders.AURORA.invokeThenEndTesselator(
-				Minecraft.getInstance().level == null ? 0 : Mth.abs((int) Minecraft.getInstance().level.getBiomeManager().biomeZoomSeed),
-				(float) pos.x(), (float) pos.y(), (float) pos.z()
-			);
-			RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
-			RenderSystem.disableDepthTest();
-			RenderSystem.disableBlend();
-		}
+				RenderSystem.enableBlend();
+				RenderSystem.enableDepthTest();
+				RenderSystem.setShaderColor(1F, 1F, 1F, (Mth.lerp(context.tickDelta(), lastAurora, aurora)) / 60F * 0.5F);
+				TFShaders.AURORA.invokeThenEndTesselator(
+					Minecraft.getInstance().level == null ? 0 : Mth.abs((int) Minecraft.getInstance().level.getBiomeManager().biomeZoomSeed),
+					(float) pos.x(), (float) pos.y(), (float) pos.z()
+				);
+				RenderSystem.setShaderColor(1F, 1F, 1F, 1F);
+				RenderSystem.disableDepthTest();
+				RenderSystem.disableBlend();
+			}
+		});
 	}
 
 	/**
@@ -465,19 +467,19 @@ public class TFClientEvents {
 		}
 	}
 
-	public static void translateBookAuthor(ItemTooltipEvent event) {
-		ItemStack stack = event.getItemStack();
-		if (stack.getItem() instanceof WrittenBookItem && stack.has(DataComponents.WRITTEN_BOOK_CONTENT)) {
-			if (stack.has(TFDataComponents.TRANSLATABLE_BOOK)) {
-				List<Component> components = event.getToolTip();
-				for (int i = 0; i < components.size(); i++) {
-					Component component = components.get(i);
-					if (component.toString().contains("book.byAuthor")) {
-						components.set(i, (Component.translatable("book.byAuthor", Component.translatable(TwilightForestMod.ID + ".book.author"))).withStyle(component.getStyle()));
+	public static void translateBookAuthor() {
+		ItemTooltipCallback.EVENT.register((stack, tooltipContext, tooltipType, lines) -> {
+			if (stack.getItem() instanceof WrittenBookItem && stack.has(DataComponents.WRITTEN_BOOK_CONTENT)) {
+				if (stack.has(TFDataComponents.TRANSLATABLE_BOOK.get())) {
+					for (int i = 0; i < lines.size(); i++) {
+						Component component = lines.get(i);
+						if (component.toString().contains("book.byAuthor")) {
+							lines.set(i, (Component.translatable("book.byAuthor", Component.translatable(TwilightForestMod.ID + ".book.author"))).withStyle(component.getStyle()));
+						}
 					}
 				}
 			}
-		}
+		});
 	}
 
 	private static final VoxelShape GIANT_BLOCK = Shapes.box(0.0D, 0.0D, 0.0D, 4.0D, 4.0D, 4.0D);
