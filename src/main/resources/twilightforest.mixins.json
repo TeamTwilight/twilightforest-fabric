@@ -2,6 +2,7 @@
   "package": "twilightforest.fabric.asm.mixin",
   "mixins": [
     "AbstractHorseAccessor",
+    "BeardifierMixin",
     "EntityMixin",
     "HangingEntityAccessor",
     "LevelMixin",
