@@ -32,9 +32,6 @@ import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.SkullBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import twilightforest.TwilightForestMod;
 import twilightforest.block.*;
 import twilightforest.block.entity.CandelabraBlockEntity;
@@ -50,6 +47,7 @@ import twilightforest.components.item.CandelabraData;
 import twilightforest.components.item.SkullCandles;
 import twilightforest.config.TFConfig;
 import twilightforest.enums.BossVariant;
+import twilightforest.fabric.registry.LazyHolder;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFDataComponents;
 import twilightforest.item.KnightmetalShieldItem;
@@ -60,12 +58,6 @@ import java.util.function.Supplier;
 
 public class ISTER extends BlockEntityWithoutLevelRenderer {
 	public static final Supplier<ISTER> INSTANCE = Suppliers.memoize(ISTER::new);
-	public static final IClientItemExtensions CLIENT_ITEM_EXTENSION = Util.make(() -> new IClientItemExtensions() {
-		@Override
-		public BlockEntityWithoutLevelRenderer getCustomRenderer() {
-			return INSTANCE.get();
-		}
-	});
 	private final KeepsakeCasketBlockEntity casket = new KeepsakeCasketBlockEntity(BlockPos.ZERO, TFBlocks.KEEPSAKE_CASKET.get().defaultBlockState());
 	private final Map<Block, TFChestBlockEntity> chestEntities = Util.make(new HashMap<>(), map -> {
 		makeInstance(map, TFBlocks.TWILIGHT_OAK_CHEST);
@@ -125,7 +117,8 @@ public class ISTER extends BlockEntityWithoutLevelRenderer {
 					ms.pushPose();
 					Lighting.setupForFlatItems();
 					ms.translate(0.5F, 0.5F, -1.5F);
-					minecraft.getItemRenderer().render(TrophyTileEntityRenderer.stack, ItemDisplayContext.GUI, false, ms, bufferSource, 15728880, OverlayTexture.NO_OVERLAY, modelBack.applyTransform(camera, ms, false));
+					modelBack.getTransforms().getTransform(camera).apply(false, ms);
+					minecraft.getItemRenderer().render(TrophyTileEntityRenderer.stack, ItemDisplayContext.GUI, false, ms, bufferSource, 15728880, OverlayTexture.NO_OVERLAY, modelBack);
 					ms.popPose();
 					bufferSource.endBatch();
 					Lighting.setupFor3DItems();
@@ -170,16 +163,16 @@ public class ISTER extends BlockEntityWithoutLevelRenderer {
 				//we put the candle
 				ms.translate(0.0F, 0.5F, 0.0F);
 
-				SkullCandles skullCandles = stack.getOrDefault(TFDataComponents.SKULL_CANDLES, SkullCandles.DEFAULT);
+				SkullCandles skullCandles = stack.getOrDefault(TFDataComponents.SKULL_CANDLES.get(), SkullCandles.DEFAULT);
 
 				minecraft.getBlockRenderer().renderSingleBlock(
 					AbstractSkullCandleBlock.candleColorToCandle(AbstractSkullCandleBlock.CandleColors.colorFromInt(skullCandles.color()))
-						.defaultBlockState().setValue(CandleBlock.CANDLES, skullCandles.count()), ms, buffers, light, overlay, ModelData.EMPTY, RenderType.cutout());
+						.defaultBlockState().setValue(CandleBlock.CANDLES, skullCandles.count()), ms, buffers, light, overlay);
 			} else if (block instanceof CandelabraBlock) {
 				//we need to render the candelabra block here since we have to use builtin/entity on the item.
 				//This doesnt allow us to set the item parent to the candelabra block, and without it, only the candles render, if any
 				minecraft.getBlockRenderer().renderSingleBlock(TFBlocks.CANDELABRA.get().defaultBlockState(), ms, buffers, light, overlay);
-				CandelabraData candelabraData = stack.get(TFDataComponents.CANDELABRA_DATA);
+				CandelabraData candelabraData = stack.get(TFDataComponents.CANDELABRA_DATA.get());
 				if (candelabraData != null) {
 					CandelabraBlockEntity copy = this.candelabra;
 					CandelabraData.setCandlesOf(copy, candelabraData);
@@ -201,12 +194,12 @@ public class ISTER extends BlockEntityWithoutLevelRenderer {
 		}
 	}
 
-	public static void makeInstance(Map<Block, TFChestBlockEntity> map, DeferredHolder<Block, ? extends ChestBlock> registryObject) {
+	public static void makeInstance(Map<Block, TFChestBlockEntity> map, LazyHolder<Block, ? extends ChestBlock> registryObject) {
 		ChestBlock block = registryObject.get();
 		map.put(block, new TFChestBlockEntity(BlockPos.ZERO, block.defaultBlockState()));
 	}
 
-	public static void makeTrappedInstance(Map<Block, TFTrappedChestBlockEntity> map, DeferredHolder<Block, ? extends ChestBlock> registryObject) {
+	public static void makeTrappedInstance(Map<Block, TFTrappedChestBlockEntity> map, LazyHolder<Block, ? extends ChestBlock> registryObject) {
 		ChestBlock block = registryObject.get();
 		map.put(block, new TFTrappedChestBlockEntity(BlockPos.ZERO, block.defaultBlockState()));
 	}
