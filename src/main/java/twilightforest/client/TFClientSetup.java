@@ -29,7 +29,7 @@ import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
+import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.client.event.*;
 import twilightforest.TwilightForestMod;
 import twilightforest.client.model.TFModelLayers;
@@ -131,7 +131,7 @@ public class TFClientSetup {
 		}
 	}
 
-	public static void clientSetup(FMLClientSetupEvent evt) {
+	public static void clientSetup() {
 		try {
 			Class.forName("net.optifine.Config");
 			optifinePresent = true;
@@ -139,16 +139,21 @@ public class TFClientSetup {
 			optifinePresent = false;
 		}
 
-		evt.enqueueWork(() -> {
-			Sheets.addWoodType(TFWoodTypes.TWILIGHT_OAK_WOOD_TYPE);
-			Sheets.addWoodType(TFWoodTypes.CANOPY_WOOD_TYPE);
-			Sheets.addWoodType(TFWoodTypes.MANGROVE_WOOD_TYPE);
-			Sheets.addWoodType(TFWoodTypes.DARK_WOOD_TYPE);
-			Sheets.addWoodType(TFWoodTypes.TIME_WOOD_TYPE);
-			Sheets.addWoodType(TFWoodTypes.TRANSFORMATION_WOOD_TYPE);
-			Sheets.addWoodType(TFWoodTypes.MINING_WOOD_TYPE);
-			Sheets.addWoodType(TFWoodTypes.SORTING_WOOD_TYPE);
-		});
+		registerWoodType(TFWoodTypes.TWILIGHT_OAK_WOOD_TYPE);
+		registerWoodType(TFWoodTypes.CANOPY_WOOD_TYPE);
+		registerWoodType(TFWoodTypes.MANGROVE_WOOD_TYPE);
+		registerWoodType(TFWoodTypes.DARK_WOOD_TYPE);
+		registerWoodType(TFWoodTypes.TIME_WOOD_TYPE);
+		registerWoodType(TFWoodTypes.TRANSFORMATION_WOOD_TYPE);
+		registerWoodType(TFWoodTypes.MINING_WOOD_TYPE);
+		registerWoodType(TFWoodTypes.SORTING_WOOD_TYPE);
+
+		JappaPackReloadListener.clientSetup();
+	}
+
+	private static void registerWoodType(WoodType woodType) {
+		Sheets.SIGN_MATERIALS.put(woodType, Sheets.createSignMaterial(woodType));
+		Sheets.HANGING_SIGN_MATERIALS.put(woodType, Sheets.createHangingSignMaterial(woodType));
 	}
 
 	public static void registerClientReloadListeners() {

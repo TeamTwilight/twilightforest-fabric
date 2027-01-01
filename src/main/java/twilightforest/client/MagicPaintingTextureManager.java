@@ -1,5 +1,6 @@
 package twilightforest.client;
 
+import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.client.resources.TextureAtlasHolder;
@@ -7,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import twilightforest.TwilightForestMod;
 import twilightforest.entity.MagicPaintingVariant;
 
-public class MagicPaintingTextureManager extends TextureAtlasHolder {
+public class MagicPaintingTextureManager extends TextureAtlasHolder implements IdentifiableResourceReloadListener {
 	public final static String MAGIC_PAINTING_PATH = "magic_paintings";
 	public static final ResourceLocation ATLAS_LOCATION = TwilightForestMod.prefix("textures/atlas/magic_paintings.png");
 	public static final ResourceLocation ATLAS_INFO_LOCATION = new ResourceLocation(MAGIC_PAINTING_PATH);
@@ -27,4 +28,8 @@ public class MagicPaintingTextureManager extends TextureAtlasHolder {
 		return this.getSprite(BACK_SPRITE_LOCATION);
 	}
 
+	@Override
+	public ResourceLocation getFabricId() {
+		return TwilightForestMod.prefix("magic_painting_texture_manager");
+	}
 }

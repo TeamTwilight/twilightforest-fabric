@@ -148,3 +148,6 @@ accessible field net/minecraft/client/gui/components/BossHealthOverlay OVERLAY_P
 accessible field net/minecraft/client/multiplayer/ClientAdvancements progress Ljava/util/Map;
 
 accessible class net/minecraft/data/tags/IntrinsicHolderTagsProvider$IntrinsicTagAppender
+
+accessible method net/minecraft/client/renderer/Sheets createSignMaterial (Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/client/resources/model/Material;
+accessible method net/minecraft/client/renderer/Sheets createHangingSignMaterial (Lnet/minecraft/world/level/block/state/properties/WoodType;)Lnet/minecraft/client/resources/model/Material;
