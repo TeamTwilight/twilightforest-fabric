@@ -8,6 +8,7 @@ import net.minecraft.world.item.DoubleHighBlockItem;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -15,10 +16,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import twilightforest.TwilightForestMod;
 import twilightforest.block.*;
-import twilightforest.client.ISTER;
 import twilightforest.enums.BlockLoggingEnum;
 import twilightforest.enums.BossVariant;
 import twilightforest.enums.FireJetVariant;
@@ -28,11 +27,13 @@ import twilightforest.fabric.registry.LazyRegistrar;
 import twilightforest.util.TFWoodTypes;
 import twilightforest.world.components.feature.trees.growers.TFTreeGrowers;
 
-import java.util.function.Consumer;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.Supplier;
 
 public class TFBlocks {
 	public static final LazyRegistrar.Blocks BLOCKS = LazyRegistrar.createBlocks(TwilightForestMod.ID);
+	public static final List<ItemLike> BEWLR_BLOCKS = new ArrayList<>();
 
 	public static final LazyBlock<TFPortalBlock> TWILIGHT_PORTAL = BLOCKS.register("twilight_portal", () -> new TFPortalBlock(BlockBehaviour.Properties.of().pushReaction(PushReaction.BLOCK).strength(-1.0F).sound(SoundType.GLASS).lightLevel((state) -> 11).noCollission().noOcclusion().noLootTable()));
 
@@ -612,12 +613,8 @@ public class TFBlocks {
 
 	public static <T extends Block> LazyBlock<T> registerBEWLR(String name, Supplier<T> block) {
 		LazyBlock<T> ret = BLOCKS.register(name, block);
-		TFItems.ITEMS.register(name, () -> new BlockItem(ret.get(), new Item.Properties()) {
-			@Override
-			public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-				consumer.accept(ISTER.CLIENT_ITEM_EXTENSION);
-			}
-		});
+		TFItems.ITEMS.register(name, () -> new BlockItem(ret.get(), new Item.Properties()));
+		BEWLR_BLOCKS.add(ret);
 		return ret;
 	}
 

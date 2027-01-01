@@ -3,6 +3,7 @@ package twilightforest.client;
 import com.ibm.icu.text.RuleBasedNumberFormat;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
@@ -46,10 +47,7 @@ import twilightforest.entity.boss.HydraNeck;
 import twilightforest.entity.boss.NagaSegment;
 import twilightforest.entity.boss.SnowQueenIceShield;
 import twilightforest.fabric.common.PayloadContext;
-import twilightforest.init.TFBlockEntities;
-import twilightforest.init.TFEntities;
-import twilightforest.init.TFMenuTypes;
-import twilightforest.init.TFParticleType;
+import twilightforest.init.*;
 import twilightforest.network.*;
 import twilightforest.util.TFWoodTypes;
 
@@ -67,6 +65,7 @@ public class TFClientSetup {
 
 	public static void init() {
 		TFShaders.init();
+		TFBlocks.BEWLR_BLOCKS.forEach(itemLike -> BuiltinItemRendererRegistry.INSTANCE.register(itemLike, ISTER.INSTANCE.get()));
 	}
 
 	public void setupPackets() {
