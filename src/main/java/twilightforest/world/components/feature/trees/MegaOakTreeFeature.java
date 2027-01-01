@@ -42,8 +42,7 @@ public class MegaOakTreeFeature extends CanopyTreeFeature {
 		}
 
 		// check if we're on dirt or grass
-		BlockState state = world.getBlockState(pos.below());
-		if (!state.getBlock().canSustainPlant(state, world, pos.below(), Direction.UP, TFBlocks.CANOPY_SAPLING.get())) {
+		if (TFBlocks.CANOPY_SAPLING.get().defaultBlockState().canSurvive(world, pos.below())) {
 			return false;
 		}
 
