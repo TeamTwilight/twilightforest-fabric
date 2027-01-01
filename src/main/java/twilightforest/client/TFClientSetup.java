@@ -3,6 +3,7 @@ package twilightforest.client;
 import com.ibm.icu.text.RuleBasedNumberFormat;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
@@ -13,7 +14,9 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.SilverfishModel;
+import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.particle.FlameParticle;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -28,12 +31,16 @@ import net.minecraft.server.packs.PackType;
 import net.minecraft.server.packs.resources.ReloadableResourceManager;
 import net.minecraft.util.LazyLoadedValue;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.neoforged.neoforge.client.event.*;
 import twilightforest.TwilightForestMod;
 import twilightforest.client.model.TFModelLayers;
+import twilightforest.client.model.armor.FieryArmorModel;
+import twilightforest.client.model.armor.TFArmorModel;
+import twilightforest.client.model.armor.YetiArmorModel;
 import twilightforest.client.model.entity.*;
 import twilightforest.client.model.entity.newmodels.*;
 import twilightforest.client.particle.*;
@@ -49,6 +56,7 @@ import twilightforest.entity.boss.SnowQueenIceShield;
 import twilightforest.fabric.common.PayloadContext;
 import twilightforest.init.*;
 import twilightforest.network.*;
+import twilightforest.util.ArmorRenderingUtil;
 import twilightforest.util.TFWoodTypes;
 
 import java.time.LocalDate;
@@ -66,6 +74,66 @@ public class TFClientSetup {
 	public static void init() {
 		TFShaders.init();
 		TFBlocks.BEWLR_BLOCKS.forEach(itemLike -> BuiltinItemRendererRegistry.INSTANCE.register(itemLike, ISTER.INSTANCE.get()));
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.NAGA_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.LICH_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.MINOSHROOM_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.HYDRA_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.KNIGHT_PHANTOM_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.UR_GHAST_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.ALPHA_YETI_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.SNOW_QUEEN_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.QUEST_RAM_TROPHY, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.ZOMBIE_SKULL_CANDLE, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.SKELETON_SKULL_CANDLE, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.WITHER_SKELETON_SKULL_CANDLE, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.CREEPER_SKULL_CANDLE, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.PLAYER_SKULL_CANDLE, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.PIGLIN_SKULL_CANDLE, ISTER.INSTANCE.get());
+		BuiltinItemRendererRegistry.INSTANCE.register(TFItems.KNIGHTMETAL_SHIELD, ISTER.INSTANCE.get());
+		ArmorRenderer.register(
+			(matrices, vertexConsumers, stack, entity, slot, light, contextModel) -> {
+				EntityModelSet models = Minecraft.getInstance().getEntityModels();
+				ModelPart root = models.bakeLayer(slot == EquipmentSlot.LEGS ? TFModelLayers.YETI_ARMOR_INNER : TFModelLayers.YETI_ARMOR_OUTER);
+				YetiArmorModel model = new YetiArmorModel(root);
+				contextModel.copyPropertiesTo(model);
+				ArmorRenderingUtil.setPartVisibility(model, slot);
+				ArmorRenderer.renderPart(matrices, vertexConsumers, light, stack, model, slot == EquipmentSlot.LEGS ? TwilightForestMod.getArmorTexture("yeti_layer_2") : TwilightForestMod.getArmorTexture("yeti_layer_1"));
+			},
+			TFItems.YETI_BOOTS, TFItems.YETI_LEGGINGS, TFItems.YETI_CHESTPLATE, TFItems.YETI_HELMET
+		);
+		ArmorRenderer.register(
+			(matrices, vertexConsumers, stack, entity, slot, light, contextModel) -> {
+				EntityModelSet models = Minecraft.getInstance().getEntityModels();
+				ModelPart root = models.bakeLayer(slot == EquipmentSlot.LEGS ? TFModelLayers.PHANTOM_ARMOR_INNER : TFModelLayers.PHANTOM_ARMOR_OUTER);
+				TFArmorModel model = new TFArmorModel(root);
+				contextModel.copyPropertiesTo(model);
+				ArmorRenderingUtil.setPartVisibility(model, slot);
+				ArmorRenderer.renderPart(matrices, vertexConsumers, light, stack, model, TwilightForestMod.getArmorTexture("phantom_layer_1"));
+			},
+			TFItems.PHANTOM_CHESTPLATE, TFItems.PHANTOM_HELMET
+		);
+		ArmorRenderer.register(
+			(matrices, vertexConsumers, stack, entity, slot, light, contextModel) -> {
+				EntityModelSet models = Minecraft.getInstance().getEntityModels();
+				ModelPart root = models.bakeLayer(slot == EquipmentSlot.LEGS ? TFModelLayers.FIERY_ARMOR_INNER : TFModelLayers.FIERY_ARMOR_OUTER);
+				FieryArmorModel model = new FieryArmorModel(root);
+				contextModel.copyPropertiesTo(model);
+				ArmorRenderingUtil.setPartVisibility(model, slot);
+				ArmorRenderer.renderPart(matrices, vertexConsumers, light, stack, model, slot == EquipmentSlot.LEGS ? TwilightForestMod.getArmorTexture("fiery_layer_2") : TwilightForestMod.getArmorTexture("fiery_layer_1"));
+			},
+			TFItems.FIERY_BOOTS, TFItems.FIERY_LEGGINGS, TFItems.FIERY_CHESTPLATE, TFItems.FIERY_HELMET
+		);
+		ArmorRenderer.register(
+			(matrices, vertexConsumers, stack, entity, slot, light, contextModel) -> {
+				EntityModelSet models = Minecraft.getInstance().getEntityModels();
+				ModelPart root = models.bakeLayer(slot == EquipmentSlot.LEGS ? TFModelLayers.KNIGHTMETAL_ARMOR_INNER : TFModelLayers.KNIGHTMETAL_ARMOR_OUTER);
+				TFArmorModel model = new TFArmorModel(root);
+				contextModel.copyPropertiesTo(model);
+				ArmorRenderingUtil.setPartVisibility(model, slot);
+				ArmorRenderer.renderPart(matrices, vertexConsumers, light, stack, model, slot == EquipmentSlot.LEGS ? TwilightForestMod.getArmorTexture("knightmetal_layer_2") : TwilightForestMod.getArmorTexture("knightmetal_layer_1"));
+			},
+			TFItems.KNIGHTMETAL_BOOTS, TFItems.KNIGHTMETAL_LEGGINGS, TFItems.KNIGHTMETAL_CHESTPLATE, TFItems.KNIGHTMETAL_HELMET
+		);
 	}
 
 	public void setupPackets() {

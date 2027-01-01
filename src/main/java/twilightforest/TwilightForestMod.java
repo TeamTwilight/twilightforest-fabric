@@ -66,6 +66,7 @@ public final class TwilightForestMod {
 	private static final String MODEL_DIR = "textures/entity/";
 	private static final String GUI_DIR = "textures/gui/";
 	private static final String ENVIRO_DIR = "textures/environment/";
+	private static final String ARMOR_DIR = "textures/models/armor";
 
 	public static final GameRules.Key<GameRules.BooleanValue> ENFORCED_PROGRESSION_RULE = GameRuleRegistry.register(
 		"tfEnforcedProgression",
@@ -497,6 +498,10 @@ public final class TwilightForestMod {
 
 	public static ResourceLocation getEnvTexture(String name) {
 		return new ResourceLocation(ID, ENVIRO_DIR + name);
+	}
+
+	public static ResourceLocation getArmorTexture(String name) {
+		return new ResourceLocation(ID, ARMOR_DIR + name);
 	}
 
 	public static Rarity getRarity() {

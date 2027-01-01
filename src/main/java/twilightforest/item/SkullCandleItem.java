@@ -11,13 +11,10 @@ import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.level.block.entity.SkullBlockEntity;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import org.apache.commons.lang3.text.WordUtils;
 import twilightforest.block.AbstractSkullCandleBlock;
-import twilightforest.client.ISTER;
 
 import java.util.List;
-import java.util.function.Consumer;
 
 public class SkullCandleItem extends StandingAndWallBlockItem {
 
@@ -57,10 +54,5 @@ public class SkullCandleItem extends StandingAndWallBlockItem {
 		if (resolvableprofile != null && !resolvableprofile.isResolved()) {
 			resolvableprofile.resolve().thenAcceptAsync(profile -> stack.set(DataComponents.PROFILE, profile), SkullBlockEntity.CHECKED_MAIN_THREAD_EXECUTOR);
 		}
-	}
-
-	@Override
-	public void initializeClient(Consumer<IClientItemExtensions> consumer) {
-		consumer.accept(ISTER.CLIENT_ITEM_EXTENSION);
 	}
 }
