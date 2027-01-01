@@ -1,5 +1,6 @@
 package twilightforest.block;
 
+import net.fabricmc.fabric.api.entity.FakePlayer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -22,8 +23,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.neoforged.neoforge.common.IPlantable;
 import net.neoforged.neoforge.common.PlantType;
-import net.neoforged.neoforge.common.util.FakePlayer;
-import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFItems;
@@ -107,7 +106,7 @@ public class UberousSoilBlock extends Block implements BonemealableBlock {
 
 			if (level instanceof ServerLevel serverLevel) {
 				MinecraftServer server = serverLevel.getServer();
-				FakePlayer fakePlayer = FakePlayerFactory.getMinecraft(serverLevel);
+				FakePlayer fakePlayer = FakePlayer.get(serverLevel);
 				server.tell(new TickTask(server.getTickCount(), () -> {
 					//We need to use a tick task so that plants that grow into tall variants don't just break upon growth
 					for (int i = 0; i < 15; i++)
@@ -124,7 +123,7 @@ public class UberousSoilBlock extends Block implements BonemealableBlock {
 
 			if (level instanceof ServerLevel serverLevel) {
 				MinecraftServer server = serverLevel.getServer();
-				FakePlayer fakePlayer = FakePlayerFactory.getMinecraft(serverLevel);
+				FakePlayer fakePlayer = FakePlayer.get(serverLevel);
 				server.tell(new TickTask(server.getTickCount(), () -> {
 					for (int i = 0; i < 15; i++) BoneMealItem.applyBonemeal(new ItemStack(Items.BONE_MEAL), serverLevel, fromPos, fakePlayer);
 				}));

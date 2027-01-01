@@ -32,8 +32,6 @@ public class DataGenerators {
 		ExistingFileHelper helper = event.getExistingFileHelper();
 
 		//client generators
-		generator.addProvider(event.includeClient(), new BlockstateGenerator(output, helper));
-		generator.addProvider(event.includeClient(), new ItemModelGenerator(output, helper));
 		generator.addProvider(event.includeClient(), new ParticleGenerator(output, helper));
 		generator.addProvider(event.includeClient(), new SoundGenerator(output, helper));
 
@@ -52,7 +50,6 @@ public class DataGenerators {
 		//server generators
 		generator.addProvider(event.includeServer(), new DataMapGenerator(output, provider));
 		generator.addProvider(event.includeServer(), new StalactiteGenerator(output));
-		generator.addProvider(event.includeServer(), new TFStructureUpdater("structures", output, helper));
 
 		//normal tags
 		BlockTagGenerator blocktags = new BlockTagGenerator(output, provider, helper);

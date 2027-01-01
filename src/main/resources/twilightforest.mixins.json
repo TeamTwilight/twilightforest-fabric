@@ -3,11 +3,14 @@
   "mixins": [
     "AbstractHorseAccessor",
     "BeardifierMixin",
+    "ChunkMapAccessor",
     "EntityMixin",
     "HangingEntityAccessor",
     "LevelMixin",
     "LivingEntityAccessor",
+    "MoveControlAccessor",
     "PlayerMixin",
+    "ServerLevelAccessor",
     "ServerLevelMixin"
   ],
   "client": [

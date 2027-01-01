@@ -4,46 +4,46 @@ import com.mojang.blaze3d.shaders.Uniform;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
 import net.minecraft.client.renderer.ShaderInstance;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.server.packs.resources.ResourceProvider;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterShadersEvent;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.TwilightForestMod;
 
 import java.io.IOException;
-import java.util.function.Consumer;
 
 public class TFShaders {
 
 	public static ShaderInstance RED_THREAD;
-	public static PositionAwareShaderInstance AURORA;
+	public static ShaderInstance AURORA;
+	public static PositionAwareShaderUtil AURORA_POSAWARE;
 
-	public static void init(IEventBus bus) {
-		bus.addListener((Consumer<RegisterShadersEvent>) event -> {
+	public static void init() {
+		CoreShaderRegistrationCallback.EVENT.register(context -> {
 			try {
-				event.registerShader(new ShaderInstance(event.getResourceProvider(), TwilightForestMod.prefix("red_thread/red_thread"), DefaultVertexFormat.BLOCK),
+				context.register(TwilightForestMod.prefix("red_thread/red_thread"), DefaultVertexFormat.BLOCK,
 					shader -> RED_THREAD = shader);
-				event.registerShader(new PositionAwareShaderInstance(event.getResourceProvider(), TwilightForestMod.prefix("aurora/aurora"), DefaultVertexFormat.POSITION_COLOR),
-					shader -> AURORA = (PositionAwareShaderInstance) shader);
+				context.register(TwilightForestMod.prefix("aurora/aurora"), DefaultVertexFormat.POSITION_COLOR,
+					shader -> {
+					AURORA = shader;
+					AURORA_POSAWARE = new PositionAwareShaderUtil(AURORA);
+				});
 			} catch (IOException e) {
 				e.printStackTrace();
 			}
 		});
 	}
 
-	public static class BindableShaderInstance extends ShaderInstance {
+	public static class BindableShaderUtil {
 
 		private ShaderInstance last;
+		protected final ShaderInstance thiz;
 
-		public BindableShaderInstance(ResourceProvider p_173336_, ResourceLocation shaderLocation, VertexFormat p_173338_) throws IOException {
-			super(p_173336_, shaderLocation, p_173338_);
+		public BindableShaderUtil(ShaderInstance shaderInstance) {
+			thiz = shaderInstance;
 		}
 
 		ShaderInstance getSelf() {
-			return this;
+			return thiz;
 		}
 
 		public final void bind(@Nullable Runnable exec) {
@@ -51,12 +51,12 @@ public class TFShaders {
 			RenderSystem.setShader(this::getSelf);
 			if (exec != null)
 				exec.run();
-			apply();
+			thiz.apply();
 		}
 
 		public final void runThenClear(Runnable exec) {
 			exec.run();
-			clear();
+			thiz.clear();
 			RenderSystem.setShader(() -> last);
 			last = null;
 		}
@@ -80,7 +80,7 @@ public class TFShaders {
 
 	}
 
-	public static class PositionAwareShaderInstance extends BindableShaderInstance {
+	public static class PositionAwareShaderUtil extends BindableShaderUtil {
 
 		@Nullable
 		public final Uniform SEED;
@@ -89,10 +89,10 @@ public class TFShaders {
 		public final Uniform POSITION;
 
 		@SuppressWarnings("this-escape")
-		public PositionAwareShaderInstance(ResourceProvider p_173336_, ResourceLocation shaderLocation, VertexFormat p_173338_) throws IOException {
-			super(p_173336_, shaderLocation, p_173338_);
-			SEED = getUniform("SeedContext");
-			POSITION = getUniform("PositionContext");
+		public PositionAwareShaderUtil(ShaderInstance shaderInstance) {
+			super(shaderInstance);
+			SEED = thiz.getUniform("SeedContext");
+			POSITION = thiz.getUniform("PositionContext");
 		}
 
 		public final void setValue(int seed, float x, float y, float z) {

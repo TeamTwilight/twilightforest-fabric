@@ -402,14 +402,12 @@ public class EntityLootTables extends EntityLootSubProvider {
 		add(TFEntities.NAGA.get(),
 			LootTable.lootTable()
 				.withPool(LootPool.lootPool()
-					.name("naga_scales")
 					.setRolls(ConstantValue.exactly(1.0F))
 					.add(LootItem.lootTableItem(TFItems.NAGA_SCALE.get())
 						.apply(SetItemCountFunction.setCount(UniformGenerator.between(6.0F, 11.0F)))
 						.apply(LootingEnchantFunction.lootingMultiplier(UniformGenerator.between(0.0F, 1.0F)))
 						.apply(MultiplayerBasedAdditionLootFunction.addForAllParticipatingPlayers(UniformGenerator.between(2.0F, 4.0F)))))
 				.withPool(LootPool.lootPool()
-					.name("naga_trophy")
 					.setRolls(ConstantValue.exactly(1.0F))
 					.add(LootItem.lootTableItem(TFBlocks.NAGA_TROPHY.get().asItem()))));
 

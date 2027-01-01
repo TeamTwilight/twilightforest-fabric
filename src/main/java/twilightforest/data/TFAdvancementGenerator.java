@@ -18,12 +18,11 @@ import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.storage.loot.LootContext;
 import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
-import net.neoforged.neoforge.common.data.AdvancementProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import twilightforest.TwilightForestMod;
 import twilightforest.advancements.*;
 import twilightforest.block.Experiment115Block;
 import twilightforest.components.item.PotionFlaskComponent;
+import twilightforest.fabric.datagen.AdvancementProvider;
 import twilightforest.init.*;
 
 import java.util.Optional;
@@ -47,7 +46,7 @@ public class TFAdvancementGenerator implements AdvancementProvider.AdvancementGe
 	};
 
 	@Override
-	public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer, ExistingFileHelper helper) {
+	public void generate(HolderLookup.Provider registries, Consumer<AdvancementHolder> consumer) {
 		HolderLookup.RegistryLookup<Biome> biomes = registries.lookupOrThrow(Registries.BIOME);
 		HolderLookup.RegistryLookup<Structure> structures = registries.lookupOrThrow(Registries.STRUCTURE);
 
@@ -523,14 +522,14 @@ public class TFAdvancementGenerator implements AdvancementProvider.AdvancementGe
 
 	private ItemStack e115Tag(String key) {
 		ItemStack itemstack = new ItemStack(TFItems.EXPERIMENT_115.get());
-		itemstack.set(TFDataComponents.EXPERIMENT_115_VARIANTS, key);
+		itemstack.set(TFDataComponents.EXPERIMENT_115_VARIANTS.get(), key);
 		return itemstack;
 	}
 
 	private ItemStack flaskWithHarming() {
 		ItemStack itemstack = new ItemStack(TFItems.GREATER_FLASK.get());
-		itemstack.set(TFDataComponents.POTION_FLASK_CONTENTS, new PotionFlaskComponent(
-			new PotionContents(Potions.STRONG_HARMING.getDelegate()),
+		itemstack.set(TFDataComponents.POTION_FLASK_CONTENTS.get(), new PotionFlaskComponent(
+			new PotionContents(Potions.STRONG_HARMING.twilightforest$getDelegate()),
 			4,
 			0,
 			false

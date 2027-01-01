@@ -84,7 +84,7 @@ public class CloudBlock extends Block {
 	@Override
 	@SuppressWarnings("deprecation")
 	public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-		if (!level.isAreaLoaded(pos, 1) || TFConfig.commonCloudBlockPrecipitationDistance == 0) return;
+		if (!level.hasChunksAt(pos.offset(-1, -1, -1), pos.offset(1, 1, 1)) || TFConfig.commonCloudBlockPrecipitationDistance == 0) return;
 
 		Pair<Biome.Precipitation, Float> pair = this.getCurrentPrecipitation(pos, level, level.getRainLevel(1.0F));
 		if (pair.getRight() > 0.0F) {
@@ -150,7 +150,7 @@ public class CloudBlock extends Block {
 
 			particlePacket.queueParticle(TFParticleType.CLOUD_PUFF.get(), false, x, y, z, xSpeed, ySpeed, zSpeed);
 		}
-		
+
 		for (ServerPlayer serverPlayer : PlayerLookup.tracking(level, new ChunkPos(pos)))
 			ServerPlayNetworking.send(serverPlayer, particlePacket);
 

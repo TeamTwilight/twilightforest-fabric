@@ -9,6 +9,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.util.Unit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -35,7 +36,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 	}
 
 	@Override
-	protected void buildRecipes(RecipeOutput output) {
+	public void buildRecipes(RecipeOutput output) {
 		StonecuttingGenerator.buildRecipes(output);
 		UncraftingGenerator.buildRecipes(output);
 
@@ -100,7 +101,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("-#-")
 			.pattern("-#-")
 			.define('#', Ingredient.of(Blocks.IRON_BARS))
-			.define('-', ConventionalItemTags.NUGGETS_IRON)
+			.define('-', Items.IRON_NUGGET)
 			.unlockedBy("has_iron_bars", has(Blocks.IRON_BARS))
 			.save(output);
 
@@ -248,7 +249,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, TFItems.RAW_IRONWOOD.get(), 2)
 			.requires(Ingredient.of(TFItems.LIVEROOT.get()))
 			.requires(Ingredient.of(Items.RAW_IRON))
-			.requires(ConventionalItemTags.NUGGETS_GOLD)
+			.requires(Items.GOLD_NUGGET)
 			.unlockedBy("has_item", has(TFItems.LIVEROOT.get()))
 			.save(output, TwilightForestMod.prefix("material/" + TFItems.RAW_IRONWOOD.getId().getPath()));
 
@@ -309,7 +310,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 			.pattern("#6#")
 			.define('6', ItemTagGenerator.CARMINITE_GEMS)
 			.define('#', Ingredient.of(TFBlocks.ENCASED_TOWERWOOD.get()))
-			.define('%', ConventionalItemTags.ORES_REDSTONE)
+			.define('%', ItemTags.REDSTONE_ORES)
 			.unlockedBy("has_item", has(ItemTagGenerator.CARMINITE_GEMS))
 			.save(output);
 
@@ -570,7 +571,7 @@ public class CraftingGenerator extends CraftingDataHelper {
 
 		ShapelessRecipeBuilder.shapeless(RecipeCategory.COMBAT, TFItems.TWILIGHT_SCEPTER.get())
 			.requires(DefaultCustomIngredients.components(Ingredient.of(TFItems.TWILIGHT_SCEPTER), DataComponentPatch.builder().set(DataComponents.DAMAGE, 99).build()))
-			.requires(ConventionalItemTags.ENDER_PEARLS)
+			.requires(Items.ENDER_PEARL)
 			.unlockedBy("has_item", has(TFItems.TWILIGHT_SCEPTER.get()))
 			.save(output, locEquip(TFItems.TWILIGHT_SCEPTER.getId().getPath()));
 
