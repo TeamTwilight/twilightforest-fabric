@@ -5,6 +5,7 @@ import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
+import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
@@ -17,7 +18,7 @@ import java.io.IOException;
 import java.io.Reader;
 import java.util.*;
 
-public class StalactiteReloadListener extends SimpleJsonResourceReloadListener {
+public class StalactiteReloadListener extends SimpleJsonResourceReloadListener implements IdentifiableResourceReloadListener {
 
 	public static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
 	public static final String STALACTITE_DIRECTORY = "twilight/stalactites";
@@ -99,5 +100,10 @@ public class StalactiteReloadListener extends SimpleJsonResourceReloadListener {
 				TwilightForestMod.LOGGER.error("Could not find stalactite entry for {}", rl);
 			}
 		}
+	}
+
+	@Override
+	public ResourceLocation getFabricId() {
+		return TwilightForestMod.prefix("stalactite_reload_listener");
 	}
 }

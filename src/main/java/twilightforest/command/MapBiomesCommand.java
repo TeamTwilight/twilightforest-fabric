@@ -5,6 +5,8 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -15,7 +17,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.storage.LevelResource;
-import net.neoforged.fml.loading.FMLEnvironment;
 import twilightforest.init.TFBiomes;
 import twilightforest.item.MagicMapItem;
 import twilightforest.util.ColorUtil;
@@ -74,7 +75,7 @@ public class MapBiomesCommand {
 	}
 
 	private static int createMap(CommandSourceStack source, int width, int height, boolean showBiomePercents) {
-		if (FMLEnvironment.dist.isDedicatedServer())
+		if (FabricLoader.getInstance().getEnvironmentType() == EnvType.SERVER)
 			return -1;
 
 		if (BIOME2COLOR.isEmpty()) {

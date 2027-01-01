@@ -10,7 +10,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EntityAttachment;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.client.ClientHooks;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import twilightforest.TwilightForestMod;
@@ -54,7 +53,7 @@ public class HydraHeadRenderer extends TFPartRenderer<HydraHead, HydraHeadModel>
 	@Override
 	protected void renderNameTag(HydraHead head, Component component, PoseStack stack, MultiBufferSource source, int light, float scale) {
 		double d0 = this.entityRenderDispatcher.distanceToSqr(head);
-		if (ClientHooks.isNameplateInRenderDistance(head, d0)) {
+		if (!(d0 > 4096.0f)) {
 			Vec3 vec3 = head.getAttachments().getNullable(EntityAttachment.NAME_TAG, 0, head.getViewYRot(scale));
 			if (vec3 != null) {
 				boolean flag = !head.isDiscrete();

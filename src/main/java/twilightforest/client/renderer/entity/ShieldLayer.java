@@ -16,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.model.data.ModelData;
 import org.apache.commons.lang3.ArrayUtils;
 import twilightforest.TwilightForestMod;
 import twilightforest.entity.boss.Lich;
@@ -34,7 +33,7 @@ public class ShieldLayer<T extends LivingEntity, M extends EntityModel<T>> exten
 	private int getShieldCount(T entity) {
 		return entity instanceof Lich lich
 			? lich.getShieldStrength()
-			: entity.getData(TFDataAttachments.FORTIFICATION_SHIELDS).shieldsLeft();
+			: entity.getAttachedOrCreate(TFDataAttachments.FORTIFICATION_SHIELDS).shieldsLeft();
 	}
 
 	private void renderShields(PoseStack stack, MultiBufferSource buffer, T entity, float partialTicks) {
@@ -62,7 +61,7 @@ public class ShieldLayer<T extends LivingEntity, M extends EntityModel<T>> exten
 				Minecraft.getInstance().getItemRenderer().renderQuadList(
 					stack,
 					buffer.getBuffer(Sheets.translucentCullBlockSheet()),
-					model.getQuads(null, dir, entity.getRandom(), ModelData.EMPTY, Sheets.translucentCullBlockSheet()),
+					model.getQuads(null, dir, entity.getRandom()),
 					ItemStack.EMPTY,
 					0xF000F0,
 					OverlayTexture.NO_OVERLAY

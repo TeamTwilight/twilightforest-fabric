@@ -29,7 +29,7 @@ import twilightforest.init.TFItems;
 public class TwilightChestBoat extends TwilightBoat implements HasCustomInventoryScreen, ContainerEntity {
 
 	private NonNullList<ItemStack> itemStacks = NonNullList.withSize(27, ItemStack.EMPTY);
-	@javax.annotation.Nullable
+	@Nullable
 	private ResourceKey<LootTable> lootTable;
 	private long lootTableSeed;
 

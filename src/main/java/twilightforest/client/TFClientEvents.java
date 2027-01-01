@@ -287,7 +287,7 @@ public class TFClientEvents {
 	 * Render effects in first-person perspective and aurora
 	 */
 	public static void renderWorldLast() {
-		WorldRenderEvents.LAST.register(context -> {
+		WorldRenderEvents.AFTER_TRANSLUCENT.register(context -> {
 			if (Minecraft.getInstance().level == null) return;
 
 			if ((aurora > 0 || lastAurora > 0) && TFShaders.AURORA != null) {
