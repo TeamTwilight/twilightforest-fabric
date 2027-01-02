@@ -1,17 +1,49 @@
 package twilightforest.client.model.block.doors;
 
-import com.google.gson.JsonDeserializationContext;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
-import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
+import com.google.gson.JsonParser;
+import net.fabricmc.fabric.api.client.model.loading.v1.PreparableModelLoadingPlugin;
+import net.minecraft.client.renderer.block.model.BlockModel;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.packs.resources.ResourceManager;
 
-public class CastleDoorModelLoader implements IGeometryLoader<UnbakedCastleDoorModel> {
-	public static final CastleDoorModelLoader INSTANCE = new CastleDoorModelLoader();
+import java.io.IOException;
+import java.io.Reader;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.concurrent.CompletableFuture;
 
-	public CastleDoorModelLoader() {
+public class CastleDoorModelLoader {
+	private static final String LOADER_ID = "twilightforest:castle_door";
+
+	public static void init() {
+		PreparableModelLoadingPlugin.register(
+			(resourceManager, executor) -> CompletableFuture.supplyAsync(() -> load(resourceManager), executor),
+			(data, pluginContext) -> pluginContext.resolveModel().register(resolver -> data.get(resolver.id()))
+		);
 	}
 
-	public UnbakedCastleDoorModel read(JsonObject jsonObject, JsonDeserializationContext deserializationContext) throws JsonParseException {
-		return new UnbakedCastleDoorModel();
+	public static Map<ResourceLocation, UnbakedCastleDoorModel> load(ResourceManager resourceManager) {
+		Map<ResourceLocation, UnbakedCastleDoorModel> models = new HashMap<>();
+		resourceManager.listResources("models", id -> id.getPath().endsWith(".json"))
+			.forEach((id, resource) -> {
+				try (Reader reader = resource.openAsReader()) {
+					JsonObject json = JsonParser.parseReader(reader).getAsJsonObject();
+					if (json.has("loader") && LOADER_ID.equals(json.get("loader").getAsString())) {
+						String path = id.getPath().substring("models/".length());
+						path = path.substring(0, path.length() - ".json".length());
+						ResourceLocation modelId = new ResourceLocation(id.getNamespace(), path);
+						models.put(modelId, read(json));
+					}
+				} catch (IOException | JsonParseException e) {
+					throw new RuntimeException("Failed to load castle door model: " + id, e);
+				}
+			});
+		return Map.copyOf(models);
+	}
+
+	public static UnbakedCastleDoorModel read(JsonObject jsonObject) throws JsonParseException {
+		return new UnbakedCastleDoorModel(BlockModel.fromString(jsonObject.toString()));
 	}
 }

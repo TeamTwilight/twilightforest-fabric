@@ -17,7 +17,6 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import org.jetbrains.annotations.NotNull;
 import twilightforest.TwilightForestMod;
 import twilightforest.block.*;
-import twilightforest.client.model.block.doors.CastleDoorBuilder;
 import twilightforest.client.model.block.forcefield.ForceFieldModel;
 import twilightforest.data.helpers.BlockModelBuilders;
 import twilightforest.enums.*;
