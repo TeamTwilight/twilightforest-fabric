@@ -1,38 +1,43 @@
 package twilightforest.client.model.block.giantblock;
 
+import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
+import net.minecraft.client.renderer.block.model.BlockModel;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.client.resources.model.BakedModel;
-import net.minecraft.client.resources.model.Material;
-import net.minecraft.client.resources.model.ModelBaker;
-import net.minecraft.client.resources.model.ModelState;
+import net.minecraft.client.resources.model.*;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
-import net.neoforged.neoforge.client.RenderTypeGroup;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
-import net.neoforged.neoforge.client.model.geometry.IUnbakedGeometry;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Locale;
 import java.util.function.Function;
 
-public record UnbakedGiantBlockModel(ResourceLocation parent) implements IUnbakedGeometry<UnbakedGiantBlockModel> {
+public record UnbakedGiantBlockModel(BlockModel model, ResourceLocation parent, BlendMode renderType) implements UnbakedModel {
 
 	@Override
-	public BakedModel bake(IGeometryBakingContext context, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, ResourceLocation modelLocation) {
+	public BakedModel bake(ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState state, ResourceLocation location) {
 		TextureAtlasSprite[] sprites;
-		if (context.hasMaterial("all")) {
-			sprites = new TextureAtlasSprite[]{spriteGetter.apply(context.getMaterial("all"))};
+		if (this.model.hasTexture("all")) {
+			sprites = new TextureAtlasSprite[]{spriteGetter.apply(this.model.getMaterial("all"))};
 		} else {
 			ArrayList<TextureAtlasSprite> materials = new ArrayList<>();
 			for (Direction dir : Direction.values()) {
-				materials.add(spriteGetter.apply(context.getMaterial(dir.getName().toLowerCase(Locale.ROOT))));
+				materials.add(spriteGetter.apply(this.model.getMaterial(dir.getName().toLowerCase(Locale.ROOT))));
 			}
 			sprites = materials.toArray(new TextureAtlasSprite[]{});
 		}
 
-		ResourceLocation renderTypeHint = context.getRenderTypeHint();
-		RenderTypeGroup renderTypes = renderTypeHint != null ? context.getRenderType(renderTypeHint) : RenderTypeGroup.EMPTY;
-		return new GiantBlockModel(sprites, spriteGetter.apply(context.getMaterial("particle")), overrides, context.getTransforms(), renderTypes);
+		return new GiantBlockModel(sprites, spriteGetter.apply(this.model.getMaterial("particle")), ItemOverrides.EMPTY, this.model.getTransforms(), renderType);
+	}
+
+	@Override
+	public Collection<ResourceLocation> getDependencies() {
+		return this.model.getDependencies();
+	}
+
+	@Override
+	public void resolveParents(Function<ResourceLocation, UnbakedModel> resolver) {
+		this.model.resolveParents(resolver);
 	}
 }

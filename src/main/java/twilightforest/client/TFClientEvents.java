@@ -55,7 +55,6 @@ import twilightforest.block.GiantBlock;
 import twilightforest.block.MiniatureStructureBlock;
 import twilightforest.block.entity.GrowingBeanstalkBlockEntity;
 import twilightforest.client.model.block.doors.CastleDoorModelLoader;
-import twilightforest.client.model.block.giantblock.GiantBlockModelLoader;
 import twilightforest.client.model.block.leaves.BakedLeavesModel;
 import twilightforest.client.model.block.patch.PatchModelLoader;
 import twilightforest.client.model.item.TrollsteinnModel;
@@ -79,7 +78,6 @@ public class TFClientEvents {
 	public static class ModBusEvents {
 		public static void registerLoaders(ModelEvent.RegisterGeometryLoaders event) {
 			event.register(TwilightForestMod.prefix("patch"), PatchModelLoader.INSTANCE);
-			event.register(TwilightForestMod.prefix("giant_block"), GiantBlockModelLoader.INSTANCE);
 			event.register(TwilightForestMod.prefix("castle_door"), CastleDoorModelLoader.INSTANCE);
 		}
 
