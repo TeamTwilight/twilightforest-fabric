@@ -168,3 +168,5 @@ accessible class net/minecraft/world/entity/ai/control/MoveControl$Operation
 accessible method net/minecraft/client/renderer/block/model/BlockModel getItemOverrides (Lnet/minecraft/client/resources/model/ModelBaker;Lnet/minecraft/client/renderer/block/model/BlockModel;)Lnet/minecraft/client/renderer/block/model/ItemOverrides;
 
 accessible method net/minecraft/client/renderer/block/model/BlockElement uvsByFace (Lnet/minecraft/core/Direction;)[F
+
+accessible method net/minecraft/client/renderer/block/model/ItemOverrides <init> ()V

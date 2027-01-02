@@ -1,5 +1,6 @@
 package twilightforest.client.model.item;
 
+import net.fabricmc.fabric.api.renderer.v1.model.ForwardingBakedModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.block.model.ItemOverrides;
@@ -8,12 +9,11 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.block.TrollsteinnBlock;
 
-public class TrollsteinnModel extends BakedModelWrapper<BakedModel> {
+public class TrollsteinnModel extends ForwardingBakedModel {
 	private static BakedModel litTrollsteinnModel;
 	private final ItemOverrides overrides = new ItemOverrides() {
 		@Override
@@ -24,12 +24,12 @@ public class TrollsteinnModel extends BakedModelWrapper<BakedModel> {
 			Entity itemEntity = (entity == null) ? stack.getEntityRepresentation() : entity;
 
 			if (level == null || itemEntity == null)
-				return super.resolve(originalModel, stack, level, entity, seed);
+				return super.resolve(wrapped, stack, level, entity, seed);
 
 			int brightness = level.getMaxLocalRawBrightness(itemEntity.blockPosition(), TrollsteinnBlock.calculateServerSkyDarken(level));
 			if (brightness > TrollsteinnBlock.LIGHT_THRESHOLD)
 				return super.resolve(litTrollsteinnModel, stack, level, entity, seed);
-			return super.resolve(originalModel, stack, level, entity, seed);
+			return super.resolve(wrapped, stack, level, entity, seed);
 		}
 	};
 	@Override
@@ -37,6 +37,6 @@ public class TrollsteinnModel extends BakedModelWrapper<BakedModel> {
 		return overrides;
 	}
 	public TrollsteinnModel(BakedModel originalModel) {
-		super(originalModel);
+		this.wrapped = originalModel;
 	}
 }
