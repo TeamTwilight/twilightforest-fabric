@@ -3,7 +3,9 @@
   "mixins": [
     "AbstractHorseAccessor",
     "BeardifierMixin",
+    "BlockLootSubProviderMixin",
     "ChunkMapAccessor",
+    "EntityLootSubProviderMixin",
     "EntityMixin",
     "HangingEntityAccessor",
     "LevelMixin",

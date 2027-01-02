@@ -19,7 +19,6 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceWit
 import net.minecraft.world.level.storage.loot.providers.number.BinomialDistributionGenerator;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
-import net.neoforged.neoforge.registries.DeferredHolder;
 import twilightforest.init.TFBlocks;
 import twilightforest.init.TFEntities;
 import twilightforest.init.TFItems;
@@ -28,8 +27,6 @@ import twilightforest.loot.MultiplayerBasedAdditionLootFunction;
 import twilightforest.loot.MultiplayerBasedNumberProvider;
 import twilightforest.loot.TFLootTables;
 import twilightforest.loot.conditions.IsMinionCondition;
-
-import java.util.stream.Stream;
 
 public class EntityLootTables extends EntityLootSubProvider {
 
@@ -584,10 +581,5 @@ public class EntityLootTables extends EntityLootSubProvider {
 
 	private static LootTable.Builder sheepLootTableBuilderWithDrop(ItemLike wool) {
 		return LootTable.lootTable().withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(LootItem.lootTableItem(wool))).withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1)).add(NestedLootTable.lootTableReference(EntityType.SHEEP.getDefaultLootTable())));
-	}
-
-	@Override
-	protected Stream<EntityType<?>> getKnownEntityTypes() {
-		return TFEntities.ENTITIES.getEntries().stream().map(DeferredHolder::value);
 	}
 }
