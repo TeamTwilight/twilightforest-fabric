@@ -21,7 +21,7 @@ public class NoiseVaryingModelLoader {
 
 	public static void init() {
 		PreparableModelLoadingPlugin.register(
-			(resourceManager, executor) -> CompletableFuture.supplyAsync(() -> load(resourceManager)),
+			(resourceManager, executor) -> CompletableFuture.supplyAsync(() -> load(resourceManager), executor),
 			(data, pluginContext) -> pluginContext.resolveModel().register(resolver -> data.get(resolver.id()))
 		);
 	}
