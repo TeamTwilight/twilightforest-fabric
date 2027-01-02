@@ -232,8 +232,10 @@ publishing {
 	publications {
 		create('mavenJava', MavenPublication) {
 			afterEvaluate {
-				artifact this.project.jar
+				artifact this.project.shadowJar
 				artifact this.project.sourceJar
+				artifact this.project.datagenJar
+				artifact this.project.datagenSourceJar
 			}
 			groupId 'team-twilight'
 			artifactId this.project.mod_id
