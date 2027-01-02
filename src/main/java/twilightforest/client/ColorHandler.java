@@ -62,7 +62,7 @@ public final class ColorHandler {
 
 			return 0xFF000000 | (red / 9 & 255) << 16 | (grn / 9 & 255) << 8 | blu / 9 & 255;
 		}, TFBlocks.DARK_LEAVES.get(), TFBlocks.HARDENED_DARK_LEAVES.get(), TFBlocks.GIANT_LEAVES.get());
-		ColorProviderRegistry.BLOCK.register((state, getter, pos, tintIndex) -> tintIndex > 15 ? WHITE : blockColors.getColor(Blocks.SHORT_GRASS.defaultBlockState(), getter, pos, tintIndex), TFBlocks.SMOKER.get(), TFBlocks.FIRE_JET.get());
+		ColorProviderRegistry.BLOCK.register((state, getter, pos, tintIndex) -> tintIndex > 15 ? WHITE : ColorProviderRegistry.BLOCK.get(Blocks.SHORT_GRASS).getColor(Blocks.SHORT_GRASS.defaultBlockState(), getter, pos, tintIndex), TFBlocks.SMOKER.get(), TFBlocks.FIRE_JET.get());
 		ColorProviderRegistry.BLOCK.register((state, getter, pos, tintIndex) -> getter != null && pos != null ? 0xFF000000 | 2129968 : 0xFF000000 | 7455580, TFBlocks.HUGE_LILY_PAD.get());
 		ColorProviderRegistry.BLOCK.register((state, getter, pos, tintIndex) -> {
 			if (tintIndex > 15) return WHITE;
