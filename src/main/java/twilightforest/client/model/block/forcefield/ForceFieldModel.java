@@ -1,8 +1,13 @@
 package twilightforest.client.model.block.forcefield;
 
-import net.minecraft.client.renderer.RenderType;
+import net.fabricmc.fabric.api.renderer.v1.RendererAccess;
+import net.fabricmc.fabric.api.renderer.v1.material.BlendMode;
+import net.fabricmc.fabric.api.renderer.v1.material.RenderMaterial;
+import net.fabricmc.fabric.api.renderer.v1.mesh.QuadEmitter;
+import net.fabricmc.fabric.api.renderer.v1.render.RenderContext;
 import net.minecraft.client.renderer.block.model.*;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.BlockModelRotation;
 import net.minecraft.client.resources.model.Material;
 import net.minecraft.core.BlockPos;
@@ -10,63 +15,63 @@ import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockAndTintGetter;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.RenderTypeGroup;
-import net.neoforged.neoforge.client.model.IDynamicBakedModel;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.data.ModelProperty;
-import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import twilightforest.block.ForceFieldBlock;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
-public class ForceFieldModel implements IDynamicBakedModel {
-	private static final ModelProperty<ForceFieldData> DATA = new ModelProperty<>();
+public class ForceFieldModel implements BakedModel {
 	private static final FaceBakery FACE_BAKERY = new FaceBakery();
 
 	private final Map<BlockElement, ForceFieldModelLoader.Condition> parts;
+	private final RenderMaterial material;
+	private final Map<String, Material> materials;
 	private final Function<Material, TextureAtlasSprite> spriteFunction;
-	private final IGeometryBakingContext context;
+	private final boolean gui3d;
+	private final boolean usesBlockLight;
+	private final ItemTransforms transforms;
 	private final TextureAtlasSprite particle;
 	private final ItemOverrides overrides;
-	private final ChunkRenderTypeSet blockRenderTypes;
-	private final List<RenderType> itemRenderTypes;
-	private final List<RenderType> fabulousItemRenderTypes;
 
-	public ForceFieldModel(Map<BlockElement, ForceFieldModelLoader.Condition> parts, Function<Material, TextureAtlasSprite> spriteFunction, IGeometryBakingContext context, ItemOverrides overrides) {
+	public ForceFieldModel(Map<BlockElement, ForceFieldModelLoader.Condition> parts, Map<String, Material> materials, Function<Material, TextureAtlasSprite> spriteFunction, boolean gui3d, boolean usesBlockLight, ItemTransforms transforms, ItemOverrides overrides) {
 		this.parts = parts;
+		this.material = RendererAccess.INSTANCE.getRenderer().materialFinder().blendMode(BlendMode.TRANSLUCENT).emissive(true).find();
 		this.spriteFunction = spriteFunction;
-		this.context = context;
-		this.particle = spriteFunction.apply(context.getMaterial("particle"));
+		this.materials = materials;
+		this.gui3d = gui3d;
+		this.usesBlockLight = usesBlockLight;
+		this.transforms = transforms;
+		this.particle = spriteFunction.apply(materials.get("particle"));
 		this.overrides = overrides;
-		ResourceLocation renderTypeHint = context.getRenderTypeHint();
-		RenderTypeGroup group = renderTypeHint != null ? context.getRenderType(renderTypeHint) : RenderTypeGroup.EMPTY;
-		this.blockRenderTypes = !group.isEmpty() ? ChunkRenderTypeSet.of(group.block()) : null;
-		this.itemRenderTypes = !group.isEmpty() ? List.of(group.entity()) : null;
-		this.fabulousItemRenderTypes = !group.isEmpty() ? List.of(group.entityFabulous()) : null;
 	}
 
 	@Override
-	public @NotNull List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction cullFace, @NotNull RandomSource rand, @NotNull ModelData extraData, @Nullable RenderType renderType) {
+	public boolean isVanillaAdapter() {
+		return false;
+	}
+
+	@Override
+	public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction direction, RandomSource random) {
+		return List.of();
+	}
+
+	@Override
+	public void emitBlockQuads(BlockAndTintGetter blockView, BlockState state, BlockPos pos, Supplier<RandomSource> randomSupplier, RenderContext context) {
 		List<BakedQuad> quads = new ArrayList<>();
-		ForceFieldData data = extraData.get(DATA);
-
-		if (data != null) {
-			if (cullFace == null) {
-				for (Direction direction : Direction.values()) {
-					quads = this.getQuads(quads, direction, data, false);
-				}
-			} else return this.getQuads(quads, cullFace, data, true);
+		ForceFieldData data = getModelData(blockView, pos, state);
+		QuadEmitter emitter = context.getEmitter();
+		for (Direction direction: Direction.values()) {
+			for (BakedQuad quad : this.getQuads(quads, direction, data, true))
+				emitter.fromVanilla(quad, this.material, direction).emit();
+			for (BakedQuad quad : this.getQuads(quads, direction, data, false))
+				emitter.fromVanilla(quad, this.material, null).emit();
 		}
-
-		return quads;
 	}
 
 	public @NotNull List<BakedQuad> getQuads(List<BakedQuad> quads, Direction side, ForceFieldData data, boolean cull) {
@@ -75,7 +80,7 @@ public class ForceFieldModel implements IDynamicBakedModel {
 			if (blockelementface != null && blockelementface.cullForDirection != null == cull) { // IntelliJ will try to tell you cullForDirection is never null, it's gaslighting you
 				if (ForceFieldModel.skipRender(data.directions(), entry.getValue().direction(), entry.getValue().b(), entry.getValue().parents(), side)) continue;
 
-				TextureAtlasSprite sprite = this.spriteFunction.apply(context.getMaterial(blockelementface.texture));
+				TextureAtlasSprite sprite = this.spriteFunction.apply(materials.get(blockelementface.texture));
 				quads.add(FACE_BAKERY.bakeQuad(
 					entry.getKey().from,
 					entry.getKey().to,
@@ -101,27 +106,23 @@ public class ForceFieldModel implements IDynamicBakedModel {
 		return false;
 	}
 
-	@Override
-	public @NotNull ModelData getModelData(@NotNull BlockAndTintGetter level, @NotNull BlockPos pos, @NotNull BlockState state, @NotNull ModelData modelData) {
-		if (modelData == ModelData.EMPTY) {
-			Map<ExtraDirection, List<Direction>> map = new HashMap<>();
-			for (ExtraDirection extraDirection : getExtraDirections(state, level, pos)) {
-				List<Direction> directionList = new ArrayList<>();
-				for (Direction dir : Direction.values()) {
-					ExtraDirection mirrored = extraDirection.mirrored(dir.getAxis());
-					if (mirrored != extraDirection) {
-						BlockState other = level.getBlockState(pos.relative(dir));
-						if (other.getBlock() instanceof ForceFieldBlock) {
-							if (getExtraDirections(other, level, pos.relative(dir)).contains(mirrored)) directionList.add(dir);
-						}
+	public @NotNull ForceFieldData getModelData(@NotNull BlockAndTintGetter level, @NotNull BlockPos pos, @NotNull BlockState state) {
+		Map<ExtraDirection, List<Direction>> map = new HashMap<>();
+		for (ExtraDirection extraDirection : getExtraDirections(state, level, pos)) {
+			List<Direction> directionList = new ArrayList<>();
+			for (Direction dir : Direction.values()) {
+				ExtraDirection mirrored = extraDirection.mirrored(dir.getAxis());
+				if (mirrored != extraDirection) {
+					BlockState other = level.getBlockState(pos.relative(dir));
+					if (other.getBlock() instanceof ForceFieldBlock) {
+						if (getExtraDirections(other, level, pos.relative(dir)).contains(mirrored)) directionList.add(dir);
 					}
 				}
-				map.put(extraDirection, directionList);
 			}
-
-			modelData = ModelData.builder().with(DATA, new ForceFieldData(map)).build();
+			map.put(extraDirection, directionList);
 		}
-		return modelData;
+
+		return new ForceFieldData(map);
 	}
 
 	public static List<ExtraDirection> getExtraDirections(BlockState state, BlockGetter level, BlockPos pos) {
@@ -166,17 +167,17 @@ public class ForceFieldModel implements IDynamicBakedModel {
 
 	@Override
 	public boolean useAmbientOcclusion() {
-		return this.context.useAmbientOcclusion();
+		return false;
 	}
 
 	@Override
 	public boolean isGui3d() {
-		return this.context.isGui3d();
+		return this.gui3d;
 	}
 
 	@Override
 	public boolean usesBlockLight() {
-		return this.context.useBlockLight();
+		return this.usesBlockLight;
 	}
 
 	@Override
@@ -194,31 +195,9 @@ public class ForceFieldModel implements IDynamicBakedModel {
 		return this.overrides;
 	}
 
-	@NotNull
 	@Override
-	@SuppressWarnings("deprecation")
 	public ItemTransforms getTransforms() {
-		return this.context.getTransforms();
-	}
-
-	@NotNull
-	@Override
-	public ChunkRenderTypeSet getRenderTypes(@NotNull BlockState state, @NotNull RandomSource rand, @NotNull ModelData data) {
-		return this.blockRenderTypes != null ? this.blockRenderTypes : IDynamicBakedModel.super.getRenderTypes(state, rand, data);
-	}
-
-	@NotNull
-	@Override
-	public List<RenderType> getRenderTypes(@NotNull ItemStack stack, boolean fabulous) {
-		if (!fabulous) {
-			if (this.itemRenderTypes != null) {
-				return this.itemRenderTypes;
-			}
-		} else if (this.fabulousItemRenderTypes != null) {
-			return this.fabulousItemRenderTypes;
-		}
-
-		return IDynamicBakedModel.super.getRenderTypes(stack, fabulous);
+		return this.transforms;
 	}
 
 	public enum ExtraDirection implements StringRepresentable {
